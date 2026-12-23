@@ -71,6 +71,16 @@ describe('people and lords', () => {
         expect(places[0]?.residents).toEqual([15, 35]);
     });
 
+    it('counts people at another place', () => {
+        const priest = '## Einwohner\n\n- Zählt zu: dorf\n- Begründung: Test\n\n## Nennung 1300';
+        const church = PLACE.replace('## Nennung 1300', priest);
+        expect(load(church).errors).toHaveLength(1);
+        writeFileSync(join(root, 'orte/dorf.md'), PLACE.replace('## Nennung 1300', residents));
+        const { places, errors } = load(church);
+        expect(errors).toEqual([]);
+        expect(places.find(({ id }) => id === 'testhof')).toMatchObject({ residents: undefined, residentsAt: 'dorf' });
+    });
+
     it('takes the mention closest to 1300 and ignores later ones', () => {
         writeLord();
         const early = withLord.replace('Nennung 1300', 'Nennung um 1290');

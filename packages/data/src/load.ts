@@ -93,7 +93,11 @@ export function loadDataset(root: string): Dataset {
             return [id, { name, kind, dye, sign }];
         })
     );
-    for (const { id, mentions } of places) {
+    for (const { id, residentsAt, mentions } of places) {
+        const counted = places.find(place => place.id === residentsAt);
+        if (residentsAt !== undefined && counted?.residents === undefined) {
+            errors.push(`${id}: „${residentsAt}“ hat keine Einwohnerzahl, zu der etwas zählen kann`);
+        }
         for (const { lord } of mentions) {
             if (lord !== undefined && !Object.hasOwn(lords, lord))
                 errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);

@@ -79,6 +79,9 @@ const range = z
     })
     .refine(([from, to]) => from <= to, 'die erste Zahl muss die kleinere sein');
 
+/** People who lived elsewhere, like the priest of a church. Their number belongs to the other place. */
+export const residentsElsewhereSchema = z.strictObject({ 'Zählt zu': id, Begründung: text });
+
 export const residentsSchema = z.strictObject({
     Haushalte: range,
     'Personen je Haushalt': range.default([5, 7]),

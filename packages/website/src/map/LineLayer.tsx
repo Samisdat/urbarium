@@ -86,7 +86,25 @@ function Stitches({ d, thread }: { d: string; thread: Yarn }) {
     );
 }
 
-const Lines = memo(function Lines({ lines }: { lines: readonly Line[] }) {
+/** Wide enough for a finger, although the thread is thin. */
+const target = css`
+    fill: none;
+    stroke: transparent;
+    stroke-width: 26px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: stroke;
+    cursor: pointer;
+`;
+
+const GLOW = 9;
+
+interface LinesProps {
+    lines: readonly Line[];
+    selected: string | undefined;
+}
+
+const Lines = memo(function Lines({ lines, selected }: LinesProps) {
     return GROUPS.map(kinds => {
         const group = lines
             .filter(({ kind }) => kinds.includes(kind))
@@ -97,6 +115,15 @@ const Lines = memo(function Lines({ lines }: { lines: readonly Line[] }) {
             }));
         return (
             <g key={kinds.join()}>
+                {group
+                    .filter(({ id }) => id === selected)
+                    .map(({ id, d, style }) => (
+                        <Stitches
+                            key={id}
+                            d={d}
+                            thread={{ stroke: 'var(--yarn-gilt)', width: style.core.width + 2 * GLOW }}
+                        />
+                    ))}
                 {group.map(({ id, d, level, style: { core, edge } }) => (
                     <Stitches
                         key={id}
@@ -124,12 +151,25 @@ const Lines = memo(function Lines({ lines }: { lines: readonly Line[] }) {
                         />
                     ))
                 )}
+                {group.map(({ id, d }) => (
+                    <path
+                        key={id}
+                        className={target}
+                        d={d}
+                        data-line={id}
+                    />
+                ))}
             </g>
         );
     });
 });
 
-export function LineLayer({ camera, lines }: { camera: Camera; lines: readonly Line[] }) {
+interface LineLayerProps extends LinesProps {
+    camera: Camera;
+}
+
+/** A tap on a line is handled by the map, which reads data-line. The list offers the same lines to the keyboard. */
+export function LineLayer({ camera, lines, selected }: LineLayerProps) {
     const k = drawingScale(camera.scale);
     return (
         <svg
@@ -140,7 +180,10 @@ export function LineLayer({ camera, lines }: { camera: Camera; lines: readonly L
                 style={{ '--k': k, '--m': k / camera.scale } as CSSProperties}
                 transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}
             >
-                <Lines lines={lines} />
+                <Lines
+                    lines={lines}
+                    selected={selected}
+                />
             </g>
         </svg>
     );

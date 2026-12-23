@@ -14,8 +14,8 @@ art: dorf
 
 ## Einwohner
 
-- Haushalte: 8 bis 12
-- Begründung: Haufendorf mit rund zwanzig Gebäuden auf der Uraufnahme, um 1300 kleiner angenommen.
+- Haushalte: 9 bis 13
+- Begründung: Haufendorf mit rund zwanzig Gebäuden auf der Uraufnahme, um 1300 kleiner angenommen. Der Haushalt des Pfarrers ist mitgezählt.
 
 ## Nennung 1300
 

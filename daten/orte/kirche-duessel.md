@@ -14,9 +14,8 @@ art: kirche
 
 ## Einwohner
 
-- Haushalte: 1
-- Personen je Haushalt: 1 bis 4
-- Begründung: Pfarrer mit kleinem Haushalt, Zahl angenommen.
+- Zählt zu: duessel
+- Begründung: In der Kirche wohnte niemand. Der Pfarrer lebte im Dorf.
 
 ## Nennung 1246
 

@@ -2,7 +2,7 @@ import matter from 'gray-matter';
 
 import { existenceLevel, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
-import { placeHeadSchema, positionSchema, residentsSchema } from './schema.ts';
+import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 
 import type { Level } from './level.ts';
@@ -35,6 +35,8 @@ export interface Place {
     mentions: Mention[];
     /** Estimated number of people, always a range (ADR 0017). */
     residents: [from: number, to: number] | undefined;
+    /** Id of the place that counts the people of this one, for example the village of a church. */
+    residentsAt: string | undefined;
     /** Id of the lord. Undefined means unknown, never "nobody". */
     lord: Holding | undefined;
     holder: Holding | undefined;
@@ -65,6 +67,10 @@ export function parsePlace(id: string, markdown: string): Place {
     if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
     const { position, mentions } = readEvidence(sections.filter(({ title }) => title !== 'Einwohner'));
     const { Ost: east, Nord: north, Stufe: positionLevel } = positionSchema.parse(position.fields);
+    const elsewhere =
+        residents && 'Zählt zu' in residents.fields
+            ? residentsElsewhereSchema.parse(residents.fields)['Zählt zu']
+            : undefined;
     const existence = existenceLevel(mentions);
     return {
         id,
@@ -77,7 +83,8 @@ export function parsePlace(id: string, markdown: string): Place {
         existence,
         level: weakerLevel(existence, positionLevel),
         mentions,
-        residents: residents && countResidents(residents.fields),
+        residents: elsewhere === undefined ? residents && countResidents(residents.fields) : undefined,
+        residentsAt: elsewhere,
         lord: closest(mentions, ({ lord }) => lord),
         holder: closest(mentions, ({ holder }) => holder),
     };

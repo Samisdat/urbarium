@@ -15,10 +15,18 @@ Herrschaft. Ein Hof konnte einem Stift gehören, der Nachbarhof einem Ritter.
   können eine eigene Haushaltsgröße angeben.
 - Alle anderen Hofstellen von 1846 stehen als kleines Haus auf der Karte, mit
   ebenfalls 5 bis 7 Personen.
-- Im Ausschnitt ergibt das 680 bis 1100 Menschen, also etwa 20 bis 33 je km².
+- Im Ausschnitt ergibt das 690 bis 1100 Menschen, also etwa 20 bis 33 je km².
   Zum Vergleich: Rund 14 Millionen Menschen um 1340 im späteren Deutschland
   ergeben etwa 26 je km².
 - Zahlen erscheinen auf fünf gerundet und immer als Spanne.
+- In einer Kirche wohnte niemand. Der Haushalt des Pfarrers zählt zum nächsten
+  Dorf (`Zählt zu`).
+
+### Wo es steht
+
+Grundherr und Einwohner stehen im Overlay, das ein Tipp auf den Ort öffnet, nicht
+auf der Karte. Dasselbe Overlay öffnen Bäche und Straßen. Alles Antippbare steht
+auch in der Liste, damit Tastatur und VoiceOver es erreichen (ADR 0013).
 
 ### Grundherren
 

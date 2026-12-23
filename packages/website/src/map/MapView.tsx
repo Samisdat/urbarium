@@ -8,7 +8,8 @@ import { RiderLayer } from './RiderLayer.tsx';
 import { TileLayer } from './TileLayer.tsx';
 import { useCamera } from './useCamera.ts';
 
-import type { Line, Lord, Place } from '@urbarium/data';
+import type { Selection } from './InfoCard.tsx';
+import type { Line, Place } from '@urbarium/data';
 import type { KeyboardEvent, MouseEvent } from 'react';
 
 const DOUBLE_CLICK_MS = 280;
@@ -81,7 +82,6 @@ const Zoom = styled.div`
 `;
 
 export interface MapTarget {
-    id: string;
     east: number;
     north: number;
 }
@@ -89,16 +89,13 @@ export interface MapTarget {
 interface MapViewProps {
     places: readonly Place[];
     lines: readonly Line[];
-    /** Undefined while the layer is switched off. */
-    lords: Record<string, Lord> | undefined;
-    showResidents: boolean;
-    selected: string | undefined;
+    selected: Selection | undefined;
     /** Moves the map whenever a new object arrives. */
     target: MapTarget | undefined;
-    onSelect: (id: string) => void;
+    onSelect: (selection: Selection) => void;
 }
 
-export function MapView({ places, lines, lords, showResidents, selected, target, onSelect }: MapViewProps) {
+export function MapView({ places, lines, selected, target, onSelect }: MapViewProps) {
     const [surface, setSurface] = useState<HTMLElement | null>(null);
     const { camera, size, actions } = useCamera(surface);
     const pendingClick = useRef(0);
@@ -126,7 +123,14 @@ export function MapView({ places, lines, lords, showResidents, selected, target,
     const onClick = (event: MouseEvent<HTMLElement>) => {
         clearTimeout(pendingClick.current);
         if (camera === undefined || size === undefined || event.detail > 1) return;
-        if (event.target instanceof Element && event.target.closest('button') !== null) return;
+        if (event.target instanceof Element) {
+            if (event.target.closest('button') !== null) return;
+            const line = event.target.closest('[data-line]')?.getAttribute('data-line');
+            if (line != null) {
+                onSelect({ kind: 'line', id: line });
+                return;
+            }
+        }
         const { left, top } = event.currentTarget.getBoundingClientRect();
         const offset = { x: event.clientX - left - size.width / 2, y: event.clientY - top - size.height / 2 };
         pendingClick.current = window.setTimeout(() => actions.panBy(offset.x, offset.y), DOUBLE_CLICK_MS);
@@ -136,7 +140,7 @@ export function MapView({ places, lines, lords, showResidents, selected, target,
         <Frame>
             <Surface
                 ref={setSurface}
-                aria-label="Karte. Pfeiltasten verschieben, Plus und Minus zoomen. Alle Orte stehen auch in der Liste."
+                aria-label="Karte. Pfeiltasten verschieben, Plus und Minus zoomen. Orte, Bäche und Straßen stehen auch in der Liste."
                 onClick={onClick}
                 onKeyDown={onKeyDown}
                 role="application"
@@ -152,6 +156,7 @@ export function MapView({ places, lines, lords, showResidents, selected, target,
                         <LineLayer
                             camera={camera}
                             lines={lines}
+                            selected={selected?.kind === 'line' ? selected.id : undefined}
                         />
                         <RiderLayer
                             camera={camera}
@@ -160,11 +165,9 @@ export function MapView({ places, lines, lords, showResidents, selected, target,
                         <FrameLayer camera={camera} />
                         <PlaceLayer
                             camera={camera}
-                            lords={lords}
-                            onSelect={onSelect}
+                            onSelect={id => onSelect({ kind: 'place', id })}
                             places={places}
-                            selected={selected}
-                            showResidents={showResidents}
+                            selected={selected?.kind === 'place' ? selected.id : undefined}
                         />
                     </>
                 )}

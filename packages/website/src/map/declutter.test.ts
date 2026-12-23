@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { spread, visibleLabels, visibleMarkers } from './declutter.ts';
 
-const village = { id: 'dorf', x: 100, y: 100, width: 50, height: 50, rank: 1, labelWidth: 40, labelHeight: 24 };
+const village = { id: 'dorf', x: 100, y: 100, width: 50, height: 50, rank: 1, labelWidth: 40 };
 const farm = { ...village, id: 'hof', x: 120, rank: 5 };
 
 describe('visibleMarkers', () => {

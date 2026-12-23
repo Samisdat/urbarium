@@ -13,8 +13,8 @@ export function PeopleNote({ people }: { people: readonly [from: number, to: num
                 Quadratkilometer. Jedes kleine Haus steht für einen Hof mit etwa 5 bis 7 Menschen.
             </p>
             <p>
-                Jeder Hof konnte einen anderen Grundherrn haben: ein Stift, ein Kloster oder eine Adelsfamilie. Ein
-                leeres Wappen heißt, dass wir den Herrn noch nicht kennen.
+                Jeder Hof konnte einen anderen Grundherrn haben: ein Stift, ein Kloster oder eine Adelsfamilie. Tippe
+                auf einen Ort, dann siehst du ihn. Ein leeres Wappen heißt, dass wir den Herrn noch nicht kennen.
             </p>
             <p>
                 <small>

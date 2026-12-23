@@ -1,19 +1,19 @@
 'use client';
 
 import { styled } from '@linaria/react';
-import { useMemo, useState } from 'react';
 
 import { EmbroideryDefs } from './Embroidery.tsx';
+import { EntryList } from './EntryList.tsx';
 import { Frieze } from './Frieze.tsx';
-import { LandUseNote } from './LandUseNote.tsx';
-import { LayerSwitches, layerOf } from './LayerSwitches.tsx';
+import { InfoCard } from './InfoCard.tsx';
+import { LayerSwitches } from './LayerSwitches.tsx';
+import { LineInfo } from './LineInfo.tsx';
 import { MapView } from './MapView.tsx';
-import { PeopleNote } from './PeopleNote.tsx';
-import { PlaceList } from './PlaceList.tsx';
+import { Notes } from './Notes.tsx';
+import { PlaceInfo } from './PlaceInfo.tsx';
+import { useSelection } from './useSelection.ts';
 
 import type { LandShares } from './LandUseNote.tsx';
-import type { LayerId } from './LayerSwitches.tsx';
-import type { MapTarget } from './MapView.tsx';
 import type { Line, Lord, Place } from '@urbarium/data';
 
 const Layout = styled.main`
@@ -31,20 +31,27 @@ const Layout = styled.main`
     }
 `;
 
-const Panel = styled.div`
-    overflow-y: auto;
-    padding: 1rem;
+/** The place for the list and for the card that opens over it. */
+const Side = styled.div`
+    position: relative;
+    min-height: 0;
     border: solid var(--yarn-gilt);
     border-width: 7px 0 0;
     outline: 2.5px solid var(--yarn-iron-gall);
     background: var(--surface-card);
     box-shadow: inset 0 2.5px 0 var(--yarn-iron-gall);
-    scroll-padding-top: 0.5rem;
 
     @media (width >= 800px) {
         border-width: 0 0 0 7px;
         box-shadow: inset 2.5px 0 0 var(--yarn-iron-gall);
     }
+`;
+
+const Panel = styled.div`
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 1rem;
 
     h1 {
         margin: 0;
@@ -74,39 +81,12 @@ interface MapAppProps {
 }
 
 export function MapApp({ landUse, places, lines, lords, sources }: MapAppProps) {
-    const [selected, setSelected] = useState<string>();
-    const [target, setTarget] = useState<MapTarget>();
-    const [focus, setFocus] = useState<{ id: string }>();
-    const [hidden, setHidden] = useState<ReadonlySet<LayerId>>(new Set());
-
-    const selectOnMap = (id: string) => {
-        setSelected(id);
-        setFocus({ id });
-    };
-    const toggleInList = (id: string) => {
-        const place = places.find(candidate => candidate.id === id);
-        if (id === selected || place === undefined) {
-            setSelected(undefined);
-            return;
-        }
-        setSelected(id);
-        setTarget({ id, east: place.east, north: place.north });
-    };
-    const toggleLayer = (id: LayerId) =>
-        setHidden(ids => {
-            const next = new Set(ids);
-            if (!next.delete(id)) next.add(id);
-            return next;
-        });
-
-    const shownLines = useMemo(
-        () =>
-            lines.filter(({ kind }) => {
-                const layer = layerOf(kind);
-                return layer === undefined || !hidden.has(layer);
-            }),
-        [hidden, lines]
+    const { selected, target, hidden, shownLines, open, close, showPlace, showLine, toggleLayer } = useSelection(
+        places,
+        lines
     );
+    const place = selected?.kind === 'place' ? places.find(({ id }) => id === selected.id) : undefined;
+    const line = selected?.kind === 'line' ? lines.find(({ id }) => id === selected.id) : undefined;
 
     return (
         <Layout>
@@ -114,46 +94,59 @@ export function MapApp({ landUse, places, lines, lords, sources }: MapAppProps) 
             <Frieze id="frieze" />
             <MapView
                 lines={shownLines}
-                lords={hidden.has('herren') ? undefined : lords}
-                onSelect={selectOnMap}
+                onSelect={open}
                 places={places}
                 selected={selected}
-                showResidents={!hidden.has('menschen')}
                 target={target}
             />
-            <Panel>
-                <h1>urbarium</h1>
-                <p>Düssel und Umgebung um das Jahr 1300</p>
-                <LayerSwitches
-                    hidden={hidden}
-                    lines={lines}
-                    onToggle={toggleLayer}
-                    places={places}
-                />
-                <h2>Orte</h2>
-                <PlaceList
-                    focus={focus}
-                    lords={lords}
-                    onToggle={toggleInList}
-                    places={places}
-                    selected={selected}
-                    sources={sources}
-                />
-                <PeopleNote people={landUse.einwohner} />
-                <LandUseNote shares={landUse} />
-                <p>
-                    <small>
-                        Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
-                        vermutet. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind Zierde.
-                    </small>
-                </p>
-                <p>
-                    <small>
-                        Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel und
-                        Schöller liegen heute Steinbrüche, das Gelände ist dort geschätzt.
-                    </small>
-                </p>
-            </Panel>
+            <Side>
+                <Panel inert={selected !== undefined}>
+                    <h1>urbarium</h1>
+                    <p>Düssel und Umgebung um das Jahr 1300</p>
+                    <LayerSwitches
+                        hidden={hidden}
+                        lines={lines}
+                        onToggle={toggleLayer}
+                    />
+                    <h2>Orte</h2>
+                    <EntryList
+                        entries={places}
+                        onSelect={showPlace}
+                    />
+                    <h2>Gewässer und Straßen</h2>
+                    <EntryList
+                        entries={lines}
+                        onSelect={showLine}
+                    />
+                    <Notes landUse={landUse} />
+                </Panel>
+                {place && (
+                    <InfoCard
+                        key={place.id}
+                        name={place.name}
+                        onClose={close}
+                    >
+                        <PlaceInfo
+                            lords={lords}
+                            place={place}
+                            places={places}
+                            sources={sources}
+                        />
+                    </InfoCard>
+                )}
+                {line && (
+                    <InfoCard
+                        key={line.id}
+                        name={line.name}
+                        onClose={close}
+                    >
+                        <LineInfo
+                            line={line}
+                            sources={sources}
+                        />
+                    </InfoCard>
+                )}
+            </Side>
             <Frieze id="frieze-bottom" />
         </Layout>
     );

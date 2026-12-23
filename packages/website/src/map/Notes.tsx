@@ -1,0 +1,26 @@
+import { LandUseNote } from './LandUseNote.tsx';
+import { PeopleNote } from './PeopleNote.tsx';
+
+import type { LandShares } from './LandUseNote.tsx';
+
+/** What the map rests on and where it guesses. */
+export function Notes({ landUse }: { landUse: LandShares }) {
+    return (
+        <>
+            <PeopleNote people={landUse.einwohner} />
+            <LandUseNote shares={landUse} />
+            <p>
+                <small>
+                    Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
+                    vermutet. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind Zierde.
+                </small>
+            </p>
+            <p>
+                <small>
+                    Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel und Schöller
+                    liegen heute Steinbrüche, das Gelände ist dort geschätzt.
+                </small>
+            </p>
+        </>
+    );
+}

@@ -79,6 +79,7 @@ In der Datei des Orts unter `daten/orte`:
 Was die Quelle sagt.
 ```
 
+- Wohnte dort niemand, etwa in einer Kirche, steht statt der Haushalte `- Zählt zu: duessel`.
 - `Personen je Haushalt` ist freiwillig, sonst gelten 5 bis 7.
 - Für einen neuen Grundherrn kommt eine Datei in `herren` dazu.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.

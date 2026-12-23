@@ -5,9 +5,8 @@ import type { Page } from '@playwright/test';
 
 const map = (page: Page) => page.getByRole('application', { name: /^Karte/ });
 const farm = (page: Page) => page.getByRole('button', { name: /^Hof zu Düssel/ });
-/** The text of a marker is the sign on its shield, its name and its number of people. */
-const marker = (page: Page, name: string) =>
-    map(page).locator('button', { hasText: new RegExp(`^.?${name}(?:\\d|$)`) });
+const marker = (page: Page, name: string) => map(page).locator('button', { hasText: new RegExp(`^${name}$`) });
+const card = (page: Page, name: string) => page.getByRole('dialog', { name });
 const position = (page: Page) => page.evaluate(() => location.hash.slice(1).split(',').map(Number));
 
 async function violations(page: Page) {
@@ -30,15 +29,20 @@ test('has no detectable WCAG A or AA violations, closed and open', async ({ page
     expect(await violations(page)).toEqual([]);
 });
 
-test('the keyboard reaches a place through the list and keeps the focus while the map moves', async ({ page }) => {
+test('the keyboard opens a place from the list, the map moves, and closing returns the focus', async ({ page }) => {
     await farm(page).focus();
     await page.keyboard.press('Enter');
 
-    await expect(farm(page)).toHaveAttribute('aria-expanded', 'true');
-    await expect(farm(page)).toBeFocused();
-    await expect(page.getByText('St. Gereon als Unterpächter')).toBeVisible();
+    const info = card(page, 'Hof zu Düssel');
+    await expect(info.getByRole('heading')).toBeFocused();
+    await expect(info).toContainText('Stift St. Gereon in Köln, genannt 1182');
+    await expect(info).toContainText('10–20 Menschen');
     await expect.poll(() => position(page)).toEqual([364429, 5680777, 2]);
-    await expect(marker(page, 'Hof zu Düssel')).toBeVisible();
+    await expect(info.getByRole('heading')).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(info).toBeHidden();
+    await expect(farm(page)).toBeFocused();
 });
 
 test('a tap hits the right place, also after zooming', async ({ page }) => {
@@ -46,9 +50,27 @@ test('a tap hits the right place, also after zooming', async ({ page }) => {
     await page.reload();
     await page.getByRole('button', { name: 'Vergrößern' }).click();
     await marker(page, 'Schöller').click();
-    const entry = page.getByRole('button', { name: /^Schöller ?vermutet/ });
-    await expect(entry).toHaveAttribute('aria-expanded', 'true');
-    await expect(entry).toBeFocused();
+    await expect(card(page, 'Schöller').getByRole('heading')).toBeFocused();
+});
+
+test('nobody lives in the church', async ({ page }) => {
+    await page.getByRole('button', { name: /^St. Maximin/ }).click();
+    await expect(card(page, 'St. Maximin in Düssel')).toContainText('Der Pfarrer zählt zu Düssel');
+});
+
+test('a brook opens with a tap and from the list', async ({ page }) => {
+    // The middle of the map lies on a bend of the Düssel, away from every place.
+    await page.goto('/#363331,5679594,3');
+    await page.reload();
+    const box = await map(page).boundingBox();
+    if (box === null) throw new Error('the map has no size');
+    await page.mouse.click(box.x + box.width / 2 + 6, box.y + box.height / 2);
+    const river = card(page, 'Düssel (Fluss)');
+    await expect(river).toContainText('Fluss, ');
+    await river.getByRole('button', { name: 'Schließen' }).click();
+
+    await page.getByRole('button', { name: /^Kölnische Landstraße/ }).click();
+    await expect(card(page, 'Kölnische Landstraße')).toContainText('1065');
 });
 
 test('pans with arrow keys and zooms with plus', async ({ page }) => {
@@ -72,14 +94,6 @@ test('a single tap centres the map, a drag moves it', async ({ page }) => {
     await page.mouse.move(centre.x - 100, centre.y, { steps: 5 });
     await page.mouse.up();
     await expect.poll(async () => (await position(page))[0]).toBeCloseTo(363_700, -1);
-});
-
-test('every place names its lord and its people, on the map only while the layer is on', async ({ page }) => {
-    await expect(page.getByText('Stift St. Gereon in Köln, 10–20 Menschen')).toBeVisible();
-    await expect(page.getByText('Grundherr unbekannt, 40–85 Menschen')).toBeVisible();
-    await expect(map(page).getByText('40–85 Menschen')).toBeVisible();
-    await page.getByRole('checkbox', { name: /^Menschen/ }).uncheck();
-    await expect(map(page).getByText('40–85 Menschen')).toBeHidden();
 });
 
 test('a layer can be switched off and on', async ({ page }) => {
