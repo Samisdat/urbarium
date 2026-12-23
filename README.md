@@ -20,5 +20,26 @@ Grundherrn. Aus solchen Listen entsteht diese Karte.
 
 ## Stand
 
-Es gibt noch keinen Code. Die Entscheidungen stehen in
-[`docs/adrs`](docs/adrs/README.md).
+Es gibt das Grundgerüst: Farbschema, Datenprüfung, eine Website mit der
+Ortsliste und die Gates. Die Karte selbst fehlt noch. Die Entscheidungen
+stehen in [`docs/adrs`](docs/adrs/README.md).
+
+## Loslegen
+
+```sh
+brew install gitleaks
+corepack enable
+pnpm install # richtet auch die Git-Hooks ein
+pnpm dev
+```
+
+`pnpm gate:push` prüft dasselbe wie der pre-push-Hook.
+
+## Aufbau
+
+- `daten/`: Orte und Quellen als Markdown, CC BY 4.0
+- `packages/data`: liest und prüft die Daten, berechnet die Stufen
+- `packages/color-scheme`: Farb-Token
+- `packages/website`: die Next.js-Seite
+
+Der Code steht unter MIT.

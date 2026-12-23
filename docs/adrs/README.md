@@ -15,3 +15,4 @@
 | [0011](0011-lizenzen.md) | Code unter MIT, Daten unter CC BY 4.0 | Akzeptiert |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
 | [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |
+| [0014](0014-deterministische-gates.md) | Harte, deterministische Gates | Akzeptiert |

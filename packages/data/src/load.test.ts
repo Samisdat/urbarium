@@ -1,0 +1,71 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { loadDataset } from './load.ts';
+
+const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\n---\n';
+const PLACE = `---
+name: Testhof
+art: hof
+---
+
+## Lage
+
+- Ost: 364429
+- Nord: 5680777
+- Stufe: belegt
+- Begründung: Test
+
+## Nennung 1300
+
+- Quelle: test
+- Seite: 12
+
+Der Hof zahlt.
+`;
+
+let root = '';
+beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'urbarium-'));
+    mkdirSync(join(root, 'orte'));
+    mkdirSync(join(root, 'quellen'));
+});
+afterEach(() => rmSync(root, { recursive: true }));
+
+function load(place = PLACE, source = SOURCE) {
+    writeFileSync(join(root, 'orte/testhof.md'), place);
+    writeFileSync(join(root, 'quellen/test.md'), source);
+    return loadDataset(root);
+}
+
+describe('loadDataset', () => {
+    it('reads a valid place', () => {
+        const { places, errors } = load();
+        expect(errors).toEqual([]);
+        expect(places).toHaveLength(1);
+        expect(places[0]).toMatchObject({
+            id: 'testhof',
+            east: 364429,
+            position: 'belegt',
+            existence: 'vermutet',
+            level: 'vermutet',
+        });
+    });
+
+    it.each([
+        ['a forbidden licence', PLACE, SOURCE.replace('gemeinfrei', 'CC-BY-SA-4.0')],
+        ['a position outside the square', PLACE.replace('364429', '334999'), SOURCE],
+        ['an unknown source', PLACE.replace('Quelle: test', 'Quelle: fehlt'), SOURCE],
+        ['a misspelled field', PLACE.replace('- Seite:', '- Seiten:'), SOURCE],
+        ['a repeated field', PLACE.replace('- Seite: 12', '- Seite: 12\n- Seite: 13'), SOURCE],
+        ['a mention without a statement', PLACE.replace('Der Hof zahlt.', ''), SOURCE],
+        ['a place without a position', PLACE.replace('## Lage', '## Ort'), SOURCE],
+        ['a place without a mention', PLACE.slice(0, PLACE.indexOf('## Nennung')), SOURCE],
+        ['an unknown section', `${PLACE}\n## Notiz\n\nText\n`, SOURCE],
+    ])('rejects %s', (_, place, source) => {
+        expect(load(place, source).errors.length).toBeGreaterThan(0);
+    });
+});
