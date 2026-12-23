@@ -18,5 +18,16 @@
 
 - Der Dienst liefert nur ganze Meter und kappt bei 255 m. Das betrifft eine
   kleine Fläche in der Südostecke.
-- Der Abruf lief von Hand über einen Browser. Vor dem ganzen Quadrat braucht es
-  ein Skript mit Prüfsumme (ADR 0010).
+- Der Abruf lief von Hand über einen Browser.
+
+## Das ganze Quadrat
+
+```sh
+pnpm --filter @urbarium/tiles download probe
+pnpm --filter @urbarium/tiles download
+```
+
+- `probe` holt nur die beiden Blöcke bei Düssel. Erst ansehen, dann alles laden.
+- Danach liegen Höhen (Raster 10 m) und Uraufnahme (2,5 m je Pixel) in
+  `packages/tiles/download`, nicht in Git. Prüfsummen stehen in `SHA256SUMS`.
+- Ein zweiter Aufruf macht dort weiter, wo der erste aufgehört hat.

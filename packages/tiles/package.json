@@ -8,6 +8,7 @@
     "./embroidery": "./src/embroidery/index.ts"
   },
   "scripts": {
+    "download": "tsx scripts/download.ts",
     "render": "tsx scripts/render.ts"
   },
   "dependencies": {
