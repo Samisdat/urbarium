@@ -93,6 +93,31 @@ describe('verdicts from solarsteinn', () => {
     });
 });
 
+describe('rights (ADR 0018)', () => {
+    const withRight = (year: string) =>
+        PLACE.replace('art: hof\n', `art: hof\nrecht:\n  - art: oberhof\n    nennung: '${year}'\n`);
+
+    it('takes the year from the mention', () => {
+        const { places, errors } = load(withRight('1300'));
+        expect(errors).toEqual([]);
+        expect(places[0]?.rights).toEqual([{ kind: 'oberhof', year: 1300, approximate: false, verified: false }]);
+    });
+
+    it('needs that mention', () => {
+        expect(load(withRight('1299')).errors[0]).toContain('die Nennung 1299 gibt es nicht');
+    });
+
+    it('needs exactly one', () => {
+        const twice = `${withRight('1300')}\n## Nennung 1300\n\n- Quelle: test\n- Seite: 13\n\nNoch einmal.\n`;
+        expect(load(twice).errors[0]).toContain('nicht eindeutig');
+    });
+
+    it('leaves out a right that came later', () => {
+        const { places } = load(withRight('1400').replace('## Nennung 1300', '## Nennung 1400'));
+        expect(places[0]?.rights).toEqual([]);
+    });
+});
+
 describe('people and lords', () => {
     const withLord = PLACE.replace('- Seite: 12\n', '- Seite: 12\n- Grundherr: stift\n- Inhaber: Hermann\n');
     const residents = '## Einwohner\n\n- Haushalte: 3 bis 5\n- Begründung: Test\n\n## Nennung 1300';

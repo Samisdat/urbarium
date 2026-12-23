@@ -1,6 +1,9 @@
 ---
 name: Hof zu Düssel
-art: oberhof
+art: hof
+recht:
+  - art: oberhof
+    nennung: '1182'
 ---
 
 # Hof zu Düssel

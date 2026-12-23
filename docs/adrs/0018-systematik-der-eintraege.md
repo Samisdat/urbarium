@@ -1,6 +1,6 @@
 # ADR 0018: Systematik der Einträge
 
-Datum: 2026-12-23 · Status: Vorgeschlagen
+Datum: 2026-12-23 · Status: Akzeptiert
 
 ## Kontext
 

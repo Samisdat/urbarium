@@ -10,12 +10,10 @@ import type { Camera } from './camera.ts';
 import type { Place, PlaceKind } from '@urbarium/data';
 
 const RANK: Record<PlaceKind, number> = {
-    stadt: 0,
     kloster: 1,
     dorf: 2,
     kirche: 3,
     burg: 4,
-    oberhof: 5,
     hof: 6,
     muehle: 7,
     weiler: 8,
@@ -70,7 +68,11 @@ const Label = styled.span`
     }
 `;
 
-const isLarge = (kind: PlaceKind) => RANK[kind] <= RANK.dorf;
+/** Labels of important places win when there is no room for all. A right lifts a place above its kind. */
+const rankOf = ({ kind, rights }: Place) =>
+    Math.min(RANK[kind], ...rights.map(right => (right.kind === 'stadt' ? 0 : RANK.burg + 1)));
+
+const isLarge = (place: Place) => rankOf(place) <= RANK.dorf;
 
 interface PlaceLayerProps {
     camera: Camera;
@@ -93,8 +95,8 @@ export function PlaceLayer({ camera, places, selected, onSelect }: PlaceLayerPro
             id: place.id,
             place,
             motif,
-            rank: place.id === selected ? -1 : RANK[place.kind],
-            labelWidth: place.name.length * (isLarge(place.kind) ? 13 : 9.5),
+            rank: place.id === selected ? -1 : rankOf(place),
+            labelWidth: place.name.length * (isLarge(place) ? 13 : 9.5),
             width: Math.max(MIN_TAP_SIZE, motif.width * unit),
             height: Math.max(MIN_TAP_SIZE, motif.height * unit),
             x: x * camera.scale + camera.x,
@@ -125,7 +127,7 @@ export function PlaceLayer({ camera, places, selected, onSelect }: PlaceLayerPro
                             <Motif markup={motif.markup} />
                         </g>
                     </svg>
-                    {labelled.has(id) && <Label data-large={isLarge(place.kind) || undefined}>{place.name}</Label>}
+                    {labelled.has(id) && <Label data-large={isLarge(place) || undefined}>{place.name}</Label>}
                 </MarkerButton>
             ))}
         </div>

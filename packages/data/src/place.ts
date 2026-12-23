@@ -7,6 +7,7 @@ import { splitSections } from './sections.ts';
 
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
+import type { rightSchema } from './schema.ts';
 import type { z } from 'zod';
 
 export type PlaceKind = z.infer<typeof placeHeadSchema>['art'];
@@ -22,11 +23,21 @@ interface Holding {
     approximate: boolean;
 }
 
+/** What a place was allowed to be, as certain as the mention behind it (ADR 0018). */
+export interface Right {
+    kind: z.infer<typeof rightSchema>;
+    year: number;
+    approximate: boolean;
+    verified: boolean;
+}
+
 export interface Place {
     id: string;
     name: string;
     kind: PlaceKind;
     symbol: 'turm' | undefined;
+    /** Only rights that the place had by the time of the map. */
+    rights: Right[];
     east: number;
     north: number;
     position: Level;
@@ -53,6 +64,20 @@ function closest(mentions: readonly Mention[], nameOf: (mention: Mention) => str
         })
         .sort((a, b) => Math.abs(a.year - YEAR) - Math.abs(b.year - YEAR));
     return first;
+}
+
+function readRights(rights: z.infer<typeof placeHeadSchema>['recht'], mentions: readonly Mention[]): Right[] {
+    return rights
+        .map(({ art, nennung }) => {
+            const [proof, ...others] = mentions.filter(
+                ({ year, approximate }) => `${approximate ? 'um ' : ''}${year}` === nennung
+            );
+            if (proof === undefined) throw new Error(`Recht „${art}“: die Nennung ${nennung} gibt es nicht`);
+            if (others.length > 0) throw new Error(`Recht „${art}“: die Nennung ${nennung} ist nicht eindeutig`);
+            const { year, approximate, verified } = proof;
+            return { kind: art, year, approximate, verified };
+        })
+        .filter(({ year }) => year <= LATEST);
 }
 
 function countResidents(fields: Record<string, string>): [from: number, to: number] {
@@ -82,6 +107,7 @@ export function parsePlace(id: string, markdown: string, isVerified: (section: s
         name: head.name,
         kind: head.art,
         symbol: head.symbol,
+        rights: readRights(head.recht, mentions),
         east,
         north,
         position: positionLevel,

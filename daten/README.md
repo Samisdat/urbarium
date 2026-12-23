@@ -59,6 +59,18 @@ taetigkeit: pferdezucht
 
 Die Fläche steht in `regeln/pferdezucht.md`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `quellen` gelten die Zahlen als eigene Annahme.
 
+## Art und Recht eines Orts
+
+- `art` sagt, was es ist: dorf, weiler, hof, kirche, kloster, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0018.
+- `recht` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt.
+
+```yaml
+art: dorf
+recht:
+  - art: stadt
+    nennung: '1276'
+```
+
 ## Grundherr und Einwohner
 
 In der Datei des Orts unter `daten/orte`:

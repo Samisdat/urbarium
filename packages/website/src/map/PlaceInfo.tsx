@@ -3,7 +3,7 @@ import { styled } from '@linaria/react';
 import { Motif } from './Embroidery.tsx';
 import { people, shieldOf } from './motifs.ts';
 
-import type { Lord, Place } from '@urbarium/data';
+import type { Lord, Place, Right } from '@urbarium/data';
 
 const LordName = styled.dd`
     display: flex;
@@ -36,6 +36,20 @@ const PageLink = styled.a`
 const Page = ({ mention: { page, link } }: { mention: Place['mentions'][number] }) =>
     link === undefined ? page : <PageLink href={link}>{page}</PageLink>;
 
+const KINDS: Record<Place['kind'], string> = {
+    dorf: 'Dorf',
+    weiler: 'Weiler',
+    hof: 'Hof',
+    kirche: 'Pfarrkirche',
+    kloster: 'Kloster oder Stift',
+    burg: 'Burg',
+    muehle: 'Mühle',
+};
+const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof' };
+
+const kindOf = ({ kind, rights }: Place) =>
+    [KINDS[kind], ...rights.map(right => `als ${RIGHTS[right.kind]} genannt ${when(right)}`)].join(', ');
+
 function residentsOf(place: Place, places: readonly Place[]): string | undefined {
     if (place.residents !== undefined) return `${people(place.residents)}, geschätzt`;
     const elsewhere = places.find(({ id }) => id === place.residentsAt);
@@ -48,6 +62,7 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
     const unverified = !place.positionVerified || place.mentions.some(({ verified }) => !verified);
     return (
         <>
+            <p>{kindOf(place)}</p>
             <dl>
                 <dt>Grundherr</dt>
                 <LordName>

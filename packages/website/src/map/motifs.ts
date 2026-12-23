@@ -1,6 +1,6 @@
 import { church, cottage, emptyShield, hall, place, shield, tenant, tower } from '@urbarium/tiles/embroidery';
 
-import type { Level, Lord, Place } from '@urbarium/data';
+import type { Level, Lord, Place, Right } from '@urbarium/data';
 import type { Outline } from '@urbarium/tiles/embroidery';
 
 export interface MapMotif {
@@ -55,19 +55,27 @@ const farm = (outline: Outline): MapMotif => ({
 });
 
 const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
-    stadt: castle,
     burg: castle,
     kloster: parish,
     kirche: parish,
     dorf: village,
     weiler: hamlet,
-    oberhof: manor,
     hof: farm,
     muehle: farm,
 };
 
-export function motifOf({ kind, level, symbol }: Pick<Place, 'kind' | 'level' | 'symbol'>): MapMotif {
-    return (symbol === 'turm' ? castle : MOTIFS[kind])(OUTLINES[level]);
+/** A right changes the picture more than the kind does: a village with the right of a town looks like a town. */
+const RIGHT_MOTIFS: Record<Right['kind'], (outline: Outline) => MapMotif> = { stadt: castle, oberhof: manor };
+
+export function motifOf({
+    kind,
+    rights,
+    level,
+    symbol,
+}: Pick<Place, 'kind' | 'rights' | 'level' | 'symbol'>): MapMotif {
+    const [right] = rights;
+    const motif = right === undefined ? MOTIFS[kind] : RIGHT_MOTIFS[right.kind];
+    return (symbol === 'turm' ? castle : motif)(OUTLINES[level]);
 }
 
 /** Motifs and lines shrink when the map is zoomed out, but much slower than the map. */

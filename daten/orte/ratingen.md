@@ -1,6 +1,9 @@
 ---
 name: Ratingen
-art: stadt
+art: dorf
+recht:
+  - art: stadt
+    nennung: '1276'
 ---
 
 # Ratingen

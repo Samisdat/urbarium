@@ -1,6 +1,9 @@
 ---
 name: Düsseldorf
-art: stadt
+art: dorf
+recht:
+  - art: stadt
+    nennung: '1288'
 ---
 
 # Düsseldorf

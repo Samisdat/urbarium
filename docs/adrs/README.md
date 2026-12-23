@@ -19,4 +19,4 @@
 | [0015](0015-landnutzung.md) | Wald und Feld schätzen | Akzeptiert |
 | [0016](0016-befunde-und-regeln.md) | Befunde und Regeln steuern die Landnutzung | Akzeptiert |
 | [0017](0017-menschen-und-grundherren.md) | Menschen und Grundherren an jedem Ort | Akzeptiert |
-| [0018](0018-systematik-der-eintraege.md) | Systematik der Einträge | Vorgeschlagen |
+| [0018](0018-systematik-der-eintraege.md) | Systematik der Einträge | Akzeptiert |

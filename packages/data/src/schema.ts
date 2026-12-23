@@ -29,9 +29,22 @@ export const sourceSchema = z
         'gemeinfrei braucht „gestorben“, und das muss mehr als 70 Jahre her sein'
     );
 
+/** A right that a place was given or had, for example the one of a town (ADR 0018). */
+export const rightSchema = z.enum(['stadt', 'oberhof']);
+
 export const placeHeadSchema = z.strictObject({
     name: text,
-    art: z.enum(['stadt', 'dorf', 'weiler', 'oberhof', 'hof', 'muehle', 'kloster', 'kirche', 'burg']),
+    /** What it is. What it was allowed to be stands in `recht`. */
+    art: z.enum(['dorf', 'weiler', 'hof', 'kirche', 'kloster', 'burg', 'muehle']),
+    recht: z
+        .array(
+            z.strictObject({
+                art: rightSchema,
+                /** Year of the mention that proves it, like "1276" or "um 1290". */
+                nennung: z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"'),
+            })
+        )
+        .default([]),
     /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
