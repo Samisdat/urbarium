@@ -63,6 +63,8 @@ test('a brook opens with a tap and from the list', async ({ page }) => {
     // The middle of the map lies on a bend of the Düssel, away from every place.
     await page.goto('/#363331,5679594,3');
     await page.reload();
+    // Unlike a locator, the mouse does not wait until the map is drawn.
+    await expect(map(page).locator('[data-line]').first()).toBeAttached();
     const box = await map(page).boundingBox();
     if (box === null) throw new Error('the map has no size');
     await page.mouse.click(box.x + box.width / 2 + 6, box.y + box.height / 2);

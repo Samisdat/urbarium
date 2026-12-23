@@ -10,3 +10,13 @@ daten/orte/stift-essen.md
 daten/orte/stift-gerresheim.md
 daten/orte/ratingen.md
 daten/orte/duesseldorf.md
+daten/orte/kirche-wuelfrath.md
+daten/orte/wuelfrath.md
+daten/orte/mettmann.md
+daten/orte/burg-hardenberg.md
+daten/orte/homberg.md
+daten/orte/oefte.md
+daten/orte/kettwig.md
+daten/orte/kaiserswerth.md
+daten/orte/stift-kaiserswerth.md
+daten/orte/kirche-duesseldorf.md
