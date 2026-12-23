@@ -22,6 +22,8 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
 | Gemeinfreie Drucke | keine | ja, nach Prüfung |
 | Geschützte Forschung | Urheberrecht | nur Fakten, keine Texte |
 
+- Scans und längere Abschriften aus geschützten Werken kommen nie ins Repo,
+  auch nicht vorübergehend. Erlaubt sind Fakten und ein Link.
 - Jede Quelldatei hat ein Pflichtfeld für die Lizenz. Eine nicht erlaubte
   Lizenz bricht den Build ab.
 - Die Seite mit den Quellenangaben entsteht aus diesen Feldern.
@@ -30,6 +32,7 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
 
 - Koordinaten kommen aus den Daten des Landes, nicht aus OpenStreetMap.
 - Gemeinfrei ist ein Druck 70 Jahre nach dem Tod des letzten Beteiligten mit
-  Urheberrecht. Vor der Veröffentlichung werden die Todesjahre der
-  Herausgeber geprüft und in der Quelldatei vermerkt.
+  Urheberrecht. Das Todesjahr wird vor dem Eintragen geprüft und steht als
+  `gestorben` in der Quelldatei. Fehlt es oder ist die Frist nicht um, bricht
+  der Build ab.
 - Die Lizenztexte kommen mit dem ersten Code und den ersten Daten ins Repo.

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadDataset } from './load.ts';
 
-const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\n---\n';
+const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\ngestorben: 1900\n---\n';
 const PLACE = `---
 name: Testhof
 art: hof
@@ -57,6 +57,8 @@ describe('loadDataset', () => {
 
     it.each([
         ['a forbidden licence', PLACE, SOURCE.replace('gemeinfrei', 'CC-BY-SA-4.0')],
+        ['a public domain claim without a year of death', PLACE, SOURCE.replace('gestorben: 1900\n', '')],
+        ['a public domain claim that is too early', PLACE, SOURCE.replace('1900', '1990')],
         ['a position outside the square', PLACE.replace('364429', '334999'), SOURCE],
         ['an unknown source', PLACE.replace('Quelle: test', 'Quelle: fehlt'), SOURCE],
         ['a misspelled field', PLACE.replace('- Seite:', '- Seiten:'), SOURCE],

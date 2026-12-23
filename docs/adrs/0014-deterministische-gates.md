@@ -45,8 +45,8 @@ nächste:
 - Die Claude-Hooks erschweren das Umgehen, sie verhindern es nicht. Ein
   Shell-Befehl kann eine geschützte Datei weiterhin schreiben, das fällt erst
   in der CI auf. Das Label setzt nur Bastian.
-- Ob GitHub das Mergen bei roter CI sperrt, hängt am Tarif: Bei privaten
-  Repos braucht es dafür voraussichtlich GitHub Pro.
+- Eine Branch-Regel für `main` verlangt einen Pull Request und grüne CI. Sie
+  wird auf GitHub eingestellt, sobald das Repo öffentlich ist (ADR 0001).
 
 ## Bewusst nicht
 
