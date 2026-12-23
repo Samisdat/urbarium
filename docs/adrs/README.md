@@ -5,13 +5,13 @@
 | [0001](0001-eigenes-repo-pnpm-monorepo.md) | Eigenes Repo als pnpm-Monorepo | Akzeptiert |
 | [0002](0002-grundstack.md) | Grundstack wie samisdat.org | Akzeptiert |
 | [0003](0003-farbschema.md) | Eigenes Farbschema, nur Light | Akzeptiert |
-| 0004 | Komponentenbibliothek | offen |
+| [0004](0004-komponentenbibliothek.md) | Eigene Komponentenbibliothek | Vorgeschlagen |
 | [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Vorgeschlagen |
 | [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
 | [0007](0007-viewer-und-kachelschema.md) | Eigener Viewer in UTM 32 mit Stop-Gate | Akzeptiert, vorbehaltlich Stop-Gate |
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
 | [0009](0009-datenhaltung.md) | Nennungen als Dateien in Git | Akzeptiert |
-| 0010 | Datenimport | offen |
+| [0010](0010-datenimport-und-pruefung.md) | Import mit Prüfung in solarsteinn | Akzeptiert |
 | [0011](0011-lizenzen.md) | Code unter MIT, Daten unter CC BY 4.0 | Akzeptiert |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
 | [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |

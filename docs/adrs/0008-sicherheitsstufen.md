@@ -25,6 +25,13 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 - **erschlossen**: Es wird nur davor oder nur danach genannt.
 - **vermutet**: Es gibt keine direkte Quelle, nur Indizien.
 
+### Denkmäler als Anker
+
+Steht ein Bau heute noch und ist er in Teilen nachweislich vor 1350
+entstanden, ist die Klammer geschlossen: Existenz und Lage gelten als belegt.
+Die Datierung braucht eine Quelle. Der Eintrag in einer Denkmalliste allein
+reicht nicht, er sagt nichts über das Alter.
+
 ### Existenz und Lage
 
 Dass es etwas gab und wo es lag, wird getrennt eingestuft. Die Karte zeigt

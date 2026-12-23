@@ -11,28 +11,47 @@ Tabelle, Dateien in Git und eine Datenbank oder ein CMS.
 
 ## Entscheidung
 
-- Alle Daten liegen als Dateien im Repo, eine YAML-Datei pro Ort.
-- Gespeichert werden **Nennungen**, keine fertigen Urteile. Eine Nennung hat
-  Jahr, Quelle, Seite und Aussage, dazu optional Grundherr und Abgabe.
+- Alle Daten liegen als Dateien im Repo, eine **Markdown-Datei pro Ort**.
+- Gespeichert werden **Nennungen**, keine fertigen Urteile. Jede Nennung ist
+  ein eigener Abschnitt zweiter Ebene mit Quelle, Seite und Aussage, dazu
+  optional Grundherr, Abgabe, Abschrift und Übersetzung.
+- Auch die Lage ist ein eigener Abschnitt mit Koordinate, Stufe und
+  Begründung.
 - Die Stufe der **Existenz** berechnet ein Skript nach der Regel aus
-  ADR 0008. Die Stufe der **Lage** setzt ein Mensch mit kurzer Begründung.
+  ADR 0008. Die Stufe der **Lage** setzt ein Mensch.
 - Quellen haben eigene Dateien mit Lizenz und Link zum Scan.
 - Straßen, Flüsse und Grenzen liegen als GeoJSON daneben.
-- Zod prüft alle Dateien beim Bauen. Fehlt etwas Pflichtiges, bricht der
-  Build ab.
+- Ein Parser liest die Abschnitte, Zod prüft sie beim Bauen. Fehlt etwas
+  Pflichtiges, bricht der Build ab.
 
-```yaml
-# orte/hof-duessel.yaml
+```markdown
+---
 name: Hof zu Düssel
 art: oberhof
-lage: { ost: 364429, nord: 5680777, stufe: belegt }
-nennungen:
-  - jahr: 1182
-    quelle: joerres-1893
-    seite: null # noch nicht gelesen
-    sagt: St. Gereon gibt den Hof an Hermann von Schöller
-    grundherr: st-gereon
+---
+
+# Hof zu Düssel
+
+## Lage
+
+- Ost: 364429
+- Nord: 5680777
+- Stufe: belegt
+- Begründung: Haus Düssel steht an derselben Stelle.
+
+## Nennung 1182
+
+- Quelle: joerres-1893
+- Seite: noch nicht gelesen
+- Grundherr: st-gereon
+
+St. Gereon gibt den Hof an Hermann von Schöller.
 ```
+
+## Begründung
+
+Markdown statt YAML, weil die Prüfung in solarsteinn läuft (ADR 0010). Dort
+ist jeder Abschnitt eine eigene Karte, die sich lesen und beurteilen lässt.
 
 ## Konsequenzen
 
@@ -40,5 +59,6 @@ nennungen:
 - Ändert sich die Regel in ADR 0008, stimmt nach dem nächsten Build die
   ganze Karte wieder.
 - Eine Nennung, die nur aus zweiter Hand bekannt ist, muss als solche
-  erkennbar sein, hier durch die leere Seitenangabe.
-- Massenimporte erzeugen viele kleine Dateien (ADR 0010).
+  erkennbar sein, hier durch die Angabe „noch nicht gelesen“.
+- Die Feldnamen in den Listen sind ein festes Format. Tippfehler fängt nur
+  der Build ab.
