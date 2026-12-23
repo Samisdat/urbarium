@@ -20,3 +20,9 @@ daten/orte/kettwig.md
 daten/orte/kaiserswerth.md
 daten/orte/stift-kaiserswerth.md
 daten/orte/kirche-duesseldorf.md
+daten/orte/haus-brueck.md
+daten/orte/unterbach.md
+daten/orte/morp.md
+daten/orte/benrath.md
+daten/orte/eller.md
+daten/orte/heltorf.md
