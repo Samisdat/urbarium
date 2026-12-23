@@ -10,7 +10,7 @@
 | [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
 | 0007 | Koordinaten und Kachelschema | offen |
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
-| 0009 | Datenhaltung | offen |
+| [0009](0009-datenhaltung.md) | Nennungen als Dateien in Git | Akzeptiert |
 | 0010 | Datenimport | offen |
 | 0011 | Lizenzen von Code und Daten | offen |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
