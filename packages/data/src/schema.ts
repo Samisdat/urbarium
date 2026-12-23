@@ -43,6 +43,32 @@ export const positionSchema = z.strictObject({
     Begründung: text,
 });
 
+/** What land can be used for. "obst" stands for orchards and gardens. */
+export const usageSchema = z.enum(['wald', 'acker', 'wiese', 'weide', 'obst']);
+
+const RADIUS = { min: 20, max: 2000 } as const;
+const radius = z.coerce.number().min(RADIUS.min).max(RADIUS.max);
+
+/** Either a use of the land itself or an activity that a rule translates into one (ADR 0016). */
+export const findingHeadSchema = z.union([
+    z.strictObject({ name: text, nutzung: usageSchema, wirkung: z.enum(['ist', 'ist-nicht']) }),
+    z.strictObject({ name: text, taetigkeit: id }),
+]);
+
+export const findingPositionSchema = z.union([
+    z.strictObject({ Ort: id, Umkreis: radius.optional() }),
+    positionSchema.extend({ Umkreis: radius.optional() }),
+]);
+
+export const ruleSchema = z.strictObject({
+    name: text,
+    nutzung: usageSchema,
+    hektar: z.number().positive().max(500),
+    umkreis: radius,
+    /** Empty means that the numbers are our own assumption. */
+    quellen: z.array(id),
+});
+
 export const mentionSchema = z.strictObject({
     Quelle: id,
     Seite: text,

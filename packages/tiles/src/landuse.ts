@@ -1,8 +1,10 @@
 import { COVERAGE } from '@urbarium/grid';
 import { blur2 } from 'd3-array';
 
+import { applyActivities, readFindings } from './evidence.ts';
 import { inside, toLines, toPoints } from './geometry.ts';
 
+import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
 import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
@@ -24,21 +26,21 @@ const STEEP = 0.2;
 const REMOTE = 600;
 const CELL = 32;
 
-export type Use = 'wood' | 'arable' | 'meadow' | 'pasture';
-
 export interface LandUse {
     columns: number;
     rows: number;
     /** Metres per cell. The grid starts at the north-west corner of COVERAGE. */
     cell: number;
     uses: Use[];
+    /** Why a cell has its use: "befund:…", "regel:…" or "modell". */
+    reasons: string[];
     /** Direction of the contour line in every cell, in radians: fields are ploughed along the slope. */
     along: number[];
     shares: Record<Use, number>;
     farms: number;
 }
 
-type LandData = Pick<Dataset, 'lines' | 'areas' | 'farms' | 'places'>;
+type LandData = Pick<Dataset, 'lines' | 'areas' | 'farms' | 'places' | 'findings'>;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -110,8 +112,9 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
         ...data.places.map(({ east, north }) => ({ x: east, y: north })),
     ];
 
+    const evidence = readFindings(cells, data.findings);
     const slopes = cells.map(gradient);
-    const wet = cells.map(cell => isWet(cell, waters, at));
+    const wet = cells.map((cell, index) => evidence.allows(index, 'meadow') && isWet(cell, waters, at));
     const remote = cells.map(cell => clamp(toPoints(cell, farms) / REMOTE));
     const steep = slopes.map(({ x, y }) => clamp(Math.hypot(x, y) / STEEP));
 
@@ -123,31 +126,58 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
             WEIGHTS.remote * (remote[index] ?? 0)
     );
     blur2({ data: wooded, width: columns, height: rows }, 1.6);
-    const woods = best(
-        wooded.map((score, index) => (wet[index] === true ? -Infinity : score)),
-        Math.round(cells.length * ASSUMPTIONS.woodShare)
+    const reserved = applyActivities(cells, data.findings.activities, CELL, (index, use) =>
+        evidence.settled(index) === undefined && wet[index] !== true && evidence.allows(index, use)
+            ? (wooded[index] ?? 0)
+            : undefined
+    );
+    const isFree = (index: number, use: Use) =>
+        evidence.settled(index) === undefined &&
+        !reserved.has(index) &&
+        wet[index] !== true &&
+        evidence.allows(index, use);
+    /** Fills up to the assumed amount. What sources already settle counts towards it. */
+    const fill = (use: Use, count: number, scores: readonly number[], taken?: Set<number>): Set<number> => {
+        const given = cells.filter((_, index) => (evidence.settled(index) ?? reserved.get(index))?.use === use).length;
+        return best(
+            scores.map((score, index) =>
+                isFree(index, use) && taken?.has(index) !== true ? score + evidence.bonus(index, use) : -Infinity
+            ),
+            Math.max(0, count - given)
+        );
+    };
+    const woods = fill('wood', Math.round(cells.length * ASSUMPTIONS.woodShare), wooded);
+    const arable = fill(
+        'arable',
+        Math.round((data.farms.length * ASSUMPTIONS.arablePerFarm * 10_000) / CELL ** 2),
+        cells.map((_, index) => -(steep[index] ?? 0) - 1.5 * (remote[index] ?? 0)),
+        woods
     );
 
-    const arable = best(
-        cells.map((_, index) =>
-            wet[index] === true || woods.has(index) ? -Infinity : -(steep[index] ?? 0) - 1.5 * (remote[index] ?? 0)
-        ),
-        Math.round((data.farms.length * ASSUMPTIONS.arablePerFarm * 10_000) / CELL ** 2)
-    );
-
-    const uses = cells.map((_, index): Use => {
-        if (wet[index] === true) return 'meadow';
-        if (woods.has(index)) return 'wood';
-        return arable.has(index) ? 'arable' : 'pasture';
+    const decided = cells.map((_, index): { use: Use; reason: string } => {
+        const known = evidence.settled(index) ?? reserved.get(index);
+        if (known !== undefined) return known;
+        if (wet[index] === true) return { use: 'meadow', reason: 'modell' };
+        if (woods.has(index)) return { use: 'wood', reason: 'modell' };
+        if (arable.has(index)) return { use: 'arable', reason: 'modell' };
+        return evidence.hinted(index) ?? { use: 'pasture', reason: 'modell' };
     });
+    const uses = decided.map(({ use }) => use);
     const share = (use: Use) => uses.filter(other => other === use).length / uses.length;
     return {
         columns,
         rows,
         cell: CELL,
         uses,
+        reasons: decided.map(({ reason }) => reason),
         along: slopes.map(({ x, y }) => Math.atan2(-x, -y)),
-        shares: { wood: share('wood'), arable: share('arable'), meadow: share('meadow'), pasture: share('pasture') },
+        shares: {
+            wood: share('wood'),
+            arable: share('arable'),
+            meadow: share('meadow'),
+            pasture: share('pasture'),
+            orchard: share('orchard'),
+        },
         farms: data.farms.length,
     };
 }

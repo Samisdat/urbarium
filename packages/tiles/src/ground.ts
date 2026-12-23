@@ -8,8 +8,9 @@ import { toLines, toPoints } from './geometry.ts';
 import { noise } from './random.ts';
 
 import type { Dye } from './embroidery/index.ts';
+import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
-import type { LandUse, Use } from './landuse.ts';
+import type { LandUse } from './landuse.ts';
 import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
 
@@ -199,7 +200,10 @@ function drawTreesAndHills(scene: Scene): string {
                 toLines(point, lines) > 110 * unit
         )
         .map(({ x, y, random }) => ({ y, svg: place(hill(pick(HILLS, random(2))), x, y, 1.25 * unit) }));
-    return [...trees, ...hills]
+    const orchards = scatter(scene, 40 * unit, 4)
+        .filter(point => scene.useAt(point) === 'orchard' && isFramed(point, scene, 30 * unit))
+        .map(({ x, y }) => ({ y, svg: place(tree('weld', 'ochre', 'buff'), x, y + 12 * unit, 0.36 * unit) }));
+    return [...trees, ...orchards, ...hills]
         .sort((a, b) => a.y - b.y)
         .map(({ svg }) => svg)
         .join('');

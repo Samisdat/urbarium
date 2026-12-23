@@ -24,7 +24,7 @@ const summary = {
     hoefe: land.farms,
 };
 mkdirSync(dirname(LAND_USE_FILE), { recursive: true });
-writeFileSync(LAND_USE_FILE, `${JSON.stringify(summary, null, 4)}\n`);
+writeFileSync(LAND_USE_FILE, `${JSON.stringify(summary, null, 2)}\n`);
 rmSync(TILES_DIR, { recursive: true, force: true });
 
 let bytes = 0;

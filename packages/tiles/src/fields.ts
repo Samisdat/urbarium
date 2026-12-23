@@ -80,7 +80,8 @@ export function drawFields({ seeds, size, unit, places, useAt, alongAt }: Fields
             const inner = samples(polygon);
             const uses = inner.map(useAt);
             const share = (wanted: string) => uses.filter(use => use === wanted).length / inner.length;
-            if (share('arable') < MIN_ARABLE || share('meadow') > 0.15 || share('wood') > 0.15) return '';
+            if (share('arable') < MIN_ARABLE || share('meadow') > 0.15 || share('wood') > 0.15 || share('orchard') > 0)
+                return '';
 
             const d = `M${polygon.map(({ x, y }) => `${round(x)} ${round(y)}`).join('L')}Z`;
             const dyes = CROPS[Math.floor(seed.random(2) * CROPS.length)] ?? [];

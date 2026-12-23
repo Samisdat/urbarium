@@ -1,11 +1,13 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 import matter from 'gray-matter';
 
+import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parsePlace } from './place.ts';
 import { areaSchema, farmsSchema, lineSchema, sourceSchema } from './schema.ts';
 
+import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
 import type { Place } from './place.ts';
 
@@ -34,6 +36,8 @@ export interface Dataset {
     areas: Area[];
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
+    /** What sources say about the use of the land (ADR 0016). */
+    findings: Findings;
     /** Titles by source id. */
     sources: Record<string, string>;
     errors: string[];
@@ -61,17 +65,15 @@ function parseArea(id: string, json: string): Area {
 export function loadDataset(root: string): Dataset {
     const errors: string[] = [];
     const readAll = <T>(folder: string, extension: string, parse: (id: string, text: string) => T): T[] =>
-        readdirSync(join(root, folder))
-            .sort()
-            .flatMap(file => {
-                try {
-                    if (extname(file) !== extension) throw new Error(`nur ${extension}-Dateien sind erlaubt`);
-                    return [parse(file.slice(0, -extension.length), readFileSync(join(root, folder, file), 'utf8'))];
-                } catch (error) {
-                    errors.push(`${folder}/${file}: ${error instanceof Error ? error.message : String(error)}`);
-                    return [];
-                }
-            });
+        (existsSync(join(root, folder)) ? readdirSync(join(root, folder)) : []).sort().flatMap(file => {
+            try {
+                if (extname(file) !== extension) throw new Error(`nur ${extension}-Dateien sind erlaubt`);
+                return [parse(file.slice(0, -extension.length), readFileSync(join(root, folder, file), 'utf8'))];
+            } catch (error) {
+                errors.push(`${folder}/${file}: ${error instanceof Error ? error.message : String(error)}`);
+                return [];
+            }
+        });
 
     const sources = Object.fromEntries(
         readAll('quellen', '.md', (id, text) => [id, sourceSchema.parse(matter(text).data).titel] as const)
@@ -86,12 +88,26 @@ export function loadDataset(root: string): Dataset {
         return { id, sources: properties.quellen, points: geometry.coordinates };
     });
 
+    const rules = readAll('regeln', '.md', parseRule);
+    const rawFindings = readAll('befunde', '.md', parseFinding);
+    const findings: Findings = { usages: [], activities: [] };
+    for (const raw of rawFindings) {
+        try {
+            addFinding(findings, raw, places, rules);
+        } catch (error) {
+            errors.push(`befunde/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
+        }
+    }
+    errors.push(...contradictions(findings.usages));
+
     const references = [
-        ...places.flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
-        ...[...lines, ...areas, ...farmLists].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
+        ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
+        ...[...lines, ...areas, ...farmLists, ...rules].flatMap(entry =>
+            entry.sources.map(source => ({ id: entry.id, source }))
+        ),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
-    return { places, lines, areas, farms: farmLists.flatMap(({ points }) => points), sources, errors };
+    return { places, lines, areas, farms: farmLists.flatMap(({ points }) => points), findings, sources, errors };
 }

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { TOKENS_FILE } from './palette.ts';
@@ -12,8 +12,8 @@ export const DATA_DIR = local('../../../daten');
 export const LAND_USE_FILE = `${DATA_DIR}/schaetzung/landnutzung.json`;
 export const FINGERPRINT_FILE = `${TILES_DIR}/fingerprint.txt`;
 
-const dataFiles = ['flaechen', 'hoefe', 'linien', 'orte'].flatMap(folder =>
-    readdirSync(`${DATA_DIR}/${folder}`)
+const dataFiles = ['befunde', 'flaechen', 'hoefe', 'linien', 'orte', 'regeln'].flatMap(folder =>
+    (existsSync(`${DATA_DIR}/${folder}`) ? readdirSync(`${DATA_DIR}/${folder}`) : [])
         .sort()
         .map(file => `${DATA_DIR}/${folder}/${file}`)
 );
@@ -22,7 +22,7 @@ const INPUTS = [
     ...dataFiles,
     HEIGHTS_FILE,
     TOKENS_FILE,
-    ...['fields', 'geometry', 'ground', 'heights', 'landuse', 'palette', 'random', 'render'].map(name =>
+    ...['evidence', 'fields', 'geometry', 'ground', 'heights', 'landuse', 'palette', 'random', 'render'].map(name =>
         local(`./${name}.ts`)
     ),
     ...['land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),

@@ -17,3 +17,4 @@
 | [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |
 | [0014](0014-deterministische-gates.md) | Harte, deterministische Gates | Akzeptiert |
 | [0015](0015-landnutzung.md) | Wald und Feld schätzen | Akzeptiert |
+| [0016](0016-befunde-und-regeln.md) | Befunde und Regeln steuern die Landnutzung | Akzeptiert |

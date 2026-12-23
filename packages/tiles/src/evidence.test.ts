@@ -1,0 +1,90 @@
+import { loadDataset } from '@urbarium/data';
+import { describe, expect, it } from 'vitest';
+
+import { DATA_DIR, HEIGHTS_FILE } from './fingerprint.ts';
+import { loadTerrain } from './heights.ts';
+import { estimateLandUse } from './landuse.ts';
+
+import type { LandUse } from './landuse.ts';
+import type { ActivityFinding, Findings, UsageFinding } from '@urbarium/data';
+
+const terrain = await loadTerrain(HEIGHTS_FILE);
+const data = loadDataset(DATA_DIR);
+const estimate = (findings: Partial<Findings>) =>
+    estimateLandUse(terrain, { ...data, findings: { usages: [], activities: [], ...findings } });
+const before = estimate({});
+
+/** Invented on purpose, in the middle of the Osterholz. Never copy this into daten/. */
+const OSTERHOLZ = { east: 363_600, north: 5_677_700 };
+const orchard: UsageFinding = {
+    ...OSTERHOLZ,
+    id: 'obstwiese',
+    name: 'Obstwiese',
+    level: 'belegt',
+    usage: 'obst',
+    excluded: false,
+    radius: 100,
+};
+const horses: ActivityFinding = {
+    id: 'pferde',
+    name: 'Pferde',
+    east: 362_385,
+    north: 5_678_897,
+    level: 'vermutet',
+    rule: { id: 'pferdezucht', name: 'Pferdezucht', usage: 'weide', hectares: 20, radius: 1000, sources: [] },
+};
+
+function around(land: LandUse, spot: { east: number; north: number }, radius: number) {
+    return land.uses.flatMap((use, index) => {
+        const east = 359_576 + ((index % land.columns) + 0.5) * land.cell;
+        const north = 5_682_520 - (Math.floor(index / land.columns) + 0.5) * land.cell;
+        const near = Math.hypot(east - spot.east, north - spot.north) <= radius;
+        return near ? [{ use, reason: land.reasons[index] }] : [];
+    });
+}
+
+describe('a settled finding', () => {
+    it('replaces the wood at its spot and keeps the total share of woods', () => {
+        expect(around(before, OSTERHOLZ, 100).every(({ use }) => use === 'wood')).toBe(true);
+        const after = estimate({ usages: [orchard] });
+        for (const cell of around(after, OSTERHOLZ, 100)) {
+            expect(cell).toEqual({ use: 'orchard', reason: 'befund:obstwiese' });
+        }
+        expect(after.shares.wood).toBeCloseTo(before.shares.wood, 3);
+    });
+
+    it('can also rule a use out', () => {
+        const after = estimate({ usages: [{ ...orchard, usage: 'wald', excluded: true }] });
+        expect(around(after, OSTERHOLZ, 100).some(({ use }) => use === 'wood')).toBe(false);
+    });
+
+    it('beats a rule', () => {
+        const field: UsageFinding = { ...orchard, ...horses, usage: 'acker', level: 'belegt', radius: 200 };
+        const after = estimate({ usages: [field], activities: [horses] });
+        expect(around(after, horses, 200).every(({ use }) => use === 'arable')).toBe(true);
+    });
+});
+
+describe('an unsettled finding', () => {
+    it('does not beat an old wood on its own', () => {
+        const after = estimate({ usages: [{ ...orchard, level: 'vermutet' }] });
+        expect(around(after, OSTERHOLZ, 100).every(({ use }) => use === 'wood')).toBe(true);
+    });
+
+    it('decides where the model has no opinion', () => {
+        const index = before.uses.indexOf('pasture');
+        const spot = { east: 359_576 + ((index % before.columns) + 0.5) * 32, north: 5_682_504 };
+        const after = estimate({ usages: [{ ...orchard, ...spot, level: 'vermutet', radius: 20 }] });
+        expect(after.uses[index]).toBe('orchard');
+    });
+});
+
+describe('an activity', () => {
+    it('gets the pasture it needs close by, with the reason', () => {
+        const after = estimate({ activities: [horses] });
+        const reserved = around(after, horses, 1000).filter(({ reason }) => reason?.startsWith('regel:') === true);
+        expect(reserved.length * 0.1024).toBeCloseTo(20, 0);
+        expect(reserved.every(({ use }) => use === 'pasture')).toBe(true);
+        expect(after.shares.arable).toBeCloseTo(before.shares.arable, 3);
+    });
+});
