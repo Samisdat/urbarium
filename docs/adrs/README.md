@@ -12,6 +12,6 @@
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
 | [0009](0009-datenhaltung.md) | Nennungen als Dateien in Git | Akzeptiert |
 | 0010 | Datenimport | offen |
-| 0011 | Lizenzen von Code und Daten | offen |
+| [0011](0011-lizenzen.md) | Code unter MIT, Daten unter CC BY 4.0 | Akzeptiert |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
 | 0013 | Barrierefreiheit | offen |
