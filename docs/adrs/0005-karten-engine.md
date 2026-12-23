@@ -1,0 +1,45 @@
+# ADR 0005: Gebackener Boden, live gezeichnete Ebenen
+
+Datum: 2026-12-23 · Status: Vorgeschlagen (bis zum Prototyp)
+
+## Kontext
+
+Die Karte zeigt 60 × 60 km in gestickter Optik und muss auf dem Handy
+flüssig laufen. Ebenen sollen sich einzeln schalten lassen. Geprüft wurden:
+
+- **MapLibre mit Vektorkacheln**: scharf und klein, aber Stiche entlang von
+  Kurven und Unregelmäßigkeit sind kaum möglich.
+- **Alles vorgerendert**: freie Optik, aber nichts ist schaltbar.
+- **Alles live als SVG**: gut für 3 × 3 km, zu langsam für das ganze Quadrat.
+
+## Entscheidung
+
+Gebacken wird nur, was niemand einzeln abschaltet. Alles mit Quelle oder
+Einstufung (ADR 0008) wird live gezeichnet.
+
+| Ebene | Technik | Schaltbar |
+| --- | --- | --- |
+| Leinen, Geländeform | Bildkacheln | nein |
+| Wald und Felder | eigene, durchsichtige Kacheln | als Ganzes |
+| Flüsse, Straßen, Grenzen | live gezeichnet | einzeln |
+| Städte, Dörfer, Höfe, Mühlen | HTML und SVG | einzeln |
+| Grundherren, Sicherheitsstufen | Filter und Färbung der Orte | einzeln |
+
+- Schrift, Häuser, Bäume und Figuren kommen nie in die Bodenkacheln.
+- Das ganze Quadrat wird grob gerendert, feine Stufen gibt es nur dort, wo
+  Höfe bekannt sind.
+- Stichlänge, Garnbreite und Farben kommen für beide Zeichenwege aus
+  denselben Token.
+
+## Konsequenzen
+
+- Orte sind echte Bedienelemente und mit Tastatur und Screenreader nutzbar.
+- Straßen und Flüsse lassen sich ändern, ohne Kacheln neu zu rendern.
+- Zwei Zeichenwege müssen gleich aussehen.
+- Eine Änderung am Gelände verlangt einen neuen Kachellauf.
+
+## Prüfung
+
+Ein Prototyp zeigt den Ausschnitt um Düssel mit Bodenkacheln, der
+Kölnischen Landstraße als Live-Ebene und einem Ebenenschalter. Läuft er auf
+einem echten Handy flüssig, wird dieses ADR akzeptiert.

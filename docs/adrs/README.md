@@ -1,0 +1,17 @@
+# ADRs
+
+| Nr. | Thema | Status |
+| --- | --- | --- |
+| [0001](0001-eigenes-repo-pnpm-monorepo.md) | Eigenes Repo als pnpm-Monorepo | Akzeptiert |
+| [0002](0002-grundstack.md) | Grundstack wie samisdat.org | Akzeptiert |
+| [0003](0003-farbschema.md) | Eigenes Farbschema, nur Light | Akzeptiert |
+| 0004 | Komponentenbibliothek | offen |
+| [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Vorgeschlagen |
+| [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
+| 0007 | Koordinaten und Kachelschema | offen |
+| [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
+| 0009 | Datenhaltung | offen |
+| 0010 | Datenimport | offen |
+| 0011 | Lizenzen von Code und Daten | offen |
+| [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
+| 0013 | Barrierefreiheit | offen |
