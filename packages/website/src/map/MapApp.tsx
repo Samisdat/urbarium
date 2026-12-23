@@ -5,10 +5,12 @@ import { useMemo, useState } from 'react';
 
 import { EmbroideryDefs } from './Embroidery.tsx';
 import { Frieze } from './Frieze.tsx';
+import { LandUseNote } from './LandUseNote.tsx';
 import { LayerSwitches, layerOf } from './LayerSwitches.tsx';
 import { MapView } from './MapView.tsx';
 import { PlaceList } from './PlaceList.tsx';
 
+import type { LandShares } from './LandUseNote.tsx';
 import type { LayerId } from './LayerSwitches.tsx';
 import type { MapTarget } from './MapView.tsx';
 import type { Line, Place } from '@urbarium/data';
@@ -63,12 +65,13 @@ const Panel = styled.div`
 `;
 
 interface MapAppProps {
+    landUse: LandShares;
     places: Place[];
     lines: Line[];
     sources: Record<string, string>;
 }
 
-export function MapApp({ places, lines, sources }: MapAppProps) {
+export function MapApp({ landUse, places, lines, sources }: MapAppProps) {
     const [selected, setSelected] = useState<string>();
     const [target, setTarget] = useState<MapTarget>();
     const [focus, setFocus] = useState<{ id: string }>();
@@ -130,16 +133,17 @@ export function MapApp({ places, lines, sources }: MapAppProps) {
                     selected={selected}
                     sources={sources}
                 />
+                <LandUseNote shares={landUse} />
                 <p>
                     <small>
                         Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
-                        vermutet. Bäume, Hügel, Äcker und Figuren sind Zierde.
+                        vermutet. Bäume, Hügel und Figuren sind Zierde.
                     </small>
                 </p>
                 <p>
                     <small>
-                        Wälder, Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel
-                        und Schöller liegen heute Steinbrüche, das Gelände ist dort geschätzt.
+                        Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel und
+                        Schöller liegen heute Steinbrüche, das Gelände ist dort geschätzt.
                     </small>
                 </p>
             </Panel>

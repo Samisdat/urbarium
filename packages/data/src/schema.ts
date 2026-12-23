@@ -82,4 +82,10 @@ export const areaSchema = z.strictObject({
     geometry: z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
 });
 
+export const farmsSchema = z.strictObject({
+    type: z.literal('Feature'),
+    properties: z.strictObject({ name: text, stufe: z.enum(LEVELS), quellen: z.array(id).min(1), begruendung: text }),
+    geometry: z.strictObject({ type: z.literal('MultiPoint'), coordinates: z.array(coordinate).min(1) }),
+});
+
 export const yearSchema = z.coerce.number().int().min(500).max(2100);

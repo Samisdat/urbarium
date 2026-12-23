@@ -16,12 +16,14 @@
     "culori": "^4.0.2",
     "d3-array": "^3.2.4",
     "d3-contour": "^4.0.2",
+    "d3-delaunay": "^6.0.4",
     "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@types/culori": "^4.0.1",
     "@types/d3-array": "^3.2.1",
     "@types/d3-contour": "^3.0.6",
+    "@types/d3-delaunay": "^6.0.4",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

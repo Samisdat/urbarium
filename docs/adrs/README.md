@@ -16,3 +16,4 @@
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
 | [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |
 | [0014](0014-deterministische-gates.md) | Harte, deterministische Gates | Akzeptiert |
+| [0015](0015-landnutzung.md) | Wald und Feld schätzen | Akzeptiert |

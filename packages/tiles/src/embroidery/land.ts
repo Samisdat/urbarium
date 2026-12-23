@@ -35,7 +35,3 @@ export const hill = (dyes: readonly Dye[]) =>
             );
         })
         .join('');
-
-/** Strips of a common field, 88 × 50 around the centre. */
-export const field = (dyes: readonly Dye[]) =>
-    dyes.map((dye, index) => patch(`M-44 ${-25 + index * 10}H44V${-15 + index * 10}H-44Z`, dye, 1.8)).join('');

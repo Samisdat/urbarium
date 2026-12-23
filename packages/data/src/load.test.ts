@@ -34,6 +34,7 @@ beforeEach(() => {
     mkdirSync(join(root, 'quellen'));
     mkdirSync(join(root, 'linien'));
     mkdirSync(join(root, 'flaechen'));
+    mkdirSync(join(root, 'hoefe'));
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
@@ -71,6 +72,16 @@ describe('lines', () => {
         writeFileSync(join(root, 'linien/testbach.geojson'), line);
         expect(load().errors.length).toBeGreaterThan(0);
     });
+});
+
+it('reads farmsteads', () => {
+    const farms = {
+        type: 'Feature',
+        properties: { name: 'Höfe', stufe: 'vermutet', quellen: ['test'], begruendung: 'Test' },
+        geometry: { type: 'MultiPoint', coordinates: [[364000, 5680000]] },
+    };
+    writeFileSync(join(root, 'hoefe/test.geojson'), JSON.stringify(farms));
+    expect(load()).toMatchObject({ errors: [], farms: [[364000, 5680000]] });
 });
 
 describe('areas', () => {

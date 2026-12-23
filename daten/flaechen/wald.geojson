@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Wälder",
+        "name": "Wälder um 1846",
         "art": "wald",
         "stufe": "vermutet",
         "quellen": ["uraufnahme-1846"],
-        "begruendung": "Umrisse vereinfacht nach der Uraufnahme. Um 1300 dürfte es mehr Wald gegeben haben, wo genau ist unbekannt."
+        "begruendung": "Umrisse vereinfacht nach der Uraufnahme. Grundlage für die Schätzung der Wälder um 1300, siehe ADR 0015."
     },
     "geometry": {
         "type": "MultiPolygon",

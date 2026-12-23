@@ -8,11 +8,11 @@ const local = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export const HEIGHTS_FILE = local('../input/heights.png');
 export const TILES_DIR = local('../../website/public/tiles');
+export const DATA_DIR = local('../../../daten');
+export const LAND_USE_FILE = `${DATA_DIR}/schaetzung/landnutzung.json`;
 export const FINGERPRINT_FILE = `${TILES_DIR}/fingerprint.txt`;
 
-export const DATA_DIR = local('../../../daten');
-
-const dataFiles = ['flaechen', 'linien', 'orte'].flatMap(folder =>
+const dataFiles = ['flaechen', 'hoefe', 'linien', 'orte'].flatMap(folder =>
     readdirSync(`${DATA_DIR}/${folder}`)
         .sort()
         .map(file => `${DATA_DIR}/${folder}/${file}`)
@@ -22,7 +22,9 @@ const INPUTS = [
     ...dataFiles,
     HEIGHTS_FILE,
     TOKENS_FILE,
-    ...['geometry', 'ground', 'heights', 'palette', 'random', 'render'].map(name => local(`./${name}.ts`)),
+    ...['fields', 'geometry', 'ground', 'heights', 'landuse', 'palette', 'random', 'render'].map(name =>
+        local(`./${name}.ts`)
+    ),
     ...['land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),
     ...['extent', 'path', 'tiles'].map(name => local(`../../grid/src/${name}.ts`)),
 ];

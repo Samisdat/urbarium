@@ -7,6 +7,7 @@ import { DATA_DIR, fingerprint, FINGERPRINT_FILE, HEIGHTS_FILE } from './fingerp
 import { inside, toLines, toPoints } from './geometry.ts';
 import { drawGround } from './ground.ts';
 import { loadTerrain } from './heights.ts';
+import { ASSUMPTIONS, estimateLandUse } from './landuse.ts';
 import { resolveTokens } from './palette.ts';
 
 describe('tiles', () => {
@@ -19,8 +20,9 @@ describe('drawGround', () => {
     it('draws the same ground twice, on whole tiles and only with known colours', async () => {
         const terrain = await loadTerrain(HEIGHTS_FILE);
         const data = loadDataset(DATA_DIR);
-        const ground = drawGround(4, terrain, data);
-        expect(drawGround(4, terrain, data).svg).toBe(ground.svg);
+        const land = estimateLandUse(terrain, data);
+        const ground = drawGround(4, terrain, data, land);
+        expect(drawGround(4, terrain, data, land).svg).toBe(ground.svg);
         expect(ground.size).toEqual({ width: 2048, height: 2048 });
         expect(ground.origin).toEqual({ column: 6, row: 5 });
         expect(resolveTokens(ground.svg)).not.toContain('var(');
@@ -28,6 +30,26 @@ describe('drawGround', () => {
 
     it('refuses an unknown colour', () => {
         expect(() => resolveTokens('<path fill="var(--yarn-purple)"/>')).toThrow('--yarn-purple');
+    });
+});
+
+describe('estimateLandUse', async () => {
+    const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), loadDataset(DATA_DIR));
+    const useAt = (east: number, north: number) =>
+        land.uses[
+            Math.floor((5_682_520 - north) / land.cell) * land.columns + Math.floor((east - 359_576) / land.cell)
+        ];
+
+    it('keeps the assumed amounts', () => {
+        expect(land.shares.wood).toBeCloseTo(ASSUMPTIONS.woodShare, 2);
+        const hectares = land.shares.arable * land.uses.length * (land.cell ** 2 / 10_000);
+        expect(hectares).toBeCloseTo(land.farms * ASSUMPTIONS.arablePerFarm, -1);
+        expect(Object.values(land.shares).reduce((sum, share) => sum + share)).toBeCloseTo(1);
+    });
+
+    it('puts woods into the Osterholz and meadows next to the Düssel', () => {
+        expect(useAt(363_600, 5_677_700)).toBe('wood');
+        expect(useAt(363_697, 5_680_190)).toBe('meadow');
     });
 });
 

@@ -4,7 +4,7 @@ import { extname, join } from 'node:path';
 import matter from 'gray-matter';
 
 import { parsePlace } from './place.ts';
-import { areaSchema, lineSchema, sourceSchema } from './schema.ts';
+import { areaSchema, farmsSchema, lineSchema, sourceSchema } from './schema.ts';
 
 import type { Level } from './level.ts';
 import type { Place } from './place.ts';
@@ -32,6 +32,8 @@ export interface Dataset {
     places: Place[];
     lines: Line[];
     areas: Area[];
+    /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
+    farms: [number, number][];
     /** Titles by source id. */
     sources: Record<string, string>;
     errors: string[];
@@ -79,12 +81,17 @@ export function loadDataset(root: string): Dataset {
 
     const areas = readAll('flaechen', '.geojson', parseArea);
 
+    const farmLists = readAll('hoefe', '.geojson', (id, json) => {
+        const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
+        return { id, sources: properties.quellen, points: geometry.coordinates };
+    });
+
     const references = [
         ...places.flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
-        ...[...lines, ...areas].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
+        ...[...lines, ...areas, ...farmLists].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
-    return { places, lines, areas, sources, errors };
+    return { places, lines, areas, farms: farmLists.flatMap(({ points }) => points), sources, errors };
 }
