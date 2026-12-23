@@ -8,7 +8,7 @@
 | 0004 | Komponentenbibliothek | offen |
 | [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Vorgeschlagen |
 | [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
-| 0007 | Koordinaten und Kachelschema | offen |
+| [0007](0007-viewer-und-kachelschema.md) | Eigener Viewer in UTM 32 mit Stop-Gate | Akzeptiert, vorbehaltlich Stop-Gate |
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
 | [0009](0009-datenhaltung.md) | Nennungen als Dateien in Git | Akzeptiert |
 | 0010 | Datenimport | offen |
