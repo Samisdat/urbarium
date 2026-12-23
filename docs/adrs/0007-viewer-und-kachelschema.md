@@ -41,8 +41,8 @@ Viewer bleibt nur, wenn alle Punkte erfüllt sind:
 
 - Schieben und Pinch-Zoom laufen ohne sichtbares Ruckeln.
 - Ein Tipp auf einen Ort trifft auch nach dem Zoomen den richtigen.
-- Tastatur und VoiceOver erreichen jeden Ort, der Fokus geht beim Schieben
-  nicht verloren.
+- Tastatur und VoiceOver erreichen jeden Ort über die Liste (ADR 0013), der
+  Fokus geht beim Schieben nicht verloren.
 
 Scheitert ein Punkt und lässt sich nicht mit überschaubarem Aufwand beheben,
 wechseln wir zu OpenLayers. Das Kachelschema bleibt dann bestehen.

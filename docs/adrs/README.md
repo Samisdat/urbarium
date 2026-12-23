@@ -14,4 +14,4 @@
 | 0010 | Datenimport | offen |
 | [0011](0011-lizenzen.md) | Code unter MIT, Daten unter CC BY 4.0 | Akzeptiert |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
-| 0013 | Barrierefreiheit | offen |
+| [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |
