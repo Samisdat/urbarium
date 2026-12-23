@@ -1,10 +1,11 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadDataset } from './load.ts';
+import { chunkId } from './review.ts';
 
 const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\ngestorben: 1900\n---\n';
 const PLACE = `---
@@ -29,14 +30,15 @@ Der Hof zahlt.
 
 let root = '';
 beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'urbarium-'));
+    root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'daten');
+    mkdirSync(root);
     mkdirSync(join(root, 'orte'));
     mkdirSync(join(root, 'quellen'));
     mkdirSync(join(root, 'linien'));
     mkdirSync(join(root, 'flaechen'));
     mkdirSync(join(root, 'hoefe'));
 });
-afterEach(() => rmSync(root, { recursive: true }));
+afterEach(() => rmSync(dirname(root), { recursive: true }));
 
 function load(place = PLACE, source = SOURCE) {
     writeFileSync(join(root, 'orte/testhof.md'), place);
@@ -54,6 +56,41 @@ const LINE = JSON.stringify({
             [364100, 5680100],
         ],
     },
+});
+
+describe('verdicts from solarsteinn', () => {
+    const writeLog = (...sections: string[]) => {
+        mkdirSync(join(root, '../.solarsteinn'), { recursive: true });
+        const lines = sections.map((section, at) => {
+            const chunk = chunkId('daten/orte/testhof.md', section);
+            return JSON.stringify({ Verdict: { chunk, verdict: 'hold', actor: { Human: {} }, at, via: 'session' } });
+        });
+        writeFileSync(join(root, '../.solarsteinn/triage.jsonl'), lines.join('\n'));
+    };
+    const [, position = '', mention = ''] = PLACE.split(/^(?=## )/m);
+
+    it('counts nothing without a log', () => {
+        expect(load().places[0]).toMatchObject({ existence: 'vermutet', position: 'vermutet', level: 'vermutet' });
+    });
+
+    it('needs the mention and the position', () => {
+        writeLog(mention);
+        expect(load().places[0]).toMatchObject({ existence: 'belegt', position: 'vermutet', level: 'vermutet' });
+        writeLog(mention, position);
+        expect(load().places[0]).toMatchObject({ existence: 'belegt', position: 'belegt', level: 'belegt' });
+    });
+
+    it('forgets the verdict when the text changes', () => {
+        writeLog(mention, position);
+        const { places } = load(PLACE.replace('Der Hof zahlt.', 'Der Hof zahlt nicht.'));
+        expect(places[0]).toMatchObject({ existence: 'vermutet', position: 'belegt', level: 'vermutet' });
+    });
+
+    it('reports a broken log', () => {
+        writeLog(mention);
+        writeFileSync(join(root, '../.solarsteinn/triage.jsonl'), '<<<<<<< HEAD\n');
+        expect(load().errors[0]).toContain('Protokoll von solarsteinn');
+    });
 });
 
 describe('people and lords', () => {
@@ -173,7 +210,7 @@ describe('loadDataset', () => {
         expect(places[0]).toMatchObject({
             id: 'testhof',
             east: 364429,
-            position: 'belegt',
+            position: 'vermutet',
             existence: 'vermutet',
             level: 'vermutet',
         });

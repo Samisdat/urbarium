@@ -33,7 +33,7 @@ function residentsOf(place: Place, places: readonly Place[]): string | undefined
 export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
     const lord = place.lord && lords[place.lord.name];
     const residents = residentsOf(place, places);
-    const unverified = place.mentions.some(({ verified }) => !verified);
+    const unverified = !place.positionVerified || place.mentions.some(({ verified }) => !verified);
     return (
         <>
             <dl>
@@ -69,7 +69,8 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
                         <dd>
                             {mention.statement}
                             <small>
-                                {sources[mention.source]}, {mention.page}
+                                {sources[mention.source]}, {mention.page}.{' '}
+                                {mention.verified ? 'Geprüft.' : 'Noch nicht geprüft.'}
                             </small>
                         </dd>
                     </div>
@@ -77,7 +78,8 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
             </dl>
             <p>
                 Existenz: {place.existence}. Lage: {place.position}.
-                {unverified && ' Die Nennungen sind noch nicht geprüft, deshalb zählt der Ort höchstens als vermutet.'}
+                {!place.positionVerified && ' Auch die Lage ist noch nicht geprüft.'}
+                {unverified && ' Ungeprüftes zählt höchstens als vermutet.'}
             </p>
         </>
     );

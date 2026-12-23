@@ -1,6 +1,6 @@
 import matter from 'gray-matter';
 
-import { existenceLevel, weakerLevel } from './level.ts';
+import { checkedLevel, existenceLevel, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
@@ -30,6 +30,7 @@ export interface Place {
     east: number;
     north: number;
     position: Level;
+    positionVerified: boolean;
     existence: Level;
     level: Level;
     mentions: Mention[];
@@ -59,14 +60,18 @@ function countResidents(fields: Record<string, string>): [from: number, to: numb
     return [households[0] * size[0], households[1] * size[1]];
 }
 
-export function parsePlace(id: string, markdown: string): Place {
+export function parsePlace(id: string, markdown: string, isVerified: (section: string) => boolean): Place {
     const { data, content } = matter(markdown);
     const head = placeHeadSchema.parse(data);
     const sections = splitSections(content);
     const [residents, ...others] = sections.filter(({ title }) => title === 'Einwohner');
     if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
-    const { position, mentions } = readEvidence(sections.filter(({ title }) => title !== 'Einwohner'));
-    const { Ost: east, Nord: north, Stufe: positionLevel } = positionSchema.parse(position.fields);
+    const { position, positionVerified, mentions } = readEvidence(
+        sections.filter(({ title }) => title !== 'Einwohner'),
+        isVerified
+    );
+    const { Ost: east, Nord: north, Stufe } = positionSchema.parse(position.fields);
+    const positionLevel = checkedLevel(Stufe, positionVerified);
     const elsewhere =
         residents && 'Zählt zu' in residents.fields
             ? residentsElsewhereSchema.parse(residents.fields)['Zählt zu']
@@ -80,6 +85,7 @@ export function parsePlace(id: string, markdown: string): Place {
         east,
         north,
         position: positionLevel,
+        positionVerified,
         existence,
         level: weakerLevel(existence, positionLevel),
         mentions,

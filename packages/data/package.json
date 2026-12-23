@@ -11,6 +11,7 @@
     "check": "tsx scripts/check.ts"
   },
   "dependencies": {
+    "@noble/hashes": "^2.5.1",
     "@urbarium/grid": "workspace:*",
     "gray-matter": "^4.0.3",
     "zod": "catalog:"

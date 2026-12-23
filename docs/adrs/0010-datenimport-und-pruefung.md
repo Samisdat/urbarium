@@ -20,6 +20,20 @@ Ortsnamen und römischen Zahlen.
   und berechnet die Stufen.
 - Jeder Vorschlag enthält Abschrift, Übersetzung und Link zur Seite im Scan.
 
+### Was als Urteil zählt
+
+- Das letzte Urteil über einen Abschnitt gilt, ein Undo nimmt es zurück.
+- Es zählt nur ein „hold“ eines Menschen aus einer Sitzung in solarsteinn.
+  Urteile über die Kommandozeile zählen nicht, denn dort kann sich auch ein
+  Agent als Mensch ausgeben.
+- Eine ungeprüfte Lage zählt wie eine ungeprüfte Nennung als vermutet.
+- Der Abschnitt „Einwohner“ ist immer eine Schätzung und braucht kein Urteil.
+- Der Build berechnet die Kennung selbst nach: Hash aus Dateipfad und Text.
+  Ändert solarsteinn sein Verfahren, gelten alle Abschnitte wieder als
+  ungeprüft, nie fälschlich als geprüft.
+- Diese Prüfung gilt für Orte und Befunde. Linien und Flächen liegen als
+  GeoJSON vor und nennen ihre Stufe noch selbst.
+
 ### Fertige Datensätze
 
 Sie kommen per Skript mit Prüfsumme und gelten als geprüft:

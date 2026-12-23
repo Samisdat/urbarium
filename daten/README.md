@@ -84,6 +84,18 @@ Was die Quelle sagt.
 - Für einen neuen Grundherrn kommt eine Datei in `herren` dazu.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
 
+## Prüfen in solarsteinn
+
+```sh
+solarsteinn daten/orte/hof-duessel.md --chunk heading:2
+```
+
+- Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
+- Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `quellen`.
+- `hold` heißt geprüft. `turn` und `sight` lassen den Abschnitt ungeprüft, die Notiz sagt warum.
+- Danach `.solarsteinn/triage.jsonl` committen. `pnpm check:data` zeigt, wie viel geprüft ist.
+- Jede Änderung am Text hebt das Urteil über diesen Abschnitt auf.
+
 ## Danach
 
 1. `pnpm check:data` prüft die Dateien.

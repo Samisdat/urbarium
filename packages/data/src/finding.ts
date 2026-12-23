@@ -1,6 +1,6 @@
 import matter from 'gray-matter';
 
-import { existenceLevel, weakerLevel } from './level.ts';
+import { checkedLevel, existenceLevel, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { findingHeadSchema, findingPositionSchema, ruleSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
@@ -53,18 +53,20 @@ export interface RawFinding {
     id: string;
     head: z.infer<typeof findingHeadSchema>;
     position: z.infer<typeof findingPositionSchema>;
+    positionVerified: boolean;
     mentions: Mention[];
 }
 
 const DEFAULT_RADIUS = 80;
 
-export function parseFinding(id: string, markdown: string): RawFinding {
+export function parseFinding(id: string, markdown: string, isVerified: (section: string) => boolean): RawFinding {
     const { data, content } = matter(markdown);
-    const { position, mentions } = readEvidence(splitSections(content));
+    const { position, positionVerified, mentions } = readEvidence(splitSections(content), isVerified);
     return {
         id,
         head: findingHeadSchema.parse(data),
         position: findingPositionSchema.parse(position.fields),
+        positionVerified,
         mentions,
     };
 }
@@ -83,8 +85,8 @@ export function parseRule(id: string, markdown: string): Rule {
     };
 }
 
-function spotOf({ id, head, position, mentions }: RawFinding, places: readonly Place[]): Spot {
-    const existence = existenceLevel(mentions);
+function spotOf({ id, head, position, positionVerified, mentions }: RawFinding, places: readonly Place[]): Spot {
+    const existence = checkedLevel(existenceLevel(mentions), positionVerified);
     if (!('Ort' in position)) {
         const { Ost: east, Nord: north, Stufe } = position;
         return { id, name: head.name, east, north, level: weakerLevel(existence, Stufe) };

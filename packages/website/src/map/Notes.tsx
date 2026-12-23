@@ -17,6 +17,12 @@ export function Notes({ landUse }: { landUse: LandShares }) {
             </p>
             <p>
                 <small>
+                    Die Optik folgt dem Teppich von Bayeux. Um 1300 war er schon über 200 Jahre alt, gestickt hätte man
+                    da längst anders.
+                </small>
+            </p>
+            <p>
+                <small>
                     Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel und Schöller
                     liegen heute Steinbrüche, das Gelände ist dort geschätzt.
                 </small>

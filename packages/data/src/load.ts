@@ -5,11 +5,13 @@ import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parsePlace } from './place.ts';
+import { readReview } from './review.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema } from './schema.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
 import type { Place } from './place.ts';
+import type { IsVerified } from './review.ts';
 
 export interface Line {
     id: string;
@@ -72,6 +74,13 @@ function parseArea(id: string, json: string): Area {
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string): Dataset {
     const errors: string[] = [];
+    let isVerified: IsVerified = () => false;
+    try {
+        isVerified = readReview(join(root, '../.solarsteinn/triage.jsonl'));
+    } catch (error) {
+        errors.push(`Protokoll von solarsteinn: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    const verifiedIn = (file: string) => (section: string) => isVerified(file, section);
     const readAll = <T>(folder: string, extension: string, parse: (id: string, text: string) => T): T[] =>
         (existsSync(join(root, folder)) ? readdirSync(join(root, folder)) : []).sort().flatMap(file => {
             try {
@@ -86,7 +95,7 @@ export function loadDataset(root: string): Dataset {
     const sources = Object.fromEntries(
         readAll('quellen', '.md', (id, text) => [id, sourceSchema.parse(matter(text).data).titel] as const)
     );
-    const places = readAll('orte', '.md', parsePlace);
+    const places = readAll('orte', '.md', (id, text) => parsePlace(id, text, verifiedIn(`orte/${id}.md`)));
     const lords = Object.fromEntries(
         readAll('herren', '.md', (id, text): [string, Lord] => {
             const { name, art: kind, farbe: dye, zeichen: sign } = lordSchema.parse(matter(text).data);
@@ -113,7 +122,7 @@ export function loadDataset(root: string): Dataset {
     });
 
     const rules = readAll('regeln', '.md', parseRule);
-    const rawFindings = readAll('befunde', '.md', parseFinding);
+    const rawFindings = readAll('befunde', '.md', (id, text) => parseFinding(id, text, verifiedIn(`befunde/${id}.md`)));
     const findings: Findings = { usages: [], activities: [] };
     for (const raw of rawFindings) {
         try {

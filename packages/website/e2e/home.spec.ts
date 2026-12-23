@@ -37,7 +37,7 @@ test('the keyboard opens a place from the list, the map moves, and closing retur
     await expect(info.getByRole('heading')).toBeFocused();
     await expect(info).toContainText('Stift St. Gereon in Köln, genannt 1182');
     await expect(info).toContainText('10–20 Menschen');
-    await expect.poll(() => position(page)).toEqual([364429, 5680777, 2]);
+    await expect.poll(() => position(page)).toEqual([364427, 5680775, 2]);
     await expect(info.getByRole('heading')).toBeFocused();
 
     await page.keyboard.press('Escape');
