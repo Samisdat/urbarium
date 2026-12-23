@@ -18,6 +18,22 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 | erschlossen | nur Kontur | Hof aus einer Liste von 1220 |
 | vermutet | gepunktete Vorzeichnung | Verlauf der Kölnischen Landstraße |
 
+### Regel für die Stufe
+
+- **belegt**: Eine Quelle von 1250 bis 1350 nennt es, oder es wird davor und
+  danach genannt (Klammer).
+- **erschlossen**: Es wird nur davor oder nur danach genannt.
+- **vermutet**: Es gibt keine direkte Quelle, nur Indizien.
+
+### Existenz und Lage
+
+Dass es etwas gab und wo es lag, wird getrennt eingestuft. Die Karte zeigt
+die schwächere der beiden Stufen, die Infokarte nennt beide. Beispiel: Die
+Kölnische Landstraße ist seit 1065 bezeugt, ihr Verlauf ist umstritten. Sie
+erscheint deshalb als vermutet.
+
+### Einträge
+
 - Jeder Eintrag nennt Jahr, Quelle und eine kurze Begründung der Stufe.
 - Zierde wie Bäume, Tiere und Reiter ist erlaubt, aber nie anklickbar.
 
@@ -29,4 +45,4 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 
 ## Offen
 
-- Wie nah eine Quelle an 1300 liegen muss, um als Beleg zu gelten.
+- Wie weit die beiden Nennungen einer Klammer auseinanderliegen dürfen.
