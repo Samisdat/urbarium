@@ -1,0 +1,233 @@
+import { closedPath, COVERAGE, resolutionOf, smoothPath, TILE_SIZE, tileBounds, tilesIn } from '@urbarium/grid';
+import { blur2 } from 'd3-array';
+import { contours } from 'd3-contour';
+
+import { DEFS, field, hill, INK, place, satin, tree } from './embroidery/index.ts';
+import { inside, toLines, toPoints } from './geometry.ts';
+import { noise } from './random.ts';
+
+import type { Dye } from './embroidery/index.ts';
+import type { Terrain } from './heights.ts';
+import type { Dataset } from '@urbarium/data';
+import type { Point } from '@urbarium/grid';
+
+type GroundData = Pick<Dataset, 'places' | 'lines' | 'areas'>;
+
+/** One drawing per zoom level, large enough for all its tiles. Units are tile pixels, two for every CSS pixel. */
+export interface Ground {
+    svg: string;
+    size: { width: number; height: number };
+    /** Column and row of the first tile. */
+    origin: { column: number; row: number };
+}
+
+interface Scene {
+    level: number;
+    /** Size of trees, hills and fields. They shrink like the motifs of the website. */
+    unit: number;
+    width: number;
+    height: number;
+    woods: Point[][];
+    lines: { kind: string; points: Point[] }[];
+    places: Point[];
+    /** The part of the drawing that is covered by data. */
+    frame: { left: number; top: number; right: number; bottom: number };
+}
+
+/** Metres between two contour lines, and which of them are stitched stronger. */
+const CONTOURS: Record<number, { step: number; strong: number }> = {
+    3: { step: 20, strong: 40 },
+    4: { step: 10, strong: 40 },
+    5: { step: 5, strong: 20 },
+    6: { step: 5, strong: 20 },
+};
+const UNITS: Record<number, number> = { 3: 0.55, 4: 0.8 };
+const SHORTEST_CONTOUR = 170;
+const CONTOUR_BEND = 26;
+
+const TREES: readonly [Dye, Dye, Dye][] = [
+    ['weld', 'ochre', 'madder'],
+    ['weld', 'madder', 'woad'],
+    ['weld', 'cream', 'ochre'],
+];
+const FIELDS: readonly Dye[][] = [
+    ['ochre', 'buff', 'weld', 'buff', 'ochre'],
+    ['buff', 'madder', 'buff', 'weld', 'buff'],
+    ['weld', 'buff', 'ochre', 'buff', 'weld'],
+];
+const HILLS: readonly Dye[][] = [
+    ['weld', 'ochre', 'verdigris'],
+    ['ochre', 'verdigris', 'weld'],
+    ['verdigris', 'buff', 'weld'],
+];
+
+const pick = <T>(list: readonly T[], share: number): T => {
+    const item = list[Math.floor(share * list.length)];
+    if (item === undefined) throw new RangeError('empty list');
+    return item;
+};
+
+/** Jittered points on a grid that is fixed to the ground, so a new place only changes its surroundings. */
+function scatter({ level, width, height }: Scene, step: number, seed: number) {
+    const points: (Point & { random: (index: number) => number })[] = [];
+    for (let row = 0; row * step < height; row++) {
+        for (let column = 0; column * step < width; column++) {
+            const random = (index: number) => noise(column, row, seed * 1000 + level * 32 + index);
+            points.push({
+                x: (column + 0.15 + 0.7 * random(0)) * step,
+                y: (row + 0.2 + 0.6 * random(1)) * step,
+                random,
+            });
+        }
+    }
+    return points;
+}
+
+const isWooded = (point: Point, scene: Scene) => scene.woods.some(ring => inside(point, ring));
+const isFramed = ({ x, y }: Point, { frame }: Scene, margin: number) =>
+    x > frame.left + margin && x < frame.right - margin && y > frame.top + margin && y < frame.bottom - margin;
+const linesOf = (scene: Scene) => scene.lines.map(({ points }) => points);
+
+function drawContours(terrain: Terrain, scene: Scene, toPixel: (position: [number, number]) => Point): string {
+    const interval = CONTOURS[scene.level];
+    if (interval === undefined) return '';
+    const { step, strong } = interval;
+    const softened = { data: [...terrain.heights], width: terrain.width, height: terrain.height };
+    blur2(softened, 1.5 + resolutionOf(scene.level) / 2);
+    const steps = Array.from({ length: Math.ceil(300 / step) }, (_, index) => index * step);
+
+    return contours()
+        .size([terrain.width, terrain.height])
+        .thresholds(steps)(softened.data)
+        .flatMap(({ value, coordinates }) =>
+            coordinates.flat().map(ring => {
+                const points = ring.map(([column = 0, row = 0]) => toPixel(terrain.positionOf(column, row)));
+                const bend: Point[] = [];
+                for (const point of points) {
+                    const last = bend.at(-1);
+                    if (last === undefined || Math.hypot(point.x - last.x, point.y - last.y) > CONTOUR_BEND)
+                        bend.push(point);
+                }
+                if (bend.length * CONTOUR_BEND < SHORTEST_CONTOUR) return '';
+                const [width, dash, opacity] = value % strong === 0 ? [3.2, '11 3', 0.85] : [2, '7.5 5', 0.62];
+                return `<path d="${closedPath(bend)}" fill="none" stroke="var(--ink-ochre)" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="round" opacity="${opacity}"/>`;
+            })
+        )
+        .join('');
+}
+
+const MEADOW: Partial<Record<string, number>> = { fluss: 78, bach: 42 };
+
+function drawMeadows({ lines, unit }: Scene): string {
+    const banks = lines.flatMap(({ kind, points }) => {
+        const width = MEADOW[kind];
+        return width === undefined ? [] : [{ d: smoothPath(points), width: width * unit }];
+    });
+    const stroke = (color: string, extra: number, opacity: number) =>
+        banks
+            .map(
+                ({ d, width }) =>
+                    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width + extra}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`
+            )
+            .join('');
+    return `<g opacity=".55">${stroke(INK, 5, 1)}</g>${stroke(satin('weld'), 0, 1)}`;
+}
+
+const drawWoods = ({ woods }: Scene) =>
+    woods
+        .map(
+            ring =>
+                `<path d="${closedPath(ring)}" fill="${satin('verdigris')}" stroke="${INK}" stroke-width="4" stroke-dasharray="10 2" stroke-linecap="round"/>`
+        )
+        .join('');
+
+function drawFields(scene: Scene): string {
+    const { unit } = scene;
+    return scatter(scene, 190 * unit, 1)
+        .filter(point => {
+            const distance = toPoints(point, scene.places);
+            const corners = [-60, 60].flatMap(x =>
+                [-45, 45].map(y => ({ x: point.x + x * unit, y: point.y + y * unit }))
+            );
+            return (
+                distance > 150 * unit &&
+                distance < 420 * unit &&
+                isFramed(point, scene, 80 * unit) &&
+                toLines(point, linesOf(scene)) > 85 * unit &&
+                !corners.some(corner => isWooded(corner, scene))
+            );
+        })
+        .map(({ x, y, random }) => {
+            const angle = Math.round((random(2) - 0.5) * 60);
+            const strips = field(pick(FIELDS, random(3)));
+            return `<g transform="translate(${Math.round(x)} ${Math.round(y)}) rotate(${angle}) scale(${1.15 * unit})">${strips}</g>`;
+        })
+        .join('');
+}
+
+/** Trees fill the woods, and a few hills stand where nothing else is. Both are ornament (ADR 0008). */
+function drawTreesAndHills(scene: Scene): string {
+    const lines = linesOf(scene);
+    const { unit } = scene;
+    const trees = scatter(scene, 112 * unit, 2)
+        .filter(
+            point =>
+                isWooded({ x: point.x, y: point.y - 20 * unit }, scene) &&
+                isFramed({ x: point.x, y: point.y - 50 * unit }, scene, 60 * unit) &&
+                toPoints(point, scene.places) > 130 * unit &&
+                toLines({ x: point.x, y: point.y - 35 * unit }, lines) > 42 * unit
+        )
+        .map(({ x, y, random }) => ({ y, svg: place(tree(...pick(TREES, random(2))), x, y, 0.9 * unit) }));
+    const hills = scatter(scene, 430 * unit, 3)
+        .filter(
+            point =>
+                !isWooded(point, scene) &&
+                isFramed(point, scene, 100 * unit) &&
+                toPoints(point, scene.places) > 450 * unit &&
+                toLines(point, lines) > 110 * unit
+        )
+        .map(({ x, y, random }) => ({ y, svg: place(hill(pick(HILLS, random(2))), x, y, 1.25 * unit) }));
+    return [...trees, ...hills]
+        .sort((a, b) => a.y - b.y)
+        .map(({ svg }) => svg)
+        .join('');
+}
+
+export function drawGround(level: number, terrain: Terrain, data: GroundData): Ground {
+    const tiles = tilesIn(COVERAGE, level);
+    const [first] = tiles;
+    const last = tiles.at(-1);
+    if (first === undefined || last === undefined) throw new Error('COVERAGE is empty');
+
+    const { west, north } = tileBounds(first);
+    const resolution = resolutionOf(level);
+    const toPixel = ([east, northing]: readonly [number, number]): Point => ({
+        x: (east - west) / resolution,
+        y: (north - northing) / resolution,
+    });
+    const topLeft = toPixel([COVERAGE.west, COVERAGE.north]);
+    const bottomRight = toPixel([COVERAGE.east, COVERAGE.south]);
+    const scene: Scene = {
+        level,
+        unit: UNITS[level] ?? 1,
+        width: (last.column - first.column + 1) * TILE_SIZE,
+        height: (last.row - first.row + 1) * TILE_SIZE,
+        woods: data.areas.flatMap(({ rings }) => rings.map(ring => ring.slice(1).map(toPixel))),
+        lines: data.lines.map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
+        places: data.places.map(({ east, north: northing }) => toPixel([east, northing])),
+        frame: { left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y },
+    };
+
+    const { width, height, frame } = scene;
+    const clip = `M${frame.left} ${frame.top}H${frame.right}V${frame.bottom}H${frame.left}Z`;
+    const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        `<defs>${DEFS}<clipPath id="frame"><path d="${clip}"/></clipPath></defs><g clip-path="url(#frame)">` +
+        drawMeadows(scene) +
+        drawWoods(scene) +
+        drawContours(terrain, scene, toPixel) +
+        drawFields(scene) +
+        drawTreesAndHills(scene) +
+        '</g></svg>';
+    return { svg, size: { width, height }, origin: { column: first.column, row: first.row } };
+}

@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     // Fully static, no server and no API (ADR 0012).
     output: 'export',
     images: { unoptimized: true },
-    transpilePackages: ['@urbarium/data', '@urbarium/grid'],
+    transpilePackages: ['@urbarium/data', '@urbarium/grid', '@urbarium/tiles'],
 };
 
 export default withWyw(nextConfig);

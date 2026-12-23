@@ -1,0 +1,25 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Weg über Hänschesheide",
+        "art": "weg",
+        "stufe": "vermutet",
+        "quellen": ["uraufnahme-1846"],
+        "begruendung": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [363202, 5682520],
+            [363392, 5682320],
+            [363641, 5682027],
+            [363817, 5681705],
+            [363864, 5681530],
+            [363788, 5681325],
+            [363823, 5681120],
+            [363881, 5680856],
+            [363943, 5680607],
+            [363961, 5680560]
+        ]
+    }
+}

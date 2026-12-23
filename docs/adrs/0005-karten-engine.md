@@ -47,18 +47,22 @@ einem echten Handy flüssig, wird dieses ADR akzeptiert.
 
 ### Stand 2026-12-23
 
-Der Prototyp zeigt 6 × 6 km um Düssel, Schöller und Gruiten. Gemessen in
-Chrome mit vierfach gedrosselter CPU: Schieben und Pinch-Zoom mit 60 Bildern
-pro Sekunde, beim Zoomen einzelne Bilder mit halber Rate. Das ersetzt den Test
-auf dem echten Handy nicht, er steht noch aus.
+Der Prototyp zeigt 5,4 × 6,1 km um Düssel, Schöller und Gruiten in der Optik
+der gestickten Buchseite. Gemessen in Chrome mit vierfach gedrosselter CPU:
+Schieben und Pinch-Zoom mit 60 Bildern pro Sekunde, beim Zoomen einzelne
+Bilder mit halber Rate. Das ersetzt den Test auf dem echten Handy nicht, er
+steht noch aus.
 
-Gelernt:
-
-- Das Geländebild besteht aus Schraffen, die hangabwärts laufen. Sie kommen
-  direkt aus den Höhendaten.
-- Verlustfreies WebP mit kleiner Farbpalette ist bei Stichen rund ein Drittel
-  so groß wie verlustbehaftetes. 51 Kacheln wiegen 8,5 MB.
-- Die feinste Stufe macht davon den größten Teil aus und wirkt auf Displays mit
-  hoher Dichte beim stärksten Zoom etwas weich.
+- Gebacken sind Höhenlinien, Wiesen, Wälder, Bäume, Äcker und Hügel. Live sind
+  Gewässer, Straßen, Orte und Figuren.
+- Beide benutzen dieselben Motive aus `packages/tiles/src/embroidery`.
+- Kacheln sind für zwei Bildpunkte je CSS-Pixel gezeichnet. Bäume und Häuser
+  bleiben damit auf jedem Bildschirm gleich groß.
+- Verlustfreies WebP mit kleiner Farbpalette ist bei Stichen viel kleiner als
+  verlustbehaftetes. 51 Kacheln wiegen 5,1 MB, das Rendern dauert knapp zwei
+  Minuten.
+- Ändert sich ein Ort, eine Linie oder eine Fläche, müssen die Kacheln neu
+  gerendert werden, weil Bäume und Äcker ihnen ausweichen.
+- Liegen Orte zu dicht, rücken ihre Motive bis zu 90 Pixel auseinander.
 - Steinbrüche und Bahndämme müssen aus den Höhen entfernt werden, bisher von
   Hand.

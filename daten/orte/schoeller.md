@@ -1,6 +1,7 @@
 ---
 name: Schöller
 art: dorf
+symbol: turm
 ---
 
 # Schöller

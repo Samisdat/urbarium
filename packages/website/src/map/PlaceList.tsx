@@ -1,6 +1,8 @@
 import { styled } from '@linaria/react';
 import { useEffect, useRef } from 'react';
 
+import { Initial } from './Initial.tsx';
+
 import type { Place } from '@urbarium/data';
 
 const List = styled.ul`
@@ -14,12 +16,15 @@ const Item = styled.li`
 
     h3 {
         margin: 0;
-        font-size: 1.05rem;
+        font:
+            400 1.15rem/1.3 'Uncial Antiqua',
+            Georgia,
+            serif;
     }
 
     h3 button {
         display: flex;
-        justify-content: space-between;
+        align-items: center;
         gap: 1rem;
         width: 100%;
         min-height: 48px;
@@ -33,11 +38,16 @@ const Item = styled.li`
     }
 
     h3 button[aria-expanded='true'] {
-        color: var(--ink-madder);
+        color: var(--ink-vermilion);
+        font-size: 1.6rem;
     }
 
     h3 span {
-        font-weight: 400;
+        margin-left: auto;
+        font:
+            400 1.05rem/1.2 Almendra,
+            Georgia,
+            serif;
     }
 
     button:focus-visible {
@@ -55,7 +65,8 @@ const Details = styled.div`
     }
 
     dt {
-        font-weight: 600;
+        color: var(--ink-madder);
+        font-weight: 700;
     }
 
     dd {
@@ -64,7 +75,7 @@ const Details = styled.div`
 
     small {
         display: block;
-        font-size: 0.85rem;
+        font-size: 1rem;
     }
 `;
 
@@ -126,6 +137,7 @@ export function PlaceList({ places, sources, selected, focus, onToggle }: PlaceL
                                 onClick={() => onToggle(place.id)}
                                 type="button"
                             >
+                                {open && <Initial name={place.name} />}
                                 {place.name}
                                 <span>{place.level}</span>
                             </button>

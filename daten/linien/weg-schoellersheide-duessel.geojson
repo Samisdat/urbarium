@@ -1,0 +1,33 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Weg von Schöllersheide nach Düssel",
+        "art": "weg",
+        "stufe": "vermutet",
+        "quellen": ["uraufnahme-1846"],
+        "begruendung": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361925, 5679492],
+            [362291, 5679427],
+            [362614, 5679404],
+            [362848, 5679366],
+            [363038, 5679389],
+            [363170, 5679609],
+            [363272, 5679784],
+            [363316, 5680004],
+            [363360, 5680180],
+            [363492, 5680268],
+            [363682, 5680443],
+            [363961, 5680560],
+            [364151, 5680619],
+            [364327, 5680707],
+            [364491, 5680666],
+            [364695, 5680768],
+            [364842, 5680841],
+            [365000, 5680959]
+        ]
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Weg von Düssel nach Süden",
+        "art": "weg",
+        "stufe": "vermutet",
+        "quellen": ["uraufnahme-1846"],
+        "begruendung": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [364327, 5680707],
+            [364271, 5680534],
+            [364286, 5680358],
+            [364329, 5680212],
+            [364432, 5680066],
+            [364578, 5679934],
+            [364725, 5679802],
+            [365000, 5679714]
+        ]
+    }
+}

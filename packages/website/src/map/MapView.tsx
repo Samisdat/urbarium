@@ -1,8 +1,10 @@
 import { styled } from '@linaria/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { FrameLayer } from './FrameLayer.tsx';
 import { LineLayer } from './LineLayer.tsx';
 import { PlaceLayer } from './PlaceLayer.tsx';
+import { RiderLayer } from './RiderLayer.tsx';
 import { TileLayer } from './TileLayer.tsx';
 import { useCamera } from './useCamera.ts';
 
@@ -16,10 +18,7 @@ const ZOOM_STEP = 1.6;
 const Frame = styled.div`
     position: relative;
     overflow: hidden;
-    border: 5px solid var(--yarn-madder);
     background: var(--surface-map);
-    outline: 1.5px dashed var(--surface-card);
-    outline-offset: -4px;
 `;
 
 /** The linen: a woven pattern that moves with the map but never scales. */
@@ -30,7 +29,7 @@ const Surface = styled.div`
     background-image:
         repeating-linear-gradient(
             0deg,
-            color-mix(in oklab, var(--yarn-ochre) 16%, transparent) 0 1px,
+            color-mix(in oklab, var(--yarn-ochre) 24%, transparent) 0 1px,
             transparent 1px 3px
         ),
         repeating-linear-gradient(
@@ -63,12 +62,14 @@ const Zoom = styled.div`
     button {
         width: 44px;
         height: 44px;
-        border: 2px solid var(--border-default);
-        border-radius: 4px;
+        border: 2.5px solid var(--yarn-iron-gall);
+        border-radius: 6px;
         background: var(--surface-card);
-        color: var(--text-default);
+        box-shadow: inset 0 0 0 2.5px var(--yarn-gilt);
+        color: var(--ink-madder);
         font:
-            600 24px/1 Georgia,
+            700 26px/1 Almendra,
+            Georgia,
             serif;
         cursor: pointer;
     }
@@ -149,6 +150,11 @@ export function MapView({ places, lines, selected, target, onSelect }: MapViewPr
                             camera={camera}
                             lines={lines}
                         />
+                        <RiderLayer
+                            camera={camera}
+                            lines={lines}
+                        />
+                        <FrameLayer camera={camera} />
                         <PlaceLayer
                             camera={camera}
                             onSelect={onSelect}

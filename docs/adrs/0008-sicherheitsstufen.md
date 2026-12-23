@@ -14,9 +14,15 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 
 | Stufe | Darstellung | Beispiel |
 | --- | --- | --- |
-| belegt | voll ausgestickt | Pfarrkirche im Liber valoris |
-| erschlossen | nur Kontur | Hof aus einer Liste von 1220 |
-| vermutet | gepunktete Vorzeichnung | Verlauf der Kölnischen Landstraße |
+| belegt | durchgehender Rand | Pfarrkirche im Liber valoris |
+| erschlossen | gestrichelter Rand | Hof aus einer Liste von 1220 |
+| vermutet | gepunkteter Rand | Verlauf der Kölnischen Landstraße |
+
+Geändert am 2026-12-23, Bestätigung durch Bastian steht aus: Vorher blieben
+erschlossene und vermutete Dinge ohne Farbe. Solange fast alles vermutet ist,
+ging damit die Optik der gestickten Buchseite verloren. Jetzt ist jedes Motiv
+farbig, nur der Rand zeigt die Stufe. Liste und Ebenenschalter nennen sie als
+Wort.
 
 ### Regel für die Stufe
 

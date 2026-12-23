@@ -31,7 +31,9 @@ export const sourceSchema = z
 
 export const placeHeadSchema = z.strictObject({
     name: text,
-    art: z.enum(['stadt', 'dorf', 'oberhof', 'hof', 'muehle', 'kloster', 'kirche', 'burg']),
+    art: z.enum(['stadt', 'dorf', 'weiler', 'oberhof', 'hof', 'muehle', 'kloster', 'kirche', 'burg']),
+    /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
+    symbol: z.enum(['turm']).optional(),
 });
 
 export const positionSchema = z.strictObject({
@@ -58,12 +60,26 @@ export const lineSchema = z.strictObject({
     type: z.literal('Feature'),
     properties: z.strictObject({
         name: text,
-        art: z.enum(['strasse', 'bach']),
+        art: z.enum(['strasse', 'weg', 'fluss', 'bach']),
         stufe: z.enum(LEVELS),
         quellen: z.array(id).min(1),
         begruendung: text,
     }),
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
+});
+
+const ring = z.array(coordinate).min(4);
+
+export const areaSchema = z.strictObject({
+    type: z.literal('Feature'),
+    properties: z.strictObject({
+        name: text,
+        art: z.enum(['wald']),
+        stufe: z.enum(LEVELS),
+        quellen: z.array(id).min(1),
+        begruendung: text,
+    }),
+    geometry: z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
 });
 
 export const yearSchema = z.coerce.number().int().min(500).max(2100);

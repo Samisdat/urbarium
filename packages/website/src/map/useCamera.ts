@@ -9,7 +9,7 @@ import { cameraAt, fromHash, SCALE, toHash, WORLD } from './camera.ts';
 import type { Camera, Size } from './camera.ts';
 import type { ZoomBehavior } from 'd3-zoom';
 
-const START = { east: 363_700, north: 5_680_000, scale: 0.16 } as const;
+const START = { east: 364_200, north: 5_680_480, scale: 0.24 } as const;
 const MOVE_MS = 450;
 
 const duration = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : MOVE_MS);

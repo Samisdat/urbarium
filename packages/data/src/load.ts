@@ -4,7 +4,7 @@ import { extname, join } from 'node:path';
 import matter from 'gray-matter';
 
 import { parsePlace } from './place.ts';
-import { lineSchema, sourceSchema } from './schema.ts';
+import { areaSchema, lineSchema, sourceSchema } from './schema.ts';
 
 import type { Level } from './level.ts';
 import type { Place } from './place.ts';
@@ -12,7 +12,7 @@ import type { Place } from './place.ts';
 export interface Line {
     id: string;
     name: string;
-    kind: 'strasse' | 'bach';
+    kind: 'strasse' | 'weg' | 'fluss' | 'bach';
     level: Level;
     sources: string[];
     reason: string;
@@ -20,9 +20,18 @@ export interface Line {
     points: [number, number][];
 }
 
+/** Ground that is baked into the tiles, for now only woods. */
+export interface Area {
+    id: string;
+    sources: string[];
+    /** Outer rings only, east and north in metres. */
+    rings: [number, number][][];
+}
+
 export interface Dataset {
     places: Place[];
     lines: Line[];
+    areas: Area[];
     /** Titles by source id. */
     sources: Record<string, string>;
     errors: string[];
@@ -41,7 +50,12 @@ function parseLine(id: string, json: string): Line {
     };
 }
 
-/** Reads every source, place and line below `root` and collects all problems instead of stopping at the first. */
+function parseArea(id: string, json: string): Area {
+    const { properties, geometry } = areaSchema.parse(JSON.parse(json));
+    return { id, sources: properties.quellen, rings: geometry.coordinates.map(([outer]) => outer) };
+}
+
+/** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string): Dataset {
     const errors: string[] = [];
     const readAll = <T>(folder: string, extension: string, parse: (id: string, text: string) => T): T[] =>
@@ -63,12 +77,14 @@ export function loadDataset(root: string): Dataset {
     const places = readAll('orte', '.md', parsePlace);
     const lines = readAll('linien', '.geojson', parseLine);
 
+    const areas = readAll('flaechen', '.geojson', parseArea);
+
     const references = [
         ...places.flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
-        ...lines.flatMap(line => line.sources.map(source => ({ id: line.id, source }))),
+        ...[...lines, ...areas].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
-    return { places, lines, sources, errors };
+    return { places, lines, areas, sources, errors };
 }

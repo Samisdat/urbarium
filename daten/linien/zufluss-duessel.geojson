@@ -1,0 +1,30 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Zufluss bei Düssel",
+        "art": "bach",
+        "stufe": "erschlossen",
+        "quellen": ["uraufnahme-1846"],
+        "begruendung": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [363802, 5682520],
+            [363928, 5682262],
+            [363893, 5682071],
+            [363978, 5681896],
+            [364124, 5681817],
+            [364227, 5681758],
+            [364212, 5681647],
+            [364051, 5681500],
+            [364010, 5681354],
+            [364022, 5681178],
+            [364110, 5681003],
+            [364198, 5680871],
+            [364268, 5680739],
+            [364315, 5680622],
+            [364300, 5680505]
+        ]
+    }
+}

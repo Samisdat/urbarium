@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { TOKENS_FILE } from './palette.ts';
@@ -10,11 +10,21 @@ export const HEIGHTS_FILE = local('../input/heights.png');
 export const TILES_DIR = local('../../website/public/tiles');
 export const FINGERPRINT_FILE = `${TILES_DIR}/fingerprint.txt`;
 
+export const DATA_DIR = local('../../../daten');
+
+const dataFiles = ['flaechen', 'linien', 'orte'].flatMap(folder =>
+    readdirSync(`${DATA_DIR}/${folder}`)
+        .sort()
+        .map(file => `${DATA_DIR}/${folder}/${file}`)
+);
+
 const INPUTS = [
+    ...dataFiles,
     HEIGHTS_FILE,
     TOKENS_FILE,
-    ...['heights', 'palette', 'random', 'render', 'stitches'].map(name => local(`./${name}.ts`)),
-    ...['extent', 'tiles'].map(name => local(`../../grid/src/${name}.ts`)),
+    ...['geometry', 'ground', 'heights', 'palette', 'random', 'render'].map(name => local(`./${name}.ts`)),
+    ...['land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),
+    ...['extent', 'path', 'tiles'].map(name => local(`../../grid/src/${name}.ts`)),
 ];
 
 /** Changes whenever something changes that the tiles are made of. */

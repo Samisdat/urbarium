@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Weg von Schöller nach Hahnenfurth",
+        "art": "weg",
+        "stufe": "vermutet",
+        "quellen": ["uraufnahme-1846"],
+        "begruendung": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362453, 5678885],
+            [362614, 5678979],
+            [362819, 5679052],
+            [363111, 5679155],
+            [363234, 5679331],
+            [363038, 5679389]
+        ]
+    }
+}

@@ -9,8 +9,10 @@ import type { TileId } from '@urbarium/grid';
 
 /** Tiles may move to another host later (ADR 0012). */
 const TILE_BASE = process.env.NEXT_PUBLIC_TILE_BASE ?? 'tiles';
-/** More would only make the stitches tiny, not visibly sharper. */
-const MAX_PIXEL_RATIO = 2;
+/** The motifs in the tiles are drawn for two pixels per CSS pixel, so they have the same size on every screen. */
+const PIXEL_RATIO = 2;
+/** Hides the hairline that browsers leave between scaled images. */
+const OVERLAP = 1;
 
 const Level = styled.div`
     position: absolute;
@@ -39,12 +41,12 @@ const Tile = memo(function Tile({ path, left, top, onSettled }: TileProps) {
         <TileImage
             alt=""
             draggable={false}
-            height={TILE_SIZE}
+            height={TILE_SIZE + OVERLAP}
             onError={settle}
             onLoad={settle}
             src={`${TILE_BASE}/${path}`}
             style={{ left, top }}
-            width={TILE_SIZE}
+            width={TILE_SIZE + OVERLAP}
         />
     );
 });
@@ -59,7 +61,7 @@ export function TileLayer({ camera, size }: TileLayerProps) {
     const onSettled = useCallback((path: string) => setSettled(paths => new Set(paths).add(path)), []);
 
     const area = intersect(visibleBounds(camera, size), COVERAGE);
-    const wanted = levelFor(1 / (camera.scale * Math.min(devicePixelRatio, MAX_PIXEL_RATIO)));
+    const wanted = levelFor(1 / (camera.scale * PIXEL_RATIO));
     const [shown, setShown] = useState(wanted);
     const tilesOf = (level: number): TileId[] => (area === undefined ? [] : tilesIn(area, level));
 

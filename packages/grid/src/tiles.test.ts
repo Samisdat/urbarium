@@ -28,7 +28,7 @@ describe('tile scheme (ADR 0007)', () => {
         expect(tilesIn(tileBounds(tile), 5)).toEqual([tile]);
     });
 
-    it('aligns the embroidered part with the tiles of level 5', () => {
+    it('covers the embroidered part with nine tiles on level 5', () => {
         expect(tilesIn(COVERAGE, 5)).toHaveLength(9);
     });
 

@@ -1,0 +1,20 @@
+---
+name: Gruiten
+art: dorf
+---
+
+# Gruiten
+
+## Lage
+
+- Ost: 360953
+- Nord: 5676968
+- Stufe: vermutet
+- Begründung: Lage nach der Uraufnahme.
+
+## Nennung 1846
+
+- Quelle: uraufnahme-1846
+- Seite: Kartenblatt
+
+Die Uraufnahme zeigt das Dorf. Ob es das um 1300 schon gab, ist hier noch nicht belegt.

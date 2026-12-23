@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 
 const map = (page: Page) => page.getByRole('application', { name: /^Karte/ });
 const farm = (page: Page) => page.getByRole('button', { name: /^Hof zu Düssel/ });
-const marker = (page: Page, name: string) => map(page).locator('button', { hasText: name });
+const marker = (page: Page, name: string) => map(page).locator('button', { hasText: new RegExp(`^${name}$`) });
 const position = (page: Page) => page.evaluate(() => location.hash.slice(1).split(',').map(Number));
 
 async function violations(page: Page) {
@@ -35,7 +35,7 @@ test('the keyboard reaches a place through the list and keeps the focus while th
     await expect(farm(page)).toHaveAttribute('aria-expanded', 'true');
     await expect(farm(page)).toBeFocused();
     await expect(page.getByText('St. Gereon als Unterpächter')).toBeVisible();
-    await expect.poll(() => position(page)).toEqual([364429, 5680777, 1.11]);
+    await expect.poll(() => position(page)).toEqual([364429, 5680777, 2]);
     await expect(marker(page, 'Hof zu Düssel')).toBeVisible();
 });
 
@@ -44,15 +44,15 @@ test('a tap hits the right place, also after zooming', async ({ page }) => {
     await page.reload();
     await page.getByRole('button', { name: 'Vergrößern' }).click();
     await marker(page, 'Schöller').click();
-    const entry = page.getByRole('button', { name: /^Schöller/ });
+    const entry = page.getByRole('button', { name: /^Schöller ?vermutet/ });
     await expect(entry).toHaveAttribute('aria-expanded', 'true');
     await expect(entry).toBeFocused();
 });
 
 test('pans with arrow keys and zooms with plus', async ({ page }) => {
     await map(page).focus();
-    await page.keyboard.press('ArrowRight');
-    await expect.poll(async () => (await position(page))[0]).toBe(364_240);
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(async () => (await position(page))[0]).toBe(363_160);
     await page.keyboard.press('+');
     await expect.poll(async () => (await position(page))[2]).toBe(3.75);
 });
@@ -73,7 +73,7 @@ test('a single tap centres the map, a drag moves it', async ({ page }) => {
 });
 
 test('a layer can be switched off and on', async ({ page }) => {
-    const paths = map(page).locator('svg > g > path');
+    const paths = map(page).locator('svg path[style]');
     const before = await paths.count();
     const road = page.getByRole('checkbox', { name: /Kölnische Landstraße/ });
 

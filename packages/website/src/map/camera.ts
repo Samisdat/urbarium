@@ -15,7 +15,7 @@ export interface Size {
 }
 
 /** Pixels per metre. */
-export const SCALE = { min: 0.04, max: 1.5, place: 0.9 } as const;
+export const SCALE = { min: 0.04, max: 1, place: 0.5 } as const;
 
 export const WORLD = { width: COVERAGE.east - COVERAGE.west, height: COVERAGE.north - COVERAGE.south } as const;
 

@@ -1,71 +1,146 @@
 import { css } from '@linaria/core';
+import { smoothPath } from '@urbarium/grid';
 import { memo } from 'react';
 
 import { toWorld } from './camera.ts';
-import { smoothPath } from './path.ts';
+import { drawingScale } from './motifs.ts';
+import { overlay } from './overlay.ts';
 
 import type { Camera } from './camera.ts';
-import type { Line } from '@urbarium/data';
+import type { Level, Line } from '@urbarium/data';
+import type { CSSProperties } from 'react';
 
-const layer = css`
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-
-    path {
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        vector-effect: non-scaling-stroke;
-    }
+/** --k is the drawing scale, --m the length of one drawing unit in metres. */
+const yarn = css`
+    fill: none;
+    stroke: var(--stroke);
+    stroke-width: calc(var(--width) * var(--k) * 1px);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transform: translate(calc(var(--shift) * 0.6px * var(--m)), calc(var(--shift) * 1px * var(--m)));
 `;
 
-/** Yarns from bottom to top. Dots stand for "vermutet", an outline for "erschlossen", solid work for "belegt" (ADR 0008). */
-function yarnsFor({ kind, level }: Line) {
-    const [dark, light] =
-        kind === 'bach' ? ['var(--yarn-woad)', 'var(--yarn-lapis)'] : ['var(--ink-ochre)', 'var(--yarn-gilt)'];
-    const halo = { stroke: 'var(--surface-map)', width: 11, dash: 'none' };
-    if (level === 'vermutet') {
-        return [halo, { stroke: dark, width: 6.5, dash: '0.1 10' }, { stroke: light, width: 3.5, dash: '0.1 10' }];
-    }
-    if (level === 'erschlossen') {
-        return [
-            halo,
-            { stroke: dark, width: 7, dash: '11 2.5' },
-            { stroke: 'var(--surface-card)', width: 3.2, dash: 'none' },
-        ];
-    }
-    return [halo, { stroke: dark, width: 7, dash: 'none' }, { stroke: light, width: 4.5, dash: '9 3' }];
+interface Yarn {
+    stroke: string;
+    width: number;
+    dash?: string;
+    shift?: number;
 }
 
-const LinePaths = memo(function LinePaths({ line }: { line: Line }) {
-    const path = smoothPath(line.points.map(([east, north]) => toWorld(east, north)));
-    return yarnsFor(line).map(({ stroke, width, dash }) => (
+const lighter = (token: string, share: number) => `color-mix(in oklab, var(${token}), white ${share}%)`;
+
+interface Style {
+    /** Width of the coloured part. */
+    core: Yarn;
+    /** Ink on each side. */
+    edge: number;
+    shine: readonly Yarn[];
+}
+
+const STYLES: Record<Line['kind'], Style> = {
+    bach: {
+        core: { stroke: 'var(--yarn-woad)', width: 6 },
+        edge: 2,
+        shine: [
+            { stroke: lighter('--yarn-woad', 45), width: 1.4, dash: '9 3', shift: -1 },
+            { stroke: lighter('--yarn-weld', 25), width: 1.2, dash: '9 4', shift: 1.2 },
+        ],
+    },
+    fluss: {
+        core: { stroke: 'var(--yarn-woad)', width: 14 },
+        edge: 2.2,
+        shine: [
+            { stroke: lighter('--yarn-woad', 45), width: 1.7, dash: '10 3', shift: -3.6 },
+            { stroke: lighter('--yarn-weld', 25), width: 1.7, dash: '10 3' },
+            { stroke: lighter('--yarn-woad', 28), width: 1.7, dash: '10 3', shift: 3.6 },
+        ],
+    },
+    weg: {
+        core: { stroke: 'color-mix(in oklab, var(--yarn-ochre), var(--surface-card) 55%)', width: 2.6 },
+        edge: 1.5,
+        shine: [],
+    },
+    strasse: {
+        core: { stroke: 'var(--yarn-madder)', width: 8 },
+        edge: 2.2,
+        shine: [{ stroke: 'var(--yarn-gilt)', width: 1.8, dash: '6 5' }],
+    },
+};
+
+/** Dots stand for "vermutet", dashes for "erschlossen", a closed line for "belegt" (ADR 0008). */
+const EDGE_DASH: Record<Level, string> = { belegt: 'none', erschlossen: '13 5', vermutet: '0.1 6.5' };
+
+/** Waters first, then paths, then highways. Edges come before all cores of a group, so junctions stay open. */
+const GROUPS: readonly Line['kind'][][] = [['bach', 'fluss'], ['weg'], ['strasse']];
+
+function Stitches({ d, thread }: { d: string; thread: Yarn }) {
+    const { stroke, width, dash = 'none', shift = 0 } = thread;
+    return (
         <path
-            key={`${stroke}${width}`}
-            d={path}
-            stroke={stroke}
+            className={yarn}
+            d={d}
             strokeDasharray={dash}
-            strokeWidth={width}
+            style={{ '--stroke': stroke, '--width': width, '--shift': shift } as CSSProperties}
         />
-    ));
+    );
+}
+
+const Lines = memo(function Lines({ lines }: { lines: readonly Line[] }) {
+    return GROUPS.map(kinds => {
+        const group = lines
+            .filter(({ kind }) => kinds.includes(kind))
+            .map(line => ({
+                ...line,
+                d: smoothPath(line.points.map(([east, north]) => toWorld(east, north))),
+                style: STYLES[line.kind],
+            }));
+        return (
+            <g key={kinds.join()}>
+                {group.map(({ id, d, level, style: { core, edge } }) => (
+                    <Stitches
+                        key={id}
+                        d={d}
+                        thread={{
+                            stroke: 'var(--yarn-iron-gall)',
+                            width: core.width + 2 * edge,
+                            dash: EDGE_DASH[level],
+                        }}
+                    />
+                ))}
+                {group.map(({ id, d, style }) => (
+                    <Stitches
+                        key={id}
+                        d={d}
+                        thread={style.core}
+                    />
+                ))}
+                {group.flatMap(({ id, d, style }) =>
+                    style.shine.map(thread => (
+                        <Stitches
+                            key={`${id} ${thread.shift ?? 0}`}
+                            d={d}
+                            thread={thread}
+                        />
+                    ))
+                )}
+            </g>
+        );
+    });
 });
 
 export function LineLayer({ camera, lines }: { camera: Camera; lines: readonly Line[] }) {
+    const k = drawingScale(camera.scale);
     return (
         <svg
             aria-hidden="true"
-            className={layer}
+            className={overlay}
         >
-            <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
-                {lines.map(line => (
-                    <LinePaths
-                        key={line.id}
-                        line={line}
-                    />
-                ))}
+            <g
+                style={{ '--k': k, '--m': k / camera.scale } as CSSProperties}
+                transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}
+            >
+                <Lines lines={lines} />
             </g>
         </svg>
     );

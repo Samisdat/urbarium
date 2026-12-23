@@ -33,6 +33,7 @@ beforeEach(() => {
     mkdirSync(join(root, 'orte'));
     mkdirSync(join(root, 'quellen'));
     mkdirSync(join(root, 'linien'));
+    mkdirSync(join(root, 'flaechen'));
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
@@ -69,6 +70,39 @@ describe('lines', () => {
     ])('rejects %s', (_, line) => {
         writeFileSync(join(root, 'linien/testbach.geojson'), line);
         expect(load().errors.length).toBeGreaterThan(0);
+    });
+});
+
+describe('areas', () => {
+    const area = (source: string) =>
+        JSON.stringify({
+            type: 'Feature',
+            properties: { name: 'Testwald', art: 'wald', stufe: 'vermutet', quellen: [source], begruendung: 'Test' },
+            geometry: {
+                type: 'MultiPolygon',
+                coordinates: [
+                    [
+                        [
+                            [364000, 5680000],
+                            [364100, 5680100],
+                            [364000, 5680100],
+                            [364000, 5680000],
+                        ],
+                    ],
+                ],
+            },
+        });
+
+    it('reads the outer rings', () => {
+        writeFileSync(join(root, 'flaechen/testwald.geojson'), area('test'));
+        const { areas, errors } = load();
+        expect(errors).toEqual([]);
+        expect(areas[0]?.rings[0]).toHaveLength(4);
+    });
+
+    it('rejects an unknown source', () => {
+        writeFileSync(join(root, 'flaechen/testwald.geojson'), area('fehlt'));
+        expect(load().errors).toHaveLength(1);
     });
 });
 

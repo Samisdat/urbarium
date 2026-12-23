@@ -24,6 +24,7 @@ export interface Place {
     id: string;
     name: string;
     kind: PlaceKind;
+    symbol: 'turm' | undefined;
     east: number;
     north: number;
     position: Level;
@@ -69,6 +70,7 @@ export function parsePlace(id: string, markdown: string): Place {
         id,
         name: head.name,
         kind: head.art,
+        symbol: head.symbol,
         east,
         north,
         position: positionLevel,
