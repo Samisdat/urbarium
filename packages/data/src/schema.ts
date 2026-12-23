@@ -69,10 +69,36 @@ export const ruleSchema = z.strictObject({
     quellen: z.array(id),
 });
 
+/** "4" or "3 bis 5" */
+const range = z
+    .string()
+    .regex(/^\d+(?: bis \d+)?$/, 'eine Zahl oder „3 bis 5“')
+    .transform((value): [from: number, to: number] => {
+        const [from = 0, to = from] = value.split(' bis ').map(Number);
+        return [from, to];
+    })
+    .refine(([from, to]) => from <= to, 'die erste Zahl muss die kleinere sein');
+
+export const residentsSchema = z.strictObject({
+    Haushalte: range,
+    'Personen je Haushalt': range.default([5, 7]),
+    Begründung: text,
+});
+
+export const lordSchema = z.strictObject({
+    name: text,
+    art: z.enum(['stift', 'kloster', 'adel', 'landesherr']),
+    farbe: z.enum(['madder', 'vermilion', 'woad', 'lapis', 'verdigris']),
+    /** One letter on the shield, so nobody has to tell lords apart by colour. */
+    zeichen: z.string().length(1),
+});
+
 export const mentionSchema = z.strictObject({
     Quelle: id,
     Seite: text,
     Grundherr: id.optional(),
+    /** Who held the place for the lord. */
+    Inhaber: text.optional(),
     Abgabe: text.optional(),
     'Steht noch': z.enum(['ja', 'nein']).optional(),
 });

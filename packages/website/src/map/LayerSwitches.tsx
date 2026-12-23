@@ -1,10 +1,12 @@
 import { styled } from '@linaria/react';
 
-import type { Line } from '@urbarium/data';
+import type { Line, Place } from '@urbarium/data';
 import type { CSSProperties } from 'react';
 
-/** Lines are switched in groups. */
+/** What can be switched. Lines come in groups, the other two belong to the places. */
 const LAYERS = [
+    { id: 'herren', name: 'Grundherren', kinds: [], color: 'var(--ink-madder)' },
+    { id: 'menschen', name: 'Menschen', kinds: [], color: 'var(--ink-woad)' },
     { id: 'gewaesser', name: 'Gewässer', kinds: ['fluss', 'bach'], color: 'var(--ink-lapis)' },
     { id: 'strassen', name: 'Kölnische Landstraße', kinds: ['strasse'], color: 'var(--ink-vermilion)' },
     { id: 'wege', name: 'Wege', kinds: ['weg'], color: 'var(--ink-verdigris)' },
@@ -74,17 +76,24 @@ const Patch = styled.label`
 `;
 
 interface LayerSwitchesProps {
+    places: readonly Place[];
     lines: readonly Line[];
     hidden: ReadonlySet<LayerId>;
     onToggle: (id: LayerId) => void;
 }
 
-export function LayerSwitches({ lines, hidden, onToggle }: LayerSwitchesProps) {
+/** Says how much is known, so an empty shield does not look like a mistake. */
+function noteFor(id: LayerId, places: readonly Place[], lines: readonly Line[]): string {
+    if (id === 'herren') return `${places.filter(({ lord }) => lord).length} von ${places.length} bekannt`;
+    if (id === 'menschen') return 'geschätzt';
+    return [...new Set(lines.filter(({ kind }) => layerOf(kind) === id).map(({ level }) => level))].join(', ');
+}
+
+export function LayerSwitches({ places, lines, hidden, onToggle }: LayerSwitchesProps) {
     return (
         <Group>
             <legend>Auf der Karte</legend>
             {LAYERS.map(({ id, name, color }) => {
-                const levels = new Set(lines.filter(({ kind }) => layerOf(kind) === id).map(({ level }) => level));
                 return (
                     <Patch
                         key={id}
@@ -97,7 +106,7 @@ export function LayerSwitches({ lines, hidden, onToggle }: LayerSwitchesProps) {
                         />
                         <span>
                             {name}
-                            <small>{[...levels].join(', ')}</small>
+                            <small>{noteFor(id, places, lines)}</small>
                         </span>
                     </Patch>
                 );

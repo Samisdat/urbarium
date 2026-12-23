@@ -12,6 +12,12 @@ art: kirche
 - Stufe: belegt
 - Begründung: Die Kirche steht noch an derselben Stelle, Koordinate nach KuLaDig.
 
+## Einwohner
+
+- Haushalte: 1
+- Personen je Haushalt: 1 bis 4
+- Begründung: Pfarrer mit kleinem Haushalt, Zahl angenommen.
+
 ## Nennung 1246
 
 - Quelle: kuladig-maximinus

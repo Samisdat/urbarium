@@ -12,6 +12,11 @@ art: weiler
 - Stufe: vermutet
 - Begründung: Lage nach der Uraufnahme.
 
+## Einwohner
+
+- Haushalte: 3 bis 4
+- Begründung: Zahl der Hofstellen grob nach der Uraufnahme, für 1300 geschätzt.
+
 ## Nennung 1846
 
 - Quelle: uraufnahme-1846

@@ -8,12 +8,13 @@ import { Frieze } from './Frieze.tsx';
 import { LandUseNote } from './LandUseNote.tsx';
 import { LayerSwitches, layerOf } from './LayerSwitches.tsx';
 import { MapView } from './MapView.tsx';
+import { PeopleNote } from './PeopleNote.tsx';
 import { PlaceList } from './PlaceList.tsx';
 
 import type { LandShares } from './LandUseNote.tsx';
 import type { LayerId } from './LayerSwitches.tsx';
 import type { MapTarget } from './MapView.tsx';
-import type { Line, Place } from '@urbarium/data';
+import type { Line, Lord, Place } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -68,10 +69,11 @@ interface MapAppProps {
     landUse: LandShares;
     places: Place[];
     lines: Line[];
+    lords: Record<string, Lord>;
     sources: Record<string, string>;
 }
 
-export function MapApp({ landUse, places, lines, sources }: MapAppProps) {
+export function MapApp({ landUse, places, lines, lords, sources }: MapAppProps) {
     const [selected, setSelected] = useState<string>();
     const [target, setTarget] = useState<MapTarget>();
     const [focus, setFocus] = useState<{ id: string }>();
@@ -112,9 +114,11 @@ export function MapApp({ landUse, places, lines, sources }: MapAppProps) {
             <Frieze id="frieze" />
             <MapView
                 lines={shownLines}
+                lords={hidden.has('herren') ? undefined : lords}
                 onSelect={selectOnMap}
                 places={places}
                 selected={selected}
+                showResidents={!hidden.has('menschen')}
                 target={target}
             />
             <Panel>
@@ -124,20 +128,23 @@ export function MapApp({ landUse, places, lines, sources }: MapAppProps) {
                     hidden={hidden}
                     lines={lines}
                     onToggle={toggleLayer}
+                    places={places}
                 />
                 <h2>Orte</h2>
                 <PlaceList
                     focus={focus}
+                    lords={lords}
                     onToggle={toggleInList}
                     places={places}
                     selected={selected}
                     sources={sources}
                 />
+                <PeopleNote people={landUse.einwohner} />
                 <LandUseNote shares={landUse} />
                 <p>
                     <small>
                         Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
-                        vermutet. Bäume, Hügel und Figuren sind Zierde.
+                        vermutet. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind Zierde.
                     </small>
                 </p>
                 <p>

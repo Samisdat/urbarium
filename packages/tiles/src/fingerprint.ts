@@ -22,10 +22,19 @@ const INPUTS = [
     ...dataFiles,
     HEIGHTS_FILE,
     TOKENS_FILE,
-    ...['evidence', 'fields', 'geometry', 'ground', 'heights', 'landuse', 'palette', 'random', 'render'].map(name =>
-        local(`./${name}.ts`)
-    ),
-    ...['land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),
+    ...[
+        'evidence',
+        'fields',
+        'geometry',
+        'ground',
+        'heights',
+        'landuse',
+        'palette',
+        'population',
+        'random',
+        'render',
+    ].map(name => local(`./${name}.ts`)),
+    ...['buildings', 'land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),
     ...['extent', 'path', 'tiles'].map(name => local(`../../grid/src/${name}.ts`)),
 ];
 

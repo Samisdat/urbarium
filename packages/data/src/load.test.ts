@@ -56,6 +56,44 @@ const LINE = JSON.stringify({
     },
 });
 
+describe('people and lords', () => {
+    const withLord = PLACE.replace('- Seite: 12\n', '- Seite: 12\n- Grundherr: stift\n- Inhaber: Hermann\n');
+    const residents = '## Einwohner\n\n- Haushalte: 3 bis 5\n- Begründung: Test\n\n## Nennung 1300';
+    const writeLord = () => {
+        mkdirSync(join(root, 'herren'));
+        const lord = '---\nname: Stift\nart: stift\nfarbe: lapis\nzeichen: S\n---\n';
+        writeFileSync(join(root, 'herren/stift.md'), lord);
+    };
+
+    it('multiplies households with their size', () => {
+        const { places, errors } = load(PLACE.replace('## Nennung 1300', residents));
+        expect(errors).toEqual([]);
+        expect(places[0]?.residents).toEqual([15, 35]);
+    });
+
+    it('takes the mention closest to 1300 and ignores later ones', () => {
+        writeLord();
+        const early = withLord.replace('Nennung 1300', 'Nennung um 1290');
+        const late = '\n## Nennung 1500\n\n- Quelle: test\n- Seite: 1\n- Inhaber: Zu spät\n\nText.\n';
+        const { places, lords, errors } = load(early + late);
+        expect(errors).toEqual([]);
+        expect(places[0]?.lord).toEqual({ name: 'stift', year: 1290, approximate: true });
+        expect(places[0]?.holder?.name).toBe('Hermann');
+        expect(lords['stift']).toMatchObject({ sign: 'S', dye: 'lapis' });
+    });
+
+    it('leaves an unknown lord unknown', () => {
+        expect(load().places[0]?.lord).toBeUndefined();
+    });
+
+    it.each([
+        ['a lord without a file', withLord],
+        ['a range that runs backwards', PLACE.replace('## Nennung 1300', residents.replace('3 bis 5', '5 bis 3'))],
+    ])('rejects %s', (_, place) => {
+        expect(load(place).errors).toHaveLength(1);
+    });
+});
+
 describe('lines', () => {
     it('reads a valid line', () => {
         writeFileSync(join(root, 'linien/testbach.geojson'), LINE);

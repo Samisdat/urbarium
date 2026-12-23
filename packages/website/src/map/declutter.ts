@@ -8,6 +8,7 @@ export interface Marker {
     /** Smaller wins. Negative means selected: it is always shown and named. */
     rank: number;
     labelWidth: number;
+    labelHeight: number;
 }
 
 interface Box {
@@ -17,7 +18,6 @@ interface Box {
     bottom: number;
 }
 
-const LABEL_HEIGHT = 24;
 /** Motifs may cover each other a little at the edges, like houses in a village. */
 const CORE = 0.8;
 const MAX_SHIFT = 90;
@@ -33,11 +33,11 @@ const motifBox = ({ x, y, width, height }: Marker): Box => ({
     bottom: y,
 });
 
-const labelBox = ({ x, y, labelWidth }: Marker, share = 1): Box => ({
+const labelBox = ({ x, y, labelWidth, labelHeight }: Marker, share = 1): Box => ({
     left: x - (labelWidth * share) / 2,
     right: x + (labelWidth * share) / 2,
     top: y + 1,
-    bottom: y + LABEL_HEIGHT,
+    bottom: y + labelHeight,
 });
 
 /** Moves neighbours apart sideways, so a village, its church and its manor stand next to each other. */

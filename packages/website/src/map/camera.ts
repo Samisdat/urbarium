@@ -21,6 +21,9 @@ export const WORLD = { width: COVERAGE.east - COVERAGE.west, height: COVERAGE.no
 
 export const toWorld = (east: number, north: number) => ({ x: east - COVERAGE.west, y: COVERAGE.north - north });
 
+export const isCovered = (east: number, north: number) =>
+    east >= COVERAGE.west && east <= COVERAGE.east && north >= COVERAGE.south && north <= COVERAGE.north;
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export function cameraAt(east: number, north: number, scale: number, size: Size): Camera {

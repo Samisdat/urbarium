@@ -1,5 +1,5 @@
 export { loadDataset } from './load.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
 export type { Level } from './level.ts';
-export type { Area, Dataset, Line } from './load.ts';
+export type { Area, Dataset, Line, Lord } from './load.ts';
 export type { Place, PlaceKind } from './place.ts';

@@ -2,9 +2,10 @@ import { closedPath, COVERAGE, resolutionOf, smoothPath, TILE_SIZE, tileBounds, 
 import { blur2 } from 'd3-array';
 import { contours } from 'd3-contour';
 
-import { DEFS, hill, INK, place, satin, tree } from './embroidery/index.ts';
+import { cottage, DEFS, hill, INK, place, satin, tree } from './embroidery/index.ts';
 import { drawFields } from './fields.ts';
 import { toLines, toPoints } from './geometry.ts';
+import { loneFarms } from './population.ts';
 import { noise } from './random.ts';
 
 import type { Dye } from './embroidery/index.ts';
@@ -14,12 +15,14 @@ import type { LandUse } from './landuse.ts';
 import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
 
-type GroundData = Pick<Dataset, 'places' | 'lines'>;
+type GroundData = Pick<Dataset, 'places' | 'lines' | 'farms'>;
 
 /** One drawing per zoom level, large enough for all its tiles. Units are tile pixels, two for every CSS pixel. */
 export interface Ground {
     svg: string;
     size: { width: number; height: number };
+    /** Everything right of it lies outside COVERAGE and gets cut off. The other sides end with a tile. */
+    right: number;
     /** Column and row of the first tile. */
     origin: { column: number; row: number };
 }
@@ -34,6 +37,8 @@ interface Scene {
     alongAt: (point: Point) => number;
     lines: { kind: string; points: Point[] }[];
     places: Point[];
+    /** Farmsteads that have no entry of their own. */
+    farms: Point[];
     /** The part of the drawing that is covered by data. */
     frame: { left: number; top: number; right: number; bottom: number };
 }
@@ -176,6 +181,13 @@ function drawFurlongs(scene: Scene): string {
     return drawFields({ seeds: scatter(scene, step, 1), size: { width, height }, unit, places, useAt, alongAt });
 }
 
+/** One small house for every farmstead of the 1846 map, so the map shows how few there were. */
+const drawFarms = ({ farms, unit }: Scene) =>
+    farms
+        .toSorted((a, b) => a.y - b.y)
+        .map(({ x, y }) => place(cottage('cream', 'ochre', 'dotted'), x, y, 0.62 * unit))
+        .join('');
+
 /** Trees fill the woods, and a few hills stand where nothing else is. Both are ornament (ADR 0008). */
 function drawTreesAndHills(scene: Scene): string {
     const lines = linesOf(scene);
@@ -186,6 +198,7 @@ function drawTreesAndHills(scene: Scene): string {
                 isWooded({ x: point.x, y: point.y - 20 * unit }, scene) &&
                 isFramed({ x: point.x, y: point.y - 50 * unit }, scene, 60 * unit) &&
                 toPoints(point, scene.places) > 130 * unit &&
+                toPoints(point, scene.farms) > 55 * unit &&
                 toLines({ x: point.x, y: point.y - 35 * unit }, lines) > 42 * unit
         )
         .map(({ x, y, random }) => ({ y, svg: place(tree(...pick(TREES, random(2))), x, y, 0.9 * unit) }));
@@ -237,19 +250,25 @@ export function drawGround(level: number, terrain: Terrain, data: GroundData, la
         alongAt: point => land.along[cellAt(point)] ?? 0,
         lines: data.lines.map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
         places: data.places.map(({ east, north: northing }) => toPixel([east, northing])),
+        farms: loneFarms(data).map(toPixel),
         frame: { left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y },
     };
 
-    const { width, height, frame } = scene;
-    const clip = `M${frame.left} ${frame.top}H${frame.right}V${frame.bottom}H${frame.left}Z`;
+    const { width, height } = scene;
     const svg =
         `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        `<defs>${DEFS}<clipPath id="frame"><path d="${clip}"/></clipPath></defs><g clip-path="url(#frame)">` +
+        `<defs>${DEFS}</defs>` +
         drawWoods(land, toPixel) +
         drawMeadows(scene) +
         drawContours(terrain, scene, toPixel) +
         drawFurlongs(scene) +
+        drawFarms(scene) +
         drawTreesAndHills(scene) +
-        '</g></svg>';
-    return { svg, size: { width, height }, origin: { column: first.column, row: first.row } };
+        '</svg>';
+    return {
+        svg,
+        size: { width, height },
+        right: Math.round(bottomRight.x),
+        origin: { column: first.column, row: first.row },
+    };
 }

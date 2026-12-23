@@ -1,0 +1,46 @@
+# ADR 0017: Menschen und Grundherren an jedem Ort
+
+Datum: 2026-12-23 · Status: Akzeptiert
+
+## Kontext
+
+Die Karte soll zeigen, wie dünn das Land besiedelt war und wie zersplittert die
+Herrschaft. Ein Hof konnte einem Stift gehören, der Nachbarhof einem Ritter.
+
+## Entscheidung
+
+### Menschen
+
+- Jeder Ort nennt eine Spanne: Haushalte mal 5 bis 7 Personen. Große Höfe
+  können eine eigene Haushaltsgröße angeben.
+- Alle anderen Hofstellen von 1846 stehen als kleines Haus auf der Karte, mit
+  ebenfalls 5 bis 7 Personen.
+- Im Ausschnitt ergibt das 680 bis 1100 Menschen, also etwa 20 bis 33 je km².
+  Zum Vergleich: Rund 14 Millionen Menschen um 1340 im späteren Deutschland
+  ergeben etwa 26 je km².
+- Zahlen erscheinen auf fünf gerundet und immer als Spanne.
+
+### Grundherren
+
+- Der Grundherr steht an der Nennung, die ihn belegt. Die Karte nimmt die
+  Nennung, die 1300 am nächsten liegt, aber keine nach 1350.
+- Neben dem Grundherrn steht der Inhaber, also wer dort saß. Beides war oft
+  nicht dieselbe Person.
+- Ein Wappen zeigt den Grundherrn mit Farbe und Buchstabe. Farbe und Zeichen
+  sind erfunden.
+- Ist der Grundherr unbekannt, bleibt das Wappen leer. Geraten wird nicht.
+
+## Konsequenzen
+
+- Anfangs sind 3 von 10 Grundherren bekannt. Die Lücken sind sichtbar und
+  zeigen, wo Forschung lohnt.
+- Orte außerhalb des Ausschnitts dürfen schon in die Daten. Sie erscheinen,
+  sobald die Karte bis dorthin reicht.
+
+## Offen
+
+- Die Zahl der Höfe stammt von 1846 und ist die größte Unsicherheit.
+- Dörfer mit mehreren Grundherren: Bisher zeigt ein Ort nur einen.
+- Welches Land zu welchem Herrn gehörte, ist noch nicht eingefärbt.
+- Schöller gilt nach dem Namen des Ritters von 1182 als Besitz der Herren von
+  Schöller. Eine Quelle, die das ausdrücklich sagt, fehlt.

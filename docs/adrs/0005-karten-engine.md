@@ -59,8 +59,8 @@ steht noch aus.
 - Kacheln sind für zwei Bildpunkte je CSS-Pixel gezeichnet. Bäume und Häuser
   bleiben damit auf jedem Bildschirm gleich groß.
 - Verlustfreies WebP mit kleiner Farbpalette ist bei Stichen viel kleiner als
-  verlustbehaftetes. 51 Kacheln wiegen 5,1 MB, das Rendern dauert knapp zwei
-  Minuten.
+  verlustbehaftetes. 51 Kacheln wiegen rund 10 MB. Gezeichnet wird mit resvg
+  in einem Durchgang.
 - Ändert sich ein Ort, eine Linie oder eine Fläche, müssen die Kacheln neu
   gerendert werden, weil Bäume und Äcker ihnen ausweichen.
 - Liegen Orte zu dicht, rücken ihre Motive bis zu 90 Pixel auseinander.

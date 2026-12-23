@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parsePlace } from './place.ts';
-import { areaSchema, farmsSchema, lineSchema, sourceSchema } from './schema.ts';
+import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema } from './schema.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
@@ -30,6 +30,13 @@ export interface Area {
     rings: [number, number][][];
 }
 
+export interface Lord {
+    name: string;
+    kind: 'stift' | 'kloster' | 'adel' | 'landesherr';
+    dye: 'madder' | 'vermilion' | 'woad' | 'lapis' | 'verdigris';
+    sign: string;
+}
+
 export interface Dataset {
     places: Place[];
     lines: Line[];
@@ -38,6 +45,7 @@ export interface Dataset {
     farms: [number, number][];
     /** What sources say about the use of the land (ADR 0016). */
     findings: Findings;
+    lords: Record<string, Lord>;
     /** Titles by source id. */
     sources: Record<string, string>;
     errors: string[];
@@ -79,6 +87,18 @@ export function loadDataset(root: string): Dataset {
         readAll('quellen', '.md', (id, text) => [id, sourceSchema.parse(matter(text).data).titel] as const)
     );
     const places = readAll('orte', '.md', parsePlace);
+    const lords = Object.fromEntries(
+        readAll('herren', '.md', (id, text): [string, Lord] => {
+            const { name, art: kind, farbe: dye, zeichen: sign } = lordSchema.parse(matter(text).data);
+            return [id, { name, kind, dye, sign }];
+        })
+    );
+    for (const { id, mentions } of places) {
+        for (const { lord } of mentions) {
+            if (lord !== undefined && !Object.hasOwn(lords, lord))
+                errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);
+        }
+    }
     const lines = readAll('linien', '.geojson', parseLine);
 
     const areas = readAll('flaechen', '.geojson', parseArea);
@@ -109,5 +129,5 @@ export function loadDataset(root: string): Dataset {
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
-    return { places, lines, areas, farms: farmLists.flatMap(({ points }) => points), findings, sources, errors };
+    return { places, lines, areas, farms: farmLists.flatMap(({ points }) => points), findings, lords, sources, errors };
 }

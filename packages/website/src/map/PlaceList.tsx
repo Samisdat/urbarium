@@ -1,9 +1,11 @@
 import { styled } from '@linaria/react';
 import { useEffect, useRef } from 'react';
 
+import { Motif } from './Embroidery.tsx';
 import { Initial } from './Initial.tsx';
+import { people, shieldOf } from './motifs.ts';
 
-import type { Place } from '@urbarium/data';
+import type { Lord, Place } from '@urbarium/data';
 
 const List = styled.ul`
     margin: 0;
@@ -50,6 +52,18 @@ const Item = styled.li`
             serif;
     }
 
+    > p {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: -0.5rem 0.25rem 0.6rem;
+        line-height: 1.2;
+    }
+
+    > p svg {
+        flex: none;
+    }
+
     button:focus-visible {
         outline: 3px solid var(--ink-lapis);
         outline-offset: -2px;
@@ -79,7 +93,39 @@ const Details = styled.div`
     }
 `;
 
-function PlaceDetails({ place, sources }: { place: Place; sources: Record<string, string> }) {
+const when = ({ year, approximate }: { year: number; approximate: boolean }) => `${approximate ? 'um ' : ''}${year}`;
+
+/** Who owned the place and how many lived there: the short answer below every name. */
+function Summary({ place, lords }: { place: Place; lords: Record<string, Lord> }) {
+    const lord = place.lord && lords[place.lord.name];
+    return (
+        <p>
+            <svg
+                aria-hidden="true"
+                height="30"
+                viewBox="-17 -19 34 42"
+                width="24"
+            >
+                <Motif markup={shieldOf(place, lords)} />
+            </svg>
+            <span>
+                {lord?.name ?? 'Grundherr unbekannt'}
+                {place.residents !== undefined && `, ${people(place.residents)}`}
+            </span>
+        </p>
+    );
+}
+
+function PlaceDetails({
+    place,
+    sources,
+    lords,
+}: {
+    place: Place;
+    sources: Record<string, string>;
+    lords: Record<string, Lord>;
+}) {
+    const lord = place.lord && lords[place.lord.name];
     const unverified = place.mentions.some(({ verified }) => !verified);
     return (
         <Details>
@@ -87,10 +133,16 @@ function PlaceDetails({ place, sources }: { place: Place; sources: Record<string
                 Existenz: {place.existence}. Lage: {place.position}.
                 {unverified && ' Die Nennungen sind noch nicht geprüft, deshalb zählt der Ort höchstens als vermutet.'}
             </p>
+            {place.lord && lord && (
+                <p>
+                    Grundherr: {lord.name}, genannt {when(place.lord)}.
+                    {place.holder && ` Dort saß ${when(place.holder)}: ${place.holder.name}.`}
+                </p>
+            )}
             <dl>
                 {place.mentions.map(mention => (
                     <div key={`${mention.year}${mention.source}`}>
-                        <dt>{mention.year}</dt>
+                        <dt>{when(mention)}</dt>
                         <dd>
                             {mention.statement}
                             <small>
@@ -105,6 +157,7 @@ function PlaceDetails({ place, sources }: { place: Place; sources: Record<string
 }
 
 interface PlaceListProps {
+    lords: Record<string, Lord>;
     places: readonly Place[];
     sources: Record<string, string>;
     selected: string | undefined;
@@ -113,7 +166,7 @@ interface PlaceListProps {
     onToggle: (id: string) => void;
 }
 
-export function PlaceList({ places, sources, selected, focus, onToggle }: PlaceListProps) {
+export function PlaceList({ lords, places, sources, selected, focus, onToggle }: PlaceListProps) {
     const buttons = useRef(new Map<string, HTMLButtonElement>());
 
     useEffect(() => {
@@ -142,8 +195,13 @@ export function PlaceList({ places, sources, selected, focus, onToggle }: PlaceL
                                 <span>{place.level}</span>
                             </button>
                         </h3>
+                        <Summary
+                            lords={lords}
+                            place={place}
+                        />
                         {open && (
                             <PlaceDetails
+                                lords={lords}
                                 place={place}
                                 sources={sources}
                             />

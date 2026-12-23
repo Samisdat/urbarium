@@ -8,7 +8,7 @@ import { RiderLayer } from './RiderLayer.tsx';
 import { TileLayer } from './TileLayer.tsx';
 import { useCamera } from './useCamera.ts';
 
-import type { Line, Place } from '@urbarium/data';
+import type { Line, Lord, Place } from '@urbarium/data';
 import type { KeyboardEvent, MouseEvent } from 'react';
 
 const DOUBLE_CLICK_MS = 280;
@@ -89,13 +89,16 @@ export interface MapTarget {
 interface MapViewProps {
     places: readonly Place[];
     lines: readonly Line[];
+    /** Undefined while the layer is switched off. */
+    lords: Record<string, Lord> | undefined;
+    showResidents: boolean;
     selected: string | undefined;
     /** Moves the map whenever a new object arrives. */
     target: MapTarget | undefined;
     onSelect: (id: string) => void;
 }
 
-export function MapView({ places, lines, selected, target, onSelect }: MapViewProps) {
+export function MapView({ places, lines, lords, showResidents, selected, target, onSelect }: MapViewProps) {
     const [surface, setSurface] = useState<HTMLElement | null>(null);
     const { camera, size, actions } = useCamera(surface);
     const pendingClick = useRef(0);
@@ -157,9 +160,11 @@ export function MapView({ places, lines, selected, target, onSelect }: MapViewPr
                         <FrameLayer camera={camera} />
                         <PlaceLayer
                             camera={camera}
+                            lords={lords}
                             onSelect={onSelect}
                             places={places}
                             selected={selected}
+                            showResidents={showResidents}
                         />
                     </>
                 )}

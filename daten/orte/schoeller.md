@@ -13,12 +13,18 @@ symbol: turm
 - Stufe: erschlossen
 - Begründung: Ortskern der Uraufnahme. Wie weit das Dorf um 1300 reichte, ist unbekannt.
 
+## Einwohner
+
+- Haushalte: 4 bis 7
+- Begründung: Rittersitz, Kirche und wenige Höfe auf der Uraufnahme.
+
 ## Nennung 1182
 
 - Quelle: denkmalsatzung-duessel
 - Seite: aus zweiter Hand
+- Grundherr: von-schoeller
 
-Hermann von Schöller nennt sich nach dem Ort.
+Hermann von Schöller nennt sich nach dem Ort. Dass ihm der Ort gehörte, liegt nahe, steht dort aber nicht.
 
 ## Nennung 1300
 

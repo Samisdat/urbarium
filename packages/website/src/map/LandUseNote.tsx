@@ -5,6 +5,7 @@ export interface LandShares {
     wiese: number;
     weideUndHeide: number;
     hoefe: number;
+    einwohner: [from: number, to: number];
 }
 
 /** Tells what the drawn woods and fields rest on, because they are an estimate (ADR 0015). */

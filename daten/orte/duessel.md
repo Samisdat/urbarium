@@ -12,6 +12,11 @@ art: dorf
 - Stufe: erschlossen
 - Begründung: Ortskern der Uraufnahme bei der Kirche. Wie weit das Dorf um 1300 reichte, ist unbekannt.
 
+## Einwohner
+
+- Haushalte: 8 bis 12
+- Begründung: Haufendorf mit rund zwanzig Gebäuden auf der Uraufnahme, um 1300 kleiner angenommen.
+
 ## Nennung 1300
 
 - Quelle: mooren-1892

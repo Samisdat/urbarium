@@ -18,3 +18,4 @@
 | [0014](0014-deterministische-gates.md) | Harte, deterministische Gates | Akzeptiert |
 | [0015](0015-landnutzung.md) | Wald und Feld schätzen | Akzeptiert |
 | [0016](0016-befunde-und-regeln.md) | Befunde und Regeln steuern die Landnutzung | Akzeptiert |
+| [0017](0017-menschen-und-grundherren.md) | Menschen und Grundherren an jedem Ort | Akzeptiert |

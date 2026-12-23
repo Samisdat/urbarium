@@ -5,6 +5,7 @@ Alles hier ist von Hand lesbar und wird bei jedem Push geprüft. Eine neue Datei
 | Ordner | Inhalt |
 | --- | --- |
 | `quellen` | Woher etwas stammt, mit Lizenz |
+| `herren` | Grundherren mit Farbe und Zeichen (ADR 0017) |
 | `orte`, `linien`, `flaechen`, `hoefe` | Was auf der Karte liegt oder das Modell braucht |
 | `befunde` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `regeln` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
@@ -57,6 +58,30 @@ taetigkeit: pferdezucht
 ```
 
 Die Fläche steht in `regeln/pferdezucht.md`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `quellen` gelten die Zahlen als eigene Annahme.
+
+## Grundherr und Einwohner
+
+In der Datei des Orts unter `daten/orte`:
+
+```md
+## Einwohner
+
+- Haushalte: 3 bis 5
+- Begründung: Woher die Zahl stammt.
+
+## Nennung um 1290
+
+- Quelle: id-der-quelle
+- Seite: 12
+- Grundherr: st-gereon
+- Inhaber: Familie von Düssel
+
+Was die Quelle sagt.
+```
+
+- `Personen je Haushalt` ist freiwillig, sonst gelten 5 bis 7.
+- Für einen neuen Grundherrn kommt eine Datei in `herren` dazu.
+- `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
 
 ## Danach
 

@@ -5,7 +5,9 @@ import type { Page } from '@playwright/test';
 
 const map = (page: Page) => page.getByRole('application', { name: /^Karte/ });
 const farm = (page: Page) => page.getByRole('button', { name: /^Hof zu Düssel/ });
-const marker = (page: Page, name: string) => map(page).locator('button', { hasText: new RegExp(`^${name}$`) });
+/** The text of a marker is the sign on its shield, its name and its number of people. */
+const marker = (page: Page, name: string) =>
+    map(page).locator('button', { hasText: new RegExp(`^.?${name}(?:\\d|$)`) });
 const position = (page: Page) => page.evaluate(() => location.hash.slice(1).split(',').map(Number));
 
 async function violations(page: Page) {
@@ -70,6 +72,14 @@ test('a single tap centres the map, a drag moves it', async ({ page }) => {
     await page.mouse.move(centre.x - 100, centre.y, { steps: 5 });
     await page.mouse.up();
     await expect.poll(async () => (await position(page))[0]).toBeCloseTo(363_700, -1);
+});
+
+test('every place names its lord and its people, on the map only while the layer is on', async ({ page }) => {
+    await expect(page.getByText('Stift St. Gereon in Köln, 10–20 Menschen')).toBeVisible();
+    await expect(page.getByText('Grundherr unbekannt, 40–85 Menschen')).toBeVisible();
+    await expect(map(page).getByText('40–85 Menschen')).toBeVisible();
+    await page.getByRole('checkbox', { name: /^Menschen/ }).uncheck();
+    await expect(map(page).getByText('40–85 Menschen')).toBeHidden();
 });
 
 test('a layer can be switched off and on', async ({ page }) => {

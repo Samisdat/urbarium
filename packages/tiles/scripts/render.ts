@@ -8,6 +8,7 @@ import { DATA_DIR, fingerprint, FINGERPRINT_FILE, HEIGHTS_FILE, LAND_USE_FILE, T
 import { drawGround } from '../src/ground.ts';
 import { loadTerrain } from '../src/heights.ts';
 import { estimateLandUse } from '../src/landuse.ts';
+import { countPeople } from '../src/population.ts';
 import { renderTiles } from '../src/render.ts';
 
 const data = loadDataset(DATA_DIR);
@@ -22,9 +23,10 @@ const summary = {
     wiese: percent(meadow),
     weideUndHeide: percent(pasture),
     hoefe: land.farms,
+    einwohner: countPeople(data),
 };
 mkdirSync(dirname(LAND_USE_FILE), { recursive: true });
-writeFileSync(LAND_USE_FILE, `${JSON.stringify(summary, null, 2)}\n`);
+writeFileSync(LAND_USE_FILE, `${JSON.stringify(summary, null, 2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/, '[$1, $2]')}\n`);
 rmSync(TILES_DIR, { recursive: true, force: true });
 
 let bytes = 0;
