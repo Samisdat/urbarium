@@ -1,0 +1,22 @@
+# Höhen für den Prototyp
+
+`heights.png` enthält das Gelände um Düssel, Schöller und Gruiten.
+
+- Quelle: Geobasis NRW, Digitales Geländemodell, Lizenz dl-de/zero-2-0
+- Abruf: 2026-12-23 über den WMS `wcs_nw_dgm`, 832 × 832 Pixel zu je 8 m
+- Ausschnitt: Ost 359 320 bis 365 976, Nord 5 676 120 bis 5 682 776
+- Format: 16 Bit, Höhe in Dezimetern, 416 × 416 Zellen zu je 16 m
+
+## Bearbeitung
+
+- Steinbrüche, Halden und Bahndämme sind von Hand maskiert. Die Lücken sind
+  aus dem Gelände ringsum geglättet geschätzt. Das betrifft vor allem die
+  Fläche südlich von Düssel und Schöller.
+- Danach leicht geglättet.
+
+## Grenzen
+
+- Der Dienst liefert nur ganze Meter und kappt bei 255 m. Das betrifft eine
+  kleine Fläche in der Südostecke.
+- Der Abruf lief von Hand über einen Browser. Vor dem ganzen Quadrat braucht es
+  ein Skript mit Prüfsumme (ADR 0010).

@@ -19,7 +19,8 @@ Einstufung (ADR 0008) wird live gezeichnet.
 
 | Ebene | Technik | Schaltbar |
 | --- | --- | --- |
-| Leinen, Geländeform | Bildkacheln | nein |
+| Leinen | CSS-Muster, wandert mit und zoomt nicht | nein |
+| Geländeform | durchsichtige Bildkacheln | nein |
 | Wald und Felder | eigene, durchsichtige Kacheln | als Ganzes |
 | Flüsse, Straßen, Grenzen | live gezeichnet | einzeln |
 | Städte, Dörfer, Höfe, Mühlen | HTML und SVG | einzeln |
@@ -43,3 +44,21 @@ Einstufung (ADR 0008) wird live gezeichnet.
 Ein Prototyp zeigt den Ausschnitt um Düssel mit Bodenkacheln, der
 Kölnischen Landstraße als Live-Ebene und einem Ebenenschalter. Läuft er auf
 einem echten Handy flüssig, wird dieses ADR akzeptiert.
+
+### Stand 2026-12-23
+
+Der Prototyp zeigt 6 × 6 km um Düssel, Schöller und Gruiten. Gemessen in
+Chrome mit vierfach gedrosselter CPU: Schieben und Pinch-Zoom mit 60 Bildern
+pro Sekunde, beim Zoomen einzelne Bilder mit halber Rate. Das ersetzt den Test
+auf dem echten Handy nicht, er steht noch aus.
+
+Gelernt:
+
+- Das Geländebild besteht aus Schraffen, die hangabwärts laufen. Sie kommen
+  direkt aus den Höhendaten.
+- Verlustfreies WebP mit kleiner Farbpalette ist bei Stichen rund ein Drittel
+  so groß wie verlustbehaftetes. 51 Kacheln wiegen 8,5 MB.
+- Die feinste Stufe macht davon den größten Teil aus und wirkt auf Displays mit
+  hoher Dichte beim stärksten Zoom etwas weich.
+- Steinbrüche und Bahndämme müssen aus den Höhen entfernt werden, bisher von
+  Hand.

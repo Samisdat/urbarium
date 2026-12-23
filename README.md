@@ -20,9 +20,9 @@ Grundherrn. Aus solchen Listen entsteht diese Karte.
 
 ## Stand
 
-Es gibt das Grundgerüst: Farbschema, Datenprüfung, eine Website mit der
-Ortsliste und die Gates. Die Karte selbst fehlt noch. Die Entscheidungen
-stehen in [`docs/adrs`](docs/adrs/README.md).
+Es gibt einen Prototyp der Karte für 6 × 6 km um Düssel, Schöller und
+Gruiten, mit vier Orten, der Düssel und der Kölnischen Landstraße. Die
+Entscheidungen stehen in [`docs/adrs`](docs/adrs/README.md).
 
 ## Loslegen
 
@@ -39,6 +39,8 @@ pnpm dev
 
 - `daten/`: Orte und Quellen als Markdown, CC BY 4.0
 - `packages/data`: liest und prüft die Daten, berechnet die Stufen
+- `packages/grid`: Ausschnitt und Kachelschema
+- `packages/tiles`: stickt die Geländekacheln aus den Höhendaten
 - `packages/color-scheme`: Farb-Token
 - `packages/website`: die Next.js-Seite
 

@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 
 const body = css`
     margin: 0;
-    padding: 2rem 1rem;
     background: var(--surface-map);
     color: var(--text-default);
     font-family: Georgia, serif;

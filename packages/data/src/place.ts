@@ -6,6 +6,9 @@ import { splitSections } from './sections.ts';
 
 import type { Level } from './level.ts';
 import type { Section } from './sections.ts';
+import type { z } from 'zod';
+
+export type PlaceKind = z.infer<typeof placeHeadSchema>['art'];
 
 interface Mention {
     year: number;
@@ -20,7 +23,7 @@ interface Mention {
 export interface Place {
     id: string;
     name: string;
-    kind: string;
+    kind: PlaceKind;
     east: number;
     north: number;
     position: Level;

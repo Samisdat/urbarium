@@ -1,0 +1,27 @@
+---
+name: Schöller
+art: dorf
+---
+
+# Schöller
+
+## Lage
+
+- Ost: 362385
+- Nord: 5678897
+- Stufe: erschlossen
+- Begründung: Ortskern der Uraufnahme. Wie weit das Dorf um 1300 reichte, ist unbekannt.
+
+## Nennung 1182
+
+- Quelle: denkmalsatzung-duessel
+- Seite: aus zweiter Hand
+
+Hermann von Schöller nennt sich nach dem Ort.
+
+## Nennung 1300
+
+- Quelle: mooren-1892
+- Seite: Inhaltsverzeichnis, Dekanat Neuss Nr. 38
+
+Der Liber valoris, ein Verzeichnis für den Zehnt um 1300, führt Schöller.

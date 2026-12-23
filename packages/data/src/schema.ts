@@ -1,6 +1,6 @@
+import { EXTENT } from '@urbarium/grid';
 import { z } from 'zod';
 
-import { EXTENT } from './extent.ts';
 import { LEVELS } from './level.ts';
 
 /** Only these licences may enter the repository (ADR 0011). */
@@ -47,6 +47,23 @@ export const mentionSchema = z.strictObject({
     Grundherr: id.optional(),
     Abgabe: text.optional(),
     'Steht noch': z.enum(['ja', 'nein']).optional(),
+});
+
+const coordinate = z.tuple([
+    z.number().min(EXTENT.west).max(EXTENT.east),
+    z.number().min(EXTENT.south).max(EXTENT.north),
+]);
+
+export const lineSchema = z.strictObject({
+    type: z.literal('Feature'),
+    properties: z.strictObject({
+        name: text,
+        art: z.enum(['strasse', 'bach']),
+        stufe: z.enum(LEVELS),
+        quellen: z.array(id).min(1),
+        begruendung: text,
+    }),
+    geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
 
 export const yearSchema = z.coerce.number().int().min(500).max(2100);

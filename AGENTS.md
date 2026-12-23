@@ -8,6 +8,7 @@ Karte des Jahres 1300 zwischen Köln, Düssel und Essen. Entscheidungen stehen i
 - `pnpm dev`: Website lokal
 - `pnpm gate:fast`: Lint und Typen
 - `pnpm gate:push`: alles, was der pre-push-Hook prüft
+- `pnpm --filter @urbarium/tiles render`: Kacheln neu rendern, wenn der Test `tiles are up to date` rot ist
 - `pnpm build && pnpm e2e`: Browsertests mit axe
 
 ## Regeln

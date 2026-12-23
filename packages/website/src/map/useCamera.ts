@@ -1,0 +1,100 @@
+import 'd3-transition';
+
+import { select } from 'd3-selection';
+import { zoom, zoomIdentity, zoomTransform } from 'd3-zoom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { cameraAt, fromHash, SCALE, toHash, WORLD } from './camera.ts';
+
+import type { Camera, Size } from './camera.ts';
+import type { ZoomBehavior } from 'd3-zoom';
+
+const START = { east: 363_700, north: 5_680_000, scale: 0.16 } as const;
+const MOVE_MS = 450;
+
+const duration = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : MOVE_MS);
+const sizeOf = (element: HTMLElement): Size => ({ width: element.clientWidth, height: element.clientHeight });
+const toTransform = ({ x, y, scale }: Camera) => zoomIdentity.translate(x, y).scale(scale);
+
+/** Keeps the size of the element and whether it is measured yet. */
+function useSize(element: HTMLElement | null): Size | undefined {
+    const [size, setSize] = useState<Size>();
+    useEffect(() => {
+        if (element === null) return undefined;
+        const observer = new ResizeObserver(() => {
+            setSize(sizeOf(element));
+        });
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, [element]);
+    return size;
+}
+
+/** Pan and zoom with d3-zoom. The camera is React state and is mirrored into the URL when the map comes to rest. */
+export function useCamera(element: HTMLElement | null) {
+    const size = useSize(element);
+    const [camera, setCamera] = useState<Camera>();
+    const behavior = useRef<ZoomBehavior<HTMLElement, unknown>>(null);
+    const measured = size !== undefined;
+
+    useEffect(() => {
+        if (element === null || !measured) return undefined;
+
+        const zoomer = zoom<HTMLElement, unknown>()
+            .scaleExtent([SCALE.min, SCALE.max])
+            .translateExtent([
+                [-WORLD.width / 4, -WORLD.height / 4],
+                [WORLD.width * 1.25, WORLD.height * 1.25],
+            ])
+            .extent(() => [
+                [0, 0],
+                [element.clientWidth, element.clientHeight],
+            ])
+            .clickDistance(6)
+            .on('zoom', ({ transform }) => setCamera({ x: transform.x, y: transform.y, scale: transform.k }))
+            .on('end', ({ transform }) => {
+                const hash = toHash({ x: transform.x, y: transform.y, scale: transform.k }, sizeOf(element));
+                history.replaceState(null, '', hash);
+            });
+        behavior.current = zoomer;
+
+        const selection = select(element);
+        selection.call(zoomer);
+        const initial =
+            fromHash(location.hash, sizeOf(element)) ?? cameraAt(START.east, START.north, START.scale, sizeOf(element));
+        zoomer.transform(selection, toTransform(initial));
+        return () => {
+            selection.interrupt().on('.zoom', null);
+        };
+    }, [element, measured]);
+
+    const animate = useCallback(
+        (move: (zoomer: ZoomBehavior<HTMLElement, unknown>, target: ReturnType<typeof transitionOf>) => void) => {
+            if (element !== null && behavior.current !== null) move(behavior.current, transitionOf(element));
+        },
+        [element]
+    );
+
+    const actions = useMemo(
+        () => ({
+            zoomBy: (factor: number) => animate((zoomer, target) => zoomer.scaleBy(target, factor)),
+            panBy: (x: number, y: number) =>
+                animate((zoomer, target) => {
+                    const { k } = zoomTransformOf(element);
+                    zoomer.translateBy(target, -x / k, -y / k);
+                }),
+            showPoint: (east: number, north: number) =>
+                animate((zoomer, target) => {
+                    if (element === null) return;
+                    const scale = Math.max(SCALE.place, zoomTransformOf(element).k);
+                    zoomer.transform(target, toTransform(cameraAt(east, north, scale, sizeOf(element))));
+                }),
+        }),
+        [animate, element]
+    );
+
+    return { camera, size, actions };
+}
+
+const transitionOf = (element: HTMLElement) => select(element).transition().duration(duration());
+const zoomTransformOf = (element: HTMLElement | null) => (element === null ? zoomIdentity : zoomTransform(element));

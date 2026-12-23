@@ -32,6 +32,7 @@ beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
     mkdirSync(join(root, 'orte'));
     mkdirSync(join(root, 'quellen'));
+    mkdirSync(join(root, 'linien'));
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
@@ -40,6 +41,36 @@ function load(place = PLACE, source = SOURCE) {
     writeFileSync(join(root, 'quellen/test.md'), source);
     return loadDataset(root);
 }
+
+const LINE = JSON.stringify({
+    type: 'Feature',
+    properties: { name: 'Testbach', art: 'bach', stufe: 'erschlossen', quellen: ['test'], begruendung: 'Test' },
+    geometry: {
+        type: 'LineString',
+        coordinates: [
+            [364000, 5680000],
+            [364100, 5680100],
+        ],
+    },
+});
+
+describe('lines', () => {
+    it('reads a valid line', () => {
+        writeFileSync(join(root, 'linien/testbach.geojson'), LINE);
+        const { lines, errors } = load();
+        expect(errors).toEqual([]);
+        expect(lines[0]).toMatchObject({ id: 'testbach', kind: 'bach', level: 'erschlossen' });
+    });
+
+    it.each([
+        ['an unknown source', LINE.replace('"test"', '"fehlt"')],
+        ['swapped coordinates', LINE.replace('[364000,5680000]', '[5680000,364000]')],
+        ['broken JSON', LINE.slice(1)],
+    ])('rejects %s', (_, line) => {
+        writeFileSync(join(root, 'linien/testbach.geojson'), line);
+        expect(load().errors.length).toBeGreaterThan(0);
+    });
+});
 
 describe('loadDataset', () => {
     it('reads a valid place', () => {
