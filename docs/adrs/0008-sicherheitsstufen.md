@@ -18,7 +18,7 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 | erschlossen | gestrichelter Rand | Hof aus einer Liste von 1220 |
 | vermutet | gepunkteter Rand | Verlauf der Kölnischen Landstraße |
 
-Geändert am 2026-12-23, Bestätigung durch Bastian steht aus: Vorher blieben
+Geändert und von Bastian bestätigt am 2026-12-23: Vorher blieben
 erschlossene und vermutete Dinge ohne Farbe. Solange fast alles vermutet ist,
 ging damit die Optik der gestickten Buchseite verloren. Jetzt ist jedes Motiv
 farbig, nur der Rand zeigt die Stufe. Liste und Ebenenschalter nennen sie als
