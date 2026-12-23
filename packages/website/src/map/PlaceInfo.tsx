@@ -24,6 +24,18 @@ interface PlaceInfoProps {
     sources: Record<string, string>;
 }
 
+const PageLink = styled.a`
+    color: var(--ink-lapis);
+
+    &:focus-visible {
+        outline: 3px solid var(--ink-lapis);
+        outline-offset: 2px;
+    }
+`;
+
+const Page = ({ mention: { page, link } }: { mention: Place['mentions'][number] }) =>
+    link === undefined ? page : <PageLink href={link}>{page}</PageLink>;
+
 function residentsOf(place: Place, places: readonly Place[]): string | undefined {
     if (place.residents !== undefined) return `${people(place.residents)}, geschätzt`;
     const elsewhere = places.find(({ id }) => id === place.residentsAt);
@@ -69,7 +81,7 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
                         <dd>
                             {mention.statement}
                             <small>
-                                {sources[mention.source]}, {mention.page}.{' '}
+                                {sources[mention.source]}, <Page mention={mention} />.{' '}
                                 {mention.verified ? 'Geprüft.' : 'Noch nicht geprüft.'}
                             </small>
                         </dd>

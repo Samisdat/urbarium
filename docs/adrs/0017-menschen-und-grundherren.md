@@ -50,5 +50,5 @@ auch in der Liste, damit Tastatur und VoiceOver es erreichen (ADR 0013).
 - Die Zahl der Höfe stammt von 1846 und ist die größte Unsicherheit.
 - Dörfer mit mehreren Grundherren: Bisher zeigt ein Ort nur einen.
 - Welches Land zu welchem Herrn gehörte, ist noch nicht eingefärbt.
-- Schöller gilt nach dem Namen des Ritters von 1182 als Besitz der Herren von
-  Schöller. Eine Quelle, die das ausdrücklich sagt, fehlt.
+- Das Dorf Schöller gilt als Besitz der Herren von Schöller, weil Haus Schöller
+  1265 ihr Sitz war. Eine Quelle, die das für das Dorf sagt, fehlt.

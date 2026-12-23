@@ -11,6 +11,7 @@ art: kirche
 - Nord: 5680759
 - Stufe: belegt
 - Begründung: Die Kirche steht noch an derselben Stelle, Koordinate nach KuLaDig.
+- Link: https://www.kuladig.de/Objektansicht/KLD-245872
 
 ## Einwohner
 
@@ -21,14 +22,16 @@ art: kirche
 
 - Quelle: kuladig-maximinus
 - Seite: Webseite
+- Link: https://www.kuladig.de/Objektansicht/KLD-245872
 - Grundherr: st-gereon
 
-Die Kirche wird der Propstei des Kölner Stifts St. Gereon angegliedert.
+Die Kirche wird zum ersten Mal erwähnt und der Propstei des Kölner Stifts St. Gereon angegliedert.
 
 ## Nennung 1283
 
 - Quelle: kuladig-maximinus
 - Seite: Webseite
+- Link: https://www.kuladig.de/Objektansicht/KLD-245872
 - Grundherr: st-gereon
 
 Die Kirche geht an Dekan und Kapitel von St. Gereon über.

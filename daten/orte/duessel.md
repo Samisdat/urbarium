@@ -17,9 +17,17 @@ art: dorf
 - Haushalte: 9 bis 13
 - Begründung: Haufendorf mit rund zwanzig Gebäuden auf der Uraufnahme, um 1300 kleiner angenommen. Der Haushalt des Pfarrers ist mitgezählt.
 
-## Nennung 1300
+## Nennung um 1300
 
 - Quelle: mooren-1892
 - Seite: Inhaltsverzeichnis, Dekanat Neuss Nr. 33
 
 Der Liber valoris, ein Verzeichnis für den Zehnt um 1300, führt Düssel als „Dussel“.
+
+## Nennung 1324
+
+- Quelle: denkmalsatzung-duessel
+- Seite: S. 8, aus zweiter Hand
+- Link: https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf
+
+Laut einer Urkunde des Kölner Erzbischofs Heinrich besitzt das Stift St. Gereon den großen und den kleinen Zehnt zu Düssel.

@@ -80,6 +80,7 @@ Was die Quelle sagt.
 ```
 
 - Wohnte dort niemand, etwa in einer Kirche, steht statt der Haushalte `- Zählt zu: duessel`.
+- `Link` ist freiwillig und führt direkt zur Seite der Quelle. Beim Prüfen spart er das Suchen.
 - `Personen je Haushalt` ist freiwillig, sonst gelten 5 bis 7.
 - Für einen neuen Grundherrn kommt eine Datei in `herren` dazu.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
@@ -87,8 +88,10 @@ Was die Quelle sagt.
 ## Prüfen in solarsteinn
 
 ```sh
-solarsteinn daten/orte/hof-duessel.md --chunk heading:2
+solarsteinn daten/orte --inbox daten/pruefliste.txt --chunk heading:2
 ```
+
+- `pruefliste.txt` nennt die Orte, bei denen sich das Prüfen lohnt, wichtige zuerst. Die Weiler fehlen, sie sind erst für 1846 belegt.
 
 - Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
 - Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `quellen`.

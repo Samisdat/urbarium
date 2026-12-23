@@ -8,6 +8,7 @@ export interface Mention {
     approximate: boolean;
     source: string;
     page: string;
+    link: string | undefined;
     lord: string | undefined;
     holder: string | undefined;
     stillStanding: boolean;
@@ -28,6 +29,7 @@ function toMention(section: Section, verified: boolean): Mention {
         approximate: title?.[1] !== undefined,
         source: fields.Quelle,
         page: fields.Seite,
+        link: fields.Link,
         lord: fields.Grundherr,
         holder: fields.Inhaber,
         stillStanding: fields['Steht noch'] === 'ja',

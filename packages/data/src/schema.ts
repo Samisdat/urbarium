@@ -41,6 +41,7 @@ export const positionSchema = z.strictObject({
     Nord: z.coerce.number().min(EXTENT.south).max(EXTENT.north),
     Stufe: z.enum(LEVELS),
     Begründung: text,
+    Link: z.url().optional(),
 });
 
 /** What land can be used for. "obst" stands for orchards and gardens. */
@@ -99,6 +100,8 @@ export const lordSchema = z.strictObject({
 export const mentionSchema = z.strictObject({
     Quelle: id,
     Seite: text,
+    /** Straight to the page, so that the reviewer need not search (ADR 0010). */
+    Link: z.url().optional(),
     Grundherr: id.optional(),
     /** Who held the place for the lord. */
     Inhaber: text.optional(),

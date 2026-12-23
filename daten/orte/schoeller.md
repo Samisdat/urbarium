@@ -21,12 +21,21 @@ symbol: turm
 ## Nennung 1182
 
 - Quelle: denkmalsatzung-duessel
-- Seite: aus zweiter Hand
+- Seite: S. 7, aus zweiter Hand
+- Link: https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf
+
+Hermann von Schöller erhält den Hof zu Düssel. Er nennt sich nach dem Ort Schöller. Dass es den Ort gab, ist daraus erschlossen.
+
+## Nennung 1265
+
+- Quelle: clemen-1894-mettmann
+- Seite: S. 255 (im Heft S. 83), nach Lacomblet, Urkundenbuch II, Nr. 552
+- Link: https://digital.ub.uni-paderborn.de/download/pdf/7849610.pdf
 - Grundherr: von-schoeller
 
-Hermann von Schöller nennt sich nach dem Ort. Dass ihm der Ort gehörte, liegt nahe, steht dort aber nicht.
+Haus Schöller wird zum ersten Mal genannt. Es war Sitz der Herren von Schöller. Dass ihnen auch das Dorf gehörte, liegt nahe, steht dort aber nicht.
 
-## Nennung 1300
+## Nennung um 1300
 
 - Quelle: mooren-1892
 - Seite: Inhaltsverzeichnis, Dekanat Neuss Nr. 38

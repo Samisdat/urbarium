@@ -11,6 +11,7 @@ art: oberhof
 - Nord: 5680775
 - Stufe: erschlossen
 - Begründung: Koordinate von Haus Düssel nach KuLaDig (KLD-262070). Der Rittersitz ging aus dem Hof hervor. Dass der Hof an derselben Stelle lag, ist anzunehmen.
+- Link: https://www.kuladig.de/Objektansicht/KLD-262070
 
 ## Einwohner
 
@@ -22,6 +23,7 @@ art: oberhof
 
 - Quelle: denkmalsatzung-duessel
 - Seite: S. 7, aus zweiter Hand, Urkunde bei Joerres 1893 noch nicht gelesen
+- Link: https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf
 - Grundherr: st-gereon
 - Inhaber: Hermann von Schöller
 
@@ -31,6 +33,7 @@ Hermann von Schöller erhält den Hof des Kölner Stifts St. Gereon als Unterpä
 
 - Quelle: kuladig-haus-duessel
 - Seite: Webseite
+- Link: https://www.kuladig.de/Objektansicht/KLD-262070
 - Inhaber: Familie von Düssel, Dienstleute der Grafen von Berg
 
 Seit dem Ende des 13. Jahrhunderts ist die Familie von Düssel nachweisbar. Haus Düssel war ihr Stammsitz. Die Wasserburg entstand Ende des 13. oder im 14. Jahrhundert.
@@ -39,6 +42,7 @@ Seit dem Ende des 13. Jahrhunderts ist die Familie von Düssel nachweisbar. Haus
 
 - Quelle: denkmalsatzung-duessel
 - Seite: S. 34, Gutachten von 1993, dort ohne eigenen Beleg
+- Link: https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf
 - Inhaber: Familie von Düssel, Dienstleute der Grafen von Berg
 
-Die Herren von Düssel werden zum ersten Mal erwähnt. Genannt ist die Familie, nicht der Hof.
+Die Herren von Düssel werden zum ersten Mal erwähnt. Genannt ist die Familie, nicht der Hof. Clemen nennt 1894 dasselbe Jahr (S. 236).
