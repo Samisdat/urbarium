@@ -6,10 +6,10 @@ statements:
     ground: bau
     sources: [wikipedia-burg-wetter]
 precision:
-  um 1260: { from: 1246, to: 1274, resolution: bau }
+  um 1250: { from: 1201, to: 1300, resolution: bau }
   '1274': { resolution: anlage }
   '1276': { resolution: anlage }
-  '1300': { resolution: anlage }
+  '1323': { resolution: anlage }
 ---
 
 # Burg Wetter
@@ -22,25 +22,24 @@ precision:
 - reason: Bergfried und Reste des Wohnbaus stehen noch, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Burg_Wetter
 
-## Nennung um 1260
+## Nennung um 1250
 
-- source: heimatverein-wetter
-- page: Webseite
-- link: https://heimatverein-wetter.de/die-burg-wetter/
-- lord: grafen-von-der-mark
+- source: ludorff-1910-wetter
+- page: S. 69 und 75
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290936.pdf
 - stillStanding: ja
 
-Die Grafen von der Mark bauen die Burg, vermutlich gegen die kölnische Burg Volmarstein. Der Heimatverein vermutet 1246 bis 1273 als Bauzeit, Wikipedia nennt 1250 bis 1274.
+Aus dem 13. Jahrhundert stammt der runde Bergfried, noch 26,4 m hoch. Der Heimatverein Wetter vermutet als Bauzeit der Burg 1246 bis 1273.
 
 ## Nennung 1274
 
-- source: heimatverein-wetter
-- page: Webseite
-- link: https://heimatverein-wetter.de/die-burg-wetter/
+- source: ludorff-1910-wetter
+- page: S. 67, nach dem Westfälischen Urkundenbuch VII, Nr. 1491
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290936.pdf
 - lord: grafen-von-der-mark
 - holder: Eberhard von der Mark
 
-Graf Engelbert I. gibt die Burg am 28. Januar seinem Sohn Eberhard zur Hochzeit mit Irmgard von Berg. Es ist die erste Erwähnung der Burg.
+Graf Engelbert gibt Burg und Herrschaft seinem Sohn Eberhard zur Hochzeit mit Irmgard von Berg. Auch eine Freiheit an der Burg gibt es schon.
 
 ## Nennung 1276
 
@@ -51,11 +50,11 @@ Graf Engelbert I. gibt die Burg am 28. Januar seinem Sohn Eberhard zur Hochzeit 
 
 Als Burgmannen erscheinen die Familie von Altena und Gerhard von Wetter.
 
-## Nennung 1300
+## Nennung 1323
 
-- source: wikipedia-burg-wetter
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Burg_Wetter
+- source: ludorff-1910-wetter
+- page: S. 67, nach Harkort, Wetter, S. 10
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290936.pdf
 - lord: grafen-von-der-mark
 
-Von der Burg aus wird das Amt Wetter verwaltet.
+Rotger von Altena verwaltet als Droste von der Burg aus das Amt Wetter. Auf S. 70 heißt er für dasselbe Jahr Engelbert von Altena.
