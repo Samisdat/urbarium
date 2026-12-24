@@ -90,34 +90,34 @@ function mentionOf(title: string, mentions: readonly Mention[], use: string): Me
 }
 
 const readRights = (
-    rights: z.infer<typeof placeHeadSchema>['recht'],
+    rights: z.infer<typeof placeHeadSchema>['rights'],
     mentions: readonly Mention[],
     { to }: Period
 ): Right[] =>
     rights
-        .map(({ art, nennung }) => ({ art, mention: mentionOf(nennung, mentions, `Recht „${art}“`) }))
+        .map(({ kind, mention }) => ({ kind, mention: mentionOf(mention, mentions, `Recht „${kind}“`) }))
         .filter(({ mention }) => mention.year <= to)
-        .map(({ art, mention }) => ({ kind: art, when: mention.title, statement: yearStatement(mention) }));
+        .map(({ kind, mention }) => ({ kind, when: mention.title, statement: yearStatement(mention) }));
 
 function countResidents(fields: Record<string, string>): [from: number, to: number] {
-    const { Haushalte: households, 'Personen je Haushalt': size } = residentsSchema.parse(fields);
+    const { households, householdSize: size } = residentsSchema.parse(fields);
     return [households[0] * size[0], households[1] * size[1]];
 }
 
 function readResidents(
     fields: Record<string, string> | undefined,
-    basis: z.infer<typeof placeHeadSchema>['aussagen']['einwohner'],
+    basis: z.infer<typeof placeHeadSchema>['statements']['residents'],
     period: Period
 ): Pick<Place, 'residents' | 'residentsAt'> {
-    const elsewhere = fields && 'Zählt zu' in fields ? residentsElsewhereSchema.parse(fields)['Zählt zu'] : undefined;
+    const elsewhere = fields && 'countedAt' in fields ? residentsElsewhereSchema.parse(fields).countedAt : undefined;
     const counted = fields !== undefined && elsewhere === undefined;
     if (counted !== (basis !== undefined)) {
-        throw new Error('zu „Einwohner“ gehört im Kopf der Datei „aussagen: einwohner“, sonst nicht');
+        throw new Error('zu „Einwohner“ gehört im Kopf der Datei „statements: residents“, sonst nicht');
     }
-    if (!holds(basis?.zeit, period)) return { residents: undefined, residentsAt: undefined };
+    if (!holds(basis?.valid, period)) return { residents: undefined, residentsAt: undefined };
     if (!counted || basis === undefined) return { residents: undefined, residentsAt: elsewhere };
     // An estimate has nothing to compare with a source, so it needs no verdict (ADR 0010).
-    const statement = groundStatement(basis.grund, basis.quellen, true);
+    const statement = groundStatement(basis.ground, basis.sources, true);
     return { residents: { range: countResidents(fields), statement }, residentsAt: undefined };
 }
 
@@ -129,7 +129,7 @@ export function parsePlace(
     period: Period
 ): Place | undefined {
     const { data, content } = matter(markdown);
-    const { name, art, symbol, recht, aussagen, genauigkeit } = placeHeadSchema.parse(data);
+    const { name, kind: kinds, symbol, rights, statements, precision } = placeHeadSchema.parse(data);
     const sections = splitSections(content);
     const [residents, ...others] = sections.filter(({ title }) => title === 'Einwohner');
     if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
@@ -137,26 +137,30 @@ export function parsePlace(
         sections.filter(({ title }) => title !== 'Einwohner'),
         isVerified
     );
-    const mentions = withPrecision(evidence.mentions, genauigkeit);
-    const { Ost: east, Nord: north, Stufe } = positionSchema.parse(evidence.position.fields);
-    const hints = { existenz: aussagen.existenz?.indirekt ?? [], grundherr: aussagen.grundherr?.indirekt ?? [] };
+    const mentions = withPrecision(evidence.mentions, precision);
+    const { east, north, level: noted } = positionSchema.parse(evidence.position.fields);
+    const hints = { existence: statements.existence?.indirect ?? [], lord: statements.lord?.indirect ?? [] };
     for (const [use, titles] of Object.entries(hints)) for (const title of titles) mentionOf(title, mentions, use);
 
-    const position = groundStatement(aussagen.lage.grund, aussagen.lage.quellen, evidence.positionVerified);
-    if (levelOf(position.whenChecked) !== Stufe) {
-        throw new Error(`Lage: Grund „${aussagen.lage.grund}“ passt nicht zur Stufe „${Stufe}“`);
+    const position = groundStatement(
+        statements.position.ground,
+        statements.position.sources,
+        evidence.positionVerified
+    );
+    if (levelOf(position.whenChecked) !== noted) {
+        throw new Error(`Lage: Grund „${statements.position.ground}“ passt nicht zur Stufe „${noted}“`);
     }
-    const kind = art.find(({ zeit }) => holds(zeit, period))?.wert;
-    if (kind === undefined || !holds(aussagen.lage.zeit, period)) return undefined;
+    const kind = kinds.find(({ valid }) => holds(valid, period))?.value;
+    if (kind === undefined || !holds(statements.position.valid, period)) return undefined;
 
-    const existence = existenceStatement(mentions, hints.existenz, period);
+    const existence = existenceStatement(mentions, hints.existence, period);
     const level = weakerLevel(levelOf(existence.probability), levelOf(position.probability));
     return {
         id,
         name,
         kind,
         symbol,
-        rights: readRights(recht, mentions, period),
+        rights: readRights(rights, mentions, period),
         east,
         north,
         position,
@@ -166,8 +170,8 @@ export function parsePlace(
         origin: originOfPlace(level, mentions, period),
         mentions,
         resolution: bestResolution(mentions, period),
-        ...readResidents(residents?.fields, aussagen.einwohner, period),
-        lord: readLord(mentions, hints.grundherr, period),
+        ...readResidents(residents?.fields, statements.residents, period),
+        lord: readLord(mentions, hints.lord, period),
         holder: readHolder(mentions, period),
     };
 }

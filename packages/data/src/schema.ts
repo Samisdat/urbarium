@@ -16,17 +16,17 @@ function isPublicDomain(died: number): boolean {
 
 export const sourceSchema = z
     .strictObject({
-        titel: text,
-        jahr: z.number().int(),
-        lizenz: z.enum(LICENCES),
+        title: text,
+        year: z.number().int(),
+        licence: z.enum(LICENCES),
         /** Year the last contributor with a copyright died, required for "gemeinfrei". */
-        gestorben: z.number().int().optional(),
+        died: z.number().int().optional(),
         link: z.url().optional(),
-        hinweis: text.optional(),
+        note: text.optional(),
     })
     .refine(
-        ({ lizenz, gestorben }) => lizenz !== 'gemeinfrei' || (gestorben !== undefined && isPublicDomain(gestorben)),
-        'gemeinfrei braucht „gestorben“, und das muss mehr als 70 Jahre her sein'
+        ({ licence, died }) => licence !== 'gemeinfrei' || (died !== undefined && isPublicDomain(died)),
+        'gemeinfrei braucht „died“, und das muss mehr als 70 Jahre her sein'
     );
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
@@ -34,7 +34,7 @@ export const rightSchema = z.enum(['stadt', 'oberhof']);
 
 /** A year as in the title of a mention. */
 const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
-const hints = z.strictObject({ indirekt: z.array(mentionTitle).min(1) });
+const hints = z.strictObject({ indirect: z.array(mentionTitle).min(1) });
 
 /** "1400" or "um 1400" */
 const boundary = z
@@ -44,67 +44,72 @@ const boundary = z
 
 /** When an assumption holds. Without it, it only holds for the map of 1300 (ADR 0023). */
 const validitySchema = z
-    .strictObject({ ab: boundary.optional(), bis: boundary.optional(), begruendung: text })
-    .refine(({ ab, bis }) => ab !== undefined || bis !== undefined, 'mindestens „ab“ oder „bis“ ist nötig')
-    .refine(({ ab, bis }) => ab === undefined || bis === undefined || ab < bis, '„ab“ muss vor „bis“ liegen');
+    .strictObject({ from: boundary.optional(), until: boundary.optional(), reason: text })
+    .refine(({ from, until }) => from !== undefined || until !== undefined, 'mindestens „from“ oder „until“ ist nötig')
+    .refine(
+        ({ from, until }) => from === undefined || until === undefined || from < until,
+        '„from“ muss vor „until“ liegen'
+    );
 export type Validity = z.infer<typeof validitySchema>;
 
 /** The values that depend on the time a map shows (ADR 0023). */
 export const periodSchema = z
     .strictObject({
-        jahr: z.number().int(),
-        fenster: z.tuple([z.number().int(), z.number().int()]),
-        spaet_nach: z.number().int(),
-        landnutzung: z.strictObject({
-            waldanteil: z.number().min(0).max(1),
-            hektar_je_hof: z.number().positive(),
-            quellen: z.array(id).min(1),
+        year: z.number().int(),
+        window: z.tuple([z.number().int(), z.number().int()]),
+        lateAfter: z.number().int(),
+        landUse: z.strictObject({
+            woodShare: z.number().min(0).max(1),
+            arablePerFarm: z.number().positive(),
+            sources: z.array(id).min(1),
         }),
     })
     .refine(
-        ({ jahr, fenster: [from, to], spaet_nach }) => from <= jahr && jahr <= to && to <= spaet_nach,
-        '„jahr“ muss im „fenster“ liegen und „spaet_nach“ dahinter'
+        ({ year, window: [from, to], lateAfter }) => from <= year && year <= to && to <= lateAfter,
+        '„year“ muss im „window“ liegen und „lateAfter“ dahinter'
     );
 
 /** What the statements about a place rest on, as far as its mentions do not say it (ADR 0019). */
 const statementsSchema = z.strictObject({
-    lage: z.strictObject({
-        grund: z.enum(['bau', 'nachfolger', 'ortskern', 'karte', 'ungefaehr']),
-        quellen: z.array(id).min(1),
-        zeit: validitySchema.optional(),
+    position: z.strictObject({
+        ground: z.enum(['bau', 'nachfolger', 'ortskern', 'karte', 'ungefaehr']),
+        sources: z.array(id).min(1),
+        valid: validitySchema.optional(),
     }),
-    einwohner: z
+    residents: z
         .strictObject({
-            grund: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
-            quellen: z.array(id),
-            zeit: validitySchema.optional(),
+            ground: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
+            sources: z.array(id),
+            valid: validitySchema.optional(),
         })
         .refine(
-            ({ grund, quellen }) => (grund === 'angenommen') === (quellen.length === 0),
+            ({ ground, sources }) => (ground === 'angenommen') === (sources.length === 0),
             'ohne Quelle ist der Grund „angenommen“, sonst nicht'
         )
         .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
-    existenz: hints.optional(),
-    grundherr: hints.optional(),
+    existence: hints.optional(),
+    lord: hints.optional(),
 });
 
 const kindSchema = z.enum(['dorf', 'weiler', 'hof', 'kirche', 'kloster', 'burg', 'muehle']);
 export type PlaceKind = z.infer<typeof kindSchema>;
 
-const start = ({ zeit }: { zeit: Validity }) => zeit.ab ?? -Infinity;
+const start = ({ valid }: { valid: Validity }) => valid.from ?? -Infinity;
 
-/** One word, or one for each time. A place that ends has a last one with "bis". */
+/** One word, or one for each time. A place that ends has a last one with "until". */
 const kindsSchema = z.union([
-    kindSchema.transform(wert => [{ wert, zeit: undefined }]),
+    kindSchema.transform(value => [{ value, valid: undefined }]),
     z
-        .array(z.strictObject({ wert: kindSchema, zeit: validitySchema }))
+        .array(z.strictObject({ value: kindSchema, valid: validitySchema }))
         .min(1)
         .refine(
             kinds =>
                 kinds
                     .toSorted((a, b) => start(a) - start(b))
-                    .every((kind, index, all) => index === 0 || (all[index - 1]?.zeit.bis ?? Infinity) <= start(kind)),
+                    .every(
+                        (kind, index, all) => index === 0 || (all[index - 1]?.valid.until ?? Infinity) <= start(kind)
+                    ),
             'die Zeiten dürfen sich nicht überschneiden'
         ),
 ]);
@@ -118,35 +123,39 @@ export type Resolution = (typeof RESOLUTIONS)[number];
 
 const precisionSchema = z.record(
     mentionTitle,
-    z.strictObject({ raum: z.enum(RESOLUTIONS), von: z.number().int().optional(), bis: z.number().int().optional() })
+    z.strictObject({
+        resolution: z.enum(RESOLUTIONS),
+        from: z.number().int().optional(),
+        to: z.number().int().optional(),
+    })
 );
 
 export const placeHeadSchema = z.strictObject({
     name: text,
-    /** What it is. What it was allowed to be stands in `recht`. */
-    art: kindsSchema,
-    recht: z
+    /** What it is. What it was allowed to be stands in `rights`. */
+    kind: kindsSchema,
+    rights: z
         .array(
             z.strictObject({
-                art: rightSchema,
+                kind: rightSchema,
                 /** Year of the mention that proves it, like "1276" or "um 1290". */
-                nennung: mentionTitle,
+                mention: mentionTitle,
             })
         )
         .default([]),
-    aussagen: statementsSchema,
+    statements: statementsSchema,
     /** For every mention: how exact it is in time and space. */
-    genauigkeit: precisionSchema,
+    precision: precisionSchema,
     /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
 
 export const positionSchema = z.strictObject({
-    Ost: z.coerce.number().min(EXTENT.west).max(EXTENT.east),
-    Nord: z.coerce.number().min(EXTENT.south).max(EXTENT.north),
-    Stufe: z.enum(LEVELS),
-    Begründung: text,
-    Link: z.url().optional(),
+    east: z.coerce.number().min(EXTENT.west).max(EXTENT.east),
+    north: z.coerce.number().min(EXTENT.south).max(EXTENT.north),
+    level: z.enum(LEVELS),
+    reason: text,
+    link: z.url().optional(),
 });
 
 /** What land can be used for. "obst" stands for orchards and gardens. */
@@ -157,22 +166,22 @@ const radius = z.coerce.number().min(RADIUS.min).max(RADIUS.max);
 
 /** Either a use of the land itself or an activity that a rule translates into one (ADR 0016). */
 export const findingHeadSchema = z.union([
-    z.strictObject({ name: text, nutzung: usageSchema, wirkung: z.enum(['ist', 'ist-nicht']) }),
-    z.strictObject({ name: text, taetigkeit: id }),
+    z.strictObject({ name: text, usage: usageSchema, effect: z.enum(['ist', 'ist-nicht']) }),
+    z.strictObject({ name: text, activity: id }),
 ]);
 
 export const findingPositionSchema = z.union([
-    z.strictObject({ Ort: id, Umkreis: radius.optional() }),
-    positionSchema.extend({ Umkreis: radius.optional() }),
+    z.strictObject({ place: id, radius: radius.optional() }),
+    positionSchema.extend({ radius: radius.optional() }),
 ]);
 
 export const ruleSchema = z.strictObject({
     name: text,
-    nutzung: usageSchema,
-    hektar: z.number().positive().max(500),
-    umkreis: radius,
+    usage: usageSchema,
+    hectares: z.number().positive().max(500),
+    radius: radius,
     /** Empty means that the numbers are our own assumption. */
-    quellen: z.array(id),
+    sources: z.array(id),
 });
 
 /** "4" or "3 bis 5" */
@@ -186,32 +195,32 @@ const range = z
     .refine(([from, to]) => from <= to, 'die erste Zahl muss die kleinere sein');
 
 /** People who lived elsewhere, like the priest of a church. Their number belongs to the other place. */
-export const residentsElsewhereSchema = z.strictObject({ 'Zählt zu': id, Begründung: text });
+export const residentsElsewhereSchema = z.strictObject({ countedAt: id, reason: text });
 
 export const residentsSchema = z.strictObject({
-    Haushalte: range,
-    'Personen je Haushalt': range.default([5, 7]),
-    Begründung: text,
+    households: range,
+    householdSize: range.default([5, 7]),
+    reason: text,
 });
 
 export const lordSchema = z.strictObject({
     name: text,
-    art: z.enum(['stift', 'kloster', 'adel', 'landesherr']),
-    farbe: z.enum(['madder', 'vermilion', 'woad', 'lapis', 'verdigris']),
+    kind: z.enum(['stift', 'kloster', 'adel', 'landesherr']),
+    dye: z.enum(['madder', 'vermilion', 'woad', 'lapis', 'verdigris']),
     /** One letter on the shield, so nobody has to tell lords apart by colour. */
-    zeichen: z.string().length(1),
+    sign: z.string().length(1),
 });
 
 export const mentionSchema = z.strictObject({
-    Quelle: id,
-    Seite: text,
+    source: id,
+    page: text,
     /** Straight to the page, so that the reviewer need not search (ADR 0010). */
-    Link: z.url().optional(),
-    Grundherr: id.optional(),
+    link: z.url().optional(),
+    lord: id.optional(),
     /** Who held the place for the lord. */
-    Inhaber: text.optional(),
-    Abgabe: text.optional(),
-    'Steht noch': z.enum(['ja', 'nein']).optional(),
+    holder: text.optional(),
+    dues: text.optional(),
+    stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 
 const coordinate = z.tuple([
@@ -223,12 +232,12 @@ export const lineSchema = z.strictObject({
     type: z.literal('Feature'),
     properties: z.strictObject({
         name: text,
-        art: z.enum(['strasse', 'weg', 'fluss', 'bach']),
+        kind: z.enum(['strasse', 'weg', 'fluss', 'bach']),
         /** Why the course might be right (ADR 0019). */
-        grund: z.enum(['ueberrest', 'tal', 'verlauf']),
-        quellen: z.array(id).min(1),
-        begruendung: text,
-        zeit: validitySchema.optional(),
+        ground: z.enum(['ueberrest', 'tal', 'verlauf']),
+        sources: z.array(id).min(1),
+        reason: text,
+        valid: validitySchema.optional(),
     }),
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
@@ -239,10 +248,10 @@ export const areaSchema = z.strictObject({
     type: z.literal('Feature'),
     properties: z.strictObject({
         name: text,
-        art: z.enum(['wald']),
-        stufe: z.enum(LEVELS),
-        quellen: z.array(id).min(1),
-        begruendung: text,
+        kind: z.enum(['wald']),
+        level: z.enum(LEVELS),
+        sources: z.array(id).min(1),
+        reason: text,
     }),
     geometry: z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
 });
@@ -253,11 +262,11 @@ export const terrainSchema = z.strictObject({
     properties: z.strictObject({
         name: text,
         /** Metres, only for lines like the bank of a railway. */
-        breite: z.number().positive().optional(),
-        grund: z.enum(['umgebung', 'altkarte']),
-        quellen: z.array(id).min(1),
-        begruendung: text,
-        zeit: validitySchema.optional(),
+        width: z.number().positive().optional(),
+        ground: z.enum(['umgebung', 'altkarte']),
+        sources: z.array(id).min(1),
+        reason: text,
+        valid: validitySchema.optional(),
     }),
     geometry: z.discriminatedUnion('type', [
         z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
@@ -270,7 +279,7 @@ export const terrainSchema = z.strictObject({
 
 export const farmsSchema = z.strictObject({
     type: z.literal('Feature'),
-    properties: z.strictObject({ name: text, stufe: z.enum(LEVELS), quellen: z.array(id).min(1), begruendung: text }),
+    properties: z.strictObject({ name: text, level: z.enum(LEVELS), sources: z.array(id).min(1), reason: text }),
     geometry: z.strictObject({ type: z.literal('MultiPoint'), coordinates: z.array(coordinate).min(1) }),
 });
 

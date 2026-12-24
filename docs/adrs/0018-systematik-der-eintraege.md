@@ -9,6 +9,8 @@ Es gibt feste Listen für Orte, Linien und Nutzungen, aber keine Definitionen.
 Recht es hat (Stadt, Oberhof). Ratingen gab es vor 1276 schon, nur nicht als
 Stadt.
 
+Seit dem 2026-12-24 heißen die Attribute `kind` und `rights`.
+
 ## Entscheidung
 
 ### Fünf Gruppen und das Recht als Merkmal
@@ -43,9 +45,9 @@ Eine Art aus „Später“ kommt erst dazu, wenn eine Quelle sie braucht.
    Nennung, die es belegt:
 
    ```yaml
-   recht:
-     - art: stadt
-       nennung: '1276'
+   rights:
+     - kind: stadt
+       mention: '1276'
    ```
 
    Fehlt diese Nennung, bricht der Build ab. Das Recht ist so sicher wie seine
@@ -58,7 +60,7 @@ Eine Art aus „Später“ kommt erst dazu, wenn eine Quelle sie braucht.
 
 ## Konsequenzen
 
-- `oberhof` und `stadt` wandern von `art` nach `recht`. Das betrifft drei
+- `oberhof` und `stadt` wandern von `kind` nach `rights`. Das betrifft drei
   Dateien: `hof-duessel`, `ratingen`, `duesseldorf`.
 - Geändert wird nur der Kopf der Datei. Urteile aus solarsteinn hängen an den
   Abschnitten und bleiben gültig.

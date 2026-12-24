@@ -1,54 +1,54 @@
 ---
 name: Unterbach
-art: hof
-aussagen:
-  lage:
-    grund: nachfolger
-    quellen: [kuladig-unterbach]
-  existenz:
-    indirekt: ['1169']
-  grundherr:
-    indirekt: ['um 1270']
-genauigkeit:
-  '1169': { raum: ort }
-  um 1270: { von: 1258, bis: 1288, raum: ort }
-  '1312': { raum: anlage }
+kind: hof
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-unterbach]
+  existence:
+    indirect: ['1169']
+  lord:
+    indirect: ['um 1270']
+precision:
+  '1169': { resolution: ort }
+  um 1270: { from: 1258, to: 1288, resolution: ort }
+  '1312': { resolution: anlage }
 ---
 
 # Unterbach
 
 ## Lage
 
-- Ost: 353748
-- Nord: 5674236
-- Stufe: erschlossen
-- Begründung: Koordinate von Haus Unterbach nach KuLaDig. Dass der Fronhof an derselben Stelle lag, ist anzunehmen.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
+- east: 353748
+- north: 5674236
+- level: erschlossen
+- reason: Koordinate von Haus Unterbach nach KuLaDig. Dass der Fronhof an derselben Stelle lag, ist anzunehmen.
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
 
 ## Nennung 1169
 
-- Quelle: kuladig-unterbach
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
+- source: kuladig-unterbach
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
 
 Herimannus de Onterbeke ist Bürge und Zeuge in einer Urkunde des Kölner Erzbischofs. Genannt ist die Person, nicht der Hof.
 
 ## Nennung um 1270
 
-- Quelle: kuladig-unterbach
-- Seite: Webseite, dort „1258–1288“
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
-- Grundherr: stift-gerresheim
-- Inhaber: Gobelin von Unterbach
+- source: kuladig-unterbach
+- page: Webseite, dort „1258–1288“
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
+- lord: stift-gerresheim
+- holder: Gobelin von Unterbach
 
 Gobelin von Unterbach zahlt Abgaben an das Stift Gerresheim. Dass das Stift Grundherr war, ist daraus erschlossen.
 
 ## Nennung 1312
 
-- Quelle: kuladig-unterbach
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
-- Grundherr: stift-gerresheim
-- Inhaber: Gobelin und Gottschalk
+- source: kuladig-unterbach
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
+- lord: stift-gerresheim
+- holder: Gobelin und Gottschalk
 
 Ein Register des Stifts Gerresheim nennt Gobelin und Gottschalk im Fronhof.

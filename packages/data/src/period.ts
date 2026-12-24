@@ -31,24 +31,24 @@ export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
     const file = join(root, name);
     if (!existsSync(file)) throw new Error(`${name} fehlt`);
     const { data, content } = matter(readFileSync(file, 'utf8'));
-    const { jahr, fenster, spaet_nach, landnutzung } = periodSchema.parse(data);
-    if (jahr !== year) throw new Error(`${name}: „jahr“ ist ${jahr}`);
+    const { window, landUse, ...period } = periodSchema.parse(data);
+    if (period.year !== year) throw new Error(`${name}: „year“ ist ${period.year}`);
     if (!splitSections(content).some(({ title, prose }) => title === 'Begründung' && prose !== '')) {
         throw new Error(`${name}: der Abschnitt „Begründung“ fehlt`);
     }
     return {
         year,
-        from: fenster[0],
-        to: fenster[1],
-        lateAfter: spaet_nach,
-        woodShare: landnutzung.waldanteil,
-        arablePerFarm: landnutzung.hektar_je_hof,
-        sources: landnutzung.quellen,
+        from: window[0],
+        to: window[1],
+        lateAfter: period.lateAfter,
+        woodShare: landUse.woodShare,
+        arablePerFarm: landUse.arablePerFarm,
+        sources: landUse.sources,
     };
 }
 
-/** From the year `ab` on, and no longer in the year `bis`. */
+/** From the year `from` on, and no longer in the year `until`. */
 export function holds(validity: Validity | undefined, { year }: Period): boolean {
     if (validity === undefined) return year === FIRST_YEAR;
-    return (validity.ab ?? -Infinity) <= year && year < (validity.bis ?? Infinity);
+    return (validity.from ?? -Infinity) <= year && year < (validity.until ?? Infinity);
 }

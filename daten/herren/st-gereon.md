@@ -1,8 +1,8 @@
 ---
 name: Stift St. Gereon in Köln
-art: stift
-farbe: vermilion
-zeichen: G
+kind: stift
+dye: vermilion
+sign: G
 ---
 
 # Stift St. Gereon in Köln

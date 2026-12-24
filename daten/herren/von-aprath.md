@@ -1,8 +1,8 @@
 ---
 name: Rittersitz Aprath
-art: adel
-farbe: verdigris
-zeichen: A
+kind: adel
+dye: verdigris
+sign: A
 ---
 
 # Rittersitz Aprath

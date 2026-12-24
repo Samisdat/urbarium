@@ -17,7 +17,7 @@ Auflösung.
 ### Zeit
 
 Jede Nennung hat ein erstes und ein letztes mögliches Jahr. Nennt die Quelle ein
-Jahr, sind beide gleich. Bei „um“ sind `von` und `bis` Pflicht. Wie Wörter in
+Jahr, sind beide gleich. Bei „um“ sind `from` und `to` Pflicht. Wie Wörter in
 Jahre übersetzt werden, steht in `daten/README.md`.
 
 **Gerechnet wird mit dem ungünstigsten Fall:** Nur wenn der ganze Zeitraum im
@@ -26,7 +26,7 @@ Jahrhundert“ kann 1201 heißen und zählt für 1300 wie eine Nennung davor.
 
 ### Raum
 
-`raum` sagt, was die Quelle nennt:
+`resolution` sagt, was die Quelle nennt:
 
 | Wert | Bedeutung | Größenordnung |
 | --- | --- | --- |
@@ -44,15 +44,15 @@ Die Meter sind Größenordnungen, keine Messwerte.
 - **Lage auf der Karte:** Wie sicher ist unser Punkt? Das bleibt bei ADR 0019.
 
 Eine Urkunde kann einen Hof klar nennen, ohne dass jemand weiß, wo er stand.
-Deshalb ändert `raum` keine Prozentzahl. Das Overlay nennt bei der Lage die
+Deshalb ändert `resolution` keine Prozentzahl. Das Overlay nennt bei der Lage die
 genaueste alte Quelle, damit man beides vergleichen kann.
 
 ### Im Datenmodell
 
 ```yaml
-genauigkeit:
-  '1182': { raum: anlage }
-  um 1290: { von: 1276, bis: 1300, raum: anlage }
+precision:
+  '1182': { resolution: anlage }
+  um 1290: { from: 1276, to: 1300, resolution: anlage }
 ```
 
 Der Block steht im Kopf der Datei, die Abschnitte bleiben unverändert. Urteile

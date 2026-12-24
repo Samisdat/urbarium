@@ -1,39 +1,39 @@
 ---
 name: Burg Benrath
-art: burg
-aussagen:
-  lage:
-    grund: nachfolger
-    quellen: [kuladig-benrath]
-  existenz:
-    indirekt: ['1222']
-genauigkeit:
-  '1222': { raum: ort }
-  um 1250: { von: 1201, bis: 1300, raum: anlage }
+kind: burg
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-benrath]
+  existence:
+    indirect: ['1222']
+precision:
+  '1222': { resolution: ort }
+  um 1250: { from: 1201, to: 1300, resolution: anlage }
 ---
 
 # Burg Benrath
 
 ## Lage
 
-- Ost: 350862
-- Nord: 5669610
-- Stufe: erschlossen
-- Begründung: Punkt von Schloss Benrath nach KuLaDig. Der alte Bau stand nach Clemen in der Nähe, im Schlossweiher.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-55170-20121008-26
+- east: 350862
+- north: 5669610
+- level: erschlossen
+- reason: Punkt von Schloss Benrath nach KuLaDig. Der alte Bau stand nach Clemen in der Nähe, im Schlossweiher.
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-55170-20121008-26
 
 ## Nennung 1222
 
-- Quelle: clemen-1894-duesseldorf
-- Seite: im Heft S. 84
-- Link: https://digital.ub.uni-paderborn.de/download/pdf/7854379.pdf
+- source: clemen-1894-duesseldorf
+- page: im Heft S. 84
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7854379.pdf
 
 Die Herren „de Benrode“ werden zum ersten Mal erwähnt. Genannt ist die Familie, die Burg war ihr Sitz.
 
 ## Nennung um 1250
 
-- Quelle: clemen-1894-duesseldorf
-- Seite: im Heft S. 84, dort „13. Jahrhundert“
-- Link: https://digital.ub.uni-paderborn.de/download/pdf/7854379.pdf
+- source: clemen-1894-duesseldorf
+- page: im Heft S. 84, dort „13. Jahrhundert“
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7854379.pdf
 
 Die Burg geht an die Grafen von Berg über.

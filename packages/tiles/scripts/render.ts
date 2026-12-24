@@ -18,12 +18,12 @@ const land = estimateLandUse(terrain, data);
 const percent = (share: number) => Math.round(share * 100);
 const { wood, arable, meadow, pasture } = land.shares;
 const summary = {
-    wald: percent(wood),
-    acker: percent(arable),
-    wiese: percent(meadow),
-    weideUndHeide: percent(pasture),
-    hoefe: land.farms,
-    einwohner: countPeople(data),
+    wood: percent(wood),
+    arable: percent(arable),
+    meadow: percent(meadow),
+    pasture: percent(pasture),
+    farms: land.farms,
+    residents: countPeople(data),
 };
 mkdirSync(dirname(LAND_USE_FILE), { recursive: true });
 writeFileSync(LAND_USE_FILE, `${JSON.stringify(summary, null, 2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/, '[$1, $2]')}\n`);

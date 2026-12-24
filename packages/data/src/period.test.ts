@@ -21,16 +21,16 @@ beforeEach(() => {
     writeFileSync(
         join(root, 'zeitschnitte/1840.md'),
         read('zeitschnitte/1300.md')
-            .replace('jahr: 1300', 'jahr: 1840')
+            .replace('year: 1300', 'year: 1840')
             .replace('[1250, 1350]', '[1800, 1860]')
-            .replace('spaet_nach: 1500', 'spaet_nach: 1900')
+            .replace('lateAfter: 1500', 'lateAfter: 1900')
     );
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
 const HAMLET = 'orte/hahnenfurth.md';
 const kindIn = (year: number) => loadDataset(root, year).places.find(({ id }) => id === 'hahnenfurth')?.kind;
-const since = (year: string) => `zeit:\n      ab: ${year}\n      begruendung: Test`;
+const since = (year: string) => `valid:\n      from: ${year}\n      reason: Test`;
 
 describe('periods (ADR 0023)', () => {
     it('show nothing in another time that was only written down for 1300', () => {
@@ -39,8 +39,8 @@ describe('periods (ADR 0023)', () => {
     });
 
     it('read the same mention differently', () => {
-        change(HAMLET, 'art: weiler', `art:\n  - wert: weiler\n    ${since('um 1200')}`);
-        change(HAMLET, '    grund: karte', `    ${since('1200')}\n    grund: karte`);
+        change(HAMLET, 'kind: weiler', `kind:\n  - value: weiler\n    ${since('um 1200')}`);
+        change(HAMLET, '    ground: karte', `    ${since('1200')}\n    ground: karte`);
         const [then, later] = [1300, 1840].map(year =>
             loadDataset(root, year).places.find(({ id }) => id === 'hahnenfurth')
         );
@@ -49,25 +49,25 @@ describe('periods (ADR 0023)', () => {
     });
 
     it('know places that change and places that end', () => {
-        change(HAMLET, '    grund: karte', `    ${since('1200')}\n    grund: karte`);
+        change(HAMLET, '    ground: karte', `    ${since('1200')}\n    ground: karte`);
         const kinds = (end: string) =>
-            `art:\n  - wert: hof\n    zeit: { bis: 1400, begruendung: Test }\n  - wert: weiler\n    zeit: { ab: 1400, ${end}begruendung: Test }`;
-        change(HAMLET, 'art: weiler', kinds(''));
+            `kind:\n  - value: hof\n    valid: { until: 1400, reason: Test }\n  - value: weiler\n    valid: { from: 1400, ${end}reason: Test }`;
+        change(HAMLET, 'kind: weiler', kinds(''));
         expect([kindIn(1300), kindIn(1840)]).toEqual(['hof', 'weiler']);
-        change(HAMLET, kinds(''), kinds('bis: 1840, '));
+        change(HAMLET, kinds(''), kinds('until: 1840, '));
         expect([kindIn(1300), kindIn(1840)]).toEqual(['hof', undefined]);
     });
 
     it.each([
         [
             'times that overlap',
-            '[{ wert: hof, zeit: { ab: 1200, begruendung: T } }, { wert: burg, zeit: { ab: 1300, begruendung: T } }]',
+            '[{ value: hof, valid: { from: 1200, reason: T } }, { value: burg, valid: { from: 1300, reason: T } }]',
         ],
-        ['a time without a reason', '[{ wert: hof, zeit: { ab: 1200 } }]'],
-        ['a time without a year', '[{ wert: hof, zeit: { begruendung: T } }]'],
-        ['an end before the start', '[{ wert: hof, zeit: { ab: 1400, bis: 1300, begruendung: T } }]'],
+        ['a time without a reason', '[{ value: hof, valid: { from: 1200 } }]'],
+        ['a time without a year', '[{ value: hof, valid: { reason: T } }]'],
+        ['an end before the start', '[{ value: hof, valid: { from: 1400, until: 1300, reason: T } }]'],
     ])('reject %s', (_, kinds) => {
-        change(HAMLET, 'art: weiler', `art: ${kinds}`);
+        change(HAMLET, 'kind: weiler', `kind: ${kinds}`);
         expect(loadDataset(root).errors[0]).toContain(HAMLET);
     });
 

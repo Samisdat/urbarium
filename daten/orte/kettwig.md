@@ -1,38 +1,38 @@
 ---
 name: Kettwig
-art: dorf
-aussagen:
-  lage:
-    grund: ungefaehr
-    quellen: [kuladig-kettwig]
-genauigkeit:
-  '1199': { raum: bau }
-  '1282': { raum: bau }
+kind: dorf
+statements:
+  position:
+    ground: ungefaehr
+    sources: [kuladig-kettwig]
+precision:
+  '1199': { resolution: bau }
+  '1282': { resolution: bau }
 ---
 
 # Kettwig
 
 ## Lage
 
-- Ost: 356966
-- Nord: 5692556
-- Stufe: vermutet
-- Begründung: Punkt der KuLaDig-Seite zum ganzen Stadtteil. Wo das alte Dorf lag, ist noch zu prüfen.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
+- east: 356966
+- north: 5692556
+- level: vermutet
+- reason: Punkt der KuLaDig-Seite zum ganzen Stadtteil. Wo das alte Dorf lag, ist noch zu prüfen.
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
 
 ## Nennung 1199
 
-- Quelle: kuladig-kettwig
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
-- Grundherr: abtei-werden
+- source: kuladig-kettwig
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
+- lord: abtei-werden
 
 Die Pfarrkirche St. Petrus wird genannt. Sie zahlt Zins an den Abt von Werden.
 
 ## Nennung 1282
 
-- Quelle: kuladig-kettwig
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
+- source: kuladig-kettwig
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
 
 Eine Brücke über die Ruhr ist bezeugt.

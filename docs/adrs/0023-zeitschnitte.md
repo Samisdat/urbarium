@@ -30,12 +30,12 @@ Uraufnahme von 1846 ist für 1840 ein direkter Beleg, dass es einen Ort gab. Fü
 
 ### Annahmen
 
-- `zeit` nennt `ab`, `bis` oder beides und immer eine Begründung.
-- `ab` zählt mit, `bis` nicht mehr. So schließen zwei Zeiträume ohne Lücke an.
-- **Ohne `zeit` gilt eine Annahme nur für 1300.** Dafür wurde sie geschrieben.
+- `valid` nennt `from`, `until` oder beides und immer eine Begründung.
+- `from` zählt mit, `until` nicht mehr. So schließen zwei Zeiträume ohne Lücke an.
+- **Ohne `valid` gilt eine Annahme nur für 1300.** Dafür wurde sie geschrieben.
   So behauptet kein alter Eintrag etwas über 1600.
 - Ein Ort steht nur auf der Karte, wenn für ihr Jahr Art und Lage bekannt sind.
-  Eine Wüstung ist ein Ort, dessen letzte Art ein `bis` hat.
+  Eine Wüstung ist ein Ort, dessen letzte Art ein `until` hat.
 
 ### Zeitschnitt
 
@@ -58,7 +58,7 @@ Erst nötig, wenn eine zweite Karte kommt:
 - **Linien** gelten ohne Überrest immer als zurückgeschrieben.
 - **Lage:** Ein Ort hat nur eine. Zog er um, braucht es zwei Einträge.
 - **Rechte** haben einen Anfang, aber kein Ende.
-- **Quellen für `zeit`:** Bisher ist nur die Begründung Pflicht.
+- **Quellen für `valid`:** Bisher ist nur die Begründung Pflicht.
 - **Befunde** (ADR 0016) zählen je nach Jahr der Nennung anders, haben aber kein
   Ende.
 - **Höhen, Hofstellen und alte Wälder** sind Eingaben für das Modell und haben

@@ -1,8 +1,8 @@
 ---
 name: Herren von Schöller
-art: adel
-farbe: lapis
-zeichen: S
+kind: adel
+dye: lapis
+sign: S
 ---
 
 # Herren von Schöller

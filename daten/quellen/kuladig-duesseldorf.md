@@ -1,6 +1,6 @@
 ---
-titel: „KuLaDig, Landeshauptstadt Düsseldorf“
-jahr: 2024
-lizenz: nur-fakten
+title: „KuLaDig, Landeshauptstadt Düsseldorf“
+year: 2024
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/KLD-355554
 ---

@@ -33,6 +33,6 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
 - Koordinaten kommen aus den Daten des Landes, nicht aus OpenStreetMap.
 - Gemeinfrei ist ein Druck 70 Jahre nach dem Tod des letzten Beteiligten mit
   Urheberrecht. Das Todesjahr wird vor dem Eintragen geprüft und steht als
-  `gestorben` in der Quelldatei. Fehlt es oder ist die Frist nicht um, bricht
+  `died` in der Quelldatei. Fehlt es oder ist die Frist nicht um, bricht
   der Build ab.
 - Die Lizenztexte kommen mit dem ersten Code und den ersten Daten ins Repo.

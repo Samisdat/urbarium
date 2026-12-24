@@ -1,40 +1,40 @@
 ---
 name: Kaiserswerth
-art: dorf
-recht:
-  - art: stadt
-    nennung: '1181'
-aussagen:
-  lage:
-    grund: ortskern
-    quellen: [kuladig-kaiserswerth]
-genauigkeit:
-  '1181': { raum: ort }
-  um 1290: { von: 1276, bis: 1300, raum: ort }
+kind: dorf
+rights:
+  - kind: stadt
+    mention: '1181'
+statements:
+  position:
+    ground: ortskern
+    sources: [kuladig-kaiserswerth]
+precision:
+  '1181': { resolution: ort }
+  um 1290: { from: 1276, to: 1300, resolution: ort }
 ---
 
 # Kaiserswerth
 
 ## Lage
 
-- Ost: 342176
-- Nord: 5685786
-- Stufe: erschlossen
-- Begründung: Punkt des Denkmalbereichs nach KuLaDig, er umfasst Stift, Pfalz und Markt.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
+- east: 342176
+- north: 5685786
+- level: erschlossen
+- reason: Punkt des Denkmalbereichs nach KuLaDig, er umfasst Stift, Pfalz und Markt.
+- link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
 
 ## Nennung 1181
 
-- Quelle: kuladig-kaiserswerth
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
+- source: kuladig-kaiserswerth
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
 
 Der Markt wird als „forum“ erwähnt, und der Ort erhält Stadtrechte.
 
 ## Nennung um 1290
 
-- Quelle: kuladig-kaiserswerth
-- Seite: Webseite
-- Link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
+- source: kuladig-kaiserswerth
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
 
 Ab dem Ende des 13. Jahrhunderts werden Pfalz und Stadt an verschiedene Landesherren verpfändet.

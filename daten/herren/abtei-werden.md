@@ -1,8 +1,8 @@
 ---
 name: Abtei Werden
-art: kloster
-farbe: woad
-zeichen: W
+kind: kloster
+dye: woad
+sign: W
 ---
 
 # Abtei Werden

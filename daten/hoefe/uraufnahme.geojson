@@ -2,9 +2,9 @@
     "type": "Feature",
     "properties": {
         "name": "Höfe der Uraufnahme",
-        "stufe": "vermutet",
-        "quellen": ["uraufnahme-1846"],
-        "begruendung": "Hofstellen von Hand aus der Uraufnahme abgelesen, auf etwa 50 m genau. Wie viele davon um 1300 schon bestanden, ist unbekannt. Dient nur der Schätzung der Landnutzung."
+        "level": "vermutet",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Hofstellen von Hand aus der Uraufnahme abgelesen, auf etwa 50 m genau. Wie viele davon um 1300 schon bestanden, ist unbekannt. Dient nur der Schätzung der Landnutzung."
     },
     "geometry": {
         "type": "MultiPoint",

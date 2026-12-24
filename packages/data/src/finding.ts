@@ -80,10 +80,10 @@ export function parseRule(id: string, markdown: string): Rule {
     return {
         id,
         name: rule.name,
-        usage: rule.nutzung,
-        hectares: rule.hektar,
-        radius: rule.umkreis,
-        sources: rule.quellen,
+        usage: rule.usage,
+        hectares: rule.hectares,
+        radius: rule.radius,
+        sources: rule.sources,
     };
 }
 
@@ -96,12 +96,12 @@ interface Context {
 function spotOf(raw: RawFinding, { places, period }: Context): Spot {
     const { id, head, position, positionVerified, mentions } = raw;
     const existence = checkedLevel(levelOf(existenceStatement(mentions, [], period).probability), positionVerified);
-    if (!('Ort' in position)) {
-        const { Ost: east, Nord: north, Stufe } = position;
-        return { id, name: head.name, east, north, level: weakerLevel(existence, Stufe) };
+    if (!('place' in position)) {
+        const { east, north, level } = position;
+        return { id, name: head.name, east, north, level: weakerLevel(existence, level) };
     }
-    const place = places.find(candidate => candidate.id === position.Ort);
-    if (place === undefined) throw new Error(`Ort „${position.Ort}“ gibt es nicht`);
+    const place = places.find(candidate => candidate.id === position.place);
+    if (place === undefined) throw new Error(`Ort „${position.place}“ gibt es nicht`);
     const level = weakerLevel(existence, levelOf(place.position.probability));
     return { id, name: head.name, east: place.east, north: place.north, level };
 }
@@ -110,14 +110,14 @@ function spotOf(raw: RawFinding, { places, period }: Context): Spot {
 export function addFinding(findings: Findings, raw: RawFinding, context: Context): void {
     const spot = spotOf(raw, context);
     const { head, position } = raw;
-    if ('nutzung' in head) {
-        const radius = position.Umkreis ?? DEFAULT_RADIUS;
-        findings.usages.push({ ...spot, usage: head.nutzung, excluded: head.wirkung === 'ist-nicht', radius });
+    if ('usage' in head) {
+        const radius = position.radius ?? DEFAULT_RADIUS;
+        findings.usages.push({ ...spot, usage: head.usage, excluded: head.effect === 'ist-nicht', radius });
         return;
     }
-    if (position.Umkreis !== undefined) throw new Error('bei einer Tätigkeit steht der Umkreis in der Regel');
-    const rule = context.rules.find(({ id }) => id === head.taetigkeit);
-    if (rule === undefined) throw new Error(`für „${head.taetigkeit}“ fehlt eine Datei in daten/regeln`);
+    if (position.radius !== undefined) throw new Error('bei einer Tätigkeit steht der Umkreis in der Regel');
+    const rule = context.rules.find(({ id }) => id === head.activity);
+    if (rule === undefined) throw new Error(`für „${head.activity}“ fehlt eine Datei in daten/regeln`);
     findings.activities.push({ ...spot, rule });
 }
 

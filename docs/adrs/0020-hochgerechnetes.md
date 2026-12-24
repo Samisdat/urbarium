@@ -56,18 +56,18 @@ Eine Datei je Sache in `daten/hochrechnung`, nicht je Stelle:
 
 ```yaml
 name: Köhlerei
-vorkommen:
-  grund: region
-  quellen: [id-der-quelle]
-dichte:
-  je-quadratkilometer: 0.2 bis 0.5
-  grund: angenommen
-  quellen: []
-platzierung:
-  nutzung: wald
-  abstand-bach: höchstens 300
-  abstand-ort: mindestens 500
-  begruendung: Köhler brauchten Holz und Löschwasser.
+occurrence:
+  ground: region
+  sources: [id-der-quelle]
+density:
+  perSquareKilometre: 0.2 bis 0.5
+  ground: angenommen
+  sources: []
+placement:
+  usage: wald
+  distanceToBrook: höchstens 300
+  distanceToPlace: mindestens 500
+  reason: Köhler brauchten Holz und Löschwasser.
 ```
 
 Die Zahlen sind ein Beispiel für die Form, keine Daten. Geprüft wird die Datei

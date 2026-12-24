@@ -24,26 +24,29 @@ Tabelle, Dateien in Git und eine Datenbank oder ein CMS.
 - Ein Parser liest die Abschnitte, Zod prüft sie beim Bauen. Fehlt etwas
   Pflichtiges, bricht der Build ab.
 
+Alle Attribute sind englisch, Werte, Überschriften und Texte deutsch (Bastian,
+2026-12-24).
+
 ```markdown
 ---
 name: Hof zu Düssel
-art: oberhof
+kind: oberhof
 ---
 
 # Hof zu Düssel
 
 ## Lage
 
-- Ost: 364429
-- Nord: 5680777
-- Stufe: belegt
-- Begründung: Haus Düssel steht an derselben Stelle.
+- east: 364429
+- north: 5680777
+- level: belegt
+- reason: Haus Düssel steht an derselben Stelle.
 
 ## Nennung 1182
 
-- Quelle: joerres-1893
-- Seite: noch nicht gelesen
-- Grundherr: st-gereon
+- source: joerres-1893
+- page: noch nicht gelesen
+- lord: st-gereon
 
 St. Gereon gibt den Hof an Hermann von Schöller.
 ```

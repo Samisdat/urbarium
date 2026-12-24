@@ -1,6 +1,6 @@
 ---
-titel: „KuLaDig, Haus Morp bei Erkrath“
-jahr: 2016
-lizenz: nur-fakten
+title: „KuLaDig, Haus Morp bei Erkrath“
+year: 2016
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/KLD-249728
 ---

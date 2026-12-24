@@ -1,6 +1,6 @@
 ---
-titel: „KuLaDig, Stift St. Gereon in Köln“
-jahr: 2023
-lizenz: nur-fakten
+title: „KuLaDig, Stift St. Gereon in Köln“
+year: 2023
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/O-13580-20110718-7
 ---

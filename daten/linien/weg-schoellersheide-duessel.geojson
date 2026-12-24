@@ -2,10 +2,10 @@
     "type": "Feature",
     "properties": {
         "name": "Weg von Schöllersheide nach Düssel",
-        "art": "weg",
-        "grund": "verlauf",
-        "quellen": ["uraufnahme-1846"],
-        "begruendung": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
     },
     "geometry": {
         "type": "LineString",

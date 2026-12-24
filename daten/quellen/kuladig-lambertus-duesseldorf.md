@@ -1,6 +1,6 @@
 ---
-titel: „KuLaDig, Katholische Kirche Sankt Lambertus Düsseldorf“
-jahr: 2016
-lizenz: nur-fakten
+title: „KuLaDig, Katholische Kirche Sankt Lambertus Düsseldorf“
+year: 2016
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261866
 ---

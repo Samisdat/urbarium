@@ -7,29 +7,29 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadDataset } from './load.ts';
 import { chunkId } from './review.ts';
 
-const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\ngestorben: 1900\n---\n';
+const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\ndied: 1900\n---\n';
 const PLACE = `---
 name: Testhof
-art: hof
-aussagen:
-  lage:
-    grund: bau
-    quellen: [test]
-genauigkeit:
-  '1300': { raum: anlage }
+kind: hof
+statements:
+  position:
+    ground: bau
+    sources: [test]
+precision:
+  '1300': { resolution: anlage }
 ---
 
 ## Lage
 
-- Ost: 364429
-- Nord: 5680777
-- Stufe: belegt
-- Begründung: Test
+- east: 364429
+- north: 5680777
+- level: belegt
+- reason: Test
 
 ## Nennung 1300
 
-- Quelle: test
-- Seite: 12
+- source: test
+- page: 12
 
 Der Hof zahlt.
 `;
@@ -56,7 +56,7 @@ function load(place = PLACE, source = SOURCE) {
 
 const LINE = JSON.stringify({
     type: 'Feature',
-    properties: { name: 'Testbach', art: 'bach', grund: 'tal', quellen: ['test'], begruendung: 'Test' },
+    properties: { name: 'Testbach', kind: 'bach', ground: 'tal', sources: ['test'], reason: 'Test' },
     geometry: {
         type: 'LineString',
         coordinates: [
@@ -118,14 +118,14 @@ describe('verdicts from solarsteinn', () => {
 });
 
 describe('people and lords', () => {
-    const withLord = PLACE.replace('- Seite: 12\n', '- Seite: 12\n- Grundherr: stift\n- Inhaber: Hermann\n');
+    const withLord = PLACE.replace('- page: 12\n', '- page: 12\n- lord: stift\n- holder: Hermann\n');
     const withPeople = PLACE.replace(
-        '  lage:',
-        '  einwohner:\n    grund: geschaetzt\n    quellen: [test]\n  lage:'
-    ).replace('## Nennung 1300', '## Einwohner\n\n- Haushalte: 3 bis 5\n- Begründung: Test\n\n## Nennung 1300');
+        '  position:',
+        '  residents:\n    ground: geschaetzt\n    sources: [test]\n  position:'
+    ).replace('## Nennung 1300', '## Einwohner\n\n- households: 3 bis 5\n- reason: Test\n\n## Nennung 1300');
     const writeLord = () => {
         mkdirSync(join(root, 'herren'));
-        const lord = '---\nname: Stift\nart: stift\nfarbe: lapis\nzeichen: S\n---\n';
+        const lord = '---\nname: Stift\nkind: stift\ndye: lapis\nsign: S\n---\n';
         writeFileSync(join(root, 'herren/stift.md'), lord);
     };
 
@@ -136,7 +136,7 @@ describe('people and lords', () => {
     });
 
     it('counts people at another place', () => {
-        const priest = '## Einwohner\n\n- Zählt zu: dorf\n- Begründung: Test\n\n## Nennung 1300';
+        const priest = '## Einwohner\n\n- countedAt: dorf\n- reason: Test\n\n## Nennung 1300';
         const church = PLACE.replace('## Nennung 1300', priest);
         expect(load(church).errors).toHaveLength(1);
         writeFileSync(join(root, 'orte/dorf.md'), withPeople);
@@ -147,11 +147,11 @@ describe('people and lords', () => {
 
     it('takes the mention closest to 1300 and ignores later ones', () => {
         writeLord();
-        const precision = 'um 1290: { von: 1276, bis: 1300, raum: ort }\n  "1500": { raum: ort }';
+        const precision = 'um 1290: { from: 1276, to: 1300, resolution: ort }\n  "1500": { resolution: ort }';
         const early = withLord
             .replace('Nennung 1300', 'Nennung um 1290')
-            .replace("'1300': { raum: anlage }", precision);
-        const late = '\n## Nennung 1500\n\n- Quelle: test\n- Seite: 1\n- Inhaber: Zu spät\n\nText.\n';
+            .replace("'1300': { resolution: anlage }", precision);
+        const late = '\n## Nennung 1500\n\n- source: test\n- page: 1\n- holder: Zu spät\n\nText.\n';
         const { places, lords, errors } = load(early + late);
         expect(errors).toEqual([]);
         expect(places[0]?.lord).toMatchObject({ name: 'stift', when: 'um 1290' });
@@ -192,7 +192,7 @@ describe('lines', () => {
 it('reads farmsteads', () => {
     const farms = {
         type: 'Feature',
-        properties: { name: 'Höfe', stufe: 'vermutet', quellen: ['test'], begruendung: 'Test' },
+        properties: { name: 'Höfe', level: 'vermutet', sources: ['test'], reason: 'Test' },
         geometry: { type: 'MultiPoint', coordinates: [[364000, 5680000]] },
     };
     writeFileSync(join(root, 'hoefe/test.geojson'), JSON.stringify(farms));
@@ -203,7 +203,7 @@ describe('areas', () => {
     const area = (source: string) =>
         JSON.stringify({
             type: 'Feature',
-            properties: { name: 'Testwald', art: 'wald', stufe: 'vermutet', quellen: [source], begruendung: 'Test' },
+            properties: { name: 'Testwald', kind: 'wald', level: 'vermutet', sources: [source], reason: 'Test' },
             geometry: {
                 type: 'MultiPolygon',
                 coordinates: [
@@ -248,22 +248,26 @@ describe('loadDataset', () => {
 
     it.each([
         ['a forbidden licence', PLACE, SOURCE.replace('gemeinfrei', 'CC-BY-SA-4.0')],
-        ['a public domain claim without a year of death', PLACE, SOURCE.replace('gestorben: 1900\n', '')],
+        ['a public domain claim without a year of death', PLACE, SOURCE.replace('died: 1900\n', '')],
         ['a public domain claim that is too early', PLACE, SOURCE.replace('1900', '1990')],
         ['a position outside the square', PLACE.replace('364429', '334999'), SOURCE],
-        ['an unknown source', PLACE.replace('Quelle: test', 'Quelle: fehlt'), SOURCE],
-        ['a misspelled field', PLACE.replace('- Seite:', '- Seiten:'), SOURCE],
-        ['a repeated field', PLACE.replace('- Seite: 12', '- Seite: 12\n- Seite: 13'), SOURCE],
+        ['an unknown source', PLACE.replace('source: test', 'source: fehlt'), SOURCE],
+        ['a misspelled field', PLACE.replace('- page:', '- pagen:'), SOURCE],
+        ['a repeated field', PLACE.replace('- page: 12', '- page: 12\n- page: 13'), SOURCE],
         ['a mention without a statement', PLACE.replace('Der Hof zahlt.', ''), SOURCE],
         ['a place without a position', PLACE.replace('## Lage', '## Ort'), SOURCE],
         ['a place without a mention', PLACE.slice(0, PLACE.indexOf('## Nennung')), SOURCE],
         ['a position without a source', PLACE.replace('[test]', '[]'), SOURCE],
         ['a position with an unknown source', PLACE.replace('[test]', '[fehlt]'), SOURCE],
-        ['a ground that contradicts the level', PLACE.replace('grund: bau', 'grund: karte'), SOURCE],
-        ['a hint that is no mention', PLACE.replace('  lage:', "  existenz:\n    indirekt: ['1299']\n  lage:"), SOURCE],
+        ['a ground that contradicts the level', PLACE.replace('ground: bau', 'ground: karte'), SOURCE],
+        [
+            'a hint that is no mention',
+            PLACE.replace('  position:', "  existence:\n    indirect: ['1299']\n  position:"),
+            SOURCE,
+        ],
         [
             'people without a ground',
-            PLACE.replace('## Nennung', '## Einwohner\n\n- Haushalte: 1\n\n## Nennung'),
+            PLACE.replace('## Nennung', '## Einwohner\n\n- households: 1\n\n## Nennung'),
             SOURCE,
         ],
         ['an unknown section', `${PLACE}\n## Notiz\n\nText\n`, SOURCE],

@@ -1,9 +1,9 @@
 ---
 name: Pferdezucht
-nutzung: weide
-hektar: 20
-umkreis: 1000
-quellen: []
+usage: weide
+hectares: 20
+radius: 1000
+sources: []
 ---
 
 # Pferdezucht

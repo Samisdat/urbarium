@@ -1,29 +1,29 @@
 ---
 name: Heltorf
-art: hof
-aussagen:
-  lage:
-    grund: nachfolger
-    quellen: [kuladig-heltorf]
-genauigkeit:
-  um 1050: { von: 1001, bis: 1100, raum: anlage }
+kind: hof
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-heltorf]
+precision:
+  um 1050: { from: 1001, to: 1100, resolution: anlage }
 ---
 
 # Heltorf
 
 ## Lage
 
-- Ost: 344702
-- Nord: 5690168
-- Stufe: erschlossen
-- Begründung: Koordinate von Schloss Heltorf nach KuLaDig. Dass der alte Hof an derselben Stelle lag, ist anzunehmen.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261906
+- east: 344702
+- north: 5690168
+- level: erschlossen
+- reason: Koordinate von Schloss Heltorf nach KuLaDig. Dass der alte Hof an derselben Stelle lag, ist anzunehmen.
+- link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261906
 
 ## Nennung um 1050
 
-- Quelle: kuladig-heltorf
-- Seite: Webseite, dort „11. Jahrhundert“
-- Link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261906
-- Grundherr: stift-kaiserswerth
+- source: kuladig-heltorf
+- page: Webseite, dort „11. Jahrhundert“
+- link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261906
+- lord: stift-kaiserswerth
 
 Ein Rentenverzeichnis des Stifts Kaiserswerth nennt den Hof „Heletorpe“.

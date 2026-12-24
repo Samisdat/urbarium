@@ -2,10 +2,10 @@
     "type": "Feature",
     "properties": {
         "name": "Mettmanner Bach",
-        "art": "bach",
-        "grund": "tal",
-        "quellen": ["uraufnahme-1846"],
-        "begruendung": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt."
+        "kind": "bach",
+        "ground": "tal",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt."
     },
     "geometry": {
         "type": "LineString",

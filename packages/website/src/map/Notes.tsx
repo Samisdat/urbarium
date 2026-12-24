@@ -16,7 +16,7 @@ export interface NotesProps {
 export function Notes({ landUse, corrections, sources }: NotesProps) {
     return (
         <>
-            <PeopleNote people={landUse.einwohner} />
+            <PeopleNote people={landUse.residents} />
             <LandUseNote shares={landUse} />
             <h2>Belegt oder rekonstruiert?</h2>
             <p>

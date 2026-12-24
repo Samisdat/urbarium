@@ -9,12 +9,12 @@ import { loadDataset } from './load.ts';
 
 import type { UsageFinding } from './finding.ts';
 
-const MENTION = '## Nennung 1300\n\n- Quelle: test\n- Seite: 1\n\nEine Aussage.\n';
-const SPOT = '- Ost: 364000\n- Nord: 5680000\n- Stufe: belegt\n- Begründung: Test\n';
-const ORCHARD = `---\nname: Obstwiese\nnutzung: obst\nwirkung: ist\n---\n\n## Lage\n\n${SPOT}- Umkreis: 60\n\n${MENTION}`;
-const HORSES = `---\nname: Pferde am Hof\ntaetigkeit: pferdezucht\n---\n\n## Lage\n\n- Ort: hof\n\n${MENTION}`;
+const MENTION = '## Nennung 1300\n\n- source: test\n- page: 1\n\nEine Aussage.\n';
+const SPOT = '- east: 364000\n- north: 5680000\n- level: belegt\n- reason: Test\n';
+const ORCHARD = `---\nname: Obstwiese\nusage: obst\neffect: ist\n---\n\n## Lage\n\n${SPOT}- radius: 60\n\n${MENTION}`;
+const HORSES = `---\nname: Pferde am Hof\nactivity: pferdezucht\n---\n\n## Lage\n\n- place: hof\n\n${MENTION}`;
 const RULE =
-    '---\nname: Pferdezucht\nnutzung: weide\nhektar: 20\numkreis: 1000\nquellen: []\n---\n\n## Begründung\n\nEine Annahme.\n';
+    '---\nname: Pferdezucht\nusage: weide\nhectares: 20\nradius: 1000\nsources: []\n---\n\n## Begründung\n\nEine Annahme.\n';
 
 let root = '';
 const write = (path: string, content: string) => writeFileSync(join(root, path), content);
@@ -24,10 +24,10 @@ beforeEach(() => {
     for (const folder of ['quellen', 'orte', 'befunde', 'regeln']) mkdirSync(join(root, folder));
     cpSync(new URL('../../../daten/zeitschnitte', import.meta.url), join(root, 'zeitschnitte'), { recursive: true });
     cpSync(new URL('../../../daten/quellen/bork-1998.md', import.meta.url), join(root, 'quellen/bork-1998.md'));
-    write('quellen/test.md', '---\ntitel: Test\njahr: 1300\nlizenz: nur-fakten\n---\n');
+    write('quellen/test.md', '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\n---\n');
     write(
         'orte/hof.md',
-        `---\nname: Hof\nart: hof\naussagen:\n  lage:\n    grund: bau\n    quellen: [test]\ngenauigkeit:\n  '1300': { raum: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
+        `---\nname: Hof\nkind: hof\nstatements:\n  position:\n    ground: bau\n    sources: [test]\nprecision:\n  '1300': { resolution: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
     );
     write('regeln/pferdezucht.md', RULE);
 });
@@ -49,10 +49,10 @@ describe('findings', () => {
     });
 
     it.each([
-        ['an unknown place', HORSES.replace('Ort: hof', 'Ort: fehlt')],
+        ['an unknown place', HORSES.replace('place: hof', 'place: fehlt')],
         ['an activity without a rule', HORSES.replace('pferdezucht', 'imkerei')],
-        ['an unknown use', ORCHARD.replace('nutzung: obst', 'nutzung: weinberg')],
-        ['an unknown source', ORCHARD.replace('Quelle: test', 'Quelle: fehlt')],
+        ['an unknown use', ORCHARD.replace('usage: obst', 'usage: weinberg')],
+        ['an unknown source', ORCHARD.replace('source: test', 'source: fehlt')],
         ['a finding without a mention', ORCHARD.replace(MENTION, '')],
     ])('rejects %s', (_, finding) => {
         write('befunde/kaputt.md', finding);

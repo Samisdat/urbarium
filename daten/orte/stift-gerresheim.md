@@ -1,47 +1,47 @@
 ---
 name: Damenstift Gerresheim
-art: kloster
-aussagen:
-  lage:
-    grund: bau
-    quellen: [kuladig-gerresheim]
-genauigkeit:
-  um 1200: { von: 1190, bis: 1210, raum: anlage }
-  '1236': { raum: bau }
-  um 1300: { von: 1290, bis: 1310, raum: anlage }
+kind: kloster
+statements:
+  position:
+    ground: bau
+    sources: [kuladig-gerresheim]
+precision:
+  um 1200: { from: 1190, to: 1210, resolution: anlage }
+  '1236': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: anlage }
 ---
 
 # Damenstift Gerresheim
 
 ## Lage
 
-- Ost: 350811
-- Nord: 5678381
-- Stufe: belegt
-- Begründung: Die Stiftskirche steht noch, Koordinate nach KuLaDig.
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
+- east: 350811
+- north: 5678381
+- level: belegt
+- reason: Die Stiftskirche steht noch, Koordinate nach KuLaDig.
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
 
 ## Nennung um 1200
 
-- Quelle: kuladig-gerresheim
-- Seite: Webseite, nach Engels 2006
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
+- source: kuladig-gerresheim
+- page: Webseite, nach Engels 2006
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
 
 Ein Urbar des Stifts zählt zwölf Fronhöfe auf.
 
 ## Nennung 1236
 
-- Quelle: kuladig-gerresheim
-- Seite: Webseite, dort als Zitat aus Wikipedia
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
-- Steht noch: ja
+- source: kuladig-gerresheim
+- page: Webseite, dort als Zitat aus Wikipedia
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
+- stillStanding: ja
 
 Die Stiftskirche ist fertig und wird geweiht.
 
 ## Nennung um 1300
 
-- Quelle: kuladig-gerresheim
-- Seite: Webseite, nach Engels 2006
-- Link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
+- source: kuladig-gerresheim
+- page: Webseite, nach Engels 2006
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
 
 Der Liber valoris nennt Erträge aus dem Besitz des Stifts.

@@ -20,7 +20,7 @@ Herrschaft. Ein Hof konnte einem Stift gehören, der Nachbarhof einem Ritter.
   ergeben etwa 26 je km².
 - Zahlen erscheinen auf fünf gerundet und immer als Spanne.
 - In einer Kirche wohnte niemand. Der Haushalt des Pfarrers zählt zum nächsten
-  Dorf (`Zählt zu`).
+  Dorf (`countedAt`).
 
 ### Wo es steht
 

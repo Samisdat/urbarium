@@ -2,6 +2,8 @@
 
 Alles hier ist von Hand lesbar und wird bei jedem Push geprüft. Eine neue Datei genügt, die Karte rechnet sich daraus neu.
 
+Attribute sind englisch, Werte, Überschriften und Texte deutsch.
+
 | Ordner | Inhalt |
 | --- | --- |
 | `quellen` | Woher etwas stammt, mit Lizenz |
@@ -20,29 +22,29 @@ Datei `befunde/obstwiese-beispiel.md`:
 ```md
 ---
 name: Obstwiese am Beispielhof
-nutzung: obst
-wirkung: ist
+usage: obst
+effect: ist
 ---
 
 ## Lage
 
-- Ost: 364000
-- Nord: 5680000
-- Umkreis: 80
-- Stufe: erschlossen
-- Begründung: Warum die Stelle hier liegt.
+- east: 364000
+- north: 5680000
+- radius: 80
+- level: erschlossen
+- reason: Warum die Stelle hier liegt.
 
 ## Nennung 1312
 
-- Quelle: id-der-quelle
-- Seite: 12
+- source: id-der-quelle
+- page: 12
 
 Was die Quelle sagt.
 ```
 
-- `nutzung`: wald, acker, wiese, weide oder obst
-- `wirkung`: ist oder ist-nicht
-- Statt Koordinaten geht auch `- Ort: hof-duessel`.
+- `usage`: wald, acker, wiese, weide oder obst
+- `effect`: ist oder ist-nicht
+- Statt Koordinaten geht auch `- place: hof-duessel`.
 
 ## Eine Tätigkeit eintragen
 
@@ -51,26 +53,26 @@ Datei `befunde/pferde-beispiel.md`, der Rest wie oben:
 ```md
 ---
 name: Pferdezucht am Beispielhof
-taetigkeit: pferdezucht
+activity: pferdezucht
 ---
 
 ## Lage
 
-- Ort: hof-duessel
+- place: hof-duessel
 ```
 
-Die Fläche steht in `regeln/pferdezucht.md`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `quellen` gelten die Zahlen als eigene Annahme.
+Die Fläche steht in `regeln/pferdezucht.md`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
 
 ## Art und Recht eines Orts
 
-- `art` sagt, was es ist: dorf, weiler, hof, kirche, kloster, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0018.
-- `recht` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt.
+- `kind` sagt, was es ist: dorf, weiler, hof, kirche, kloster, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0018.
+- `rights` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt.
 
 ```yaml
-art: dorf
-recht:
-  - art: stadt
-    nennung: '1276'
+kind: dorf
+rights:
+  - kind: stadt
+    mention: '1276'
 ```
 
 ## Quellen und Wahrscheinlichkeit
@@ -78,52 +80,52 @@ recht:
 Jede Angabe braucht eine Quelle und bekommt daraus eine Wahrscheinlichkeit (ADR 0019). Die Zahl rechnet der Build aus, eingetragen wird nur der Grund:
 
 ```yaml
-aussagen:
-  lage:
-    grund: nachfolger
-    quellen: [kuladig-haus-duessel]
-  einwohner:
-    grund: geschaetzt
-    quellen: [uraufnahme-1846]
-  existenz:
-    indirekt: ['1298']
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-haus-duessel]
+  residents:
+    ground: geschaetzt
+    sources: [uraufnahme-1846]
+  existence:
+    indirect: ['1298']
 ```
 
-- `lage`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
-- `einwohner`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `quellen: []`)
-- `existenz` und `grundherr`, freiwillig: Nennungen, die es nur indirekt sagen
-- Bei Linien steht `grund` neben `quellen`: ueberrest, tal oder verlauf
+- `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
+- `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
+- `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
+- Bei Linien steht `ground` neben `sources`: ueberrest, tal oder verlauf
 
 ## Wie genau eine Nennung ist
 
-Zu jeder Nennung gehört im Kopf der Datei ein Eintrag unter `genauigkeit` (ADR 0025):
+Zu jeder Nennung gehört im Kopf der Datei ein Eintrag unter `precision` (ADR 0025):
 
 ```yaml
-genauigkeit:
-  '1182': { raum: anlage }
-  um 1290: { von: 1276, bis: 1300, raum: ort }
+precision:
+  '1182': { resolution: anlage }
+  um 1290: { from: 1276, to: 1300, resolution: ort }
 ```
 
-- `raum`: Was nennt die Quelle? bau (rund 25 m), anlage (Hof, Burg oder Stift, 100 m), ort (500 m), kirchspiel (3 km) oder gebiet (10 km oder mehr)
-- `von` und `bis` sind bei „um“ Pflicht, sonst verboten. Beide Jahre zählen mit.
+- `resolution`: Was nennt die Quelle? bau (rund 25 m), anlage (Hof, Burg oder Stift, 100 m), ort (500 m), kirchspiel (3 km) oder gebiet (10 km oder mehr)
+- `from` und `to` sind bei „um“ Pflicht, sonst verboten. Beide Jahre zählen mit.
 - Übersetzung: „13. Jahrhundert“ ist 1201 bis 1300, „Anfang“ das erste Viertel, „Mitte“ die mittlere Hälfte, „Ende“ das letzte Viertel. Schreibt die Quelle selbst nur „um“, gelten zehn Jahre nach beiden Seiten.
 
 ## Was nur eine Zeit lang galt
 
-Nennungen haben ihr Jahr schon im Titel. Alles andere bekommt mit `zeit` einen Zeitraum (ADR 0023), hier ein erfundenes Beispiel:
+Nennungen haben ihr Jahr schon im Titel. Alles andere bekommt mit `valid` einen Zeitraum (ADR 0023), hier ein erfundenes Beispiel:
 
 ```yaml
-art:
-  - wert: hof
-    zeit: { bis: um 1400, begruendung: Warum er hier endet. }
-  - wert: burg
-    zeit: { ab: um 1400, begruendung: Warum sie hier beginnt. }
+kind:
+  - value: hof
+    valid: { until: um 1400, reason: Warum er hier endet. }
+  - value: burg
+    valid: { from: um 1400, reason: Warum sie hier beginnt. }
 ```
 
-- Möglich bei `art`, bei `lage` und `einwohner` unter `aussagen` und in `properties` von Linien und Gelände.
-- `ab` zählt mit, `bis` nicht mehr. Eines von beiden reicht.
-- Ohne `zeit` gilt die Angabe nur für die Karte von 1300.
-- Endet ein Ort, bekommt seine letzte `art` ein `bis`.
+- Möglich bei `kind`, bei `position` und `residents` unter `statements` und in `properties` von Linien und Gelände.
+- `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
+- Ohne `valid` gilt die Angabe nur für die Karte von 1300.
+- Endet ein Ort, bekommt seine letzte `kind` ein `until`.
 
 ## Grundherr und Einwohner
 
@@ -132,22 +134,22 @@ In der Datei des Orts unter `daten/orte`:
 ```md
 ## Einwohner
 
-- Haushalte: 3 bis 5
-- Begründung: Woher die Zahl stammt.
+- households: 3 bis 5
+- reason: Woher die Zahl stammt.
 
 ## Nennung um 1290
 
-- Quelle: id-der-quelle
-- Seite: 12
-- Grundherr: st-gereon
-- Inhaber: Familie von Düssel
+- source: id-der-quelle
+- page: 12
+- lord: st-gereon
+- holder: Familie von Düssel
 
 Was die Quelle sagt.
 ```
 
-- Wohnte dort niemand, etwa in einer Kirche, steht statt der Haushalte `- Zählt zu: duessel`.
-- `Link` ist freiwillig und führt direkt zur Seite der Quelle. Beim Prüfen spart er das Suchen.
-- `Personen je Haushalt` ist freiwillig, sonst gelten 5 bis 7.
+- Wohnte dort niemand, etwa in einer Kirche, steht statt `households` `- countedAt: duessel`.
+- `link` ist freiwillig und führt direkt zur Seite der Quelle. Beim Prüfen spart er das Suchen.
+- `householdSize` (Personen je Haushalt) ist freiwillig, sonst gelten 5 bis 7.
 - Für einen neuen Grundherrn kommt eine Datei in `herren` dazu.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
 
@@ -160,7 +162,7 @@ solarsteinn daten/orte --inbox daten/pruefliste.txt --chunk heading:2
 - `pruefliste.txt` nennt die Orte, bei denen sich das Prüfen lohnt, wichtige zuerst. Die Weiler fehlen, sie sind erst für 1846 belegt.
 
 - Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
-- Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `quellen`.
+- Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
 - `hold` heißt geprüft. `turn` und `sight` lassen den Abschnitt ungeprüft, die Notiz sagt warum.
 - Danach `.solarsteinn/triage.jsonl` committen. `pnpm check:data` zeigt, wie viel geprüft ist.
 - Jede Änderung am Text hebt das Urteil über diesen Abschnitt auf.

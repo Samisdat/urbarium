@@ -19,12 +19,12 @@ Wahrscheinlichkeit in Prozent und einem Satz Begründung.
 | Aussage | Was die Prozentzahl meint | Quellen |
 | --- | --- | --- |
 | Existenz | Es gab den Ort um 1300 | alle Nennungen |
-| Lage | Er lag höchstens 200 m vom Punkt entfernt, falls es ihn gab | `aussagen: lage` |
-| Einwohner | Die wahre Zahl liegt in der Spanne | `aussagen: einwohner` |
+| Lage | Er lag höchstens 200 m vom Punkt entfernt, falls es ihn gab | `statements: position` |
+| Einwohner | Die wahre Zahl liegt in der Spanne | `statements: residents` |
 | Grundherr | Er war es um 1300 | Nennungen mit diesem Grundherrn |
 | Recht, Inhaber | Es galt im genannten Jahr | diese eine Nennung |
-| Verändertes Gelände | Die Höhe stimmt auf etwa zehn Meter | `quellen` der Fläche |
-| Verlauf einer Linie | Sie verlief um 1300 etwa so | `quellen` der Linie |
+| Verändertes Gelände | Die Höhe stimmt auf etwa zehn Meter | `sources` der Fläche |
+| Verlauf einer Linie | Sie verlief um 1300 etwa so | `sources` der Linie |
 
 ### Die Zahl wird berechnet
 
@@ -69,7 +69,7 @@ Gleiche Belege ergeben damit immer die gleiche Zahl.
    gilt der halbe Wert, also höchstens 50. Ist ein Teil geprüft, zählt dieser
    Teil voll, wenn das mehr ergibt. Das Overlay nennt beide Zahlen.
 3. **Indirektes zählt halb.** Nennt eine Quelle nur die Familie und nicht den
-   Hof, steht ihre Nennung unter `indirekt`. Neben einer direkten Quelle
+   Hof, steht ihre Nennung unter `indirect`. Neben einer direkten Quelle
    zählt sie nicht.
 4. **Quelle ist Pflicht.** Ohne Quelle bricht der Build ab. Einzige Ausnahme
    sind angenommene Einwohner, sie heißen im Overlay „Eigene Annahme“.
@@ -89,19 +89,19 @@ wird, gilt als vermutet statt erschlossen.
 ### Im Datenmodell
 
 ```yaml
-aussagen:
-  lage:
-    grund: nachfolger
-    quellen: [kuladig-haus-duessel]
-  einwohner:
-    grund: angenommen
-    quellen: []
-  existenz:
-    indirekt: ['1298']
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-haus-duessel]
+  residents:
+    ground: angenommen
+    sources: []
+  existence:
+    indirect: ['1298']
 ```
 
 Der Block steht im Kopf der Datei. Urteile aus solarsteinn hängen an den
-Abschnitten darunter und bleiben gültig. Die `Stufe` im Abschnitt „Lage“ muss
+Abschnitten darunter und bleiben gültig. Das `level` im Abschnitt „Lage“ muss
 zum Grund passen, sonst bricht der Build ab.
 
 ## Konsequenzen

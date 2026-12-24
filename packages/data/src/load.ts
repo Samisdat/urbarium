@@ -78,17 +78,17 @@ export interface Dataset {
 
 function parseLine(id: string, json: string, period: Period): Line[] {
     const { properties, geometry } = lineSchema.parse(JSON.parse(json));
-    if (!holds(properties.zeit, period)) return [];
-    const course = groundStatement(properties.grund, properties.quellen, true);
+    if (!holds(properties.valid, period)) return [];
+    const course = groundStatement(properties.ground, properties.sources, true);
     const level = levelOf(course.probability);
     const line: Line = {
         id,
         name: properties.name,
-        kind: properties.art,
+        kind: properties.kind,
         level,
         origin: originOfLine(level),
         course,
-        reason: properties.begruendung,
+        reason: properties.reason,
         points: geometry.coordinates,
     };
     return [line];
@@ -96,14 +96,14 @@ function parseLine(id: string, json: string, period: Period): Line[] {
 
 function parseArea(id: string, json: string): Area {
     const { properties, geometry } = areaSchema.parse(JSON.parse(json));
-    return { id, sources: properties.quellen, rings: geometry.coordinates.map(([outer]) => outer) };
+    return { id, sources: properties.sources, rings: geometry.coordinates.map(([outer]) => outer) };
 }
 
 function parseCorrection(id: string, json: string, period: Period): Correction[] {
     const { properties } = terrainSchema.parse(JSON.parse(json));
-    if (!holds(properties.zeit, period)) return [];
-    const statement = groundStatement(properties.grund, properties.quellen, true);
-    return [{ id, name: properties.name, reason: properties.begruendung, statement }];
+    if (!holds(properties.valid, period)) return [];
+    const statement = groundStatement(properties.ground, properties.sources, true);
+    return [{ id, name: properties.name, reason: properties.reason, statement }];
 }
 
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
@@ -130,8 +130,8 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const sources = Object.fromEntries(
         readAll('quellen', '.md', (id, text): [string, Source] => {
-            const { titel, link } = sourceSchema.parse(matter(text).data);
-            return [id, { title: titel, link }];
+            const { title, link } = sourceSchema.parse(matter(text).data);
+            return [id, { title, link }];
         })
     );
     const places = readAll('orte', '.md', (id, text) =>
@@ -139,7 +139,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     ).filter(place => place !== undefined);
     const lords = Object.fromEntries(
         readAll('herren', '.md', (id, text): [string, Lord] => {
-            const { name, art: kind, farbe: dye, zeichen: sign } = lordSchema.parse(matter(text).data);
+            const { name, kind, dye, sign } = lordSchema.parse(matter(text).data);
             return [id, { name, kind, dye, sign }];
         })
     );
@@ -161,7 +161,7 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const farmLists = readAll('hoefe', '.geojson', (id, json) => {
         const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
-        return { id, sources: properties.quellen, points: geometry.coordinates };
+        return { id, sources: properties.sources, points: geometry.coordinates };
     });
 
     const rules = readAll('regeln', '.md', parseRule);

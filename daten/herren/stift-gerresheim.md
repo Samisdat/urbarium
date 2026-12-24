@@ -1,8 +1,8 @@
 ---
 name: Damenstift Gerresheim
-art: stift
-farbe: madder
-zeichen: H
+kind: stift
+dye: madder
+sign: H
 ---
 
 # Damenstift Gerresheim

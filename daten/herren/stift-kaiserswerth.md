@@ -1,8 +1,8 @@
 ---
 name: Stift Kaiserswerth
-art: stift
-farbe: verdigris
-zeichen: K
+kind: stift
+dye: verdigris
+sign: K
 ---
 
 # Stift Kaiserswerth

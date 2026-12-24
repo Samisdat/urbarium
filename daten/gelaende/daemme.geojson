@@ -2,10 +2,10 @@
     "type": "Feature",
     "properties": {
         "name": "Dämme und Einschnitte",
-        "breite": 96,
-        "grund": "umgebung",
-        "quellen": ["geobasis-dgm"],
-        "begruendung": "Dämme und Einschnitte für Bahn und Straßen sind neuzeitlich, um 1300 gab es sie nicht."
+        "width": 96,
+        "ground": "umgebung",
+        "sources": ["geobasis-dgm"],
+        "reason": "Dämme und Einschnitte für Bahn und Straßen sind neuzeitlich, um 1300 gab es sie nicht."
     },
     "geometry": {
         "type": "MultiLineString",

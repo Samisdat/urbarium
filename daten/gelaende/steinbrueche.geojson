@@ -2,9 +2,9 @@
     "type": "Feature",
     "properties": {
         "name": "Steinbrüche und Halden",
-        "grund": "umgebung",
-        "quellen": ["geobasis-dgm"],
-        "begruendung": "Das heutige Gelände zeigt hier tiefe Gruben und hohe Halden des Kalkabbaus. In diesem Umfang gab es ihn um 1300 nicht. Kleine Gruben für Bau- oder Düngekalk sind möglich."
+        "ground": "umgebung",
+        "sources": ["geobasis-dgm"],
+        "reason": "Das heutige Gelände zeigt hier tiefe Gruben und hohe Halden des Kalkabbaus. In diesem Umfang gab es ihn um 1300 nicht. Kleine Gruben für Bau- oder Düngekalk sind möglich."
     },
     "geometry": {
         "type": "MultiPolygon",

@@ -5,7 +5,7 @@ import type { Period } from './period.ts';
 import type { placeHeadSchema, Resolution } from './schema.ts';
 import type { z } from 'zod';
 
-type Precision = z.infer<typeof placeHeadSchema>['genauigkeit'];
+type Precision = z.infer<typeof placeHeadSchema>['precision'];
 
 /** Adds to every mention how exact it is. Each needs its entry, so that nobody takes a century for a year (ADR 0025). */
 export function withPrecision(mentions: readonly Mention[], precision: Precision): Mention[] {
@@ -15,13 +15,13 @@ export function withPrecision(mentions: readonly Mention[], precision: Precision
         const { title, year, approximate } = mention;
         const entry = precision[title];
         if (entry === undefined) throw new Error(`Genauigkeit: die Nennung ${title} fehlt`);
-        const { raum: resolution, von: from, bis: to } = entry;
+        const { resolution, from, to } = entry;
         if (!approximate) {
             if (from !== undefined || to !== undefined) throw new Error(`Genauigkeit: ${title} ist schon ein Jahr`);
             return { ...mention, resolution };
         }
         if (from === undefined || to === undefined || from >= to || year < from || year > to) {
-            throw new Error(`Genauigkeit: „${title}“ braucht „von“ und „bis“, und das Jahr liegt dazwischen`);
+            throw new Error(`Genauigkeit: „${title}“ braucht „from“ und „to“, und das Jahr liegt dazwischen`);
         }
         return { ...mention, from, to, resolution };
     });

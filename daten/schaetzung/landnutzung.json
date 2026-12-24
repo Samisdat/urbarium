@@ -1,8 +1,8 @@
 {
-  "wald": 20,
-  "acker": 33,
-  "wiese": 7,
-  "weideUndHeide": 40,
-  "hoefe": 110,
-  "einwohner": [690, 1100]
+  "wood": 20,
+  "arable": 33,
+  "meadow": 7,
+  "pasture": 40,
+  "farms": 110,
+  "residents": [690, 1100]
 }

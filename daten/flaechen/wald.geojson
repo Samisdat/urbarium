@@ -2,10 +2,10 @@
     "type": "Feature",
     "properties": {
         "name": "Wälder um 1846",
-        "art": "wald",
-        "stufe": "vermutet",
-        "quellen": ["uraufnahme-1846"],
-        "begruendung": "Umrisse vereinfacht nach der Uraufnahme. Grundlage für die Schätzung der Wälder um 1300, siehe ADR 0015."
+        "kind": "wald",
+        "level": "vermutet",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Umrisse vereinfacht nach der Uraufnahme. Grundlage für die Schätzung der Wälder um 1300, siehe ADR 0015."
     },
     "geometry": {
         "type": "MultiPolygon",

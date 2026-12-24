@@ -1,6 +1,6 @@
 ---
-titel: „KuLaDig, Haus Unterbach bei Erkrath“
-jahr: 2022
-lizenz: nur-fakten
+title: „KuLaDig, Haus Unterbach bei Erkrath“
+year: 2022
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
 ---

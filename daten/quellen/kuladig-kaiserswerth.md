@@ -1,7 +1,7 @@
 ---
-titel: „KuLaDig, Denkmalbereich Düsseldorf, Kaiserswerth“
-jahr: 2016
-lizenz: nur-fakten
+title: „KuLaDig, Denkmalbereich Düsseldorf, Kaiserswerth“
+year: 2016
+licence: nur-fakten
 link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59302-01122016-261958
-hinweis: Jahr nach der Kennung der Seite, der Text stammt von 1996.
+note: Jahr nach der Kennung der Seite, der Text stammt von 1996.
 ---
