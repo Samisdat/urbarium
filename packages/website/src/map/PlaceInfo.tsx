@@ -35,6 +35,8 @@ const KINDS: Record<Place['kind'], string> = {
     stift: 'Stift',
     burg: 'Burg',
     muehle: 'Mühle',
+    rheinzoll: 'Rheinzoll',
+    landzoll: 'Landzoll',
 };
 const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof' };
 
@@ -42,7 +44,7 @@ function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places'>) {
     const lord = place.lord && lords[place.lord.name];
     return (
         <>
-            <dt>Grundherr</dt>
+            <dt>{place.kind.endsWith('zoll') ? 'Zollherr' : 'Grundherr'}</dt>
             <LordName>
                 <svg
                     aria-hidden="true"

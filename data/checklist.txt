@@ -42,3 +42,8 @@ data/places/herdecke.md
 data/places/burg-blankenstein.md
 data/places/stiepel.md
 data/places/kirche-stiepel.md
+data/places/rheinzoll-neuss.md
+data/places/rheinzoll-kaiserswerth.md
+data/places/rheinzoll-duisburg.md
+data/places/landzoll-monheim.md
+data/places/landzoll-beyenburg.md

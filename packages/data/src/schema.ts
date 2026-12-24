@@ -93,7 +93,19 @@ const statementsSchema = z.strictObject({
 });
 
 /** What the words mean is defined in ADR 0026. Its other kinds follow as soon as an entry needs them. */
-const kindSchema = z.enum(['stadt', 'dorf', 'weiler', 'hof', 'pfarrkirche', 'kloster', 'stift', 'burg', 'muehle']);
+const kindSchema = z.enum([
+    'stadt',
+    'dorf',
+    'weiler',
+    'hof',
+    'pfarrkirche',
+    'kloster',
+    'stift',
+    'burg',
+    'muehle',
+    'rheinzoll',
+    'landzoll',
+]);
 export type PlaceKind = z.infer<typeof kindSchema>;
 
 const start = ({ valid }: { valid: Validity }) => valid.from ?? -Infinity;

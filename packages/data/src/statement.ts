@@ -68,12 +68,12 @@ const LORD = {
     within: {
         base: 90,
         most: 95,
-        reason: ({ from, to }) => `In der Zeit von ${from} bis ${to} als Grundherr genannt.`,
+        reason: ({ from, to }) => `In der Zeit von ${from} bis ${to} als Herr genannt.`,
     },
     before: {
         base: 60,
         most: 70,
-        reason: ({ year, from }) => `Vor ${from} als Grundherr genannt, um ${year} also wohl noch.`,
+        reason: ({ year, from }) => `Vor ${from} als Herr genannt, um ${year} also wohl noch.`,
     },
     open: { base: 60, most: 70, reason: ({ to }) => `Die Quelle kann auch die Zeit nach ${to} meinen.` },
 } satisfies Record<string, Rule>;

@@ -212,15 +212,20 @@ Kennzeichnung als hochgerechnet (ADR 0020).
 
 ## Anhang: Zollstellen im Quadrat
 
-Kandidaten für Einträge, noch nicht angelegt.
+Seit dem 2026-12-24 als ungeprüfte Einträge angelegt.
 
 | Ort | Art | Beleg |
 | --- | --- | --- |
 | Neuss | Rheinzoll | 1138 erstmals bezeugt, 1372 nach Zons verlegt |
-| Kaiserswerth | Rheinzoll | 1174 |
-| Duisburg, später Angerort | Rheinzoll | 1184, Lage um 1300 unklar |
-| Monheim | Landzoll | vor 1257 |
-| Beyenburg | Landzoll | 1189, bisher nur nach Wikipedia |
+| Kaiserswerth | Rheinzoll | 1174, um 1300 in Kölner Hand |
+| Duisburg | Rheinzoll | 1184, Stelle um 1300 unklar |
+| Monheim | Landzoll | vor 1257, Zollhaus bei St. Gereon |
+| Beyenburg | Landzoll | erst 1336, nur nach Wikipedia |
+
+Wikipedia nennt für Beyenburg auch das Jahr 1189. Diese Urkunde meint nach
+anderen Seiten aber den Hof Steinhaus und nicht den Zoll.
+
+Bei Zöllen steht im Feld `lord` der Zollherr. Das Overlay nennt ihn auch so.
 
 König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitschnitt
 1300 liegt kurz davor.
@@ -238,7 +243,7 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 ## Konsequenzen
 
 - Im Code stehen vorerst nur die Arten, die ein Eintrag braucht. Neu sind
-  `stadt`, `pfarrkirche` und `stift`.
+  `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.

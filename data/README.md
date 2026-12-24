@@ -65,7 +65,7 @@ Die Fläche steht in `rules/pferdezucht.md`. Für eine neue Tätigkeit kommt dor
 
 ## Art und Recht eines Orts
 
-- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
+- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, muehle, rheinzoll oder landzoll. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
 - `kindAssumed`, freiwillig: ein Satz, warum die Art nur vermutet ist.
 - `rights` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt. Eine Stadt ist vorher ein Dorf und braucht beides, Art und Recht.
 
