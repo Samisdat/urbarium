@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Rheinarm am Werthchen",
+        "kind": "fluss",
+        "ground": "annahme",
+        "sources": ["fuellbrandt-werthchen", "topplus-open"],
+        "reason": "Vor der Kölner Südstadt lag eine kleine Insel, das Werthchen, etwa vom Bayenturm bis kurz vor Sankt Maria Lyskirchen. Sie soll im 13. Jahrhundert erstmals genannt sein, die Urkunde dazu fehlt uns noch. Gezeichnet ist der schmale Arm zur Stadt hin, etwa dort, wo heute das Becken des Rheinauhafens liegt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [357350, 5643141],
+            [357162, 5643259],
+            [357062, 5643438],
+            [356981, 5643703],
+            [356928, 5644016],
+            [356903, 5644203],
+            [356931, 5644344],
+            [357069, 5644469]
+        ]
+    }
+}
