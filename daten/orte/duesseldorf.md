@@ -8,6 +8,9 @@ aussagen:
   lage:
     grund: ungefaehr
     quellen: [kuladig-duesseldorf]
+genauigkeit:
+  '1288': { raum: ort }
+  '1306': { raum: anlage }
 ---
 
 # Düsseldorf

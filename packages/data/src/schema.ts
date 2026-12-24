@@ -109,6 +109,18 @@ const kindsSchema = z.union([
         ),
 ]);
 
+/**
+ * How closely a source pins something down (ADR 0025): a building, a farm or castle or abbey, a village or town,
+ * a parish, or a whole region.
+ */
+export const RESOLUTIONS = ['bau', 'anlage', 'ort', 'kirchspiel', 'gebiet'] as const;
+export type Resolution = (typeof RESOLUTIONS)[number];
+
+const precisionSchema = z.record(
+    mentionTitle,
+    z.strictObject({ raum: z.enum(RESOLUTIONS), von: z.number().int().optional(), bis: z.number().int().optional() })
+);
+
 export const placeHeadSchema = z.strictObject({
     name: text,
     /** What it is. What it was allowed to be stands in `recht`. */
@@ -123,6 +135,8 @@ export const placeHeadSchema = z.strictObject({
         )
         .default([]),
     aussagen: statementsSchema,
+    /** For every mention: how exact it is in time and space. */
+    genauigkeit: precisionSchema,
     /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });

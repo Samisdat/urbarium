@@ -94,6 +94,20 @@ aussagen:
 - `existenz` und `grundherr`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `grund` neben `quellen`: ueberrest, tal oder verlauf
 
+## Wie genau eine Nennung ist
+
+Zu jeder Nennung gehört im Kopf der Datei ein Eintrag unter `genauigkeit` (ADR 0025):
+
+```yaml
+genauigkeit:
+  '1182': { raum: anlage }
+  um 1290: { von: 1276, bis: 1300, raum: ort }
+```
+
+- `raum`: Was nennt die Quelle? bau (rund 25 m), anlage (Hof, Burg oder Stift, 100 m), ort (500 m), kirchspiel (3 km) oder gebiet (10 km oder mehr)
+- `von` und `bis` sind bei „um“ Pflicht, sonst verboten. Beide Jahre zählen mit.
+- Übersetzung: „13. Jahrhundert“ ist 1201 bis 1300, „Anfang“ das erste Viertel, „Mitte“ die mittlere Hälfte, „Ende“ das letzte Viertel. Schreibt die Quelle selbst nur „um“, gelten zehn Jahre nach beiden Seiten.
+
 ## Was nur eine Zeit lang galt
 
 Nennungen haben ihr Jahr schon im Titel. Alles andere bekommt mit `zeit` einen Zeitraum (ADR 0023), hier ein erfundenes Beispiel:

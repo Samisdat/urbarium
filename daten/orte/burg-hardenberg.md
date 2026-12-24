@@ -7,6 +7,10 @@ aussagen:
     quellen: [kuladig-hardenberg]
   existenz:
     indirekt: ['1145']
+genauigkeit:
+  '1145': { raum: ort }
+  '1354': { raum: anlage }
+  '1355': { raum: anlage }
 ---
 
 # Burg Hardenberg

@@ -8,6 +8,8 @@ aussagen:
   einwohner:
     grund: angenommen
     quellen: []
+genauigkeit:
+  um 1350: { von: 1301, bis: 1400, raum: anlage }
 ---
 
 # Rehfuß

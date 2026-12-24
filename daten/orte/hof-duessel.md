@@ -13,6 +13,10 @@ aussagen:
     quellen: []
   existenz:
     indirekt: ['1298']
+genauigkeit:
+  '1182': { raum: anlage }
+  um 1290: { von: 1276, bis: 1300, raum: anlage }
+  '1298': { raum: ort }
 ---
 
 # Hof zu Düssel

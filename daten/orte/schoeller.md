@@ -13,6 +13,10 @@ aussagen:
     indirekt: ['1182']
   grundherr:
     indirekt: ['1265']
+genauigkeit:
+  '1182': { raum: ort }
+  '1265': { raum: anlage }
+  um 1300: { von: 1290, bis: 1310, raum: ort }
 ---
 
 # Schöller

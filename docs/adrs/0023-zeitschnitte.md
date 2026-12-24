@@ -23,7 +23,8 @@ Karte = Tatsachen + Annahmen + Zeitschnitt.
 
 ### Tatsachen
 
-Eine Nennung sagt nie, wie viel sie wert ist. Das hängt vom Zeitschnitt ab: Die
+Wie genau eine Nennung in Zeit und Raum ist, steht im Kopf der Datei (ADR 0025).
+Sie sagt aber nie, wie viel sie wert ist. Das hängt vom Zeitschnitt ab: Die
 Uraufnahme von 1846 ist für 1840 ein direkter Beleg, dass es einen Ort gab. Für
 1300 ist sie nur ein schwacher Hinweis.
 

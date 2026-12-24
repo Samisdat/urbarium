@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: ungefaehr
     quellen: [kuladig-kettwig]
+genauigkeit:
+  '1199': { raum: bau }
+  '1282': { raum: bau }
 ---
 
 # Kettwig

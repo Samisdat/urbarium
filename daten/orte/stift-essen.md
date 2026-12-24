@@ -5,6 +5,8 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-essen]
+genauigkeit:
+  '1275': { raum: bau }
 ---
 
 # Damenstift Essen

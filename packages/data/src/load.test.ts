@@ -15,6 +15,8 @@ aussagen:
   lage:
     grund: bau
     quellen: [test]
+genauigkeit:
+  '1300': { raum: anlage }
 ---
 
 ## Lage
@@ -145,7 +147,10 @@ describe('people and lords', () => {
 
     it('takes the mention closest to 1300 and ignores later ones', () => {
         writeLord();
-        const early = withLord.replace('Nennung 1300', 'Nennung um 1290');
+        const precision = 'um 1290: { von: 1276, bis: 1300, raum: ort }\n  "1500": { raum: ort }';
+        const early = withLord
+            .replace('Nennung 1300', 'Nennung um 1290')
+            .replace("'1300': { raum: anlage }", precision);
         const late = '\n## Nennung 1500\n\n- Quelle: test\n- Seite: 1\n- Inhaber: Zu spät\n\nText.\n';
         const { places, lords, errors } = load(early + late);
         expect(errors).toEqual([]);

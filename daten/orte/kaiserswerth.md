@@ -8,6 +8,9 @@ aussagen:
   lage:
     grund: ortskern
     quellen: [kuladig-kaiserswerth]
+genauigkeit:
+  '1181': { raum: ort }
+  um 1290: { von: 1276, bis: 1300, raum: ort }
 ---
 
 # Kaiserswerth

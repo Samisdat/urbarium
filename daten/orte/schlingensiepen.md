@@ -8,6 +8,8 @@ aussagen:
   einwohner:
     grund: geschaetzt
     quellen: [uraufnahme-1846]
+genauigkeit:
+  '1846': { raum: bau }
 ---
 
 # Schlingensiepen

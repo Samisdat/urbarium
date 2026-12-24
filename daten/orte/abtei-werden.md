@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-werden]
+genauigkeit:
+  '1198': { raum: anlage }
+  '1288': { raum: anlage }
 ---
 
 # Abtei Werden

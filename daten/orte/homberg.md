@@ -5,6 +5,10 @@ aussagen:
   lage:
     grund: ortskern
     quellen: [kuladig-homberg]
+genauigkeit:
+  '1057': { raum: ort }
+  '1065': { raum: ort }
+  '1067': { raum: bau }
 ---
 
 # Homberg

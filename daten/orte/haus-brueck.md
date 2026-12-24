@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-haus-brueck]
+genauigkeit:
+  '1258': { raum: anlage }
+  '1375': { raum: anlage }
 ---
 
 # Haus Brück

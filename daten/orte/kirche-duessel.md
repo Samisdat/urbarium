@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-maximinus]
+genauigkeit:
+  '1246': { raum: bau }
+  '1283': { raum: bau }
 ---
 
 # St. Maximin in Düssel

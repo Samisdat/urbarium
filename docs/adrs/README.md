@@ -26,3 +26,4 @@
 | [0022](0022-belegt-oder-rekonstruiert.md) | Belegt oder rekonstruiert | Akzeptiert |
 | [0023](0023-zeitschnitte.md) | Tatsachen mit Datum, Karten als Zeitschnitt | Akzeptiert |
 | [0024](0024-staedte.md) | Städte mit Straßen, Häusern und Gewerbe | Optik akzeptiert, Rest vorgeschlagen |
+| [0025](0025-genauigkeit.md) | Wie genau ein Beleg in Zeit und Raum ist | Akzeptiert |

@@ -27,7 +27,7 @@ beforeEach(() => {
     write('quellen/test.md', '---\ntitel: Test\njahr: 1300\nlizenz: nur-fakten\n---\n');
     write(
         'orte/hof.md',
-        `---\nname: Hof\nart: hof\naussagen:\n  lage:\n    grund: bau\n    quellen: [test]\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
+        `---\nname: Hof\nart: hof\naussagen:\n  lage:\n    grund: bau\n    quellen: [test]\ngenauigkeit:\n  '1300': { raum: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
     );
     write('regeln/pferdezucht.md', RULE);
 });

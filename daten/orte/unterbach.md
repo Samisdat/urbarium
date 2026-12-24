@@ -9,6 +9,10 @@ aussagen:
     indirekt: ['1169']
   grundherr:
     indirekt: ['um 1270']
+genauigkeit:
+  '1169': { raum: ort }
+  um 1270: { von: 1258, bis: 1288, raum: ort }
+  '1312': { raum: anlage }
 ---
 
 # Unterbach

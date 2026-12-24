@@ -8,6 +8,9 @@ aussagen:
   einwohner:
     grund: geschaetzt
     quellen: [uraufnahme-1846]
+genauigkeit:
+  um 1300: { von: 1290, bis: 1310, raum: ort }
+  '1324': { raum: kirchspiel }
 ---
 
 # Düssel

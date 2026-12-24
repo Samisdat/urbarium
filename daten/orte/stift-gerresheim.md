@@ -5,6 +5,10 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-gerresheim]
+genauigkeit:
+  um 1200: { von: 1190, bis: 1210, raum: anlage }
+  '1236': { raum: bau }
+  um 1300: { von: 1290, bis: 1310, raum: anlage }
 ---
 
 # Damenstift Gerresheim

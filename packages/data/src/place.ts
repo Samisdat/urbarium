@@ -4,6 +4,7 @@ import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { originOfPlace } from './origin.ts';
 import { holds } from './period.ts';
+import { bestResolution, withPrecision } from './precision.ts';
 import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement, groundStatement, lordStatement, yearStatement } from './statement.ts';
@@ -12,7 +13,7 @@ import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
-import type { PlaceKind, rightSchema } from './schema.ts';
+import type { PlaceKind, Resolution, rightSchema } from './schema.ts';
 import type { Statement } from './statement.ts';
 import type { z } from 'zod';
 
@@ -46,6 +47,8 @@ export interface Place {
     level: Level;
     origin: Origin;
     mentions: Mention[];
+    /** The closest that any source up to the time of the map comes to it (ADR 0025). */
+    resolution: Resolution | undefined;
     /** Estimated number of people, always a range (ADR 0017). */
     residents: { range: [from: number, to: number]; statement: Statement } | undefined;
     /** Id of the place that counts the people of this one, for example the village of a church. */
@@ -126,7 +129,7 @@ export function parsePlace(
     period: Period
 ): Place | undefined {
     const { data, content } = matter(markdown);
-    const { name, art, symbol, recht, aussagen } = placeHeadSchema.parse(data);
+    const { name, art, symbol, recht, aussagen, genauigkeit } = placeHeadSchema.parse(data);
     const sections = splitSections(content);
     const [residents, ...others] = sections.filter(({ title }) => title === 'Einwohner');
     if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
@@ -134,7 +137,7 @@ export function parsePlace(
         sections.filter(({ title }) => title !== 'Einwohner'),
         isVerified
     );
-    const { mentions } = evidence;
+    const mentions = withPrecision(evidence.mentions, genauigkeit);
     const { Ost: east, Nord: north, Stufe } = positionSchema.parse(evidence.position.fields);
     const hints = { existenz: aussagen.existenz?.indirekt ?? [], grundherr: aussagen.grundherr?.indirekt ?? [] };
     for (const [use, titles] of Object.entries(hints)) for (const title of titles) mentionOf(title, mentions, use);
@@ -162,6 +165,7 @@ export function parsePlace(
         level,
         origin: originOfPlace(level, mentions, period),
         mentions,
+        resolution: bestResolution(mentions, period),
         ...readResidents(residents?.fields, aussagen.einwohner, period),
         lord: readLord(mentions, hints.grundherr, period),
         holder: readHolder(mentions, period),

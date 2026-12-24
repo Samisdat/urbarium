@@ -5,6 +5,8 @@ aussagen:
   lage:
     grund: ungefaehr
     quellen: [kuladig-eller]
+genauigkeit:
+  '1081': { raum: ort }
 ---
 
 # Eller

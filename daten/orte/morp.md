@@ -5,6 +5,10 @@ aussagen:
   lage:
     grund: nachfolger
     quellen: [kuladig-morp]
+genauigkeit:
+  '1144': { raum: anlage }
+  '1220': { raum: anlage }
+  '1282': { raum: anlage }
 ---
 
 # Haus Morp

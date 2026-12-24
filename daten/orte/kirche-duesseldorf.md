@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-lambertus-duesseldorf]
+genauigkeit:
+  '1206': { raum: bau }
+  '1288': { raum: bau }
 ---
 
 # St. Lambertus in Düsseldorf

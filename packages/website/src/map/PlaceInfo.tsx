@@ -4,6 +4,7 @@ import { Certainty, SourceLink } from './Certainty.tsx';
 import { Motif } from './Embroidery.tsx';
 import { people, shieldOf } from './motifs.ts';
 import { OriginNote } from './OriginNote.tsx';
+import { spaceOf, timeOf } from './precision.ts';
 
 import type { Lord, Place, Right, Source } from '@urbarium/data';
 
@@ -85,14 +86,22 @@ function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords'>
     );
 }
 
+function positionText({ resolution }: Place): string {
+    const text = 'Höchstens 200 m vom Punkt auf der Karte entfernt.';
+    if (resolution === undefined) return `${text} Eine alte Quelle dafür gibt es nicht.`;
+    return `${text} Die genaueste alte Quelle ${spaceOf(resolution)}.`;
+}
+
 function Mentions({ place, sources }: Pick<PlaceInfoProps, 'place' | 'sources'>) {
-    return place.mentions.map(({ title, source, statement, page, link, verified }) => (
+    return place.mentions.map(({ title, source, statement, page, link, verified, resolution, ...time }) => (
         <div key={`${title}${source}`}>
             <dt>Nennung {title}</dt>
             <dd>
                 {statement}
                 <small>
-                    {sources[source]?.title}, {link === undefined ? page : <SourceLink href={link}>{page}</SourceLink>}.{' '}
+                    Genau {timeOf(time)}
+                    {resolution && `, ${spaceOf(resolution)}`}. {sources[source]?.title},{' '}
+                    {link === undefined ? page : <SourceLink href={link}>{page}</SourceLink>}.{' '}
                     {verified ? 'Geprüft.' : 'Noch nicht geprüft.'}
                 </small>
             </dd>
@@ -108,7 +117,7 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
             text: `${RIGHTS[kind]}, genannt ${when}`,
             statement,
         })),
-        { term: 'Lage', text: 'Höchstens 200 m vom Punkt auf der Karte entfernt', statement: place.position },
+        { term: 'Lage', text: positionText(place), statement: place.position },
         ...(place.holder
             ? [
                   {

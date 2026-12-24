@@ -8,6 +8,8 @@ aussagen:
   lage:
     grund: ortskern
     quellen: [kuladig-ratingen]
+genauigkeit:
+  '1276': { raum: ort }
 ---
 
 # Ratingen

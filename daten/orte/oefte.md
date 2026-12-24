@@ -5,6 +5,11 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-oefte]
+genauigkeit:
+  '796': { raum: ort }
+  '844': { raum: ort }
+  um 1200: { von: 1101, bis: 1300, raum: bau }
+  '1377': { raum: anlage }
 ---
 
 # Oefte

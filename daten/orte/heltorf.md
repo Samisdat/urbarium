@@ -5,6 +5,8 @@ aussagen:
   lage:
     grund: nachfolger
     quellen: [kuladig-heltorf]
+genauigkeit:
+  um 1050: { von: 1001, bis: 1100, raum: anlage }
 ---
 
 # Heltorf

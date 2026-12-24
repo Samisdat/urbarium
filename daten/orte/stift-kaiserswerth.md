@@ -5,6 +5,8 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-stift-kaiserswerth]
+genauigkeit:
+  um 1050: { von: 1026, bis: 1075, raum: bau }
 ---
 
 # Stift Kaiserswerth

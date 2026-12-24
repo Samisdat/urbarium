@@ -72,6 +72,14 @@ test('every fact says how likely it is and links its sources', async ({ page }) 
     );
 });
 
+test('every mention says how exact it is in time and space', async ({ page }) => {
+    await farm(page).click();
+    const info = card(page, 'Hof zu Düssel');
+    await expect(info).toContainText('Genau auf das Jahr 1182, nennt einen Hof');
+    await expect(info).toContainText('Genau auf 25 Jahre, 1276 bis 1300');
+    await expect(info).toContainText('Die genaueste alte Quelle nennt einen Hof');
+});
+
 test('only what is attested stays when asked, and opening a reconstruction brings it back', async ({ page }) => {
     const only = page.getByRole('checkbox', { name: 'Nur Belegtes zeigen' });
     await expect(marker(page, 'Hahnenfurth')).toBeVisible();

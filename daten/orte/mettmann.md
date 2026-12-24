@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: ortskern
     quellen: [kuladig-mettmann]
+genauigkeit:
+  '904': { raum: anlage }
+  '1363': { raum: ort }
 ---
 
 # Mettmann

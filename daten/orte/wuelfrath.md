@@ -5,6 +5,8 @@ aussagen:
   lage:
     grund: ortskern
     quellen: [kuladig-kirche-wuelfrath]
+genauigkeit:
+  um 1050: { von: 1001, bis: 1100, raum: ort }
 ---
 
 # Wülfrath

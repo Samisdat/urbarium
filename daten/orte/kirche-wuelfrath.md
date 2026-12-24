@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-kirche-wuelfrath]
+genauigkeit:
+  um 1300: { von: 1290, bis: 1310, raum: bau }
+  '1369': { raum: bau }
 ---
 
 # Pfarrkirche in Wülfrath

@@ -7,6 +7,9 @@ aussagen:
     quellen: [kuladig-benrath]
   existenz:
     indirekt: ['1222']
+genauigkeit:
+  '1222': { raum: ort }
+  um 1250: { von: 1201, bis: 1300, raum: anlage }
 ---
 
 # Burg Benrath

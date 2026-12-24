@@ -5,6 +5,9 @@ aussagen:
   lage:
     grund: bau
     quellen: [kuladig-st-gereon]
+genauigkeit:
+  '1223': { raum: anlage }
+  '1227': { raum: bau }
 ---
 
 # Stift St. Gereon in Köln

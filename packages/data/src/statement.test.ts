@@ -9,6 +9,9 @@ const PERIOD = readPeriod(new URL('../../../daten', import.meta.url).pathname);
 const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     title: String(year),
     year,
+    from: year,
+    to: year,
+    resolution: undefined,
     approximate: false,
     source: 'test',
     page: '1',
@@ -34,6 +37,15 @@ describe('existence (ADR 0019)', () => {
         ['the map of 1846 alone', [at(1846)], 25],
         ['a younger building that still stands', [at(1550, { stillStanding: true })], 25],
     ])('for %s', (_, mentions, probability) => {
+        expect(existence(...mentions)).toBe(probability);
+    });
+
+    it.each([
+        ['a century that begins too early', [at(1250, { from: 1201, to: 1300 })], 70],
+        ['a century that ends too late', [at(1350, { from: 1301, to: 1400 })], 60],
+        ['a span inside the time of the map', [at(1270, { from: 1258, to: 1288 })], 90],
+        ['an old building with a wide date', [at(1200, { from: 1101, to: 1300, stillStanding: true })], 100],
+    ])('takes %s for what it can mean at worst', (_, mentions, probability) => {
         expect(existence(...mentions)).toBe(probability);
     });
 
@@ -77,6 +89,11 @@ describe('lord', () => {
     it('is less certain the older the source', () => {
         expect(lordStatement([owned(1182, 'a')], 'a', [], PERIOD).probability).toBe(60);
         expect(lordStatement([owned(1312, 'a')], 'a', [], PERIOD).probability).toBe(90);
+    });
+
+    it('is less certain when the source may mean a later time', () => {
+        const late = at(1350, { lord: 'a', from: 1301, to: 1400 });
+        expect(lordStatement([late], 'a', [], PERIOD)).toMatchObject({ probability: 60 });
     });
 
     it('stays open when sources name different lords', () => {

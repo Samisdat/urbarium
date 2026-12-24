@@ -50,8 +50,16 @@ const EXISTENCE = {
         most: 95,
         reason: ({ from, to }) => `Vor ${from} und nach ${to} genannt, dazwischen also wohl auch da.`,
     },
-    before: { base: 70, most: 80, reason: ({ from }) => `Nur vor ${from} genannt.` },
-    after: { base: 60, most: 70, reason: ({ to }) => `Erst nach ${to} genannt.` },
+    before: {
+        base: 70,
+        most: 80,
+        reason: ({ from }) => `Vor ${from} genannt oder in einem Zeitraum, der davor beginnt.`,
+    },
+    after: {
+        base: 60,
+        most: 70,
+        reason: ({ to }) => `Erst nach ${to} genannt oder in einem Zeitraum, der bis danach reicht.`,
+    },
     late: { base: 25, most: 25, reason: ({ lateAfter }) => `Erst nach ${lateAfter} genannt.` },
 } satisfies Record<string, Rule>;
 
@@ -67,6 +75,7 @@ const LORD = {
         most: 70,
         reason: ({ year, from }) => `Vor ${from} als Grundherr genannt, um ${year} also wohl noch.`,
     },
+    open: { base: 60, most: 70, reason: ({ to }) => `Die Quelle kann auch die Zeit nach ${to} meinen.` },
 } satisfies Record<string, Rule>;
 
 const apply = ({ base, most, reason }: Rule, events: number, period: Period): Estimate => ({
@@ -86,22 +95,28 @@ function withHints(
     return { probability: inSteps(probability / 2), reason: `${reason} Die Quelle sagt es nur indirekt.` };
 }
 
+/** All years that the mention can mean speak for the map directly (ADR 0025). */
+const isWithin = (mention: Mention, { from, to }: Period) => mention.from >= from && mention.to <= to;
+
 function estimateExistence(mentions: readonly Mention[], period: Period): Estimate {
     const { from, to, lateAfter } = period;
-    if (mentions.some(({ year, stillStanding }) => stillStanding && year <= to)) {
+    if (mentions.some(mention => mention.stillStanding && mention.to <= to)) {
         return { probability: 100, reason: `Der Bau ist älter als ${to} und steht heute noch.` };
     }
     const use = (rule: Rule) => apply(rule, countEvents(mentions), period);
-    const years = mentions.map(({ year }) => year);
-    const before = years.some(year => year < from);
-    if (years.some(year => year >= from && year <= to)) return use(EXISTENCE.within);
-    if (before && years.some(year => year > to)) return use(EXISTENCE.around);
+    if (mentions.some(mention => isWithin(mention, period))) return use(EXISTENCE.within);
+    // Whoever may lie outside counts as outside: "13th century" can mean 1201.
+    const before = mentions.some(mention => mention.from < from);
+    if (before && mentions.some(mention => mention.from > to)) return use(EXISTENCE.around);
     if (before) return use(EXISTENCE.before);
-    return use(years.some(year => year <= lateAfter) ? EXISTENCE.after : EXISTENCE.late);
+    return use(mentions.some(mention => mention.from <= lateAfter) ? EXISTENCE.after : EXISTENCE.late);
 }
 
-const estimateLord = (mentions: readonly Mention[], period: Period): Estimate =>
-    apply(mentions.some(({ year }) => year >= period.from) ? LORD.within : LORD.before, countEvents(mentions), period);
+function estimateLord(mentions: readonly Mention[], period: Period): Estimate {
+    const use = (rule: Rule) => apply(rule, countEvents(mentions), period);
+    if (mentions.some(mention => isWithin(mention, period))) return use(LORD.within);
+    return use(mentions.some(({ from }) => from < period.from) ? LORD.before : LORD.open);
+}
 
 const toReference = ({ source, title, link }: Mention): Reference => ({ source, mention: title, link });
 

@@ -8,6 +8,10 @@ aussagen:
   einwohner:
     grund: geschaetzt
     quellen: [uraufnahme-1846]
+genauigkeit:
+  um 1050: { von: 1001, bis: 1100, raum: ort }
+  um 1300: { von: 1290, bis: 1310, raum: bau }
+  '1846': { raum: bau }
 ---
 
 # Gruiten

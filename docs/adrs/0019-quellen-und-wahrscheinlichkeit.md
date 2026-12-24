@@ -73,7 +73,9 @@ Gleiche Belege ergeben damit immer die gleiche Zahl.
    zählt sie nicht.
 4. **Quelle ist Pflicht.** Ohne Quelle bricht der Build ab. Einzige Ausnahme
    sind angenommene Einwohner, sie heißen im Overlay „Eigene Annahme“.
-5. **Fünferschritte**, damit die Zahl nicht genauer wirkt, als sie ist.
+5. **Zeiträume zählen vorsichtig.** Meint eine Quelle ein ganzes Jahrhundert, gilt
+   der ungünstigste Fall (ADR 0025).
+6. **Fünferschritte**, damit die Zahl nicht genauer wirkt, als sie ist.
 
 ### Verhältnis zu den drei Stufen
 

@@ -1,11 +1,17 @@
 import { mentionSchema, yearSchema } from './schema.ts';
 
+import type { Resolution } from './schema.ts';
 import type { Section } from './sections.ts';
 
 export interface Mention {
     /** The year as written, "1182" or "um 1290". */
     title: string;
     year: number;
+    /** First and last year it can mean (ADR 0025). The same as `year` if the source names one. */
+    from: number;
+    to: number;
+    /** How closely it says where. Findings on the use of the land leave it out. */
+    resolution: Resolution | undefined;
     /** The source only gives a period, written as "um 1290". */
     approximate: boolean;
     source: string;
@@ -29,6 +35,9 @@ function toMention(section: Section, verified: boolean): Mention {
     return {
         title: `${title?.[1] ?? ''}${year}`,
         year,
+        from: year,
+        to: year,
+        resolution: undefined,
         approximate: title?.[1] !== undefined,
         source: fields.Quelle,
         page: fields.Seite,
