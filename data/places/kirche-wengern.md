@@ -8,6 +8,7 @@ statements:
 precision:
   '1246': { resolution: bau }
   '1264': { resolution: bau }
+  um 1310: { from: 1300, to: 1320, resolution: kirchspiel }
 ---
 
 # Dorfkirche in Wengern
@@ -17,21 +18,29 @@ precision:
 - east: 384671
 - north: 5695749
 - level: erschlossen
-- reason: Die heutige Kirche ist mehrfach umgebaut und steht wohl an derselben Stelle, Koordinate nach Wikipedia.
+- reason: Die heutige Kirche ist mehrfach umgebaut und steht wohl an derselben Stelle, Koordinate nach Wikipedia. Ludorff (S. 64) hält den Turm für romanisch, nennt auf S. 62 aber 1678 als Baujahr des unteren Teils.
 - link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
 
 ## Nennung 1246
 
-- source: wikipedia-kirche-wengern
-- page: Webseite, nach Mörchen 2011, S. 11 und 12
-- link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
+- source: ludorff-1910-wengern
+- page: S. 61
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290935.pdf
 
-Ein Brief nennt die Kirche zum ersten Mal. Sie ist dem heiligen Liborius geweiht.
+Die Kirche des heiligen Liborius besteht schon. Wikipedia nennt dafür einen Brief als Quelle.
 
 ## Nennung 1264
 
-- source: wikipedia-kirche-wengern
-- page: Webseite, nach Mörchen 2011, S. 13 und 14
-- link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
+- source: ludorff-1910-wengern
+- page: S. 61, nach Wittener Jahrbuch I, S. 94 und 132
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290935.pdf
 
-Die romanische Saalkirche wird im gotischen Stil erweitert.
+Die Kirche wird größer erneuert. Ludorff selbst setzt hinter den Beleg ein Fragezeichen.
+
+## Nennung um 1310
+
+- source: ludorff-1910-wengern
+- page: S. 61, nach Binterim und Mooren I, S. 521
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8290935.pdf
+
+Ein Verzeichnis des Erzbistums Köln nennt einen Pfarrer und einen Vikar an der Kirche.

@@ -38,6 +38,7 @@ data/places/haus-herbede.md
 data/places/wengern.md
 data/places/kirche-wengern.md
 data/places/stift-herdecke.md
+data/places/herdecke.md
 data/places/burg-blankenstein.md
 data/places/stiepel.md
 data/places/kirche-stiepel.md
