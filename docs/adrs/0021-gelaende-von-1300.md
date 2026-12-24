@@ -15,7 +15,7 @@ Einschnitte, im ganzen Quadrat auch für Autobahnen, Häfen und Stauseen.
    Täler und Hügel sind über 700 Jahre weitgehend gleich geblieben.
 2. **Abweichung:** Hat der Mensch das Gelände nach 1300 erkennbar verändert,
    ersetzen wir es durch eine Schätzung.
-3. **Begründung:** Jede Abweichung ist ein Eintrag in `daten/gelaende` mit
+3. **Begründung:** Jede Abweichung ist ein Eintrag in `data/terrain` mit
    Fläche, Begründung, Quelle und Grund. Ohne sie bricht der Build ab.
 4. **Sichtbar:** Die Seite nennt alle Abweichungen unter „Anders als heute“,
    mit Wahrscheinlichkeit nach ADR 0019.
@@ -38,7 +38,7 @@ hochgerechnet (ADR 0020) auf die Karte.
 - Die heutigen Abweichungen sind eingetragen: Steinbrüche und Halden, dazu
   Dämme und Einschnitte.
 - Die Höhendatei des Prototyps wurde von Hand mit diesen Flächen bearbeitet.
-  Für das ganze Quadrat muss ein Skript sie aus `daten/gelaende` lesen.
+  Für das ganze Quadrat muss ein Skript sie aus `data/terrain` lesen.
 - Auch der Lauf der Bäche ist betroffen, wo sie an Gruben verlegt wurden. Die
   Karte folgt dort der Uraufnahme von 1846.
 

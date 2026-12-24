@@ -52,7 +52,7 @@ stehen sie gesammelt als „Stellvertretend“, nicht zwischen den Orten.
 
 ### Im Datenmodell
 
-Eine Datei je Sache in `daten/hochrechnung`, nicht je Stelle:
+Eine Datei je Sache in `data/projections`, nicht je Stelle:
 
 ```yaml
 name: Köhlerei

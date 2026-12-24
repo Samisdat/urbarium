@@ -24,8 +24,8 @@ Tabelle, Dateien in Git und eine Datenbank oder ein CMS.
 - Ein Parser liest die Abschnitte, Zod prüft sie beim Bauen. Fehlt etwas
   Pflichtiges, bricht der Build ab.
 
-Alle Attribute sind englisch, Werte, Überschriften und Texte deutsch (Bastian,
-2026-12-24).
+Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte
+deutsch (Bastian, 2026-12-24).
 
 ```markdown
 ---

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { loadDataset } from './load.ts';
 import { originOfLine } from './origin.ts';
 
-const { places, lines } = loadDataset(new URL('../../../daten', import.meta.url).pathname);
+const { places, lines } = loadDataset(new URL('../../../data', import.meta.url).pathname);
 const originOf = (id: string) => places.find(place => place.id === id)?.origin;
 
 describe('origin (ADR 0022)', () => {

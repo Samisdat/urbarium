@@ -36,21 +36,21 @@ Der Hof zahlt.
 
 let root = '';
 beforeEach(() => {
-    root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'daten');
+    root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'data');
     mkdirSync(root);
-    cpSync(new URL('../../../daten/zeitschnitte', import.meta.url), join(root, 'zeitschnitte'), { recursive: true });
-    mkdirSync(join(root, 'orte'));
-    mkdirSync(join(root, 'quellen'));
-    writeFileSync(join(root, 'quellen/bork-1998.md'), SOURCE);
-    mkdirSync(join(root, 'linien'));
-    mkdirSync(join(root, 'flaechen'));
-    mkdirSync(join(root, 'hoefe'));
+    cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
+    mkdirSync(join(root, 'places'));
+    mkdirSync(join(root, 'sources'));
+    writeFileSync(join(root, 'sources/bork-1998.md'), SOURCE);
+    mkdirSync(join(root, 'lines'));
+    mkdirSync(join(root, 'areas'));
+    mkdirSync(join(root, 'farms'));
 });
 afterEach(() => rmSync(dirname(root), { recursive: true }));
 
 function load(place = PLACE, source = SOURCE) {
-    writeFileSync(join(root, 'orte/testhof.md'), place);
-    writeFileSync(join(root, 'quellen/test.md'), source);
+    writeFileSync(join(root, 'places/testhof.md'), place);
+    writeFileSync(join(root, 'sources/test.md'), source);
     return loadDataset(root);
 }
 
@@ -70,7 +70,7 @@ describe('verdicts from solarsteinn', () => {
     const writeLog = (...sections: string[]) => {
         mkdirSync(join(root, '../.solarsteinn'), { recursive: true });
         const lines = sections.map((section, at) => {
-            const chunk = chunkId('daten/orte/testhof.md', section);
+            const chunk = chunkId('data/places/testhof.md', section);
             return JSON.stringify({ Verdict: { chunk, verdict: 'hold', actor: { Human: {} }, at, via: 'session' } });
         });
         writeFileSync(join(root, '../.solarsteinn/triage.jsonl'), lines.join('\n'));
@@ -124,9 +124,9 @@ describe('people and lords', () => {
         '  residents:\n    ground: geschaetzt\n    sources: [test]\n  position:'
     ).replace('## Nennung 1300', '## Einwohner\n\n- households: 3 bis 5\n- reason: Test\n\n## Nennung 1300');
     const writeLord = () => {
-        mkdirSync(join(root, 'herren'));
+        mkdirSync(join(root, 'lords'));
         const lord = '---\nname: Stift\nkind: stift\ndye: lapis\nsign: S\n---\n';
-        writeFileSync(join(root, 'herren/stift.md'), lord);
+        writeFileSync(join(root, 'lords/stift.md'), lord);
     };
 
     it('multiplies households with their size', () => {
@@ -139,7 +139,7 @@ describe('people and lords', () => {
         const priest = '## Einwohner\n\n- countedAt: dorf\n- reason: Test\n\n## Nennung 1300';
         const church = PLACE.replace('## Nennung 1300', priest);
         expect(load(church).errors).toHaveLength(1);
-        writeFileSync(join(root, 'orte/dorf.md'), withPeople);
+        writeFileSync(join(root, 'places/dorf.md'), withPeople);
         const { places, errors } = load(church);
         expect(errors).toEqual([]);
         expect(places.find(({ id }) => id === 'testhof')).toMatchObject({ residents: undefined, residentsAt: 'dorf' });
@@ -173,7 +173,7 @@ describe('people and lords', () => {
 
 describe('lines', () => {
     it('reads a valid line', () => {
-        writeFileSync(join(root, 'linien/testbach.geojson'), LINE);
+        writeFileSync(join(root, 'lines/testbach.geojson'), LINE);
         const { lines, errors } = load();
         expect(errors).toEqual([]);
         expect(lines[0]).toMatchObject({ id: 'testbach', kind: 'bach', level: 'erschlossen' });
@@ -184,7 +184,7 @@ describe('lines', () => {
         ['swapped coordinates', LINE.replace('[364000,5680000]', '[5680000,364000]')],
         ['broken JSON', LINE.slice(1)],
     ])('rejects %s', (_, line) => {
-        writeFileSync(join(root, 'linien/testbach.geojson'), line);
+        writeFileSync(join(root, 'lines/testbach.geojson'), line);
         expect(load().errors.length).toBeGreaterThan(0);
     });
 });
@@ -195,7 +195,7 @@ it('reads farmsteads', () => {
         properties: { name: 'Höfe', level: 'vermutet', sources: ['test'], reason: 'Test' },
         geometry: { type: 'MultiPoint', coordinates: [[364000, 5680000]] },
     };
-    writeFileSync(join(root, 'hoefe/test.geojson'), JSON.stringify(farms));
+    writeFileSync(join(root, 'farms/test.geojson'), JSON.stringify(farms));
     expect(load()).toMatchObject({ errors: [], farms: [[364000, 5680000]] });
 });
 
@@ -220,14 +220,14 @@ describe('areas', () => {
         });
 
     it('reads the outer rings', () => {
-        writeFileSync(join(root, 'flaechen/testwald.geojson'), area('test'));
+        writeFileSync(join(root, 'areas/testwald.geojson'), area('test'));
         const { areas, errors } = load();
         expect(errors).toEqual([]);
         expect(areas[0]?.rings[0]).toHaveLength(4);
     });
 
     it('rejects an unknown source', () => {
-        writeFileSync(join(root, 'flaechen/testwald.geojson'), area('fehlt'));
+        writeFileSync(join(root, 'areas/testwald.geojson'), area('fehlt'));
         expect(load().errors).toHaveLength(1);
     });
 });

@@ -15,8 +15,8 @@ Drei Schichten, die obere schlägt die untere:
 
 | Schicht | Datei | Wirkung |
 | --- | --- | --- |
-| Befund, belegt | `daten/befunde` | legt die Nutzung fest oder schließt sie aus |
-| Tätigkeit und Regel | `daten/befunde`, `daten/regeln` | nimmt dem Modell in der Nähe die nötige Fläche ab |
+| Befund, belegt | `data/findings` | legt die Nutzung fest oder schließt sie aus |
+| Tätigkeit und Regel | `data/findings`, `data/rules` | nimmt dem Modell in der Nähe die nötige Fläche ab |
 | Modell | `landuse.ts` | verteilt den Rest nach Gelände und Gesamtmenge |
 
 - **Zeit und Prüfung:** Ein Befund hat Nennungen und eine Lage wie ein Ort. Es
@@ -31,7 +31,7 @@ Drei Schichten, die obere schlägt die untere:
 - **Grund je Zelle:** Das Modell merkt sich, ob ein Befund, eine Regel oder das
   Modell entschieden hat.
 
-Anleitung und Vorlagen stehen in `daten/README.md`.
+Anleitung und Vorlagen stehen in `data/README.md`.
 
 ## Konsequenzen
 

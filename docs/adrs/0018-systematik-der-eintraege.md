@@ -34,7 +34,7 @@ Eine Art aus „Später“ kommt erst dazu, wenn eine Quelle sie braucht.
   Stadtrecht ist der Art nach ein Dorf, das Recht macht ihn zur Stadt.
 - **kirche**: Pfarrkirche. Eine Kapelle bekommt eine eigene Art.
 - **kloster**: Gebäude einer geistlichen Gemeinschaft, auch eines Stifts. Die
-  Gemeinschaft als Grundherr steht in `daten/herren`.
+  Gemeinschaft als Grundherr steht in `data/lords`.
 - **burg**: befestigter Sitz, auch Turm und Wasserburg.
 
 ### Regeln

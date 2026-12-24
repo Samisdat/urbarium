@@ -4,7 +4,7 @@ import { blake3 } from '@noble/hashes/blake3.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { z } from 'zod';
 
-/** Says whether a human accepted this section of this file, for example "orte/hof-duessel.md". */
+/** Says whether a human accepted this section of this file, for example "places/hof-duessel.md". */
 export type IsVerified = (file: string, section: string) => boolean;
 
 const time = { at: z.number(), wall_at: z.number().nullish() };
@@ -76,5 +76,5 @@ export function acceptedChunks(log: string): Set<string> {
 export function readReview(logFile: string): IsVerified {
     if (!existsSync(logFile)) return () => false;
     const accepted = acceptedChunks(readFileSync(logFile, 'utf8'));
-    return (file, section) => accepted.has(chunkId(`daten/${file}`, section));
+    return (file, section) => accepted.has(chunkId(`data/${file}`, section));
 }

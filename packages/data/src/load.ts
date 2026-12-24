@@ -129,16 +129,16 @@ export function loadDataset(root: string, year?: number): Dataset {
         });
 
     const sources = Object.fromEntries(
-        readAll('quellen', '.md', (id, text): [string, Source] => {
+        readAll('sources', '.md', (id, text): [string, Source] => {
             const { title, link } = sourceSchema.parse(matter(text).data);
             return [id, { title, link }];
         })
     );
-    const places = readAll('orte', '.md', (id, text) =>
-        parsePlace(id, text, verifiedIn(`orte/${id}.md`), period)
+    const places = readAll('places', '.md', (id, text) =>
+        parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
     ).filter(place => place !== undefined);
     const lords = Object.fromEntries(
-        readAll('herren', '.md', (id, text): [string, Lord] => {
+        readAll('lords', '.md', (id, text): [string, Lord] => {
             const { name, kind, dye, sign } = lordSchema.parse(matter(text).data);
             return [id, { name, kind, dye, sign }];
         })
@@ -153,31 +153,33 @@ export function loadDataset(root: string, year?: number): Dataset {
                 errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);
         }
     }
-    const lines = readAll('linien', '.geojson', (id, json) => parseLine(id, json, period)).flat();
+    const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period)).flat();
 
-    const areas = readAll('flaechen', '.geojson', parseArea);
+    const areas = readAll('areas', '.geojson', parseArea);
 
-    const corrections = readAll('gelaende', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
+    const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
 
-    const farmLists = readAll('hoefe', '.geojson', (id, json) => {
+    const farmLists = readAll('farms', '.geojson', (id, json) => {
         const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
         return { id, sources: properties.sources, points: geometry.coordinates };
     });
 
-    const rules = readAll('regeln', '.md', parseRule);
-    const rawFindings = readAll('befunde', '.md', (id, text) => parseFinding(id, text, verifiedIn(`befunde/${id}.md`)));
+    const rules = readAll('rules', '.md', parseRule);
+    const rawFindings = readAll('findings', '.md', (id, text) =>
+        parseFinding(id, text, verifiedIn(`findings/${id}.md`))
+    );
     const findings: Findings = { usages: [], activities: [] };
     for (const raw of rawFindings) {
         try {
             addFinding(findings, raw, { places, rules, period });
         } catch (error) {
-            errors.push(`befunde/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
+            errors.push(`findings/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
         }
     }
     errors.push(...contradictions(findings.usages));
 
     const references = [
-        ...period.sources.map(source => ({ id: `zeitschnitte/${period.year}`, source })),
+        ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
         ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
         ...[
             ...places.flatMap(({ id, position, residents }) => [

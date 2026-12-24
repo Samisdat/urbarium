@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 
-const PERIOD = readPeriod(new URL('../../../daten', import.meta.url).pathname);
+const PERIOD = readPeriod(new URL('../../../data', import.meta.url).pathname);
 
 const mention = (year: string) => `## Nennung ${year}\n\n- source: test\n- page: 12\n\nDer Hof zahlt.\n`;
 const place = (right: string, ...mentions: string[]) =>

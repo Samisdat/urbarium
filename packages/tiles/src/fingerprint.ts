@@ -10,11 +10,11 @@ const local = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export const HEIGHTS_FILE = local('../input/heights.png');
 export const TILES_DIR = local('../../website/public/tiles');
-export const DATA_DIR = local('../../../daten');
-export const LAND_USE_FILE = `${DATA_DIR}/schaetzung/landnutzung.json`;
+export const DATA_DIR = local('../../../data');
+export const LAND_USE_FILE = `${DATA_DIR}/estimates/land-use.json`;
 export const FINGERPRINT_FILE = `${TILES_DIR}/fingerprint.txt`;
 
-const dataFiles = ['befunde', 'flaechen', 'hoefe', 'linien', 'orte', 'regeln', 'zeitschnitte'].flatMap(folder =>
+const dataFiles = ['areas', 'farms', 'findings', 'lines', 'periods', 'places', 'rules'].flatMap(folder =>
     (existsSync(`${DATA_DIR}/${folder}`) ? readdirSync(`${DATA_DIR}/${folder}`) : [])
         .sort()
         .map(file => `${DATA_DIR}/${folder}/${file}`)

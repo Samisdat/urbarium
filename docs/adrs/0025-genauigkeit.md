@@ -18,7 +18,7 @@ Auflösung.
 
 Jede Nennung hat ein erstes und ein letztes mögliches Jahr. Nennt die Quelle ein
 Jahr, sind beide gleich. Bei „um“ sind `from` und `to` Pflicht. Wie Wörter in
-Jahre übersetzt werden, steht in `daten/README.md`.
+Jahre übersetzt werden, steht in `data/README.md`.
 
 **Gerechnet wird mit dem ungünstigsten Fall:** Nur wenn der ganze Zeitraum im
 Fenster des Zeitschnitts liegt, spricht die Nennung direkt für die Karte. „13.

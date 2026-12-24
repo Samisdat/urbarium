@@ -29,9 +29,9 @@ Ein Modell in `packages/tiles/src/landuse.ts` teilt den Ausschnitt in Zellen zu
 - **Hofstellen:** 110 Höfe der Uraufnahme. Wie viele um 1300 bestanden, ist
   unbekannt.
 - Waldanteil und Acker je Hof stehen seit ADR 0023 in
-  `daten/zeitschnitte/1300.md`, die Werte für Hang und Wasser als Konstanten in
+  `data/periods/1300.md`, die Werte für Hang und Wasser als Konstanten in
   `ASSUMPTIONS`. Die Anteile landen beim
-  Rendern in `daten/schaetzung/landnutzung.json`, die Seite zeigt sie an.
+  Rendern in `data/estimates/land-use.json`, die Seite zeigt sie an.
 - Die Fluren sind als Streifen in drei Farben gestickt, nach dem Bild der
   Dreifelderwirtschaft. Form, Größe und Farbe sind Zierde.
 

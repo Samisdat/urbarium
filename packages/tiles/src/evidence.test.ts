@@ -14,7 +14,7 @@ const estimate = (findings: Partial<Findings>) =>
     estimateLandUse(terrain, { ...data, findings: { usages: [], activities: [], ...findings } });
 const before = estimate({});
 
-/** Invented on purpose, in the middle of the Osterholz. Never copy this into daten/. */
+/** Invented on purpose, in the middle of the Osterholz. Never copy this into data/. */
 const OSTERHOLZ = { east: 363_600, north: 5_677_700 };
 const orchard: UsageFinding = {
     ...OSTERHOLZ,

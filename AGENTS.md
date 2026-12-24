@@ -18,4 +18,4 @@ Karte des Jahres 1300 zwischen Köln, Düssel und Essen. Entscheidungen stehen i
 - Daten nur mit Quelle und erlaubter Lizenz. Kein OpenStreetMap (ADR 0011).
 - Keine Nennung selbst als geprüft markieren (ADR 0010).
 - Wird Barrierefreiheit an einer Stelle unverhältnismäßig teuer, Bastian informieren (ADR 0013).
-- Code, Kommentare und Attribute in Daten englisch. Werte, Überschriften, Texte und Doku deutsch.
+- Code, Kommentare, Ordner und Attribute in Daten englisch. Dateinamen der Daten, Werte, Überschriften, Texte und Doku deutsch.

@@ -117,7 +117,7 @@ export function addFinding(findings: Findings, raw: RawFinding, context: Context
     }
     if (position.radius !== undefined) throw new Error('bei einer Tätigkeit steht der Umkreis in der Regel');
     const rule = context.rules.find(({ id }) => id === head.activity);
-    if (rule === undefined) throw new Error(`für „${head.activity}“ fehlt eine Datei in daten/regeln`);
+    if (rule === undefined) throw new Error(`für „${head.activity}“ fehlt eine Datei in data/rules`);
     findings.activities.push({ ...spot, rule });
 }
 

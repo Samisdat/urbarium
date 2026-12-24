@@ -5,7 +5,7 @@ import { existenceStatement, groundStatement, lordStatement } from './statement.
 
 import type { Mention } from './mention.ts';
 
-const PERIOD = readPeriod(new URL('../../../daten', import.meta.url).pathname);
+const PERIOD = readPeriod(new URL('../../../data', import.meta.url).pathname);
 const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     title: String(year),
     year,

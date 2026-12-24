@@ -17,10 +17,10 @@ const change = (file: string, from: string, to: string) => {
 
 beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
-    cpSync(new URL('../../../daten', import.meta.url), root, { recursive: true });
+    cpSync(new URL('../../../data', import.meta.url), root, { recursive: true });
     writeFileSync(
-        join(root, 'zeitschnitte/1840.md'),
-        read('zeitschnitte/1300.md')
+        join(root, 'periods/1840.md'),
+        read('periods/1300.md')
             .replace('year: 1300', 'year: 1840')
             .replace('[1250, 1350]', '[1800, 1860]')
             .replace('lateAfter: 1500', 'lateAfter: 1900')
@@ -28,7 +28,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
-const HAMLET = 'orte/hahnenfurth.md';
+const HAMLET = 'places/hahnenfurth.md';
 const kindIn = (year: number) => loadDataset(root, year).places.find(({ id }) => id === 'hahnenfurth')?.kind;
 const since = (year: string) => `valid:\n      from: ${year}\n      reason: Test`;
 
@@ -72,8 +72,8 @@ describe('periods (ADR 0023)', () => {
     });
 
     it('need a file with reasons', () => {
-        expect(() => readPeriod(root, 1600)).toThrow('zeitschnitte/1600.md fehlt');
-        change('zeitschnitte/1840.md', '## Begründung', '## Notiz');
+        expect(() => readPeriod(root, 1600)).toThrow('periods/1600.md fehlt');
+        change('periods/1840.md', '## Begründung', '## Notiz');
         expect(() => readPeriod(root, 1840)).toThrow('Begründung');
     });
 });

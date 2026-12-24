@@ -37,7 +37,7 @@ pnpm dev
 
 ## Aufbau
 
-- `daten/`: Orte und Quellen als Markdown, CC BY 4.0
+- `data/`: Orte und Quellen als Markdown, CC BY 4.0
 - `packages/data`: liest und prüft die Daten, berechnet die Stufen
 - `packages/grid`: Ausschnitt und Kachelschema
 - `packages/tiles`: Stickmotive, und stickt damit die Bodenkacheln

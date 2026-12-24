@@ -27,7 +27,7 @@ export interface Period {
 const FIRST_YEAR = 1300;
 
 export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
-    const name = `zeitschnitte/${year}.md`;
+    const name = `periods/${year}.md`;
     const file = join(root, name);
     if (!existsSync(file)) throw new Error(`${name} fehlt`);
     const { data, content } = matter(readFileSync(file, 'utf8'));

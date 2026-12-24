@@ -14,9 +14,9 @@ Bastian hat am 2026-12-24 zugestimmt. Vier Dinge sind getrennt:
 
 | Teil | Was es ist | Wo es steht |
 | --- | --- | --- |
-| Tatsache | Nennung mit Jahr und Quelle, gilt für jede Karte | `## Nennung …` in `daten/orte` |
+| Tatsache | Nennung mit Jahr und Quelle, gilt für jede Karte | `## Nennung …` in `data/places` |
 | Annahme | Was sich ändern kann, mit Zeitraum | Kopf der Orte, Linien, Gelände |
-| Zeitschnitt | Jahr einer Karte und was dafür gilt | `daten/zeitschnitte/1300.md` |
+| Zeitschnitt | Jahr einer Karte und was dafür gilt | `data/periods/1300.md` |
 | Ergebnis | Prozent, Art, belegt oder rekonstruiert | berechnet, nie eingetragen |
 
 Karte = Tatsachen + Annahmen + Zeitschnitt.
@@ -46,7 +46,7 @@ Hochgerechnetes (ADR 0020) kommen dazu, sobald es gebaut ist.
 ## Konsequenzen
 
 - Die Karte von 1300 ändert sich nicht.
-- Eine zweite Karte braucht eine Datei in `zeitschnitte` und Zeiträume an den
+- Eine zweite Karte braucht eine Datei in `data/periods` und Zeiträume an den
   Annahmen. Die Nennungen bleiben, wie sie sind, samt Urteilen aus solarsteinn.
 
 ## Offen

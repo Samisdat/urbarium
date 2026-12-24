@@ -13,13 +13,13 @@ const accepted = (...lines: string[]) => acceptedChunks(lines.join('\n')).has('a
 describe('chunkId', () => {
     // Both ids were printed by `solarsteinnd chunk --chunk heading:2` for a file with these sections.
     it('matches solarsteinn, whatever the blank space at the ends', () => {
-        const position = '## Lage\n\n- Ost: 364429\n- Nord: 5680777\n- Stufe: belegt\n- Begründung: Test  \n\n\n';
-        const mention = '## Nennung 1300\n\n- Quelle: test\n- Seite: 12\n\nDer Hof zahlt.\n';
-        expect(chunkId('daten/orte/testhof.md', position)).toBe(
-            '3804dd154b42e40476cf913f0c8cca98e37441466f81280dbba1a5ffbfd7ca77'
+        const position = '## Lage\n\n- east: 364429\n- north: 5680777\n- level: belegt\n- reason: Test  \n\n\n';
+        const mention = '## Nennung 1300\n\n- source: test\n- page: 12\n\nDer Hof zahlt.\n';
+        expect(chunkId('data/places/testhof.md', position)).toBe(
+            'a5452cc881b1818123e0881ea7c8b756dfa00fc1e62a11820b3b30c9f30c268a'
         );
-        expect(chunkId('daten/orte/testhof.md', mention)).toBe(
-            '48ffdbd6bc1024ec92e0f3292163a457b3334ef30d6f9547f6cff45d64560a1b'
+        expect(chunkId('data/places/testhof.md', mention)).toBe(
+            '6ea8e2e8d830064df439ff75f4647472e975e9c6b2243d606d1c2ab436046855'
         );
     });
 });
