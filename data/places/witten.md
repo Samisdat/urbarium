@@ -10,7 +10,6 @@ statements:
 precision:
   '1214': { resolution: ort }
   '1248': { resolution: ort }
-  um 1290: { from: 1276, to: 1300, resolution: ort }
   '1321': { resolution: ort }
 ---
 
@@ -26,32 +25,24 @@ precision:
 
 ## Nennung 1214
 
-- source: wikipedia-geschichte-witten
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Geschichte_der_Stadt_Witten
+- source: ludorff-1910-witten
+- page: S. 4, nach dem Westfälischen Urkundenbuch VII, Nr. 100
+- link: https://digital.ub.uni-paderborn.de/ihd/content/pageview/8126484
 
-Der Ort wird mit dem Geistlichen Antonius genannt, „decanus in Wittene“.
+Der Ort wird sicher zum ersten Mal genannt, mit Anton, dem Dechanten „in Wittene“. Zwei ältere Nennungen, 1016 und 1183, meinen nach Ludorff andere Orte.
 
 ## Nennung 1248
 
-- source: wikipedia-steinhausen
-- page: Webseite, nach Krämer, Von Burg zu Burg durchs Ruhrgebiet, Band 2, S. 26
-- link: https://de.wikipedia.org/wiki/Schloss_Steinhausen
+- source: ludorff-1910-witten
+- page: S. 5, nach dem Westfälischen Urkundenbuch VII, Nr. 679
+- link: https://digital.ub.uni-paderborn.de/ihd/content/pageview/8126485
 
-Die Brüder Hermann und Everhard von Witten sollen für Graf Dietrich von Altena-Isenberg Furt und Fähre über die Ruhr sichern. Genannt ist die Familie, nicht das Dorf.
-
-## Nennung um 1290
-
-- source: wikipedia-geschichte-witten
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Geschichte_der_Stadt_Witten
-
-Kötter aus der Umgebung verkaufen Waren auf einem Platz neben der Kirche, dem späteren Kornmarkt.
+Der Abt von Werden macht Ritter Eberhard „von Wittene“ zum erblichen Burgmann der Burg Isenberg. Genannt ist die Person, nicht das Dorf.
 
 ## Nennung 1321
 
-- source: wikipedia-geschichte-witten
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Geschichte_der_Stadt_Witten
+- source: ludorff-1910-witten
+- page: S. 6 und 7, nach von Steinen III, 17, S. 652
+- link: https://digital.ub.uni-paderborn.de/ihd/content/pageview/8126486
 
-Zwei Mühlen an der Ruhr werden zum ersten Mal erwähnt. Wo sie standen, ist noch offen.
+Die Brüder Hermann und Gerd von Witten teilen ihren Besitz. Hermann bekommt das Gericht, die Fähre über die Ruhr bleibt beiden. Wikipedia nennt für dieses Jahr auch zwei Mühlen.

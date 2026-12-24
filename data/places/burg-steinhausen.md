@@ -28,15 +28,16 @@ precision:
 - link: https://de.wikipedia.org/wiki/Schloss_Steinhausen
 - holder: Bernhard von Witten
 
-Bernhard von Witten baut über der Ruhr ein festes Haus, in Urkunden „Steenhus“ genannt.
+Bernhard von Witten baut über der Ruhr ein festes Haus, in Urkunden „Steenhus“ genannt. Ludorff nennt kein Baujahr.
 
 ## Nennung 1297
 
-- source: wikipedia-steinhausen
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Schloss_Steinhausen
+- source: ludorff-1910-witten
+- page: S. 5, nach von Steinen II, S. 799
+- link: https://digital.ub.uni-paderborn.de/ihd/content/pageview/8126485
+- holder: Bernhard von Witten
 
-Die Burg wird zum ersten Mal in einer Urkunde erwähnt.
+Bernhard von Witten nennt sich „von Steinhus“. Das Haus steht also schon.
 
 ## Nennung 1321
 

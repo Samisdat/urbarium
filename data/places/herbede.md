@@ -7,7 +7,11 @@ statements:
     sources: [topplus-open]
 precision:
   '851': { resolution: ort }
+  um 900: { from: 890, to: 910, resolution: ort }
   '1032': { resolution: ort }
+  '1161': { resolution: ort }
+  '1207': { resolution: kirchspiel }
+  um 1300: { from: 1290, to: 1310, resolution: kirchspiel }
   '1347': { resolution: ort }
 ---
 
@@ -23,11 +27,19 @@ precision:
 
 ## Nennung 851
 
-- source: wikipedia-herbede
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/Herbede
+- source: ludorff-1909-herbede
+- page: S. 49, nach Lacomblet, Archiv II, S. 226 und 236
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8297242.pdf
 
-Der Ort wird als „Villa Herribeddiu“ genannt.
+Ein Ort im Hattuariergau wird genannt, dessen Name als Herbede gelesen wird. Ludorff vergleicht ihn auch mit Herbern.
+
+## Nennung um 900
+
+- source: ludorff-1909-herbede
+- page: S. 49
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8297242.pdf
+
+Zwei Bauern in „Heribeddion“ zahlen Abgaben an die Abtei Werden.
 
 ## Nennung 1032
 
@@ -35,7 +47,31 @@ Der Ort wird als „Villa Herribeddiu“ genannt.
 - page: Webseite
 - link: https://de.wikipedia.org/wiki/Herbede
 
-Die Kirche St. Vitus wird gebaut. Sie gehört der Abtei Deutz.
+Die Kirche St. Vitus wird gebaut. Ludorff bestätigt das nicht, bei ihm geht die Schenkung an Deutz wohl schon auf Kaiser Otto III. zurück.
+
+## Nennung 1161
+
+- source: ludorff-1909-herbede
+- page: S. 49, nach Erhard, Nr. 1882
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8297242.pdf
+
+Bischof Friedrich von Münster gibt dem Kloster Cappenberg einen Hof in Herbede. In einem anderen Druck der Urkunde fehlt der Ortsname.
+
+## Nennung 1207
+
+- source: ludorff-1909-herbede
+- page: S. 49, nach Lacomblet
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8297242.pdf
+
+Papst Innozenz III. bestätigt der Abtei Deutz den Besitz der Kirche St. Vitus.
+
+## Nennung um 1300
+
+- source: ludorff-1909-herbede
+- page: S. 49
+- link: https://digital.ub.uni-paderborn.de/download/pdf/8297242.pdf
+
+Die Pfarrstelle bringt vier Mark ein.
 
 ## Nennung 1347
 
@@ -43,4 +79,4 @@ Die Kirche St. Vitus wird gebaut. Sie gehört der Abtei Deutz.
 - page: Webseite
 - link: https://de.wikipedia.org/wiki/Herbede
 
-Eine Brücke über die Ruhr wird erwähnt.
+Eine Brücke über die Ruhr wird erwähnt. Bei Ludorff ist sie erst 1387 belegt (S. 50).
