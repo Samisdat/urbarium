@@ -55,7 +55,7 @@ Gleiche Belege ergeben damit immer die gleiche Zahl.
 | `bau` steht noch | 100 | `gezaehlt` in der Zeit | 90 | `ueberrest` im Gelände | 100 |
 | `nachfolger` steht dort | 80 | `abgeleitet` aus Quelle der Zeit | 60 | `tal` ist alt | 80 |
 | `ortskern` | 80 | `geschaetzt` aus jüngerer Quelle | 40 | `verlauf` nach 1846 | 40 |
-| `karte` von 1846 | 50 | `angenommen` ohne Quelle | 20 | | |
+| `karte` von 1846 | 50 | `angenommen` ohne Quelle | 20 | `rekonstruktion` der Forschung | 60 |
 | `ungefaehr` | 25 | | | | |
 
 **Verändertes Gelände** (ADR 0021): `altkarte` 80, `umgebung` 50.

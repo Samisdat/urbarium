@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alter Rheinarm bei Zons",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 170,
+        "sources": ["strasser-1989"],
+        "reason": "Straßer zeichnet diesen Arm gestrichelt, er ist also unsicherer als der Hauptstrom. Ob er um 1300 noch Wasser führte, ist offen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [349933, 5665216],
+            [349494, 5665141],
+            [348916, 5665047],
+            [348449, 5664835],
+            [348183, 5664477],
+            [348100, 5664079],
+            [348131, 5663699]
+        ]
+    }
+}

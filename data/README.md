@@ -99,7 +99,8 @@ statements:
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
-- Bei Linien steht `ground` neben `sources`: ueberrest, tal oder verlauf
+- Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung) oder verlauf
+- Bei großen Flüssen dazu `width`: Breite von Ufer zu Ufer in Metern. Gezeichnet wird sie noch nicht.
 
 ## Wie genau eine Nennung ist
 

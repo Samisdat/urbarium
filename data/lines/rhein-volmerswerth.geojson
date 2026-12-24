@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Rheinarm bei Volmerswerth",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 300,
+        "sources": ["strasser-1989"],
+        "reason": "Um 1300 teilte sich der Rhein hier um eine große Insel, das Volmerswerth. Das ist der nördliche Arm, nach der Karte von Rudolf Straßer."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [345055, 5672206],
+            [344615, 5672539],
+            [344262, 5672806],
+            [343731, 5673134],
+            [343160, 5673635],
+            [342585, 5673992],
+            [342048, 5674175],
+            [341461, 5674224]
+        ]
+    }
+}

@@ -86,7 +86,7 @@ function parseLine(id: string, json: string, period: Period): Line[] {
         name: properties.name,
         kind: properties.kind,
         level,
-        origin: originOfLine(level),
+        origin: originOfLine(level, properties.ground),
         course,
         reason: properties.reason,
         points: geometry.coordinates,

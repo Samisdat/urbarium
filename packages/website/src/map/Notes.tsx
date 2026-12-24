@@ -52,7 +52,10 @@ export function Notes({ landUse, corrections, sources }: NotesProps) {
                 </small>
             </p>
             <p>
-                <small>Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW.</small>
+                <small>
+                    Bäche und Wege: nach der Uraufnahme von 1846. Rhein: nach Rudolf Straßer, 1989. Gelände: Geobasis
+                    NRW.
+                </small>
             </p>
             <h2>Anders als heute</h2>
             {corrections.map(({ id, name, reason, statement }) => (

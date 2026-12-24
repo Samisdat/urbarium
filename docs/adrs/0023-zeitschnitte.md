@@ -55,7 +55,8 @@ Erst nötig, wenn eine zweite Karte kommt:
 
 - **Prozent für Lage und Verlauf:** Die Werte der Gründe `karte`, `verlauf` und
   `tal` sind für 1300 gedacht. Für 1840 wäre die Uraufnahme viel mehr wert.
-- **Linien** gelten ohne Überrest immer als zurückgeschrieben.
+- **Linien** gelten ohne Überrest immer als zurückgeschrieben, außer die Forschung
+  hat ihren Verlauf rekonstruiert.
 - **Lage:** Ein Ort hat nur eine. Zog er um, braucht es zwei Einträge.
 - **Rechte** haben einen Anfang, aber kein Ende.
 - **Quellen für `valid`:** Bisher ist nur die Begründung Pflicht.

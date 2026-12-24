@@ -177,6 +177,7 @@ const GROUNDS = {
     /** Of the course of a line. */
     ueberrest: { probability: 100, reason: 'Der Verlauf ist im Gelände noch zu sehen.' },
     tal: { probability: 80, reason: 'Das Tal ist alt, das genaue Bett ist unbekannt.' },
+    rekonstruktion: { probability: 60, reason: 'Verlauf nach einer Rekonstruktion der Forschung.' },
     verlauf: { probability: 40, reason: 'Verlauf nur nach der Karte von 1846.' },
 } satisfies Record<string, Estimate>;
 

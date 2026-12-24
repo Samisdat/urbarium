@@ -182,6 +182,7 @@ describe('lines', () => {
     it.each([
         ['an unknown source', LINE.replace('"test"', '"fehlt"')],
         ['swapped coordinates', LINE.replace('[364000,5680000]', '[5680000,364000]')],
+        ['a river without a width in metres', LINE.replace('"kind"', '"width":0,"kind"')],
         ['broken JSON', LINE.slice(1)],
     ])('rejects %s', (_, line) => {
         writeFileSync(join(root, 'lines/testbach.geojson'), line);

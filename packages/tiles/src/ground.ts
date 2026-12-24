@@ -90,6 +90,14 @@ function scatter({ level, width, height }: Scene, step: number, seed: number) {
 const isWooded = (point: Point, scene: Scene) => scene.useAt(point) === 'wood';
 const isFramed = ({ x, y }: Point, { frame }: Scene, margin: number) =>
     x > frame.left + margin && x < frame.right - margin && y > frame.top + margin && y < frame.bottom - margin;
+/** Lines further away than this do not reach the drawing, not even with their meadows. */
+const NEAR = 2000;
+const isNear = ([east, north]: readonly [number, number]) =>
+    east > COVERAGE.west - NEAR &&
+    east < COVERAGE.east + NEAR &&
+    north > COVERAGE.south - NEAR &&
+    north < COVERAGE.north + NEAR;
+
 const linesOf = (scene: Scene) => scene.lines.map(({ points }) => points);
 
 /** Drops points that are closer than `distance` to the one before. */
@@ -248,7 +256,9 @@ export function drawGround(level: number, terrain: Terrain, data: GroundData, la
         height: (last.row - first.row + 1) * TILE_SIZE,
         useAt: point => land.uses[cellAt(point)],
         alongAt: point => land.along[cellAt(point)] ?? 0,
-        lines: data.lines.map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
+        lines: data.lines
+            .filter(({ points }) => points.some(isNear))
+            .map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
         places: data.places.map(({ east, north: northing }) => toPixel([east, northing])),
         farms: loneFarms(data).map(toPixel),
         frame: { left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y },

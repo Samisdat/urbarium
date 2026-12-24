@@ -14,6 +14,11 @@ describe('origin (ADR 0022)', () => {
 
     it('is belegt only together with the level', () => {
         for (const { level, origin } of [...places, ...lines]) expect(origin === 'belegt').toBe(level === 'belegt');
-        expect(originOfLine('belegt')).toBe('belegt');
+        expect(originOfLine('belegt', 'ueberrest')).toBe('belegt');
+    });
+
+    it('tells a river reconstructed by research from a line of 1846', () => {
+        expect(originOfLine('erschlossen', 'rekonstruktion')).toBe('erschlossen');
+        expect(originOfLine('erschlossen', 'tal')).toBe('zurueckgeschrieben');
     });
 });
