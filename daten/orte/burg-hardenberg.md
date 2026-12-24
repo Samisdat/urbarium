@@ -1,6 +1,12 @@
 ---
 name: Burg Hardenberg
 art: burg
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-hardenberg]
+  existenz:
+    indirekt: ['1145']
 ---
 
 # Burg Hardenberg

@@ -1,6 +1,10 @@
 ---
 name: Heltorf
 art: hof
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-heltorf]
 ---
 
 # Heltorf

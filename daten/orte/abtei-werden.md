@@ -1,6 +1,10 @@
 ---
 name: Abtei Werden
 art: kloster
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-werden]
 ---
 
 # Abtei Werden

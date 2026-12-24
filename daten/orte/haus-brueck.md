@@ -1,6 +1,10 @@
 ---
 name: Haus Brück
 art: burg
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-haus-brueck]
 ---
 
 # Haus Brück

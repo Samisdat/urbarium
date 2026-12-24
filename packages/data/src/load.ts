@@ -4,24 +4,33 @@ import { extname, join } from 'node:path';
 import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { levelOf } from './level.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema } from './schema.ts';
+import { groundStatement } from './statement.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
 import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
+import type { Statement } from './statement.ts';
 
 export interface Line {
     id: string;
     name: string;
     kind: 'strasse' | 'weg' | 'fluss' | 'bach';
     level: Level;
-    sources: string[];
+    /** How likely it ran like this. Nobody checks lines in solarsteinn yet (ADR 0010). */
+    course: Statement;
     reason: string;
     /** East and north in metres. */
     points: [number, number][];
+}
+
+export interface Source {
+    title: string;
+    link: string | undefined;
 }
 
 /** Ground that is baked into the tiles, for now only woods. */
@@ -48,19 +57,19 @@ export interface Dataset {
     /** What sources say about the use of the land (ADR 0016). */
     findings: Findings;
     lords: Record<string, Lord>;
-    /** Titles by source id. */
-    sources: Record<string, string>;
+    sources: Record<string, Source>;
     errors: string[];
 }
 
 function parseLine(id: string, json: string): Line {
     const { properties, geometry } = lineSchema.parse(JSON.parse(json));
+    const course = groundStatement(properties.grund, properties.quellen, true);
     return {
         id,
         name: properties.name,
         kind: properties.art,
-        level: properties.stufe,
-        sources: properties.quellen,
+        level: levelOf(course.probability),
+        course,
         reason: properties.begruendung,
         points: geometry.coordinates,
     };
@@ -93,7 +102,10 @@ export function loadDataset(root: string): Dataset {
         });
 
     const sources = Object.fromEntries(
-        readAll('quellen', '.md', (id, text) => [id, sourceSchema.parse(matter(text).data).titel] as const)
+        readAll('quellen', '.md', (id, text): [string, Source] => {
+            const { titel, link } = sourceSchema.parse(matter(text).data);
+            return [id, { title: titel, link }];
+        })
     );
     const places = readAll('orte', '.md', (id, text) => parsePlace(id, text, verifiedIn(`orte/${id}.md`)));
     const lords = Object.fromEntries(
@@ -135,9 +147,14 @@ export function loadDataset(root: string): Dataset {
 
     const references = [
         ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
-        ...[...lines, ...areas, ...farmLists, ...rules].flatMap(entry =>
-            entry.sources.map(source => ({ id: entry.id, source }))
-        ),
+        ...[
+            ...places.flatMap(({ id, position, residents }) => [
+                { id, statement: position },
+                ...(residents ? [{ id, statement: residents.statement }] : []),
+            ]),
+            ...lines.map(({ id, course }) => ({ id, statement: course })),
+        ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
+        ...[...areas, ...farmLists, ...rules].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);

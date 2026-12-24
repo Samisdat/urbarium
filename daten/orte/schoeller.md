@@ -2,6 +2,17 @@
 name: Schöller
 art: dorf
 symbol: turm
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [uraufnahme-1846]
+  einwohner:
+    grund: geschaetzt
+    quellen: [uraufnahme-1846]
+  existenz:
+    indirekt: ['1182']
+  grundherr:
+    indirekt: ['1265']
 ---
 
 # Schöller

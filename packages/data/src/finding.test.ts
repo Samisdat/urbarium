@@ -23,7 +23,10 @@ beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
     for (const folder of ['quellen', 'orte', 'befunde', 'regeln']) mkdirSync(join(root, folder));
     write('quellen/test.md', '---\ntitel: Test\njahr: 1300\nlizenz: nur-fakten\n---\n');
-    write('orte/hof.md', `---\nname: Hof\nart: hof\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`);
+    write(
+        'orte/hof.md',
+        `---\nname: Hof\nart: hof\naussagen:\n  lage:\n    grund: bau\n    quellen: [test]\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
+    );
     write('regeln/pferdezucht.md', RULE);
 });
 afterEach(() => rmSync(root, { recursive: true }));

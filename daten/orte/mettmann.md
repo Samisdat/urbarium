@@ -1,6 +1,10 @@
 ---
 name: Mettmann
 art: dorf
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [kuladig-mettmann]
 ---
 
 # Mettmann

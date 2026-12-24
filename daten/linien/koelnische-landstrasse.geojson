@@ -3,7 +3,7 @@
     "properties": {
         "name": "Kölnische Landstraße",
         "art": "strasse",
-        "stufe": "vermutet",
+        "grund": "verlauf",
         "quellen": ["herzog-strata-coloniensis", "uraufnahme-1846"],
         "begruendung": "Eine Urkunde von 1065 nennt die strata Coloniensis zwischen Werden und Köln. Der Verlauf ist umstritten, gezeichnet ist ein durchgehender Weg der Uraufnahme."
     },

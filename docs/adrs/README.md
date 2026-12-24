@@ -20,3 +20,5 @@
 | [0016](0016-befunde-und-regeln.md) | Befunde und Regeln steuern die Landnutzung | Akzeptiert |
 | [0017](0017-menschen-und-grundherren.md) | Menschen und Grundherren an jedem Ort | Akzeptiert |
 | [0018](0018-systematik-der-eintraege.md) | Systematik der Einträge | Akzeptiert |
+| [0019](0019-quellen-und-wahrscheinlichkeit.md) | Quellen und Wahrscheinlichkeit für jede Angabe | Vorgeschlagen |
+| [0020](0020-hochgerechnetes.md) | Hochrechnen, was es gegeben haben muss | Vorgeschlagen |

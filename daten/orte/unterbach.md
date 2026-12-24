@@ -1,6 +1,14 @@
 ---
 name: Unterbach
 art: hof
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-unterbach]
+  existenz:
+    indirekt: ['1169']
+  grundherr:
+    indirekt: ['um 1270']
 ---
 
 # Unterbach

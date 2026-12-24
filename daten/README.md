@@ -71,6 +71,27 @@ recht:
     nennung: '1276'
 ```
 
+## Quellen und Wahrscheinlichkeit
+
+Jede Angabe braucht eine Quelle und bekommt daraus eine Wahrscheinlichkeit (ADR 0019). Die Zahl rechnet der Build aus, eingetragen wird nur der Grund:
+
+```yaml
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-haus-duessel]
+  einwohner:
+    grund: geschaetzt
+    quellen: [uraufnahme-1846]
+  existenz:
+    indirekt: ['1298']
+```
+
+- `lage`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
+- `einwohner`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `quellen: []`)
+- `existenz` und `grundherr`, freiwillig: Nennungen, die es nur indirekt sagen
+- Bei Linien steht `grund` neben `quellen`: ueberrest, tal oder verlauf
+
 ## Grundherr und Einwohner
 
 In der Datei des Orts unter `daten/orte`:

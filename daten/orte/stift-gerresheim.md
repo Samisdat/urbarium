@@ -1,6 +1,10 @@
 ---
 name: Damenstift Gerresheim
 art: kloster
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-gerresheim]
 ---
 
 # Damenstift Gerresheim

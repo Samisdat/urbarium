@@ -1,6 +1,12 @@
 ---
 name: Burg Benrath
 art: burg
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-benrath]
+  existenz:
+    indirekt: ['1222']
 ---
 
 # Burg Benrath

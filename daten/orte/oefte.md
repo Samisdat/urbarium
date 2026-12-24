@@ -1,6 +1,10 @@
 ---
 name: Oefte
 art: burg
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-oefte]
 ---
 
 # Oefte

@@ -1,6 +1,10 @@
 ---
 name: Damenstift Essen
 art: kloster
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-essen]
 ---
 
 # Damenstift Essen

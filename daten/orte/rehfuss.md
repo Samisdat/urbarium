@@ -1,6 +1,13 @@
 ---
 name: Rehfuß
 art: hof
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-rehfuss]
+  einwohner:
+    grund: angenommen
+    quellen: []
 ---
 
 # Rehfuß

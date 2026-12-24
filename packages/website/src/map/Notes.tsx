@@ -12,7 +12,9 @@ export function Notes({ landUse }: { landUse: LandShares }) {
             <p>
                 <small>
                     Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
-                    vermutet. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind Zierde.
+                    vermutet. Wie wahrscheinlich eine einzelne Angabe ist, steht nach dem Antippen in Prozent dabei. Das
+                    sind begründete Einschätzungen nach festen Regeln, keine gemessenen Werte. Bäume, Hügel, Figuren und
+                    die Zeichen auf den Wappen sind Zierde.
                 </small>
             </p>
             <p>

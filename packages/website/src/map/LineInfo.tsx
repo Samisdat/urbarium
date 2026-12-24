@@ -1,4 +1,6 @@
-import type { Line } from '@urbarium/data';
+import { Certainty } from './Certainty.tsx';
+
+import type { Line, Source } from '@urbarium/data';
 
 const KIND: Record<Line['kind'], string> = {
     fluss: 'Fluss',
@@ -15,19 +17,21 @@ const lengthOf = ({ points }: Line) =>
 
 const kilometres = new Intl.NumberFormat('de', { maximumFractionDigits: 1 });
 
-export function LineInfo({ line, sources }: { line: Line; sources: Record<string, string> }) {
+export function LineInfo({ line, sources }: { line: Line; sources: Record<string, Source> }) {
     return (
         <>
             <p>
                 {KIND[line.kind]}, {kilometres.format(lengthOf(line))} km auf dieser Karte
             </p>
             <dl>
-                <dt>Verlauf: {line.level}</dt>
-                <dd>{line.reason}</dd>
-                <dt>Quellen</dt>
-                {line.sources.map(source => (
-                    <dd key={source}>{sources[source]}</dd>
-                ))}
+                <dt>Verlauf</dt>
+                <dd>
+                    {line.reason}
+                    <Certainty
+                        sources={sources}
+                        statement={line.course}
+                    />
+                </dd>
             </dl>
         </>
     );

@@ -3,7 +3,7 @@
     "properties": {
         "name": "Düssel (Fluss)",
         "art": "fluss",
-        "stufe": "erschlossen",
+        "grund": "tal",
         "quellen": ["uraufnahme-1846"],
         "begruendung": "Lauf nach der Uraufnahme. Um 1300 lag der Bach vermutlich im selben Tal, sein genaues Bett ist unbekannt."
     },

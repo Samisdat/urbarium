@@ -4,6 +4,10 @@ art: dorf
 recht:
   - art: stadt
     nennung: '1276'
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [kuladig-ratingen]
 ---
 
 # Ratingen

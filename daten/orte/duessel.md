@@ -1,6 +1,13 @@
 ---
 name: Düssel
 art: dorf
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [uraufnahme-1846]
+  einwohner:
+    grund: geschaetzt
+    quellen: [uraufnahme-1846]
 ---
 
 # Düssel

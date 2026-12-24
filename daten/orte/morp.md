@@ -1,6 +1,10 @@
 ---
 name: Haus Morp
 art: hof
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-morp]
 ---
 
 # Haus Morp

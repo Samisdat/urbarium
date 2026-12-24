@@ -1,9 +1,10 @@
 import matter from 'gray-matter';
 
-import { checkedLevel, existenceLevel, weakerLevel } from './level.ts';
+import { checkedLevel, levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { findingHeadSchema, findingPositionSchema, ruleSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
+import { existenceStatement } from './statement.ts';
 
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
@@ -86,14 +87,15 @@ export function parseRule(id: string, markdown: string): Rule {
 }
 
 function spotOf({ id, head, position, positionVerified, mentions }: RawFinding, places: readonly Place[]): Spot {
-    const existence = checkedLevel(existenceLevel(mentions), positionVerified);
+    const existence = checkedLevel(levelOf(existenceStatement(mentions, []).probability), positionVerified);
     if (!('Ort' in position)) {
         const { Ost: east, Nord: north, Stufe } = position;
         return { id, name: head.name, east, north, level: weakerLevel(existence, Stufe) };
     }
     const place = places.find(candidate => candidate.id === position.Ort);
     if (place === undefined) throw new Error(`Ort „${position.Ort}“ gibt es nicht`);
-    return { id, name: head.name, east: place.east, north: place.north, level: weakerLevel(existence, place.position) };
+    const level = weakerLevel(existence, levelOf(place.position.probability));
+    return { id, name: head.name, east: place.east, north: place.north, level };
 }
 
 /** Connects a finding with its place and its rule. */

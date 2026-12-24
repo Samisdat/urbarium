@@ -1,6 +1,10 @@
 ---
 name: St. Maximin in Düssel
 art: kirche
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-maximinus]
 ---
 
 # St. Maximin in Düssel

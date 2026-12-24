@@ -7,7 +7,9 @@ const { places, lines, areas, findings, errors } = loadDataset(resolve(import.me
 for (const error of errors) console.error(error);
 if (errors.length > 0) process.exit(1);
 const checks = places.flatMap(place => [place.positionVerified, ...place.mentions.map(({ verified }) => verified)]);
+const assumed = places.filter(({ residents }) => residents?.statement.references.length === 0).map(({ id }) => id);
 process.stdout.write(
     `${places.length} Orte, ${lines.length} Linien, ${areas.length} Flächen und ${findings.usages.length + findings.activities.length} Befunde geprüft, alles in Ordnung\n` +
-        `${checks.filter(Boolean).length} von ${checks.length} Lagen und Nennungen der Orte in solarsteinn geprüft\n`
+        `${checks.filter(Boolean).length} von ${checks.length} Lagen und Nennungen der Orte in solarsteinn geprüft\n` +
+        `Ohne Quelle, nur angenommen: Einwohner von ${assumed.join(', ')}\n`
 );

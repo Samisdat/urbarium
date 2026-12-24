@@ -1,6 +1,10 @@
 ---
 name: Wülfrath
 art: dorf
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [kuladig-kirche-wuelfrath]
 ---
 
 # Wülfrath

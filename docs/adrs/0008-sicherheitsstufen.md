@@ -26,6 +26,9 @@ Wort.
 
 ### Regel für die Stufe
 
+Seit ADR 0019 folgt die Stufe aus einer Wahrscheinlichkeit in Prozent. Der Kern
+dieser Regel gilt weiter.
+
 - **belegt**: Eine Quelle von 1250 bis 1350 nennt es, oder es wird davor und
   danach genannt (Klammer).
 - **erschlossen**: Es wird nur davor oder nur danach genannt.

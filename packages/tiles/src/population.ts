@@ -21,6 +21,6 @@ export function countPeople(data: PeopleData): [from: number, to: number] {
     const total = (side: 0 | 1) =>
         data.places
             .filter(isCovered)
-            .reduce((sum, { residents }) => sum + (residents?.[side] ?? 0), farms * PER_FARM[side]);
+            .reduce((sum, { residents }) => sum + (residents?.range[side] ?? 0), farms * PER_FARM[side]);
     return [Math.round(total(0) / 10) * 10, Math.round(total(1) / 10) * 10];
 }

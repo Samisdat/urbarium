@@ -4,6 +4,15 @@ art: hof
 recht:
   - art: oberhof
     nennung: '1182'
+aussagen:
+  lage:
+    grund: nachfolger
+    quellen: [kuladig-haus-duessel]
+  einwohner:
+    grund: angenommen
+    quellen: []
+  existenz:
+    indirekt: ['1298']
 ---
 
 # Hof zu Düssel

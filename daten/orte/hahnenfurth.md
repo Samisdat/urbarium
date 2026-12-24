@@ -1,6 +1,13 @@
 ---
 name: Hahnenfurth
 art: weiler
+aussagen:
+  lage:
+    grund: karte
+    quellen: [uraufnahme-1846]
+  einwohner:
+    grund: geschaetzt
+    quellen: [uraufnahme-1846]
 ---
 
 # Hahnenfurth

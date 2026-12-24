@@ -1,6 +1,10 @@
 ---
 name: Stift Kaiserswerth
 art: kloster
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-stift-kaiserswerth]
 ---
 
 # Stift Kaiserswerth

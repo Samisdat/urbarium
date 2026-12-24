@@ -3,6 +3,8 @@ import { mentionSchema, yearSchema } from './schema.ts';
 import type { Section } from './sections.ts';
 
 export interface Mention {
+    /** The year as written, "1182" or "um 1290". */
+    title: string;
     year: number;
     /** The source only gives a period, written as "um 1290". */
     approximate: boolean;
@@ -25,6 +27,7 @@ function toMention(section: Section, verified: boolean): Mention {
     const fields = mentionSchema.parse(section.fields);
     if (section.prose === '') throw new Error(`„${section.title}“ sagt nichts aus`);
     return {
+        title: `${title?.[1] ?? ''}${year}`,
         year,
         approximate: title?.[1] !== undefined,
         source: fields.Quelle,

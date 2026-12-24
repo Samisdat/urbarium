@@ -1,6 +1,10 @@
 ---
 name: St. Lambertus in Düsseldorf
 art: kirche
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-lambertus-duesseldorf]
 ---
 
 # St. Lambertus in Düsseldorf

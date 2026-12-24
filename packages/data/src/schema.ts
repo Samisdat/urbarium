@@ -32,6 +32,31 @@ export const sourceSchema = z
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
 export const rightSchema = z.enum(['stadt', 'oberhof']);
 
+/** A year as in the title of a mention. */
+const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
+const hints = z.strictObject({ indirekt: z.array(mentionTitle).min(1) });
+
+/** What the statements about a place rest on, as far as its mentions do not say it (ADR 0019). */
+const statementsSchema = z.strictObject({
+    lage: z.strictObject({
+        grund: z.enum(['bau', 'nachfolger', 'ortskern', 'karte', 'ungefaehr']),
+        quellen: z.array(id).min(1),
+    }),
+    einwohner: z
+        .strictObject({
+            grund: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
+            quellen: z.array(id),
+        })
+        .refine(
+            ({ grund, quellen }) => (grund === 'angenommen') === (quellen.length === 0),
+            'ohne Quelle ist der Grund „angenommen“, sonst nicht'
+        )
+        .optional(),
+    /** Mentions that only hint at it, for example because they name a family and not its farm. */
+    existenz: hints.optional(),
+    grundherr: hints.optional(),
+});
+
 export const placeHeadSchema = z.strictObject({
     name: text,
     /** What it is. What it was allowed to be stands in `recht`. */
@@ -41,10 +66,11 @@ export const placeHeadSchema = z.strictObject({
             z.strictObject({
                 art: rightSchema,
                 /** Year of the mention that proves it, like "1276" or "um 1290". */
-                nennung: z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"'),
+                nennung: mentionTitle,
             })
         )
         .default([]),
+    aussagen: statementsSchema,
     /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
@@ -132,7 +158,8 @@ export const lineSchema = z.strictObject({
     properties: z.strictObject({
         name: text,
         art: z.enum(['strasse', 'weg', 'fluss', 'bach']),
-        stufe: z.enum(LEVELS),
+        /** Why the course might be right (ADR 0019). */
+        grund: z.enum(['ueberrest', 'tal', 'verlauf']),
         quellen: z.array(id).min(1),
         begruendung: text,
     }),

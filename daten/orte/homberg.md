@@ -1,6 +1,10 @@
 ---
 name: Homberg
 art: dorf
+aussagen:
+  lage:
+    grund: ortskern
+    quellen: [kuladig-homberg]
 ---
 
 # Homberg

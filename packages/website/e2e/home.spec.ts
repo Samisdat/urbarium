@@ -43,7 +43,7 @@ test('the keyboard opens a place from the list, the map moves, and closing retur
     await expect(info.getByRole('heading')).toBeFocused();
     await expect(info).toContainText('Stift St. Gereon in Köln, genannt 1182');
     await expect(info).toContainText('10–20 Menschen');
-    await expect(info).toContainText('Hof, als Oberhof genannt 1182');
+    await expect(info).toContainText('Oberhof, genannt 1182');
     await expect.poll(() => position(page)).toEqual([364427, 5680775, 2]);
     await expect(info.getByRole('heading')).toBeFocused();
 
@@ -57,6 +57,19 @@ test('a tap hits the right place, also after zooming', async ({ page }) => {
     await page.getByRole('button', { name: 'Vergrößern' }).click();
     await marker(page, 'Schöller').click();
     await expect(card(page, 'Schöller').getByRole('heading')).toBeFocused();
+});
+
+test('every fact says how likely it is and links its sources', async ({ page }) => {
+    await farm(page).click();
+    const info = card(page, 'Hof zu Düssel');
+    for (const fact of ['Grundherr', 'Einwohner', 'Um 1300 schon da', 'Lage', 'Recht', 'Dort saß']) {
+        await expect(info.getByText(fact, { exact: true })).toBeVisible();
+    }
+    await expect(info.getByText(/^Wahrscheinlichkeit \d+ %/)).toHaveCount(6);
+    await expect(info.locator('small', { hasText: 'Quelle' }).getByRole('link').first()).toHaveAttribute(
+        'href',
+        /^https/
+    );
 });
 
 test('nobody lives in the church', async ({ page }) => {

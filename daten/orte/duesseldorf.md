@@ -4,6 +4,10 @@ art: dorf
 recht:
   - art: stadt
     nennung: '1288'
+aussagen:
+  lage:
+    grund: ungefaehr
+    quellen: [kuladig-duesseldorf]
 ---
 
 # Düsseldorf

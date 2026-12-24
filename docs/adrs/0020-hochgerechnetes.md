@@ -1,0 +1,91 @@
+# ADR 0020: Hochrechnen, was es gegeben haben muss
+
+Datum: 2026-12-24 · Status: Vorgeschlagen
+
+## Kontext
+
+Köhlereien und Fischteiche sind für 1300 in unserem Gebiet kaum einzeln
+nachweisbar. Trotzdem gab es sie sicher. Lassen wir sie weg, zeigt die Karte
+eine falsche Landschaft. Zeichnen wir sie ohne Hinweis ein, täuschen wir einen
+Fund vor.
+
+ADR 0019 passt hier nicht: Dort ist unsicher, ob es einen Ort gab. Hier ist die
+Sache fast sicher und nur die Stelle fast beliebig.
+
+## Entscheidung
+
+Es gibt eine eigene Art von Eintrag: **hochgerechnet**. Er hat keine Nennung,
+sondern eine Belegkette aus drei Gliedern.
+
+| Glied | Frage | Beleg | Prozentzahl |
+| --- | --- | --- | --- |
+| 1. Vorkommen | Gab es das hier um 1300? | Quelle zur Region oder zur Zeit | nach Grund, wie in ADR 0019 |
+| 2. Hochrechnung | Wie viele auf der ganzen Fläche? | Quelle mit einer Dichte, sonst Annahme | nach Grund, wie in ADR 0019 |
+| 3. Platzierung | Warum gerade hier? | Regel, etwa „im Wald, nah am Bach“ | wird berechnet |
+
+### Die Platzierung
+
+- Das Skript sucht alle Stellen, die zur Regel passen, und verteilt die Anzahl
+  darauf. Gleiche Daten ergeben immer dieselben Stellen.
+- Die Prozentzahl der Stelle ist die Chance, dass im Umkreis von 200 m
+  wirklich eine lag: Anzahl × Kreisfläche ÷ passende Fläche. Bei 5 Teichen auf
+  10 km² passender Fläche sind das rund 6 %.
+- Sie darf klein sein. Genau das soll man sehen.
+
+### Echte Funde gehen vor
+
+- Ein Befund aus einer Quelle (ADR 0016) kommt an seine Stelle und zählt auf
+  die Anzahl an. Ein hochgerechneter Eintrag fällt dafür weg.
+- Sagt ein Befund „ist-nicht“, bleibt die Stelle frei.
+
+### Vermerk
+
+Jeder hochgerechnete Eintrag ist anklickbar und trägt oben im Overlay einen
+Vermerk. Vorschlag:
+
+> **Stellvertretend eingezeichnet.** Köhlereien gab es hier um 1300 sehr
+> wahrscheinlich. Wo genau, weiß niemand. Diese Stelle ist plausibel, aber
+> nicht belegt.
+
+Darunter steht die Belegkette mit ihren drei Zahlen und Quellen. In der Liste
+stehen sie gesammelt als „Stellvertretend“, nicht zwischen den Orten.
+
+### Im Datenmodell
+
+Eine Datei je Sache in `daten/hochrechnung`, nicht je Stelle:
+
+```yaml
+name: Köhlerei
+vorkommen:
+  grund: region
+  quellen: [id-der-quelle]
+dichte:
+  je-quadratkilometer: 0.2 bis 0.5
+  grund: angenommen
+  quellen: []
+platzierung:
+  nutzung: wald
+  abstand-bach: höchstens 300
+  abstand-ort: mindestens 500
+  begruendung: Köhler brauchten Holz und Löschwasser.
+```
+
+Die Zahlen sind ein Beispiel für die Form, keine Daten. Geprüft wird die Datei
+als Ganzes, nicht jede Stelle.
+
+## Konsequenzen
+
+- ADR 0008 verlangt für jeden Eintrag eine Nennung. Davon ist Hochgerechnetes
+  ausgenommen, eine Quelle für das Vorkommen braucht es trotzdem.
+- Auf der Karte muss man Hochgerechnetes ohne Antippen erkennen, auch ohne
+  Farbe. Der gepunktete Rand ist schon vergeben.
+- Wächst die Karte, wächst die Anzahl mit der Fläche.
+- Die 110 Einzelhöfe von 1846 sind ein ähnlicher Fall und könnten später
+  denselben Vermerk bekommen.
+
+## Offen
+
+- Wie Hochgerechnetes auf der Karte aussieht.
+- Quellen für die Dichte. Ohne sie ist Glied 2 nur angenommen.
+- Kohlenmeiler standen nur kurz an einer Stelle. Gezeigt wird ein Platz, kein
+  dauerhafter Betrieb.

@@ -1,6 +1,10 @@
 ---
 name: Kettwig
 art: dorf
+aussagen:
+  lage:
+    grund: ungefaehr
+    quellen: [kuladig-kettwig]
 ---
 
 # Kettwig

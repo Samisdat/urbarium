@@ -1,6 +1,10 @@
 ---
 name: Pfarrkirche in Wülfrath
 art: kirche
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-kirche-wuelfrath]
 ---
 
 # Pfarrkirche in Wülfrath

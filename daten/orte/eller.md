@@ -1,6 +1,10 @@
 ---
 name: Eller
 art: dorf
+aussagen:
+  lage:
+    grund: ungefaehr
+    quellen: [kuladig-eller]
 ---
 
 # Eller

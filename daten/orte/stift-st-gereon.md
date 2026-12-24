@@ -1,6 +1,10 @@
 ---
 name: Stift St. Gereon in Köln
 art: kloster
+aussagen:
+  lage:
+    grund: bau
+    quellen: [kuladig-st-gereon]
 ---
 
 # Stift St. Gereon in Köln

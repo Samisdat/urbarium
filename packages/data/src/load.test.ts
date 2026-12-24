@@ -11,6 +11,10 @@ const SOURCE = '---\ntitel: Test\njahr: 1893\nlizenz: gemeinfrei\ngestorben: 190
 const PLACE = `---
 name: Testhof
 art: hof
+aussagen:
+  lage:
+    grund: bau
+    quellen: [test]
 ---
 
 ## Lage
@@ -48,7 +52,7 @@ function load(place = PLACE, source = SOURCE) {
 
 const LINE = JSON.stringify({
     type: 'Feature',
-    properties: { name: 'Testbach', art: 'bach', stufe: 'erschlossen', quellen: ['test'], begruendung: 'Test' },
+    properties: { name: 'Testbach', art: 'bach', grund: 'tal', quellen: ['test'], begruendung: 'Test' },
     geometry: {
         type: 'LineString',
         coordinates: [
@@ -70,20 +74,36 @@ describe('verdicts from solarsteinn', () => {
     const [, position = '', mention = ''] = PLACE.split(/^(?=## )/m);
 
     it('counts nothing without a log', () => {
-        expect(load().places[0]).toMatchObject({ existence: 'vermutet', position: 'vermutet', level: 'vermutet' });
+        expect(load().places[0]).toMatchObject({
+            existence: { probability: 45 },
+            position: { probability: 50 },
+            level: 'vermutet',
+        });
     });
 
     it('needs the mention and the position', () => {
         writeLog(mention);
-        expect(load().places[0]).toMatchObject({ existence: 'belegt', position: 'vermutet', level: 'vermutet' });
+        expect(load().places[0]).toMatchObject({
+            existence: { probability: 90 },
+            position: { probability: 50 },
+            level: 'vermutet',
+        });
         writeLog(mention, position);
-        expect(load().places[0]).toMatchObject({ existence: 'belegt', position: 'belegt', level: 'belegt' });
+        expect(load().places[0]).toMatchObject({
+            existence: { probability: 90 },
+            position: { probability: 100 },
+            level: 'belegt',
+        });
     });
 
     it('forgets the verdict when the text changes', () => {
         writeLog(mention, position);
         const { places } = load(PLACE.replace('Der Hof zahlt.', 'Der Hof zahlt nicht.'));
-        expect(places[0]).toMatchObject({ existence: 'vermutet', position: 'belegt', level: 'vermutet' });
+        expect(places[0]).toMatchObject({
+            existence: { probability: 45 },
+            position: { probability: 100 },
+            level: 'vermutet',
+        });
     });
 
     it('reports a broken log', () => {
@@ -93,34 +113,12 @@ describe('verdicts from solarsteinn', () => {
     });
 });
 
-describe('rights (ADR 0018)', () => {
-    const withRight = (year: string) =>
-        PLACE.replace('art: hof\n', `art: hof\nrecht:\n  - art: oberhof\n    nennung: '${year}'\n`);
-
-    it('takes the year from the mention', () => {
-        const { places, errors } = load(withRight('1300'));
-        expect(errors).toEqual([]);
-        expect(places[0]?.rights).toEqual([{ kind: 'oberhof', year: 1300, approximate: false, verified: false }]);
-    });
-
-    it('needs that mention', () => {
-        expect(load(withRight('1299')).errors[0]).toContain('die Nennung 1299 gibt es nicht');
-    });
-
-    it('needs exactly one', () => {
-        const twice = `${withRight('1300')}\n## Nennung 1300\n\n- Quelle: test\n- Seite: 13\n\nNoch einmal.\n`;
-        expect(load(twice).errors[0]).toContain('nicht eindeutig');
-    });
-
-    it('leaves out a right that came later', () => {
-        const { places } = load(withRight('1400').replace('## Nennung 1300', '## Nennung 1400'));
-        expect(places[0]?.rights).toEqual([]);
-    });
-});
-
 describe('people and lords', () => {
     const withLord = PLACE.replace('- Seite: 12\n', '- Seite: 12\n- Grundherr: stift\n- Inhaber: Hermann\n');
-    const residents = '## Einwohner\n\n- Haushalte: 3 bis 5\n- Begründung: Test\n\n## Nennung 1300';
+    const withPeople = PLACE.replace(
+        '  lage:',
+        '  einwohner:\n    grund: geschaetzt\n    quellen: [test]\n  lage:'
+    ).replace('## Nennung 1300', '## Einwohner\n\n- Haushalte: 3 bis 5\n- Begründung: Test\n\n## Nennung 1300');
     const writeLord = () => {
         mkdirSync(join(root, 'herren'));
         const lord = '---\nname: Stift\nart: stift\nfarbe: lapis\nzeichen: S\n---\n';
@@ -128,16 +126,16 @@ describe('people and lords', () => {
     };
 
     it('multiplies households with their size', () => {
-        const { places, errors } = load(PLACE.replace('## Nennung 1300', residents));
+        const { places, errors } = load(withPeople);
         expect(errors).toEqual([]);
-        expect(places[0]?.residents).toEqual([15, 35]);
+        expect(places[0]?.residents).toMatchObject({ range: [15, 35], statement: { probability: 40 } });
     });
 
     it('counts people at another place', () => {
         const priest = '## Einwohner\n\n- Zählt zu: dorf\n- Begründung: Test\n\n## Nennung 1300';
         const church = PLACE.replace('## Nennung 1300', priest);
         expect(load(church).errors).toHaveLength(1);
-        writeFileSync(join(root, 'orte/dorf.md'), PLACE.replace('## Nennung 1300', residents));
+        writeFileSync(join(root, 'orte/dorf.md'), withPeople);
         const { places, errors } = load(church);
         expect(errors).toEqual([]);
         expect(places.find(({ id }) => id === 'testhof')).toMatchObject({ residents: undefined, residentsAt: 'dorf' });
@@ -149,7 +147,7 @@ describe('people and lords', () => {
         const late = '\n## Nennung 1500\n\n- Quelle: test\n- Seite: 1\n- Inhaber: Zu spät\n\nText.\n';
         const { places, lords, errors } = load(early + late);
         expect(errors).toEqual([]);
-        expect(places[0]?.lord).toEqual({ name: 'stift', year: 1290, approximate: true });
+        expect(places[0]?.lord).toMatchObject({ name: 'stift', when: 'um 1290' });
         expect(places[0]?.holder?.name).toBe('Hermann');
         expect(lords['stift']).toMatchObject({ sign: 'S', dye: 'lapis' });
     });
@@ -160,7 +158,7 @@ describe('people and lords', () => {
 
     it.each([
         ['a lord without a file', withLord],
-        ['a range that runs backwards', PLACE.replace('## Nennung 1300', residents.replace('3 bis 5', '5 bis 3'))],
+        ['a range that runs backwards', withPeople.replace('3 bis 5', '5 bis 3')],
     ])('rejects %s', (_, place) => {
         expect(load(place).errors).toHaveLength(1);
     });
@@ -235,8 +233,8 @@ describe('loadDataset', () => {
         expect(places[0]).toMatchObject({
             id: 'testhof',
             east: 364429,
-            position: 'vermutet',
-            existence: 'vermutet',
+            position: { probability: 50 },
+            existence: { probability: 45 },
             level: 'vermutet',
         });
     });
@@ -252,6 +250,15 @@ describe('loadDataset', () => {
         ['a mention without a statement', PLACE.replace('Der Hof zahlt.', ''), SOURCE],
         ['a place without a position', PLACE.replace('## Lage', '## Ort'), SOURCE],
         ['a place without a mention', PLACE.slice(0, PLACE.indexOf('## Nennung')), SOURCE],
+        ['a position without a source', PLACE.replace('[test]', '[]'), SOURCE],
+        ['a position with an unknown source', PLACE.replace('[test]', '[fehlt]'), SOURCE],
+        ['a ground that contradicts the level', PLACE.replace('grund: bau', 'grund: karte'), SOURCE],
+        ['a hint that is no mention', PLACE.replace('  lage:', "  existenz:\n    indirekt: ['1299']\n  lage:"), SOURCE],
+        [
+            'people without a ground',
+            PLACE.replace('## Nennung', '## Einwohner\n\n- Haushalte: 1\n\n## Nennung'),
+            SOURCE,
+        ],
         ['an unknown section', `${PLACE}\n## Notiz\n\nText\n`, SOURCE],
     ])('rejects %s', (_, place, source) => {
         expect(load(place, source).errors.length).toBeGreaterThan(0);

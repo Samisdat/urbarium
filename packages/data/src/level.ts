@@ -1,27 +1,10 @@
 export const LEVELS = ['vermutet', 'erschlossen', 'belegt'] as const;
 export type Level = (typeof LEVELS)[number];
 
-const WINDOW = { from: 1250, to: 1350 } as const;
-
-export interface Evidence {
-    year: number;
-    /** A human accepted this mention in solarsteinn (ADR 0010). */
-    verified: boolean;
-    /** The mention dates a building that is still standing (ADR 0008, "Denkmäler als Anker"). */
-    stillStanding: boolean;
-}
-
-/** Derives how certain the existence around 1300 is (ADR 0008). Unverified mentions never count. */
-export function existenceLevel(evidence: readonly Evidence[]): Level {
-    const verified = evidence.filter(entry => entry.verified);
-    if (verified.length === 0) return 'vermutet';
-
-    const inWindow = verified.some(({ year }) => year >= WINDOW.from && year <= WINDOW.to);
-    const before = verified.some(({ year }) => year < WINDOW.from);
-    const after = verified.some(({ year }) => year > WINDOW.to);
-    const anchored = verified.some(({ year, stillStanding }) => stillStanding && year <= WINDOW.to);
-
-    return inWindow || anchored || (before && after) ? 'belegt' : 'erschlossen';
+/** The edge on the map only knows three levels. They follow from the probability in percent (ADR 0019). */
+export function levelOf(probability: number): Level {
+    if (probability >= 90) return 'belegt';
+    return probability > 50 ? 'erschlossen' : 'vermutet';
 }
 
 /** Nobody has checked it yet, so it counts as a guess, whatever the file says (ADR 0010). */

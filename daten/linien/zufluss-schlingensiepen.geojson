@@ -3,7 +3,7 @@
     "properties": {
         "name": "Zufluss bei Schlingensiepen",
         "art": "bach",
-        "stufe": "erschlossen",
+        "grund": "tal",
         "quellen": ["uraufnahme-1846"],
         "begruendung": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt. Der Name ist eine Behelfsbezeichnung."
     },
