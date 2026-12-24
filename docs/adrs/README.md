@@ -27,3 +27,4 @@
 | [0023](0023-zeitschnitte.md) | Tatsachen mit Datum, Karten als Zeitschnitt | Akzeptiert |
 | [0024](0024-staedte.md) | Städte mit Straßen, Häusern und Gewerbe | Optik akzeptiert, Rest vorgeschlagen |
 | [0025](0025-genauigkeit.md) | Wie genau ein Beleg in Zeit und Raum ist | Akzeptiert |
+| [0026](0026-arten-von-eintraegen.md) | Welche Arten von Einträgen es gibt | Vorgeschlagen |
