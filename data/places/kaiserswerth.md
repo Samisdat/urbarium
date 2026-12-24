@@ -1,6 +1,10 @@
 ---
 name: Kaiserswerth
-kind: dorf
+kind:
+  - value: dorf
+    valid: { until: 1181, reason: Noch ohne Stadtrecht. }
+  - value: stadt
+    valid: { from: 1181, reason: Ab hier als Stadt genannt. }
 rights:
   - kind: stadt
     mention: '1181'

@@ -1,6 +1,6 @@
 ---
 name: St. Maximin in Düssel
-kind: kirche
+kind: pfarrkirche
 statements:
   position:
     ground: bau

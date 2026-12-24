@@ -36,6 +36,8 @@ export interface Place {
     id: string;
     name: string;
     kind: PlaceKind;
+    /** Why the kind is only assumed. Undefined means that a source or an estimate stands behind it. */
+    kindAssumed: string | undefined;
     symbol: 'turm' | undefined;
     /** Only rights that the place had by the time of the map. */
     rights: Right[];
@@ -129,7 +131,7 @@ export function parsePlace(
     period: Period
 ): Place | undefined {
     const { data, content } = matter(markdown);
-    const { name, kind: kinds, symbol, rights, statements, precision } = placeHeadSchema.parse(data);
+    const { name, kind: kinds, kindAssumed, symbol, rights, statements, precision } = placeHeadSchema.parse(data);
     const sections = splitSections(content);
     const [residents, ...others] = sections.filter(({ title }) => title === 'Einwohner');
     if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
@@ -159,6 +161,7 @@ export function parsePlace(
         id,
         name,
         kind,
+        kindAssumed,
         symbol,
         rights: readRights(rights, mentions, period),
         east,

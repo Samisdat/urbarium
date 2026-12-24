@@ -10,9 +10,11 @@ import type { Camera } from './camera.ts';
 import type { Place, PlaceKind } from '@urbarium/data';
 
 const RANK: Record<PlaceKind, number> = {
+    stadt: 0,
     kloster: 1,
+    stift: 1,
     dorf: 2,
-    kirche: 3,
+    pfarrkirche: 3,
     burg: 4,
     hof: 6,
     muehle: 7,
@@ -68,9 +70,9 @@ const Label = styled.span`
     }
 `;
 
-/** Labels of important places win when there is no room for all. A right lifts a place above its kind. */
+/** Labels of important places win when there is no room for all. A head farm comes before other farms. */
 const rankOf = ({ kind, rights }: Place) =>
-    Math.min(RANK[kind], ...rights.map(right => (right.kind === 'stadt' ? 0 : RANK.burg + 1)));
+    rights.some(right => right.kind === 'oberhof') ? Math.min(RANK[kind], RANK.burg + 1) : RANK[kind];
 
 const isLarge = (place: Place) => rankOf(place) <= RANK.dorf;
 

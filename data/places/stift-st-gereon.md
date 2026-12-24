@@ -1,6 +1,6 @@
 ---
 name: Stift St. Gereon in Köln
-kind: kloster
+kind: stift
 statements:
   position:
     ground: bau

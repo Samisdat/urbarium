@@ -1,6 +1,7 @@
 ---
 name: Eller
 kind: dorf
+kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist belegt.
 statements:
   position:
     ground: ungefaehr

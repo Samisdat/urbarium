@@ -92,7 +92,8 @@ const statementsSchema = z.strictObject({
     lord: hints.optional(),
 });
 
-const kindSchema = z.enum(['dorf', 'weiler', 'hof', 'kirche', 'kloster', 'burg', 'muehle']);
+/** What the words mean is defined in ADR 0026. Its other kinds follow as soon as an entry needs them. */
+const kindSchema = z.enum(['stadt', 'dorf', 'weiler', 'hof', 'pfarrkirche', 'kloster', 'stift', 'burg', 'muehle']);
 export type PlaceKind = z.infer<typeof kindSchema>;
 
 const start = ({ valid }: { valid: Validity }) => valid.from ?? -Infinity;
@@ -130,10 +131,12 @@ const precisionSchema = z.record(
     })
 );
 
-export const placeHeadSchema = z.strictObject({
+const headSchema = z.strictObject({
     name: text,
     /** What it is. What it was allowed to be stands in `rights`. */
     kind: kindsSchema,
+    /** Why the kind is only assumed, for example because nobody knows the number of farms. */
+    kindAssumed: text.optional(),
     rights: z
         .array(
             z.strictObject({
@@ -149,6 +152,13 @@ export const placeHeadSchema = z.strictObject({
     /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
+
+/** A town needs the mention of its right, and starts with it. */
+export const placeHeadSchema = headSchema.refine(({ kind, rights }) => {
+    const town = kind.find(({ value }) => value === 'stadt');
+    const right = rights.find(entry => entry.kind === 'stadt');
+    return (town === undefined) === (right === undefined) && (right === undefined || town?.valid !== undefined);
+}, 'Art „stadt“ und Recht „stadt“ gehören zusammen, die Art mit dem Jahr, ab dem sie gilt');
 
 export const positionSchema = z.strictObject({
     east: z.coerce.number().min(EXTENT.west).max(EXTENT.east),

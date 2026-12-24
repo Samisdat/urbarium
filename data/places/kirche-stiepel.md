@@ -1,6 +1,7 @@
 ---
 name: Dorfkirche in Stiepel
-kind: kirche
+kind: pfarrkirche
+kindAssumed: Der Ablassbrief nennt sie Pfarrkirche, der Liber valoris nur Kapelle.
 statements:
   position:
     ground: bau

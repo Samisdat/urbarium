@@ -1,6 +1,6 @@
 # ADR 0026: Welche Arten von Einträgen es gibt
 
-Datum: 2026-12-24 · Status: Vorgeschlagen
+Datum: 2026-12-24 · Status: Akzeptiert
 
 ## Kontext
 
@@ -237,9 +237,15 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 
 ## Konsequenzen
 
-- An den Daten ändert sich erst etwas, wenn Bastian dieses ADR annimmt. Dann
-  bekommen Kirchen und Klöster die genauere Art, Dörfer und Weiler werden
-  durchgesehen.
+- Im Code stehen vorerst nur die Arten, die ein Eintrag braucht. Neu sind
+  `stadt`, `pfarrkirche` und `stift`.
+- Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
+- Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
+  gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.
+- Allerbaum, Hänschesheide und Schöllersheide haben geschätzt höchstens zwei
+  Höfe und werden vom Weiler zum Hof.
+- Das Damenstift Herdecke bleibt ein `kloster`, weil es 1313 nach der Regel des
+  heiligen Benedikt lebte.
 - Die Art steht im Kopf der Datei. Urteile aus solarsteinn bleiben gültig.
 - Der Filter auf der Karte folgt den acht Gruppen.
 - Kirchen bekommen Felder für Einkünfte, Dekanat und Zahl der Vikare, sobald der

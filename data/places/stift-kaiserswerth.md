@@ -1,6 +1,6 @@
 ---
 name: Stift Kaiserswerth
-kind: kloster
+kind: stift
 statements:
   position:
     ground: bau

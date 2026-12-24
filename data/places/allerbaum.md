@@ -1,6 +1,6 @@
 ---
 name: Allerbaum
-kind: weiler
+kind: hof
 statements:
   position:
     ground: karte

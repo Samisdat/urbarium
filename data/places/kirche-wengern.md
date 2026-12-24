@@ -1,6 +1,6 @@
 ---
 name: Dorfkirche in Wengern
-kind: kirche
+kind: pfarrkirche
 statements:
   position:
     ground: nachfolger

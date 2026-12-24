@@ -36,6 +36,30 @@ ${precision}
 ${mentions.join('\n')}`;
 const rightsOf = (markdown: string) => parsePlace('testhof', markdown, () => false, PERIOD)?.rights ?? [];
 
+const town = (kind: string, right: string) =>
+    place('1276', mention('1276')).replace('kind: hof', kind).replace('kind: oberhof', `kind: ${right}`);
+const since = (year: number) => `kind:
+  - value: dorf
+    valid: { until: ${year}, reason: Test }
+  - value: stadt
+    valid: { from: ${year}, reason: Test }`;
+
+describe('towns (ADR 0026)', () => {
+    const kindOf = (markdown: string) => parsePlace('testhof', markdown, () => false, PERIOD)?.kind;
+
+    it('are villages until they get their right', () => {
+        expect(kindOf(town(since(1276), 'stadt'))).toBe('stadt');
+        expect(kindOf(town(since(1310), 'stadt'))).toBe('dorf');
+    });
+
+    it('need the right and a year', () => {
+        const together = 'gehören zusammen';
+        expect(() => kindOf(town(since(1276), 'oberhof'))).toThrow(together);
+        expect(() => kindOf(town('kind: dorf', 'stadt'))).toThrow(together);
+        expect(() => kindOf(town('kind: stadt', 'stadt'))).toThrow(together);
+    });
+});
+
 describe('rights (ADR 0018)', () => {
     it('take the year from the mention', () => {
         const [right] = rightsOf(place('1300', mention('1300')));

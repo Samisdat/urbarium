@@ -1,6 +1,6 @@
 ---
 name: Pfarrkirche in Witten
-kind: kirche
+kind: pfarrkirche
 statements:
   position:
     ground: nachfolger

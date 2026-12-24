@@ -1,6 +1,6 @@
 ---
 name: Schöllersheide
-kind: weiler
+kind: hof
 statements:
   position:
     ground: karte

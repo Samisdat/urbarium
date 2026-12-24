@@ -1,6 +1,6 @@
 ---
 name: Damenstift Gerresheim
-kind: kloster
+kind: stift
 statements:
   position:
     ground: bau

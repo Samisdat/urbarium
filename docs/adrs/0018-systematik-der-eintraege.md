@@ -9,8 +9,8 @@ Es gibt feste Listen für Orte, Linien und Nutzungen, aber keine Definitionen.
 Recht es hat (Stadt, Oberhof). Ratingen gab es vor 1276 schon, nur nicht als
 Stadt.
 
-Seit dem 2026-12-24 heißen die Attribute `kind` und `rights`. ADR 0026 schlägt
-neue Gruppen und genauere Arten vor.
+Seit dem 2026-12-24 heißen die Attribute `kind` und `rights`. Die
+Gruppen und die Bedeutung der Arten stehen jetzt in ADR 0026.
 
 ## Entscheidung
 

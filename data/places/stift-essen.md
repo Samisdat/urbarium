@@ -1,6 +1,6 @@
 ---
 name: Damenstift Essen
-kind: kloster
+kind: stift
 statements:
   position:
     ground: bau

@@ -1,6 +1,7 @@
 ---
 name: Gruiten
 kind: dorf
+kindAssumed: Die Zahl der Höfe ist geschätzt, die Kirche galt nur als Kapelle.
 statements:
   position:
     ground: karte

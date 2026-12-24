@@ -65,11 +65,16 @@ Die Fläche steht in `rules/pferdezucht.md`. Für eine neue Tätigkeit kommt dor
 
 ## Art und Recht eines Orts
 
-- `kind` sagt, was es ist: dorf, weiler, hof, kirche, kloster, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0018.
-- `rights` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt.
+- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg oder muehle. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
+- `kindAssumed`, freiwillig: ein Satz, warum die Art nur vermutet ist.
+- `rights` sagt, was es durfte: stadt oder oberhof. Dazu gehört die Nennung, die es belegt. Eine Stadt ist vorher ein Dorf und braucht beides, Art und Recht.
 
 ```yaml
-kind: dorf
+kind:
+  - value: dorf
+    valid: { until: 1276, reason: Noch ohne Stadtrecht. }
+  - value: stadt
+    valid: { from: 1276, reason: Ab hier als Stadt genannt. }
 rights:
   - kind: stadt
     mention: '1276'

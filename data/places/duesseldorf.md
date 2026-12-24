@@ -1,6 +1,10 @@
 ---
 name: Düsseldorf
-kind: dorf
+kind:
+  - value: dorf
+    valid: { until: 1288, reason: Noch ohne Stadtrecht. }
+  - value: stadt
+    valid: { from: 1288, reason: Ab hier als Stadt genannt. }
 rights:
   - kind: stadt
     mention: '1288'

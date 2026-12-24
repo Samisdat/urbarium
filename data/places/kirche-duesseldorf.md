@@ -1,6 +1,6 @@
 ---
 name: St. Lambertus in Düsseldorf
-kind: kirche
+kind: pfarrkirche
 statements:
   position:
     ground: bau

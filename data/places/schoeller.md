@@ -1,6 +1,7 @@
 ---
 name: Schöller
 kind: dorf
+kindAssumed: Es waren wohl weniger als zehn Höfe. Ob die Kirche Pfarrkirche war, ist offen.
 symbol: turm
 statements:
   position:

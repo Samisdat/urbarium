@@ -1,6 +1,10 @@
 ---
 name: Ratingen
-kind: dorf
+kind:
+  - value: dorf
+    valid: { until: 1276, reason: Noch ohne Stadtrecht. }
+  - value: stadt
+    valid: { from: 1276, reason: Ab hier als Stadt genannt. }
 rights:
   - kind: stadt
     mention: '1276'

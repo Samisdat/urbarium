@@ -1,6 +1,6 @@
 ---
 name: Pfarrkirche in Wülfrath
-kind: kirche
+kind: pfarrkirche
 statements:
   position:
     ground: bau

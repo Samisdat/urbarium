@@ -1,6 +1,7 @@
 ---
 name: Mettmann
 kind: dorf
+kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
 statements:
   position:
     ground: ortskern

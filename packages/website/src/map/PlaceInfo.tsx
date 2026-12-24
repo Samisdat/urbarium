@@ -26,11 +26,13 @@ interface PlaceInfoProps {
 }
 
 const KINDS: Record<Place['kind'], string> = {
+    stadt: 'Stadt',
     dorf: 'Dorf',
     weiler: 'Weiler',
     hof: 'Hof',
-    kirche: 'Pfarrkirche',
-    kloster: 'Kloster oder Stift',
+    pfarrkirche: 'Pfarrkirche',
+    kloster: 'Kloster',
+    stift: 'Stift',
     burg: 'Burg',
     muehle: 'Mühle',
 };
@@ -86,6 +88,10 @@ function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords'>
     );
 }
 
+function kindText({ kind, kindAssumed }: Place): string {
+    return kindAssumed === undefined ? KINDS[kind] : `Vermutlich ${KINDS[kind]}. ${kindAssumed}`;
+}
+
 function positionText({ resolution }: Place): string {
     const text = 'Höchstens 200 m vom Punkt auf der Karte entfernt.';
     if (resolution === undefined) return `${text} Eine alte Quelle dafür gibt es nicht.`;
@@ -111,7 +117,7 @@ function Mentions({ place, sources }: Pick<PlaceInfoProps, 'place' | 'sources'>)
 
 export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
     const facts = [
-        { term: 'Um 1300 schon da', text: KINDS[place.kind], statement: place.existence },
+        { term: 'Um 1300 schon da', text: kindText(place), statement: place.existence },
         ...place.rights.map(({ kind, when, statement }) => ({
             term: 'Recht',
             text: `${RIGHTS[kind]}, genannt ${when}`,
