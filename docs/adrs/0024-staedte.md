@@ -1,6 +1,6 @@
 # ADR 0024: Städte mit Straßen, Häusern und Gewerbe
 
-Datum: 2026-12-24 · Status: Vorgeschlagen
+Datum: 2026-12-24 · Status: Optik akzeptiert, Rest vorgeschlagen
 
 ## Kontext
 
@@ -20,6 +20,24 @@ Die erste Probe ist die Gegend zwischen Waidmarkt und Weyerstraße, heute
 Blaubach und Rothgerberbach. Dort arbeiteten Färber und Gerber am Duffesbach.
 Erst wenn sie überzeugt, folgen weitere Viertel, danach andere Städte.
 
+### Optik: Land gestickt, Stadt gezeichnet
+
+Bastian am 2026-12-24: Stadt und Land unterscheiden sich in der Optik. Die Karte
+ist zunächst ganz in Farbe, ein Schalter hebt Belegtes hervor.
+
+- **Land:** Stickerei wie bisher, Vorbild Teppich von Bayeux.
+- **Stadt:** Federzeichnung auf Pergament. Vorbild ist die Bilderchronik zum
+  Romzug Heinrichs VII. (Codex Balduini, um 1340), dort vor allem die
+  [Belagerung von Brescia](https://commons.wikimedia.org/wiki/File:Oblehani-Brescie.jpg).
+- Farbe liegt in der Stadt als Schatten an den Kanten, vor allem Blau, Rot und
+  Ocker. Mauern haben rote Fugen.
+- Schrift, Marken und Farbtöne sind in Stadt und Land gleich.
+- Von weitem bleibt die Stadt ein gesticktes Zeichen. Beim Hineinzoomen erscheint
+  innerhalb der Mauer die Zeichnung.
+
+**Schalter „Belegtes hervorheben“:** Er ist anfangs aus. Eingeschaltet behält
+Rekonstruiertes seine Linien und verliert die Farbe. Es verschwindet nichts.
+
 ### Drei Ebenen
 
 | Ebene | Form | Belegt, wenn | Sonst |
@@ -28,7 +46,8 @@ Erst wenn sie überzeugt, folgen weitere Viertel, danach andere Städte.
 | Haus | Fläche | eine Quelle der Zeit es an dieser Stelle nennt | ergänzt |
 | Gewerbe | Punkt | eine Quelle der Zeit es für dieses Haus nennt | hochgerechnet |
 
-- Ergänzte Häuser füllen Lücken und sind nicht anklickbar. Belegte sind es.
+- Ergänzte Häuser füllen Lücken und sind nicht anklickbar. Belegte sind es. Ohne
+  den Schalter sehen beide gleich aus, das Overlay nennt den Unterschied.
 - Ein Straßenname wie „unter den Lohgerbern“ belegt das Gewerbe in der Straße,
   aber nicht in einem bestimmten Haus. So ein Eintrag ist hochgerechnet
   (ADR 0020) und sagt das auch.
@@ -74,8 +93,12 @@ Sie entstehen nur dort, wo eine Stadt eingetragen ist.
 
 ## Offen
 
-- Ob die Zeichnung im Stil der Buchseite so nah noch wirkt. Das zeigt ein
-  Entwurf, bevor Daten entstehen.
+- Ob es Treppengiebel um 1300 in Köln gab. Das Vorbild zeigt eine Stadt in
+  Italien, gemalt an der Mosel oder am Rhein.
+- Wie Bäume in der Buchmalerei der Zeit aussahen. Im Entwurf sind sie frei
+  gezeichnet.
+- Ob der neue Schalter auf der ganzen Karte „Nur Belegtes zeigen“ (ADR 0022)
+  ersetzt.
 - Welche Häuser und Gewerbe Keussen am Bach um 1300 nennt. Das Digitalisat war
   am 2026-12-24 nicht erreichbar.
 - Wie weit südlich des Severinstors die Karte reichen muss, damit die Stadt
