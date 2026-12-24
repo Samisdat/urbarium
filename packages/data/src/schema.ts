@@ -180,6 +180,26 @@ export const areaSchema = z.strictObject({
     geometry: z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
 });
 
+/** Where the map leaves the ground of today, because people changed it later (ADR 0021). */
+export const terrainSchema = z.strictObject({
+    type: z.literal('Feature'),
+    properties: z.strictObject({
+        name: text,
+        /** Metres, only for lines like the bank of a railway. */
+        breite: z.number().positive().optional(),
+        grund: z.enum(['umgebung', 'altkarte']),
+        quellen: z.array(id).min(1),
+        begruendung: text,
+    }),
+    geometry: z.discriminatedUnion('type', [
+        z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),
+        z.strictObject({
+            type: z.literal('MultiLineString'),
+            coordinates: z.array(z.array(coordinate).min(2)).min(1),
+        }),
+    ]),
+});
+
 export const farmsSchema = z.strictObject({
     type: z.literal('Feature'),
     properties: z.strictObject({ name: text, stufe: z.enum(LEVELS), quellen: z.array(id).min(1), begruendung: text }),

@@ -142,6 +142,9 @@ const GROUNDS = {
     abgeleitet: { probability: 60, reason: 'Aus Angaben einer Quelle der Zeit berechnet.' },
     geschaetzt: { probability: 40, reason: 'Aus einer viel jüngeren Quelle zurückgeschätzt.' },
     angenommen: { probability: 20, reason: 'Eigene Annahme ohne Quelle.' },
+    /** Of ground that people changed later: the height is right to about ten metres. */
+    altkarte: { probability: 80, reason: 'Höhen nach einer Karte von vor dem Eingriff.' },
+    umgebung: { probability: 50, reason: 'Höhen aus dem unveränderten Gelände ringsum geschätzt.' },
     /** Of the course of a line. */
     ueberrest: { probability: 100, reason: 'Der Verlauf ist im Gelände noch zu sehen.' },
     tal: { probability: 80, reason: 'Das Tal ist alt, das genaue Bett ist unbekannt.' },

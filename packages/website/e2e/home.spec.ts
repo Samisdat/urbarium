@@ -65,11 +65,16 @@ test('every fact says how likely it is and links its sources', async ({ page }) 
     for (const fact of ['Grundherr', 'Einwohner', 'Um 1300 schon da', 'Lage', 'Recht', 'Dort saß']) {
         await expect(info.getByText(fact, { exact: true })).toBeVisible();
     }
-    await expect(info.getByText(/^Wahrscheinlichkeit \d+ %/)).toHaveCount(6);
+    await expect(info.getByText(/^Wahrscheinlichkeit \d+\s%/)).toHaveCount(6);
     await expect(info.locator('small', { hasText: 'Quelle' }).getByRole('link').first()).toHaveAttribute(
         'href',
         /^https/
     );
+});
+
+test('the page says where the ground differs from today', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Anders als heute' })).toBeAttached();
+    await expect(page.getByText(/tiefe Gruben und hohe Halden des Kalkabbaus/)).toBeAttached();
 });
 
 test('nobody lives in the church', async ({ page }) => {

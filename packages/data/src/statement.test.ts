@@ -88,6 +88,7 @@ describe('position, people and course', () => {
     it('follow from the ground', () => {
         expect(groundStatement('bau', ['test'], true).probability).toBe(100);
         expect(groundStatement('bau', ['test'], false)).toMatchObject({ probability: 50, whenChecked: 100 });
+        expect(groundStatement('umgebung', ['test'], true).probability).toBe(50);
         expect(groundStatement('angenommen', [], true)).toMatchObject({ probability: 20, references: [] });
     });
 });

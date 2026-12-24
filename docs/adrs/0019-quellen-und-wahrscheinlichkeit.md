@@ -23,6 +23,7 @@ Wahrscheinlichkeit in Prozent und einem Satz Begründung.
 | Einwohner | Die wahre Zahl liegt in der Spanne | `aussagen: einwohner` |
 | Grundherr | Er war es um 1300 | Nennungen mit diesem Grundherrn |
 | Recht, Inhaber | Es galt im genannten Jahr | diese eine Nennung |
+| Verändertes Gelände | Die Höhe stimmt auf etwa zehn Meter | `quellen` der Fläche |
 | Verlauf einer Linie | Sie verlief um 1300 etwa so | `quellen` der Linie |
 
 ### Die Zahl wird berechnet
@@ -56,6 +57,8 @@ Gleiche Belege ergeben damit immer die gleiche Zahl.
 | `ortskern` | 80 | `geschaetzt` aus jüngerer Quelle | 40 | `verlauf` nach 1846 | 40 |
 | `karte` von 1846 | 50 | `angenommen` ohne Quelle | 20 | | |
 | `ungefaehr` | 25 | | | | |
+
+**Verändertes Gelände** (ADR 0021): `altkarte` 80, `umgebung` 50.
 
 ### Regeln
 

@@ -22,3 +22,4 @@
 | [0018](0018-systematik-der-eintraege.md) | Systematik der Einträge | Akzeptiert |
 | [0019](0019-quellen-und-wahrscheinlichkeit.md) | Quellen und Wahrscheinlichkeit für jede Angabe | Vorgeschlagen |
 | [0020](0020-hochgerechnetes.md) | Hochrechnen, was es gegeben haben muss | Vorgeschlagen |
+| [0021](0021-gelaende-von-1300.md) | Vom heutigen Gelände abweichen | Vorgeschlagen |

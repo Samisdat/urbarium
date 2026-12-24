@@ -14,7 +14,7 @@ import { PlaceInfo } from './PlaceInfo.tsx';
 import { useSelection } from './useSelection.ts';
 
 import type { LandShares } from './LandUseNote.tsx';
-import type { Line, Lord, Place, Source } from '@urbarium/data';
+import type { Correction, Line, Lord, Place, Source } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -77,10 +77,11 @@ interface MapAppProps {
     places: Place[];
     lines: Line[];
     lords: Record<string, Lord>;
+    corrections: readonly Correction[];
     sources: Record<string, Source>;
 }
 
-export function MapApp({ landUse, places, lines, lords, sources }: MapAppProps) {
+export function MapApp({ landUse, places, lines, corrections, lords, sources }: MapAppProps) {
     const { selected, target, hidden, shownLines, open, close, showPlace, showLine, toggleLayer } = useSelection(
         places,
         lines
@@ -118,7 +119,11 @@ export function MapApp({ landUse, places, lines, lords, sources }: MapAppProps) 
                         entries={lines}
                         onSelect={showLine}
                     />
-                    <Notes landUse={landUse} />
+                    <Notes
+                        corrections={corrections}
+                        landUse={landUse}
+                        sources={sources}
+                    />
                 </Panel>
                 {place && (
                     <InfoCard

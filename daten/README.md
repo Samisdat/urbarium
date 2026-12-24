@@ -7,6 +7,7 @@ Alles hier ist von Hand lesbar und wird bei jedem Push geprüft. Eine neue Datei
 | `quellen` | Woher etwas stammt, mit Lizenz |
 | `herren` | Grundherren mit Farbe und Zeichen (ADR 0017) |
 | `orte`, `linien`, `flaechen`, `hoefe` | Was auf der Karte liegt oder das Modell braucht |
+| `gelaende` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `befunde` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `regeln` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `schaetzung` | Ergebnis des Modells, nicht von Hand ändern |

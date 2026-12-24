@@ -1,10 +1,18 @@
+import { Certainty } from './Certainty.tsx';
 import { LandUseNote } from './LandUseNote.tsx';
 import { PeopleNote } from './PeopleNote.tsx';
 
 import type { LandShares } from './LandUseNote.tsx';
+import type { Correction, Source } from '@urbarium/data';
+
+export interface NotesProps {
+    landUse: LandShares;
+    corrections: readonly Correction[];
+    sources: Record<string, Source>;
+}
 
 /** What the map rests on and where it guesses. */
-export function Notes({ landUse }: { landUse: LandShares }) {
+export function Notes({ landUse, corrections, sources }: NotesProps) {
     return (
         <>
             <PeopleNote people={landUse.einwohner} />
@@ -24,11 +32,19 @@ export function Notes({ landUse }: { landUse: LandShares }) {
                 </small>
             </p>
             <p>
-                <small>
-                    Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW. Südlich von Düssel und Schöller
-                    liegen heute Steinbrüche, das Gelände ist dort geschätzt.
-                </small>
+                <small>Bäche und Wege: nach der Uraufnahme von 1846. Gelände: Geobasis NRW.</small>
             </p>
+            <h2>Anders als heute</h2>
+            {corrections.map(({ id, name, reason, statement }) => (
+                <p key={id}>
+                    <strong>{name}:</strong> {reason}
+                    <br />
+                    <Certainty
+                        sources={sources}
+                        statement={statement}
+                    />
+                </p>
+            ))}
         </>
     );
 }
