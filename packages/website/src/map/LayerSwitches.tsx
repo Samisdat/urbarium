@@ -1,5 +1,7 @@
 import { styled } from '@linaria/react';
 
+import { verdictOf } from './origins.ts';
+
 import type { Line } from '@urbarium/data';
 import type { CSSProperties } from 'react';
 
@@ -19,7 +21,7 @@ const Group = styled.fieldset`
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 0.5rem;
     padding: 0;
     border: 0;
 
@@ -35,7 +37,7 @@ const Group = styled.fieldset`
 `;
 
 /** An embroidered patch with a golden seam. The check mark shows the state without colour. */
-const Patch = styled.label`
+export const Patch = styled.label`
     display: flex;
     flex: 1 1 auto;
     align-items: center;
@@ -79,8 +81,8 @@ interface LayerSwitchesProps {
     onToggle: (id: LayerId) => void;
 }
 
-const levelsOf = (id: LayerId, lines: readonly Line[]) =>
-    [...new Set(lines.filter(({ kind }) => layerOf(kind) === id).map(({ level }) => level))].join(', ');
+const verdictsOf = (id: LayerId, lines: readonly Line[]) =>
+    [...new Set(lines.filter(({ kind }) => layerOf(kind) === id).map(verdictOf))].join(', ');
 
 export function LayerSwitches({ lines, hidden, onToggle }: LayerSwitchesProps) {
     return (
@@ -99,7 +101,7 @@ export function LayerSwitches({ lines, hidden, onToggle }: LayerSwitchesProps) {
                         />
                         <span>
                             {name}
-                            <small>{levelsOf(id, lines)}</small>
+                            <small>{verdictsOf(id, lines)}</small>
                         </span>
                     </Patch>
                 );

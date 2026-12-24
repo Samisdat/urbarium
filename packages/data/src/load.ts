@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { levelOf } from './level.ts';
+import { originOfLine } from './origin.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
@@ -12,6 +13,7 @@ import { groundStatement } from './statement.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
+import type { Origin } from './origin.ts';
 import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Statement } from './statement.ts';
@@ -21,6 +23,7 @@ export interface Line {
     name: string;
     kind: 'strasse' | 'weg' | 'fluss' | 'bach';
     level: Level;
+    origin: Origin;
     /** How likely it ran like this. Nobody checks lines in solarsteinn yet (ADR 0010). */
     course: Statement;
     reason: string;
@@ -73,11 +76,13 @@ export interface Dataset {
 function parseLine(id: string, json: string): Line {
     const { properties, geometry } = lineSchema.parse(JSON.parse(json));
     const course = groundStatement(properties.grund, properties.quellen, true);
+    const level = levelOf(course.probability);
     return {
         id,
         name: properties.name,
         kind: properties.art,
-        level: levelOf(course.probability),
+        level,
+        origin: originOfLine(level),
         course,
         reason: properties.begruendung,
         points: geometry.coordinates,

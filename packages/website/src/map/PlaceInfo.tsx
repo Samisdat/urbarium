@@ -3,6 +3,7 @@ import { styled } from '@linaria/react';
 import { Certainty, SourceLink } from './Certainty.tsx';
 import { Motif } from './Embroidery.tsx';
 import { people, shieldOf } from './motifs.ts';
+import { OriginNote } from './OriginNote.tsx';
 
 import type { Lord, Place, Right, Source } from '@urbarium/data';
 
@@ -119,33 +120,39 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
             : []),
     ];
     return (
-        <dl>
-            <LordFact
-                lords={lords}
-                place={place}
-                sources={sources}
+        <>
+            <OriginNote
+                entry={place}
+                statements={[place.existence, place.position]}
             />
-            <ResidentsFact
-                place={place}
-                places={places}
-                sources={sources}
-            />
-            {facts.map(({ term, text, statement }) => (
-                <div key={term}>
-                    <dt>{term}</dt>
-                    <dd>
-                        {text}
-                        <Certainty
-                            sources={sources}
-                            statement={statement}
-                        />
-                    </dd>
-                </div>
-            ))}
-            <Mentions
-                place={place}
-                sources={sources}
-            />
-        </dl>
+            <dl>
+                <LordFact
+                    lords={lords}
+                    place={place}
+                    sources={sources}
+                />
+                <ResidentsFact
+                    place={place}
+                    places={places}
+                    sources={sources}
+                />
+                {facts.map(({ term, text, statement }) => (
+                    <div key={term}>
+                        <dt>{term}</dt>
+                        <dd>
+                            {text}
+                            <Certainty
+                                sources={sources}
+                                statement={statement}
+                            />
+                        </dd>
+                    </div>
+                ))}
+                <Mentions
+                    place={place}
+                    sources={sources}
+                />
+            </dl>
+        </>
     );
 }

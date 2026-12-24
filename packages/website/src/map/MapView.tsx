@@ -90,12 +90,14 @@ interface MapViewProps {
     places: readonly Place[];
     lines: readonly Line[];
     selected: Selection | undefined;
+    /** The ground is estimated, so it goes when only attested things are shown. */
+    showGround: boolean;
     /** Moves the map whenever a new object arrives. */
     target: MapTarget | undefined;
     onSelect: (selection: Selection) => void;
 }
 
-export function MapView({ places, lines, selected, target, onSelect }: MapViewProps) {
+export function MapView({ places, lines, selected, showGround, target, onSelect }: MapViewProps) {
     const [surface, setSurface] = useState<HTMLElement | null>(null);
     const { camera, size, actions } = useCamera(surface);
     const pendingClick = useRef(0);
@@ -149,10 +151,12 @@ export function MapView({ places, lines, selected, target, onSelect }: MapViewPr
             >
                 {camera !== undefined && size !== undefined && size.width > 0 && (
                     <>
-                        <TileLayer
-                            camera={camera}
-                            size={size}
-                        />
+                        {showGround && (
+                            <TileLayer
+                                camera={camera}
+                                size={size}
+                            />
+                        )}
                         <LineLayer
                             camera={camera}
                             lines={lines}

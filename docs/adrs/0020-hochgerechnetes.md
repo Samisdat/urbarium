@@ -85,7 +85,8 @@ als Ganzes, nicht jede Stelle.
 
 ## Offen
 
-- Wie Hochgerechnetes auf der Karte aussieht.
+- Wie Hochgerechnetes auf der Karte aussieht. Der Schalter „Nur Belegtes
+  zeigen“ (ADR 0022) blendet es in jedem Fall aus.
 - Quellen für die Dichte. Ohne sie ist Glied 2 nur angenommen.
 - Kohlenmeiler standen nur kurz an einer Stelle. Gezeigt wird ein Platz, kein
   dauerhafter Betrieb.

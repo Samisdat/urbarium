@@ -72,6 +72,21 @@ test('every fact says how likely it is and links its sources', async ({ page }) 
     );
 });
 
+test('only what is attested stays when asked, and opening a reconstruction brings it back', async ({ page }) => {
+    const only = page.getByRole('checkbox', { name: 'Nur Belegtes zeigen' });
+    await expect(marker(page, 'Hahnenfurth')).toBeVisible();
+
+    await only.check();
+    await expect(page.getByRole('status')).toContainText(/Belegt sind \d+ von \d+ Orten/);
+    await expect(marker(page, 'Hahnenfurth')).toBeHidden();
+    await expect(map(page).locator('img')).toHaveCount(0);
+
+    await page.getByRole('button', { name: /^Hahnenfurth/ }).click();
+    await expect(card(page, 'Hahnenfurth')).toContainText('Rekonstruiert. Zurückgeschrieben');
+    await expect(only).not.toBeChecked();
+    await expect(map(page).locator('img').first()).toBeVisible();
+});
+
 test('the page says where the ground differs from today', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Anders als heute' })).toBeAttached();
     await expect(page.getByText(/tiefe Gruben und hohe Halden des Kalkabbaus/)).toBeAttached();

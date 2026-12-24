@@ -14,16 +14,16 @@ export interface MapMotif {
 const OUTLINES: Record<Level, Outline> = { belegt: 'solid', erschlossen: 'dashed', vermutet: 'dotted' };
 
 const hamlet = (outline: Outline): MapMotif => ({
-    markup: place(cottage('cream', 'ochre', outline), -26, -8) + place(cottage('buff', 'weld', outline), 26, 0, 0.92),
+    markup: place(cottage('cream', outline), -26, -8) + place(cottage('buff', outline), 26, 0, 0.92),
     width: 114,
     height: 54,
 });
 
 const village = (outline: Outline): MapMotif => ({
     markup:
-        place(cottage('buff', 'madder', outline), 6, -24, 0.95) +
-        place(cottage('cream', 'ochre', outline), -38, -8, 1.05) +
-        place(cottage('buff', 'verdigris', outline), 36, 0, 1.05),
+        place(cottage('buff', outline), 6, -24, 0.95) +
+        place(cottage('cream', outline), -38, -8, 1.05) +
+        place(cottage('buff', outline), 36, 0, 1.05),
     width: 142,
     height: 68,
 });
@@ -37,8 +37,8 @@ const manor = (outline: Outline): MapMotif => ({
 const castle = (outline: Outline): MapMotif => ({
     markup:
         place(tower(outline), 0, -10) +
-        place(cottage('cream', 'ochre', outline), -52, -2, 0.9) +
-        place(cottage('buff', 'verdigris', outline), 52, 0, 0.9),
+        place(cottage('cream', outline), -52, -2, 0.9) +
+        place(cottage('buff', outline), 52, 0, 0.9),
     width: 160,
     height: 138,
 });
@@ -49,7 +49,7 @@ const parish = (outline: Outline): MapMotif => ({
     height: 146,
 });
 const farm = (outline: Outline): MapMotif => ({
-    markup: cottage('cream', 'ochre', outline),
+    markup: cottage('cream', outline),
     width: 64,
     height: 46,
 });

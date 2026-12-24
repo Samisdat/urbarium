@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { layerOf } from './LayerSwitches.tsx';
+import { isAttested } from './origins.ts';
 
 import type { Selection } from './InfoCard.tsx';
 import type { LayerId } from './LayerSwitches.tsx';
@@ -16,6 +17,7 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
     const [selected, setSelected] = useState<Selection>();
     const [target, setTarget] = useState<MapTarget>();
     const [hidden, setHidden] = useState<ReadonlySet<LayerId>>(new Set());
+    const [attestedOnly, setAttestedOnly] = useState(false);
     /** What had the focus before the card opened. */
     const opener = useRef<Element>(null);
 
@@ -29,10 +31,16 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
         if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });
     };
 
+    /** Whoever opens a reconstruction from the list wants to see it on the map. */
+    const reveal = (entry: Place | Line) => {
+        if (!isAttested(entry)) setAttestedOnly(false);
+    };
+
     const showPlace = (id: string) => {
         const place = places.find(candidate => candidate.id === id);
         if (place === undefined) return;
         open({ kind: 'place', id });
+        reveal(place);
         setTarget({ east: place.east, north: place.north });
     };
     const showLine = (id: string) => {
@@ -40,6 +48,7 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
         const middle = line && middleOf(line);
         if (line === undefined || middle === undefined) return;
         open({ kind: 'line', id });
+        reveal(line);
         setTarget({ east: middle[0], north: middle[1] });
         const layer = layerOf(line.kind);
         if (layer !== undefined && hidden.has(layer)) toggleLayer(layer);
@@ -53,12 +62,28 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
 
     const shownLines = useMemo(
         () =>
-            lines.filter(({ kind }) => {
-                const layer = layerOf(kind);
-                return layer === undefined || !hidden.has(layer);
+            lines.filter(line => {
+                const layer = layerOf(line.kind);
+                return (layer === undefined || !hidden.has(layer)) && (!attestedOnly || isAttested(line));
             }),
-        [hidden, lines]
+        [attestedOnly, hidden, lines]
     );
 
-    return { selected, target, hidden, shownLines, open, close, showPlace, showLine, toggleLayer };
+    const shownPlaces = useMemo(() => (attestedOnly ? places.filter(isAttested) : places), [attestedOnly, places]);
+    const toggleAttested = () => setAttestedOnly(!attestedOnly);
+
+    return {
+        selected,
+        target,
+        hidden,
+        attestedOnly,
+        shownLines,
+        shownPlaces,
+        open,
+        close,
+        showPlace,
+        showLine,
+        toggleLayer,
+        toggleAttested,
+    };
 }

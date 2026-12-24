@@ -2,6 +2,7 @@
 
 import { styled } from '@linaria/react';
 
+import { AttestedSwitch } from './AttestedSwitch.tsx';
 import { EmbroideryDefs } from './Embroidery.tsx';
 import { EntryList } from './EntryList.tsx';
 import { Frieze } from './Frieze.tsx';
@@ -82,10 +83,8 @@ interface MapAppProps {
 }
 
 export function MapApp({ landUse, places, lines, corrections, lords, sources }: MapAppProps) {
-    const { selected, target, hidden, shownLines, open, close, showPlace, showLine, toggleLayer } = useSelection(
-        places,
-        lines
-    );
+    const map = useSelection(places, lines);
+    const { selected, close } = map;
     const place = selected?.kind === 'place' ? places.find(({ id }) => id === selected.id) : undefined;
     const line = selected?.kind === 'line' ? lines.find(({ id }) => id === selected.id) : undefined;
 
@@ -94,30 +93,37 @@ export function MapApp({ landUse, places, lines, corrections, lords, sources }: 
             <EmbroideryDefs />
             <Frieze id="frieze" />
             <MapView
-                lines={shownLines}
-                onSelect={open}
-                places={places}
+                lines={map.shownLines}
+                onSelect={map.open}
+                places={map.shownPlaces}
                 selected={selected}
-                target={target}
+                showGround={!map.attestedOnly}
+                target={map.target}
             />
             <Side>
                 <Panel inert={selected !== undefined}>
                     <h1>urbarium</h1>
                     <p>Düssel und Umgebung um das Jahr 1300</p>
                     <LayerSwitches
-                        hidden={hidden}
+                        hidden={map.hidden}
                         lines={lines}
-                        onToggle={toggleLayer}
+                        onToggle={map.toggleLayer}
+                    />
+                    <AttestedSwitch
+                        checked={map.attestedOnly}
+                        lines={lines}
+                        onToggle={map.toggleAttested}
+                        places={places}
                     />
                     <h2>Orte</h2>
                     <EntryList
                         entries={places}
-                        onSelect={showPlace}
+                        onSelect={map.showPlace}
                     />
                     <h2>Gewässer und Straßen</h2>
                     <EntryList
                         entries={lines}
-                        onSelect={showLine}
+                        onSelect={map.showLine}
                     />
                     <Notes
                         corrections={corrections}

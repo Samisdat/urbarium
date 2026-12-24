@@ -1,6 +1,8 @@
 import { styled } from '@linaria/react';
 
-import type { Level } from '@urbarium/data';
+import { verdictOf } from './origins.ts';
+
+import type { Origin } from '@urbarium/data';
 
 const List = styled.ul`
     margin: 0 0 1.5rem;
@@ -42,7 +44,7 @@ const EntryButton = styled.button`
 `;
 
 interface EntryListProps {
-    entries: readonly { id: string; name: string; level: Level }[];
+    entries: readonly { id: string; name: string; origin: Origin }[];
     onSelect: (id: string) => void;
 }
 
@@ -50,7 +52,7 @@ interface EntryListProps {
 export function EntryList({ entries, onSelect }: EntryListProps) {
     return (
         <List>
-            {entries.map(({ id, name, level }) => (
+            {entries.map(({ id, name, origin }) => (
                 <li key={id}>
                     <EntryButton
                         aria-haspopup="dialog"
@@ -58,7 +60,7 @@ export function EntryList({ entries, onSelect }: EntryListProps) {
                         type="button"
                     >
                         {name}
-                        <span>{level}</span>
+                        <span>{verdictOf({ origin })}</span>
                     </EntryButton>
                 </li>
             ))}

@@ -185,7 +185,7 @@ function drawFurlongs(scene: Scene): string {
 const drawFarms = ({ farms, unit }: Scene) =>
     farms
         .toSorted((a, b) => a.y - b.y)
-        .map(({ x, y }) => place(cottage('cream', 'ochre', 'dotted'), x, y, 0.62 * unit))
+        .map(({ x, y }) => place(cottage('cream', 'dotted'), x, y, 0.62 * unit))
         .join('');
 
 /** Trees fill the woods, and a few hills stand where nothing else is. Both are ornament (ADR 0008). */

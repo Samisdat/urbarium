@@ -2,12 +2,14 @@ import matter from 'gray-matter';
 
 import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
+import { originOfPlace } from './origin.ts';
 import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement, groundStatement, lordStatement, yearStatement } from './statement.ts';
 
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
+import type { Origin } from './origin.ts';
 import type { rightSchema } from './schema.ts';
 import type { Statement } from './statement.ts';
 import type { z } from 'zod';
@@ -46,6 +48,7 @@ export interface Place {
     positionVerified: boolean;
     existence: Statement;
     level: Level;
+    origin: Origin;
     mentions: Mention[];
     /** Estimated number of people, always a range (ADR 0017). */
     residents: { range: [from: number, to: number]; statement: Statement } | undefined;
@@ -129,6 +132,7 @@ export function parsePlace(id: string, markdown: string, isVerified: (section: s
         throw new Error(`Lage: Grund „${aussagen.lage.grund}“ passt nicht zur Stufe „${Stufe}“`);
     }
     const existence = existenceStatement(mentions, hints.existenz);
+    const level = weakerLevel(levelOf(existence.probability), levelOf(position.probability));
     return {
         id,
         name,
@@ -140,7 +144,8 @@ export function parsePlace(id: string, markdown: string, isVerified: (section: s
         position,
         positionVerified: evidence.positionVerified,
         existence,
-        level: weakerLevel(levelOf(existence.probability), levelOf(position.probability)),
+        level,
+        origin: originOfPlace(level, mentions),
         mentions,
         ...readResidents(residents?.fields, aussagen.einwohner),
         lord: readLord(mentions, hints.grundherr),

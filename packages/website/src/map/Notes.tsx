@@ -1,5 +1,6 @@
 import { Certainty } from './Certainty.tsx';
 import { LandUseNote } from './LandUseNote.tsx';
+import { ORIGINS } from './origins.ts';
 import { PeopleNote } from './PeopleNote.tsx';
 
 import type { LandShares } from './LandUseNote.tsx';
@@ -17,12 +18,31 @@ export function Notes({ landUse, corrections, sources }: NotesProps) {
         <>
             <PeopleNote people={landUse.einwohner} />
             <LandUseNote shares={landUse} />
+            <h2>Belegt oder rekonstruiert?</h2>
+            <p>
+                Wo es Quellen gibt, folgt die Karte ihnen. Wo nicht, zeigt sie, was plausibel ist. Belegt ist nur die
+                erste Art, die anderen sind Rekonstruktion:
+            </p>
+            <dl>
+                {Object.values(ORIGINS).map(({ name, text }) => (
+                    <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{text}</dd>
+                    </div>
+                ))}
+            </dl>
             <p>
                 <small>
-                    Der Rand zeigt, wie sicher etwas ist: durchgehend belegt, gestrichelt erschlossen, gepunktet
-                    vermutet. Wie wahrscheinlich eine einzelne Angabe ist, steht nach dem Antippen in Prozent dabei. Das
-                    sind begründete Einschätzungen nach festen Regeln, keine gemessenen Werte. Bäume, Hügel, Figuren und
-                    die Zeichen auf den Wappen sind Zierde.
+                    Auf der Karte zeigt es der Rand: durchgehend ist belegt, gestrichelt oder gepunktet ist
+                    rekonstruiert. Wie wahrscheinlich eine Angabe ist, steht nach dem Antippen in Prozent dabei. Das
+                    sind begründete Einschätzungen nach festen Regeln, keine gemessenen Werte.
+                </small>
+            </p>
+            <p>
+                <small>
+                    Wie ein Dorf oder Hof gezeichnet ist, ist typisch ergänzt und kein Abbild. Die Strohdächer sind eine
+                    Annahme, für die noch eine Quelle fehlt. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind
+                    Zierde.
                 </small>
             </p>
             <p>

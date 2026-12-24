@@ -69,7 +69,7 @@ export const strand = (d: string, dye: Dye, width: number, edge = 2) =>
 export const place = (motif: string, x: number, y: number, scale = 1, flip = false) =>
     `<g transform="translate(${Math.round(x)} ${Math.round(y)}) scale(${flip ? -scale : scale} ${scale})">${motif}</g>`;
 
-/** Rows of little arcs: shingles and thatch. */
+/** Rows of little arcs: shingles. */
 export function shingles(left: number, right: number, top: number, bottom: number): string {
     let d = '';
     for (let row = 0; top + 7 + row * 9 < bottom; row++) {

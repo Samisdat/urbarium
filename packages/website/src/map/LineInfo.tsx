@@ -1,4 +1,5 @@
 import { Certainty } from './Certainty.tsx';
+import { OriginNote } from './OriginNote.tsx';
 
 import type { Line, Source } from '@urbarium/data';
 
@@ -20,6 +21,10 @@ const kilometres = new Intl.NumberFormat('de', { maximumFractionDigits: 1 });
 export function LineInfo({ line, sources }: { line: Line; sources: Record<string, Source> }) {
     return (
         <>
+            <OriginNote
+                entry={line}
+                statements={[line.course]}
+            />
             <p>
                 {KIND[line.kind]}, {kilometres.format(lengthOf(line))} km auf dieser Karte
             </p>

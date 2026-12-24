@@ -21,8 +21,8 @@ Jeder Eintrag trägt eine von drei Stufen. Die Stickerei zeigt sie an:
 Geändert und von Bastian bestätigt am 2026-12-23: Vorher blieben
 erschlossene und vermutete Dinge ohne Farbe. Solange fast alles vermutet ist,
 ging damit die Optik der gestickten Buchseite verloren. Jetzt ist jedes Motiv
-farbig, nur der Rand zeigt die Stufe. Liste und Ebenenschalter nennen sie als
-Wort.
+farbig, nur der Rand zeigt die Stufe. Liste und Ebenenschalter nennen seit
+ADR 0022 nur noch „Belegt“ oder „Rekonstruiert“.
 
 ### Regel für die Stufe
 
@@ -56,7 +56,7 @@ erscheint deshalb als vermutet.
 ## Konsequenzen
 
 - Die Stufen sind ohne Farbe unterscheidbar.
-- Die Karte kann auf „nur Belegtes“ gefiltert werden.
+- Die Karte kann auf „nur Belegtes“ gefiltert werden (ADR 0022).
 - Ohne Quelle oder Begründung kommt kein Eintrag in die Daten.
 
 ## Offen

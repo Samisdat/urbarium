@@ -6,11 +6,22 @@ import type { Dye, Outline } from './stitch.ts';
 const arch = (x: number, bottom: number, height: number, r: number) =>
     `M${x - r} ${bottom}V${bottom - height}A${r} ${r} 0 0 1 ${x + r} ${bottom - height}V${bottom}Z`;
 
-export const cottage = (walls: Dye, roof: Dye, outline?: Outline) =>
+/** Bundles of straw run down the roof, a rod holds them below the ridge. */
+const thatch =
+    '<path d="M-11 -37L-24 -16M-5 -37L-11 -15M1 -37V-15M7 -37L13 -15M13 -37L26 -16" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="5 2.5" opacity=".42"/>' +
+    detail('M-18 -39H18', 1.6);
+
+/** A farmhouse under a thick roof of straw that hangs low over the walls (ADR 0022). */
+export const cottage = (walls: Dye, outline?: Outline) =>
     patch('M-24 0V-20H24V0Z', walls, 2.6, outline) +
-    patch('M-31 -18L-18 -44H18L31 -18Z', roof, 2.6, outline) +
-    shingles(-20, 20, -42, -24) +
-    solid(arch(0, 0, 9, 6), INK);
+    patch(
+        'M-34 -13Q-35 -17 -32 -21L-17 -43Q-15 -46 -11 -46H11Q15 -46 17 -43L32 -21Q35 -17 34 -13Q17 -10 0 -10T-34 -13Z',
+        'ochre',
+        2.6,
+        outline
+    ) +
+    thatch +
+    solid(arch(0, 0, 6, 5), INK);
 
 export const hall = (outline?: Outline) =>
     patch('M-52 0V-42H52V0Z', 'buff', 2.6, outline) +
