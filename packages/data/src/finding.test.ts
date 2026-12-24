@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,6 +22,8 @@ const write = (path: string, content: string) => writeFileSync(join(root, path),
 beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
     for (const folder of ['quellen', 'orte', 'befunde', 'regeln']) mkdirSync(join(root, folder));
+    cpSync(new URL('../../../daten/zeitschnitte', import.meta.url), join(root, 'zeitschnitte'), { recursive: true });
+    cpSync(new URL('../../../daten/quellen/bork-1998.md', import.meta.url), join(root, 'quellen/bork-1998.md'));
     write('quellen/test.md', '---\ntitel: Test\njahr: 1300\nlizenz: nur-fakten\n---\n');
     write(
         'orte/hof.md',

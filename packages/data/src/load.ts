@@ -6,6 +6,7 @@ import matter from 'gray-matter';
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { levelOf } from './level.ts';
 import { originOfLine } from './origin.ts';
+import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
@@ -14,6 +15,7 @@ import { groundStatement } from './statement.ts';
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
 import type { Origin } from './origin.ts';
+import type { Period } from './period.ts';
 import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Statement } from './statement.ts';
@@ -60,6 +62,7 @@ export interface Lord {
 }
 
 export interface Dataset {
+    period: Period;
     places: Place[];
     lines: Line[];
     areas: Area[];
@@ -73,11 +76,12 @@ export interface Dataset {
     errors: string[];
 }
 
-function parseLine(id: string, json: string): Line {
+function parseLine(id: string, json: string, period: Period): Line[] {
     const { properties, geometry } = lineSchema.parse(JSON.parse(json));
+    if (!holds(properties.zeit, period)) return [];
     const course = groundStatement(properties.grund, properties.quellen, true);
     const level = levelOf(course.probability);
-    return {
+    const line: Line = {
         id,
         name: properties.name,
         kind: properties.art,
@@ -87,6 +91,7 @@ function parseLine(id: string, json: string): Line {
         reason: properties.begruendung,
         points: geometry.coordinates,
     };
+    return [line];
 }
 
 function parseArea(id: string, json: string): Area {
@@ -94,14 +99,16 @@ function parseArea(id: string, json: string): Area {
     return { id, sources: properties.quellen, rings: geometry.coordinates.map(([outer]) => outer) };
 }
 
-function parseCorrection(id: string, json: string): Correction {
+function parseCorrection(id: string, json: string, period: Period): Correction[] {
     const { properties } = terrainSchema.parse(JSON.parse(json));
+    if (!holds(properties.zeit, period)) return [];
     const statement = groundStatement(properties.grund, properties.quellen, true);
-    return { id, name: properties.name, reason: properties.begruendung, statement };
+    return [{ id, name: properties.name, reason: properties.begruendung, statement }];
 }
 
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
-export function loadDataset(root: string): Dataset {
+export function loadDataset(root: string, year?: number): Dataset {
+    const period = readPeriod(root, year);
     const errors: string[] = [];
     let isVerified: IsVerified = () => false;
     try {
@@ -127,7 +134,9 @@ export function loadDataset(root: string): Dataset {
             return [id, { title: titel, link }];
         })
     );
-    const places = readAll('orte', '.md', (id, text) => parsePlace(id, text, verifiedIn(`orte/${id}.md`)));
+    const places = readAll('orte', '.md', (id, text) =>
+        parsePlace(id, text, verifiedIn(`orte/${id}.md`), period)
+    ).filter(place => place !== undefined);
     const lords = Object.fromEntries(
         readAll('herren', '.md', (id, text): [string, Lord] => {
             const { name, art: kind, farbe: dye, zeichen: sign } = lordSchema.parse(matter(text).data);
@@ -144,11 +153,11 @@ export function loadDataset(root: string): Dataset {
                 errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);
         }
     }
-    const lines = readAll('linien', '.geojson', parseLine);
+    const lines = readAll('linien', '.geojson', (id, json) => parseLine(id, json, period)).flat();
 
     const areas = readAll('flaechen', '.geojson', parseArea);
 
-    const corrections = readAll('gelaende', '.geojson', parseCorrection);
+    const corrections = readAll('gelaende', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
 
     const farmLists = readAll('hoefe', '.geojson', (id, json) => {
         const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
@@ -160,7 +169,7 @@ export function loadDataset(root: string): Dataset {
     const findings: Findings = { usages: [], activities: [] };
     for (const raw of rawFindings) {
         try {
-            addFinding(findings, raw, places, rules);
+            addFinding(findings, raw, { places, rules, period });
         } catch (error) {
             errors.push(`befunde/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
         }
@@ -168,6 +177,7 @@ export function loadDataset(root: string): Dataset {
     errors.push(...contradictions(findings.usages));
 
     const references = [
+        ...period.sources.map(source => ({ id: `zeitschnitte/${period.year}`, source })),
         ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
         ...[
             ...places.flatMap(({ id, position, residents }) => [
@@ -183,5 +193,5 @@ export function loadDataset(root: string): Dataset {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
     const farms = farmLists.flatMap(({ points }) => points);
-    return { places, lines, areas, corrections, farms, findings, lords, sources, errors };
+    return { period, places, lines, areas, corrections, farms, findings, lords, sources, errors };
 }

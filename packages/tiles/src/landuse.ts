@@ -9,12 +9,8 @@ import type { Terrain } from './heights.ts';
 import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
 
-/** What the estimate rests on (ADR 0015). Change a value, render again, and the map follows. */
-export const ASSUMPTIONS = {
-    /** Share of woods around 1300. Plausible: 0.15 to 0.3. */
-    woodShare: 0.2,
-    /** Hectares of arable land per farm: a full farm of about 30 Morgen. */
-    arablePerFarm: 10,
+/** What the estimate rests on in every time (ADR 0015). The amounts come from the period (ADR 0023). */
+const ASSUMPTIONS = {
     /** Metres above the nearest water that count as wet valley floor. */
     wetHeight: 3,
     wetDistance: 170,
@@ -40,7 +36,7 @@ export interface LandUse {
     farms: number;
 }
 
-type LandData = Pick<Dataset, 'lines' | 'areas' | 'farms' | 'places' | 'findings'>;
+type LandData = Pick<Dataset, 'period' | 'lines' | 'areas' | 'farms' | 'places' | 'findings'>;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -92,7 +88,7 @@ function dense(points: readonly (readonly [number, number])[]): Point[] {
 }
 
 /**
- * Estimates the use of the land around 1300. The amounts come from the literature, the places
+ * Estimates the use of the land at the time of the map. The amounts come from the literature, the places
  * from hints: old woods, slope, wet ground and the distance to farms.
  */
 export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
@@ -146,10 +142,10 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
             Math.max(0, count - given)
         );
     };
-    const woods = fill('wood', Math.round(cells.length * ASSUMPTIONS.woodShare), wooded);
+    const woods = fill('wood', Math.round(cells.length * data.period.woodShare), wooded);
     const arable = fill(
         'arable',
-        Math.round((data.farms.length * ASSUMPTIONS.arablePerFarm * 10_000) / CELL ** 2),
+        Math.round((data.farms.length * data.period.arablePerFarm * 10_000) / CELL ** 2),
         cells.map((_, index) => -(steep[index] ?? 0) - 1.5 * (remote[index] ?? 0)),
         woods
     );

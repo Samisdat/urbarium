@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -36,8 +36,10 @@ let root = '';
 beforeEach(() => {
     root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'daten');
     mkdirSync(root);
+    cpSync(new URL('../../../daten/zeitschnitte', import.meta.url), join(root, 'zeitschnitte'), { recursive: true });
     mkdirSync(join(root, 'orte'));
     mkdirSync(join(root, 'quellen'));
+    writeFileSync(join(root, 'quellen/bork-1998.md'), SOURCE);
     mkdirSync(join(root, 'linien'));
     mkdirSync(join(root, 'flaechen'));
     mkdirSync(join(root, 'hoefe'));

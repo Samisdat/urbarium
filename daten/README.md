@@ -10,6 +10,7 @@ Alles hier ist von Hand lesbar und wird bei jedem Push geprüft. Eine neue Datei
 | `gelaende` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `befunde` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `regeln` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
+| `zeitschnitte` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
 | `schaetzung` | Ergebnis des Modells, nicht von Hand ändern |
 
 ## Eine Nutzung eintragen
@@ -92,6 +93,23 @@ aussagen:
 - `einwohner`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `quellen: []`)
 - `existenz` und `grundherr`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `grund` neben `quellen`: ueberrest, tal oder verlauf
+
+## Was nur eine Zeit lang galt
+
+Nennungen haben ihr Jahr schon im Titel. Alles andere bekommt mit `zeit` einen Zeitraum (ADR 0023), hier ein erfundenes Beispiel:
+
+```yaml
+art:
+  - wert: hof
+    zeit: { bis: um 1400, begruendung: Warum er hier endet. }
+  - wert: burg
+    zeit: { ab: um 1400, begruendung: Warum sie hier beginnt. }
+```
+
+- Möglich bei `art`, bei `lage` und `einwohner` unter `aussagen` und in `properties` von Linien und Gelände.
+- `ab` zählt mit, `bis` nicht mehr. Eines von beiden reicht.
+- Ohne `zeit` gilt die Angabe nur für die Karte von 1300.
+- Endet ein Ort, bekommt seine letzte `art` ein `bis`.
 
 ## Grundherr und Einwohner
 

@@ -24,3 +24,4 @@
 | [0020](0020-hochgerechnetes.md) | Hochrechnen, was es gegeben haben muss | Vorgeschlagen |
 | [0021](0021-gelaende-von-1300.md) | Vom heutigen Gelände abweichen | Vorgeschlagen |
 | [0022](0022-belegt-oder-rekonstruiert.md) | Belegt oder rekonstruiert | Akzeptiert |
+| [0023](0023-zeitschnitte.md) | Tatsachen mit Datum, Karten als Zeitschnitt | Akzeptiert |

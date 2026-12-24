@@ -14,7 +14,7 @@ export const DATA_DIR = local('../../../daten');
 export const LAND_USE_FILE = `${DATA_DIR}/schaetzung/landnutzung.json`;
 export const FINGERPRINT_FILE = `${TILES_DIR}/fingerprint.txt`;
 
-const dataFiles = ['befunde', 'flaechen', 'hoefe', 'linien', 'orte', 'regeln'].flatMap(folder =>
+const dataFiles = ['befunde', 'flaechen', 'hoefe', 'linien', 'orte', 'regeln', 'zeitschnitte'].flatMap(folder =>
     (existsSync(`${DATA_DIR}/${folder}`) ? readdirSync(`${DATA_DIR}/${folder}`) : [])
         .sort()
         .map(file => `${DATA_DIR}/${folder}/${file}`)

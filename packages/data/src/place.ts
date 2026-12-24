@@ -3,6 +3,7 @@ import matter from 'gray-matter';
 import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { originOfPlace } from './origin.ts';
+import { holds } from './period.ts';
 import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement, groundStatement, lordStatement, yearStatement } from './statement.ts';
@@ -10,17 +11,12 @@ import { existenceStatement, groundStatement, lordStatement, yearStatement } fro
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
 import type { Origin } from './origin.ts';
-import type { rightSchema } from './schema.ts';
+import type { Period } from './period.ts';
+import type { PlaceKind, rightSchema } from './schema.ts';
 import type { Statement } from './statement.ts';
 import type { z } from 'zod';
 
-export type PlaceKind = z.infer<typeof placeHeadSchema>['art'];
-
-/** Around this year the map wants to know who owned a place (ADR 0008). */
-const YEAR = 1300;
-const LATEST = 1350;
-
-/** Who owned a place or held it, with the mention closest to 1300. */
+/** Who owned a place or held it, with the mention closest to the year of the map. */
 interface Holding {
     name: string;
     /** The year as written in the mention. */
@@ -59,22 +55,26 @@ export interface Place {
     holder: Holding | undefined;
 }
 
-/** The mention closest to 1300 that says something about it. */
-function closest(mentions: readonly Mention[], saysIt: (mention: Mention) => boolean): Mention | undefined {
+/** The mention closest to the year of the map that says something about it. */
+function closest(
+    mentions: readonly Mention[],
+    { year, to }: Period,
+    saysIt: (mention: Mention) => boolean
+): Mention | undefined {
     return mentions
-        .filter(mention => mention.year <= LATEST && saysIt(mention))
-        .toSorted((a, b) => Math.abs(a.year - YEAR) - Math.abs(b.year - YEAR))[0];
+        .filter(mention => mention.year <= to && saysIt(mention))
+        .toSorted((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0];
 }
 
-function readLord(mentions: readonly Mention[], hints: readonly string[]): Holding | undefined {
-    const naming = mentions.filter(({ year, lord }) => year <= LATEST && lord !== undefined);
-    const mention = closest(naming, () => true);
+function readLord(mentions: readonly Mention[], hints: readonly string[], period: Period): Holding | undefined {
+    const naming = mentions.filter(({ year, lord }) => year <= period.to && lord !== undefined);
+    const mention = closest(naming, period, () => true);
     if (mention?.lord === undefined) return undefined;
-    return { name: mention.lord, when: mention.title, statement: lordStatement(naming, mention.lord, hints) };
+    return { name: mention.lord, when: mention.title, statement: lordStatement(naming, mention.lord, hints, period) };
 }
 
-function readHolder(mentions: readonly Mention[]): Holding | undefined {
-    const mention = closest(mentions, ({ holder }) => holder !== undefined);
+function readHolder(mentions: readonly Mention[], period: Period): Holding | undefined {
+    const mention = closest(mentions, period, ({ holder }) => holder !== undefined);
     if (mention?.holder === undefined) return undefined;
     return { name: mention.holder, when: mention.title, statement: yearStatement(mention) };
 }
@@ -86,10 +86,14 @@ function mentionOf(title: string, mentions: readonly Mention[], use: string): Me
     return mention;
 }
 
-const readRights = (rights: z.infer<typeof placeHeadSchema>['recht'], mentions: readonly Mention[]): Right[] =>
+const readRights = (
+    rights: z.infer<typeof placeHeadSchema>['recht'],
+    mentions: readonly Mention[],
+    { to }: Period
+): Right[] =>
     rights
         .map(({ art, nennung }) => ({ art, mention: mentionOf(nennung, mentions, `Recht „${art}“`) }))
-        .filter(({ mention }) => mention.year <= LATEST)
+        .filter(({ mention }) => mention.year <= to)
         .map(({ art, mention }) => ({ kind: art, when: mention.title, statement: yearStatement(mention) }));
 
 function countResidents(fields: Record<string, string>): [from: number, to: number] {
@@ -99,20 +103,28 @@ function countResidents(fields: Record<string, string>): [from: number, to: numb
 
 function readResidents(
     fields: Record<string, string> | undefined,
-    basis: z.infer<typeof placeHeadSchema>['aussagen']['einwohner']
+    basis: z.infer<typeof placeHeadSchema>['aussagen']['einwohner'],
+    period: Period
 ): Pick<Place, 'residents' | 'residentsAt'> {
     const elsewhere = fields && 'Zählt zu' in fields ? residentsElsewhereSchema.parse(fields)['Zählt zu'] : undefined;
     const counted = fields !== undefined && elsewhere === undefined;
     if (counted !== (basis !== undefined)) {
         throw new Error('zu „Einwohner“ gehört im Kopf der Datei „aussagen: einwohner“, sonst nicht');
     }
+    if (!holds(basis?.zeit, period)) return { residents: undefined, residentsAt: undefined };
     if (!counted || basis === undefined) return { residents: undefined, residentsAt: elsewhere };
     // An estimate has nothing to compare with a source, so it needs no verdict (ADR 0010).
     const statement = groundStatement(basis.grund, basis.quellen, true);
     return { residents: { range: countResidents(fields), statement }, residentsAt: undefined };
 }
 
-export function parsePlace(id: string, markdown: string, isVerified: (section: string) => boolean): Place {
+/** Undefined means that the place did not exist at the time of the map, or that nobody said anything about it. */
+export function parsePlace(
+    id: string,
+    markdown: string,
+    isVerified: (section: string) => boolean,
+    period: Period
+): Place | undefined {
     const { data, content } = matter(markdown);
     const { name, art, symbol, recht, aussagen } = placeHeadSchema.parse(data);
     const sections = splitSections(content);
@@ -131,24 +143,27 @@ export function parsePlace(id: string, markdown: string, isVerified: (section: s
     if (levelOf(position.whenChecked) !== Stufe) {
         throw new Error(`Lage: Grund „${aussagen.lage.grund}“ passt nicht zur Stufe „${Stufe}“`);
     }
-    const existence = existenceStatement(mentions, hints.existenz);
+    const kind = art.find(({ zeit }) => holds(zeit, period))?.wert;
+    if (kind === undefined || !holds(aussagen.lage.zeit, period)) return undefined;
+
+    const existence = existenceStatement(mentions, hints.existenz, period);
     const level = weakerLevel(levelOf(existence.probability), levelOf(position.probability));
     return {
         id,
         name,
-        kind: art,
+        kind,
         symbol,
-        rights: readRights(recht, mentions),
+        rights: readRights(recht, mentions, period),
         east,
         north,
         position,
         positionVerified: evidence.positionVerified,
         existence,
         level,
-        origin: originOfPlace(level, mentions),
+        origin: originOfPlace(level, mentions, period),
         mentions,
-        ...readResidents(residents?.fields, aussagen.einwohner),
-        lord: readLord(mentions, hints.grundherr),
-        holder: readHolder(mentions),
+        ...readResidents(residents?.fields, aussagen.einwohner, period),
+        lord: readLord(mentions, hints.grundherr, period),
+        holder: readHolder(mentions, period),
     };
 }

@@ -8,6 +8,7 @@ import { existenceStatement } from './statement.ts';
 
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
+import type { Period } from './period.ts';
 import type { Place } from './place.ts';
 import type { usageSchema } from './schema.ts';
 import type { z } from 'zod';
@@ -86,8 +87,15 @@ export function parseRule(id: string, markdown: string): Rule {
     };
 }
 
-function spotOf({ id, head, position, positionVerified, mentions }: RawFinding, places: readonly Place[]): Spot {
-    const existence = checkedLevel(levelOf(existenceStatement(mentions, []).probability), positionVerified);
+interface Context {
+    places: readonly Place[];
+    rules: readonly Rule[];
+    period: Period;
+}
+
+function spotOf(raw: RawFinding, { places, period }: Context): Spot {
+    const { id, head, position, positionVerified, mentions } = raw;
+    const existence = checkedLevel(levelOf(existenceStatement(mentions, [], period).probability), positionVerified);
     if (!('Ort' in position)) {
         const { Ost: east, Nord: north, Stufe } = position;
         return { id, name: head.name, east, north, level: weakerLevel(existence, Stufe) };
@@ -99,13 +107,8 @@ function spotOf({ id, head, position, positionVerified, mentions }: RawFinding, 
 }
 
 /** Connects a finding with its place and its rule. */
-export function addFinding(
-    findings: Findings,
-    raw: RawFinding,
-    places: readonly Place[],
-    rules: readonly Rule[]
-): void {
-    const spot = spotOf(raw, places);
+export function addFinding(findings: Findings, raw: RawFinding, context: Context): void {
+    const spot = spotOf(raw, context);
     const { head, position } = raw;
     if ('nutzung' in head) {
         const radius = position.Umkreis ?? DEFAULT_RADIUS;
@@ -113,7 +116,7 @@ export function addFinding(
         return;
     }
     if (position.Umkreis !== undefined) throw new Error('bei einer Tätigkeit steht der Umkreis in der Regel');
-    const rule = rules.find(({ id }) => id === head.taetigkeit);
+    const rule = context.rules.find(({ id }) => id === head.taetigkeit);
     if (rule === undefined) throw new Error(`für „${head.taetigkeit}“ fehlt eine Datei in daten/regeln`);
     findings.activities.push({ ...spot, rule });
 }

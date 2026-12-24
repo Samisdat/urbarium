@@ -36,16 +36,48 @@ export const rightSchema = z.enum(['stadt', 'oberhof']);
 const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
 const hints = z.strictObject({ indirekt: z.array(mentionTitle).min(1) });
 
+/** "1400" or "um 1400" */
+const boundary = z
+    .union([z.number().int(), mentionTitle])
+    .transform(value => Number(String(value).replace('um ', '')))
+    .pipe(z.number().min(500).max(2100));
+
+/** When an assumption holds. Without it, it only holds for the map of 1300 (ADR 0023). */
+const validitySchema = z
+    .strictObject({ ab: boundary.optional(), bis: boundary.optional(), begruendung: text })
+    .refine(({ ab, bis }) => ab !== undefined || bis !== undefined, 'mindestens „ab“ oder „bis“ ist nötig')
+    .refine(({ ab, bis }) => ab === undefined || bis === undefined || ab < bis, '„ab“ muss vor „bis“ liegen');
+export type Validity = z.infer<typeof validitySchema>;
+
+/** The values that depend on the time a map shows (ADR 0023). */
+export const periodSchema = z
+    .strictObject({
+        jahr: z.number().int(),
+        fenster: z.tuple([z.number().int(), z.number().int()]),
+        spaet_nach: z.number().int(),
+        landnutzung: z.strictObject({
+            waldanteil: z.number().min(0).max(1),
+            hektar_je_hof: z.number().positive(),
+            quellen: z.array(id).min(1),
+        }),
+    })
+    .refine(
+        ({ jahr, fenster: [from, to], spaet_nach }) => from <= jahr && jahr <= to && to <= spaet_nach,
+        '„jahr“ muss im „fenster“ liegen und „spaet_nach“ dahinter'
+    );
+
 /** What the statements about a place rest on, as far as its mentions do not say it (ADR 0019). */
 const statementsSchema = z.strictObject({
     lage: z.strictObject({
         grund: z.enum(['bau', 'nachfolger', 'ortskern', 'karte', 'ungefaehr']),
         quellen: z.array(id).min(1),
+        zeit: validitySchema.optional(),
     }),
     einwohner: z
         .strictObject({
             grund: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
             quellen: z.array(id),
+            zeit: validitySchema.optional(),
         })
         .refine(
             ({ grund, quellen }) => (grund === 'angenommen') === (quellen.length === 0),
@@ -57,10 +89,30 @@ const statementsSchema = z.strictObject({
     grundherr: hints.optional(),
 });
 
+const kindSchema = z.enum(['dorf', 'weiler', 'hof', 'kirche', 'kloster', 'burg', 'muehle']);
+export type PlaceKind = z.infer<typeof kindSchema>;
+
+const start = ({ zeit }: { zeit: Validity }) => zeit.ab ?? -Infinity;
+
+/** One word, or one for each time. A place that ends has a last one with "bis". */
+const kindsSchema = z.union([
+    kindSchema.transform(wert => [{ wert, zeit: undefined }]),
+    z
+        .array(z.strictObject({ wert: kindSchema, zeit: validitySchema }))
+        .min(1)
+        .refine(
+            kinds =>
+                kinds
+                    .toSorted((a, b) => start(a) - start(b))
+                    .every((kind, index, all) => index === 0 || (all[index - 1]?.zeit.bis ?? Infinity) <= start(kind)),
+            'die Zeiten dürfen sich nicht überschneiden'
+        ),
+]);
+
 export const placeHeadSchema = z.strictObject({
     name: text,
     /** What it is. What it was allowed to be stands in `recht`. */
-    art: z.enum(['dorf', 'weiler', 'hof', 'kirche', 'kloster', 'burg', 'muehle']),
+    art: kindsSchema,
     recht: z
         .array(
             z.strictObject({
@@ -162,6 +214,7 @@ export const lineSchema = z.strictObject({
         grund: z.enum(['ueberrest', 'tal', 'verlauf']),
         quellen: z.array(id).min(1),
         begruendung: text,
+        zeit: validitySchema.optional(),
     }),
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
@@ -190,6 +243,7 @@ export const terrainSchema = z.strictObject({
         grund: z.enum(['umgebung', 'altkarte']),
         quellen: z.array(id).min(1),
         begruendung: text,
+        zeit: validitySchema.optional(),
     }),
     geometry: z.discriminatedUnion('type', [
         z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(z.tuple([ring])).min(1) }),

@@ -7,7 +7,7 @@ import { DATA_DIR, fingerprint, FINGERPRINT_FILE, HEIGHTS_FILE } from './fingerp
 import { inside, toLines, toPoints } from './geometry.ts';
 import { drawGround } from './ground.ts';
 import { loadTerrain } from './heights.ts';
-import { ASSUMPTIONS, estimateLandUse } from './landuse.ts';
+import { estimateLandUse } from './landuse.ts';
 import { resolveTokens } from './palette.ts';
 
 describe('tiles', () => {
@@ -34,16 +34,17 @@ describe('drawGround', () => {
 });
 
 describe('estimateLandUse', async () => {
-    const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), loadDataset(DATA_DIR));
+    const data = loadDataset(DATA_DIR);
+    const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), data);
     const useAt = (east: number, north: number) =>
         land.uses[
             Math.floor((5_682_520 - north) / land.cell) * land.columns + Math.floor((east - 359_576) / land.cell)
         ];
 
     it('keeps the assumed amounts', () => {
-        expect(land.shares.wood).toBeCloseTo(ASSUMPTIONS.woodShare, 2);
+        expect(land.shares.wood).toBeCloseTo(data.period.woodShare, 2);
         const hectares = land.shares.arable * land.uses.length * (land.cell ** 2 / 10_000);
-        expect(hectares).toBeCloseTo(land.farms * ASSUMPTIONS.arablePerFarm, -1);
+        expect(hectares).toBeCloseTo(land.farms * data.period.arablePerFarm, -1);
         expect(Object.values(land.shares).reduce((sum, share) => sum + share)).toBeCloseTo(1);
     });
 

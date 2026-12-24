@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
+
+const PERIOD = readPeriod(new URL('../../../daten', import.meta.url).pathname);
 
 const mention = (year: string) => `## Nennung ${year}\n\n- Quelle: test\n- Seite: 12\n\nDer Hof zahlt.\n`;
 const place = (right: string, ...mentions: string[]) => `---
@@ -23,7 +26,7 @@ aussagen:
 - Begründung: Test
 
 ${mentions.join('\n')}`;
-const rightsOf = (markdown: string) => parsePlace('testhof', markdown, () => false).rights;
+const rightsOf = (markdown: string) => parsePlace('testhof', markdown, () => false, PERIOD)?.rights ?? [];
 
 describe('rights (ADR 0018)', () => {
     it('take the year from the mention', () => {

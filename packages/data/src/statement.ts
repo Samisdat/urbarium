@@ -1,4 +1,5 @@
 import type { Mention } from './mention.ts';
+import type { Period } from './period.ts';
 
 /** Where a statement comes from. A mention brings its year and page, everything else only the source. */
 interface Reference {
@@ -23,11 +24,6 @@ interface Estimate {
     reason: string;
 }
 
-/** Around 1300, see ADR 0008. */
-const WINDOW = { from: 1250, to: 1350 } as const;
-/** A later source still says something about 1300, but the map of 1846 hardly does. */
-const LATE = 1500;
-
 const inSteps = (value: number) => Math.floor(value / 5) * 5;
 
 /** Reading and typing mistakes are likely, so nothing unchecked counts more than half (ADR 0010). */
@@ -44,26 +40,38 @@ interface Rule {
     base: number;
     /** Percent that all sources together can reach. */
     most: number;
-    reason: string;
+    reason: (period: Period) => string;
 }
 
 const EXISTENCE = {
-    within: { base: 90, most: 95, reason: 'In der Zeit von 1250 bis 1350 genannt.' },
-    around: { base: 90, most: 95, reason: 'Vor 1250 und nach 1350 genannt, dazwischen also wohl auch da.' },
-    before: { base: 70, most: 80, reason: 'Nur vor 1250 genannt.' },
-    after: { base: 60, most: 70, reason: 'Erst nach 1350 genannt.' },
-    late: { base: 25, most: 25, reason: 'Erst nach 1500 genannt.' },
+    within: { base: 90, most: 95, reason: ({ from, to }) => `In der Zeit von ${from} bis ${to} genannt.` },
+    around: {
+        base: 90,
+        most: 95,
+        reason: ({ from, to }) => `Vor ${from} und nach ${to} genannt, dazwischen also wohl auch da.`,
+    },
+    before: { base: 70, most: 80, reason: ({ from }) => `Nur vor ${from} genannt.` },
+    after: { base: 60, most: 70, reason: ({ to }) => `Erst nach ${to} genannt.` },
+    late: { base: 25, most: 25, reason: ({ lateAfter }) => `Erst nach ${lateAfter} genannt.` },
 } satisfies Record<string, Rule>;
 
 /** Land changed hands more often than villages vanished. */
 const LORD = {
-    within: { base: 90, most: 95, reason: 'In der Zeit von 1250 bis 1350 als Grundherr genannt.' },
-    before: { base: 60, most: 70, reason: 'Vor 1250 als Grundherr genannt, um 1300 also wohl noch.' },
+    within: {
+        base: 90,
+        most: 95,
+        reason: ({ from, to }) => `In der Zeit von ${from} bis ${to} als Grundherr genannt.`,
+    },
+    before: {
+        base: 60,
+        most: 70,
+        reason: ({ year, from }) => `Vor ${from} als Grundherr genannt, um ${year} also wohl noch.`,
+    },
 } satisfies Record<string, Rule>;
 
-const apply = ({ base, most, reason }: Rule, events: number): Estimate => ({
+const apply = ({ base, most, reason }: Rule, events: number, period: Period): Estimate => ({
     probability: Math.min(most, base + 5 * (events - 1)),
-    reason,
+    reason: reason(period),
 });
 
 /** A source that only hints at something is worth half and never adds to others. */
@@ -78,21 +86,22 @@ function withHints(
     return { probability: inSteps(probability / 2), reason: `${reason} Die Quelle sagt es nur indirekt.` };
 }
 
-function estimateExistence(mentions: readonly Mention[]): Estimate {
-    if (mentions.some(({ year, stillStanding }) => stillStanding && year <= WINDOW.to)) {
-        return { probability: 100, reason: 'Der Bau ist älter als 1350 und steht heute noch.' };
+function estimateExistence(mentions: readonly Mention[], period: Period): Estimate {
+    const { from, to, lateAfter } = period;
+    if (mentions.some(({ year, stillStanding }) => stillStanding && year <= to)) {
+        return { probability: 100, reason: `Der Bau ist älter als ${to} und steht heute noch.` };
     }
-    const events = countEvents(mentions);
+    const use = (rule: Rule) => apply(rule, countEvents(mentions), period);
     const years = mentions.map(({ year }) => year);
-    const before = years.some(year => year < WINDOW.from);
-    if (years.some(year => year >= WINDOW.from && year <= WINDOW.to)) return apply(EXISTENCE.within, events);
-    if (before && years.some(year => year > WINDOW.to)) return apply(EXISTENCE.around, events);
-    if (before) return apply(EXISTENCE.before, events);
-    return apply(years.some(year => year <= LATE) ? EXISTENCE.after : EXISTENCE.late, events);
+    const before = years.some(year => year < from);
+    if (years.some(year => year >= from && year <= to)) return use(EXISTENCE.within);
+    if (before && years.some(year => year > to)) return use(EXISTENCE.around);
+    if (before) return use(EXISTENCE.before);
+    return use(years.some(year => year <= lateAfter) ? EXISTENCE.after : EXISTENCE.late);
 }
 
-const estimateLord = (mentions: readonly Mention[]): Estimate =>
-    apply(mentions.some(({ year }) => year >= WINDOW.from) ? LORD.within : LORD.before, countEvents(mentions));
+const estimateLord = (mentions: readonly Mention[], period: Period): Estimate =>
+    apply(mentions.some(({ year }) => year >= period.from) ? LORD.within : LORD.before, countEvents(mentions), period);
 
 const toReference = ({ source, title, link }: Mention): Reference => ({ source, mention: title, link });
 
@@ -109,14 +118,19 @@ function fromMentions(mentions: readonly Mention[], estimate: (mentions: readonl
     };
 }
 
-export const existenceStatement = (mentions: readonly Mention[], hints: readonly string[]): Statement =>
-    fromMentions(mentions, some => withHints(some, hints, estimateExistence));
+export const existenceStatement = (mentions: readonly Mention[], hints: readonly string[], period: Period): Statement =>
+    fromMentions(mentions, some => withHints(some, hints, direct => estimateExistence(direct, period)));
 
-/** The mentions have to be those up to 1350 that name any lord. */
-export function lordStatement(mentions: readonly Mention[], lord: string, hints: readonly string[]): Statement {
+/** The mentions have to be those up to the end of the period that name any lord. */
+export function lordStatement(
+    mentions: readonly Mention[],
+    lord: string,
+    hints: readonly string[],
+    period: Period
+): Statement {
     const disputed = mentions.some(mention => mention.lord !== lord);
     const estimate = (some: readonly Mention[]) => {
-        const { probability, reason } = withHints(some, hints, estimateLord);
+        const { probability, reason } = withHints(some, hints, direct => estimateLord(direct, period));
         if (!disputed) return { probability, reason };
         return { probability: Math.min(probability, 50), reason: `${reason} Andere Quellen nennen einen anderen.` };
     };

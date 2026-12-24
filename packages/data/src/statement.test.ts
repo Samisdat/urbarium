@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import { readPeriod } from './period.ts';
 import { existenceStatement, groundStatement, lordStatement } from './statement.ts';
 
 import type { Mention } from './mention.ts';
 
+const PERIOD = readPeriod(new URL('../../../daten', import.meta.url).pathname);
 const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     title: String(year),
     year,
@@ -18,7 +20,7 @@ const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     verified: true,
     ...extra,
 });
-const existence = (...mentions: Mention[]) => existenceStatement(mentions, []).probability;
+const existence = (...mentions: Mention[]) => existenceStatement(mentions, [], PERIOD).probability;
 
 describe('existence (ADR 0019)', () => {
     it.each([
@@ -45,23 +47,23 @@ describe('existence (ADR 0019)', () => {
     });
 
     it('halves what nobody has checked and says what it could become', () => {
-        const statement = existenceStatement([at(1000, { stillStanding: true, verified: false })], []);
+        const statement = existenceStatement([at(1000, { stillStanding: true, verified: false })], [], PERIOD);
         expect(statement).toMatchObject({ probability: 50, whenChecked: 100 });
     });
 
     it('takes the checked part in full, if that is more', () => {
         const older = at(1081);
         const open = at(1300, { verified: false });
-        expect(existenceStatement([older, open], [])).toMatchObject({ probability: 70, whenChecked: 95 });
+        expect(existenceStatement([older, open], [], PERIOD)).toMatchObject({ probability: 70, whenChecked: 95 });
     });
 
     it('gives a mere hint half its value, and nothing beside a direct source', () => {
-        expect(existenceStatement([at(1298)], ['1298']).probability).toBe(45);
-        expect(existenceStatement([at(1182), at(1298)], ['1298']).probability).toBe(70);
+        expect(existenceStatement([at(1298)], ['1298'], PERIOD).probability).toBe(45);
+        expect(existenceStatement([at(1182), at(1298)], ['1298'], PERIOD).probability).toBe(70);
     });
 
     it('lists every source', () => {
-        const { references } = existenceStatement([at(1182, { link: 'https://example.org' }), at(1290)], []);
+        const { references } = existenceStatement([at(1182, { link: 'https://example.org' }), at(1290)], [], PERIOD);
         expect(references).toEqual([
             { source: 'test', mention: '1182', link: 'https://example.org' },
             { source: 'test', mention: '1290', link: undefined },
@@ -73,12 +75,12 @@ describe('lord', () => {
     const owned = (year: number, lord: string) => at(year, { lord });
 
     it('is less certain the older the source', () => {
-        expect(lordStatement([owned(1182, 'a')], 'a', []).probability).toBe(60);
-        expect(lordStatement([owned(1312, 'a')], 'a', []).probability).toBe(90);
+        expect(lordStatement([owned(1182, 'a')], 'a', [], PERIOD).probability).toBe(60);
+        expect(lordStatement([owned(1312, 'a')], 'a', [], PERIOD).probability).toBe(90);
     });
 
     it('stays open when sources name different lords', () => {
-        const { probability, reason } = lordStatement([owned(1290, 'a'), owned(1310, 'b')], 'a', []);
+        const { probability, reason } = lordStatement([owned(1290, 'a'), owned(1310, 'b')], 'a', [], PERIOD);
         expect(probability).toBe(50);
         expect(reason).toContain('Andere Quellen');
     });
