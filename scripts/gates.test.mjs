@@ -44,6 +44,6 @@ test('gate files are protected, ordinary code is not', () => {
         'packages/data/tsconfig.json',
     ])
         assert.ok(isProtected(file), file);
-    for (const file of ['packages/data/src/level.ts', 'daten/orte/hof-duessel.md', 'packages/data/package.json'])
+    for (const file of ['packages/data/src/level.ts', 'data/places/hof-duessel.md', 'packages/data/package.json'])
         assert.ok(!isProtected(file), file);
 });
