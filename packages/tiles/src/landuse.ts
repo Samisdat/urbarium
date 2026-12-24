@@ -2,7 +2,7 @@ import { COVERAGE } from '@urbarium/grid';
 import { blur2 } from 'd3-array';
 
 import { applyActivities, readFindings } from './evidence.ts';
-import { inside, toLines, toPoints } from './geometry.ts';
+import { inside, isNear, toLines, toPoints } from './geometry.ts';
 
 import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
@@ -100,7 +100,7 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
     }));
     const { at, gradient } = sampler(terrain);
     const waters = data.lines
-        .filter(({ kind }) => kind === 'fluss' || kind === 'bach')
+        .filter(({ kind, points }) => (kind === 'fluss' || kind === 'bach') && isNear(points))
         .map(({ points }) => dense(points));
     const oldWoods = data.areas.flatMap(({ rings }) => rings.map(ring => ring.map(([x, y]) => ({ x, y }))));
     const farms = [

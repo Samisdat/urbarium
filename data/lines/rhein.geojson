@@ -1,7 +1,7 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Rhein",
+        "name": "Rhein von der Wupper bis Düsseldorf",
         "kind": "fluss",
         "ground": "rekonstruktion",
         "width": 450,

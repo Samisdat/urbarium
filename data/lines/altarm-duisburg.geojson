@@ -1,0 +1,28 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Altarm vor Duisburg",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 130,
+        "sources": ["krause-ruhrort", "krause-2008"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Der Rest des alten Rheinbetts war der Hafen der Stadt und nur noch über die Ruhr zu erreichen.",
+        "valid": {
+            "until": 1400,
+            "reason": "Gegen Ende des 14. Jahrhunderts war der Arm verlandet."
+        }
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [344933, 5701193],
+            [344652, 5701047],
+            [344282, 5700941],
+            [343826, 5700948],
+            [343373, 5701038],
+            [342920, 5701114],
+            [342556, 5701145],
+            [342185, 5701025]
+        ]
+    }
+}

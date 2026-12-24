@@ -4,7 +4,7 @@ import { contours } from 'd3-contour';
 
 import { cottage, DEFS, hill, INK, place, satin, tree } from './embroidery/index.ts';
 import { drawFields } from './fields.ts';
-import { toLines, toPoints } from './geometry.ts';
+import { isNear, toLines, toPoints } from './geometry.ts';
 import { loneFarms } from './population.ts';
 import { noise } from './random.ts';
 
@@ -90,14 +90,6 @@ function scatter({ level, width, height }: Scene, step: number, seed: number) {
 const isWooded = (point: Point, scene: Scene) => scene.useAt(point) === 'wood';
 const isFramed = ({ x, y }: Point, { frame }: Scene, margin: number) =>
     x > frame.left + margin && x < frame.right - margin && y > frame.top + margin && y < frame.bottom - margin;
-/** Lines further away than this do not reach the drawing, not even with their meadows. */
-const NEAR = 2000;
-const isNear = ([east, north]: readonly [number, number]) =>
-    east > COVERAGE.west - NEAR &&
-    east < COVERAGE.east + NEAR &&
-    north > COVERAGE.south - NEAR &&
-    north < COVERAGE.north + NEAR;
-
 const linesOf = (scene: Scene) => scene.lines.map(({ points }) => points);
 
 /** Drops points that are closer than `distance` to the one before. */
@@ -257,7 +249,7 @@ export function drawGround(level: number, terrain: Terrain, data: GroundData, la
         useAt: point => land.uses[cellAt(point)],
         alongAt: point => land.along[cellAt(point)] ?? 0,
         lines: data.lines
-            .filter(({ points }) => points.some(isNear))
+            .filter(({ points }) => isNear(points))
             .map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
         places: data.places.map(({ east, north: northing }) => toPixel([east, northing])),
         farms: loneFarms(data).map(toPixel),

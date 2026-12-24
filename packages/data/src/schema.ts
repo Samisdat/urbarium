@@ -256,7 +256,7 @@ export const lineSchema = z.strictObject({
         name: text,
         kind: z.enum(['strasse', 'weg', 'fluss', 'bach']),
         /** Why the course might be right (ADR 0019). */
-        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf']),
+        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf', 'annahme']),
         /** From bank to bank in metres, for large rivers. Not drawn yet. */
         width: z.number().positive().optional(),
         sources: z.array(id).min(1),

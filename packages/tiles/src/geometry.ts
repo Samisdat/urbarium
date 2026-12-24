@@ -1,4 +1,18 @@
+import { COVERAGE } from '@urbarium/grid';
+
 import type { Point } from '@urbarium/grid';
+
+/** Lines further away than this have no effect on the tiles, neither on the meadows nor on the use of the land. */
+const NEAR = 2000;
+
+export const isNear = (points: readonly (readonly [number, number])[]): boolean =>
+    points.some(
+        ([east, north]) =>
+            east > COVERAGE.west - NEAR &&
+            east < COVERAGE.east + NEAR &&
+            north > COVERAGE.south - NEAR &&
+            north < COVERAGE.north + NEAR
+    );
 
 export function inside(point: Point, ring: readonly Point[]): boolean {
     let result = false;

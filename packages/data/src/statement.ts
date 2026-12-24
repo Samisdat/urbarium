@@ -179,6 +179,7 @@ const GROUNDS = {
     tal: { probability: 80, reason: 'Das Tal ist alt, das genaue Bett ist unbekannt.' },
     rekonstruktion: { probability: 60, reason: 'Verlauf nach einer Rekonstruktion der Forschung.' },
     verlauf: { probability: 40, reason: 'Verlauf nur nach der Karte von 1846.' },
+    annahme: { probability: 30, reason: 'Verlauf angenommen, nach dem heutigen Gelände.' },
 } satisfies Record<string, Estimate>;
 
 export type Ground = keyof typeof GROUNDS;
