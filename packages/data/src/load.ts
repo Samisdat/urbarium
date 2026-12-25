@@ -4,6 +4,7 @@ import { extname, join } from 'node:path';
 import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
@@ -16,6 +17,7 @@ import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { Findings } from './finding.ts';
+import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
 import type { Lord } from './lord.ts';
@@ -77,6 +79,8 @@ export interface Dataset {
     roads: Road[];
     /** What sources say about trade, shown on the cards of the places it names (ADR 0028). */
     trade: Trade[];
+    /** Houses in towns, not on the map yet because nobody knows their coordinates (ADR 0033). */
+    quarters: Quarter[];
     /** Everybody named in the time of the map, with their ties (ADR 0030). */
     people: Person[];
     families: Family[];
@@ -193,6 +197,9 @@ export function loadDataset(root: string, year?: number): Dataset {
     const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
     errors.push(...unknownPlaces(trade, placeExists));
 
+    const quarters = readAll('houses', '.md', (id, text) => parseQuarter(id, text, verifiedIn(`houses/${id}.md`)));
+    errors.push(...misplacedQuarters(quarters, placeExists));
+
     const areas = readAll('areas', '.geojson', parseArea);
 
     const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
@@ -218,7 +225,7 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const references = [
         ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
-        ...[...places, ...rawFindings, ...trade].flatMap(({ id, mentions }) =>
+        ...[...places, ...rawFindings, ...trade, ...housesOf(quarters)].flatMap(({ id, mentions }) =>
             mentions.map(({ source }) => ({ id, source }))
         ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
@@ -243,6 +250,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         lines,
         roads,
         trade,
+        quarters,
         people,
         families,
         areas,

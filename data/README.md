@@ -12,6 +12,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `families` | Adelsfamilien mit Wappen und Sitz (ADR 0030) |
 | `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
 | `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
+| `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
@@ -153,6 +154,37 @@ Was die Quelle sagt.
 - `places`, freiwillig: Orte aus `data/places`, in deren Overlay der Beleg erscheint.
 - Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
 - Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
+
+## Häuser in der Stadt eintragen
+
+Datei `houses/viertel.md`, hier erfunden:
+
+```md
+---
+name: Beispielviertel
+place: koeln
+landmarks:
+  marktbrunnen: Brunnen am Markt
+houses:
+  zum-hecht: { name: Zum Hecht, kind: wohnhaus }
+---
+
+## Zum Hecht, Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+- owner: Arnold und Berta
+- beside: marktbrunnen
+
+Was die Quelle sagt.
+```
+
+- `kind`: wohnhaus, hofstatt, backhaus oder gemeindehaus
+- `beside`, `opposite`, `behind`, `north`, `south` und `near` sind freiwillig und nennen Nachbarn mit ihrer Kennung, mehrere mit Komma. `behind: zum-hecht` heißt: Dieses Haus liegt hinter „Zum Hecht“.
+- Nachbarn ohne eigene Nennung stehen unter `landmarks`.
+- `owner`, freiwillig: wem das Haus nach der Nennung gehört, bei einem Anteil mit dem Zusatz.
+- Koordinaten gibt es noch nicht, deshalb erscheinen die Häuser noch nicht auf der Karte.
+- Geprüft wird mit `solarsteinn data/houses --chunk heading:2`.
 
 ## Personen, Familien und Verwandtschaft eintragen
 
