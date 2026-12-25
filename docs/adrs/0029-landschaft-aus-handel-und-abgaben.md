@@ -65,8 +65,12 @@ aussehen. Der Waldanteil insgesamt bleibt gleich (ADR 0015).
     Korrespondenzblatt 22, 1992, S. 137 ff.
   - Wermelskirchen, Odenthal, Kürten, Overath und Engelskirchen: Gechter 2012 nennt
     nur die Gemeinden. Lagen könnten in seinem Überblick von 2002 stehen
-    (Schriftenreihe des Geschichtsvereins Rösrath 32, S. 25 bis 42) und bei Rech,
-    Mitteilungen der AG für Archäologie des Mittelalters 4, 1994, S. 24.
+    (Schriftenreihe des Geschichtsvereins Rösrath 32, S. 25 bis 42)
+    oder in den Grabungsberichten zur Großen Dhünntalsperre. Rech 1994 ist gelesen
+    und nennt keine einzelnen Plätze.
+- **Handel mit Eisen aus dem Bergischen:** Rech hält es für wahrscheinlich, dass die
+  Barren von 6 bis 10 cm Länge von den Verhüttungsplätzen aus verhandelt wurden. Ohne
+  Jahr, Kaufmann und Ort ist das kein Beleg für `data/trade`.
 - **Bergbau in Wülfrath:**
   - Drozdzewski, Juch und Heckmann, Hochmittelalterliches Bleibergwerk in
     Wülfrath-Rützkausen entdeckt, 25 Jahre Archäologie im Rheinland, S. 162 bis 164.
