@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Velbert bis Wordenbeck",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Dazwischen grob nach heutigen Straßen verbunden. Die Stelle von Dalbecksbaum ist geschätzt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362161, 5690678],
+            [362131, 5691536],
+            [361995, 5692235]
+        ]
+    }
+}

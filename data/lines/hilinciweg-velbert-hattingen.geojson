@@ -1,33 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Hilinciweg, Ratingen bis Hattingen",
+        "name": "Hilinciweg, Velbert bis Hattingen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-hoelenderweg", "wikipedia-hilinciweg", "topplus-open"],
-        "reason": "Über den Hölenderweg, Hösel, Heiligenhaus, Velbert, Nierenhof und das Balkhauser Tal, zwischen den Stationen nach heutigen Straßen verbunden."
+        "reason": "Über Nierenhof und das Balkhauser Tal. Dazwischen grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [350064, 5685079],
-            [350556, 5685546],
-            [351262, 5686051],
-            [351945, 5686403],
-            [352323, 5686607],
-            [352778, 5687263],
-            [353484, 5687970],
-            [354292, 5688677],
-            [355202, 5688829],
-            [356010, 5688778],
-            [356514, 5688273],
-            [356918, 5688021],
-            [357626, 5687920],
-            [358332, 5688071],
-            [358828, 5688091],
-            [359788, 5688445],
-            [360798, 5688394],
-            [361606, 5688344],
+            [361985, 5688550],
             [362414, 5688748],
             [363524, 5688495],
             [364030, 5689101],

@@ -3,7 +3,7 @@ name: Brüderstraße
 stretches:
   - name: Köln bis Brück
     courses:
-      - lines: [bruederstrasse-koeln-brueck]
+      - lines: [bruederstrasse-koeln-merheim, bruederstrasse-merheim-brueck]
   - name: Brück bis Overath
     courses:
       - lines: [bruederstrasse-brueck-overath]

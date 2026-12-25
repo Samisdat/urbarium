@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Kölnische Straße über Erkrath und Heiligenhaus",
+        "name": "Kölnische Straße über Erkrath, Haus Bürgel bis Hofermühle",
         "kind": "weg",
         "ground": "stationen",
         "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
-        "reason": "Über Benrath, Unterbach, Erkrath, Metzkausen, Hofermühle und Heiligenhaus, zwischen den Stationen nach heutigen Straßen verbunden. Bei Krumme Trasse 2, eher Reitweg als Fahrweg. Eine Nennung mit Jahr ist nicht bekannt."
+        "reason": "Bei Krumme Trasse 2, eher Reitweg als Fahrweg. Dazwischen grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
     },
     "geometry": {
         "type": "LineString",
@@ -30,13 +30,7 @@
             [358778, 5684051],
             [357970, 5685162],
             [356909, 5685970],
-            [357212, 5686980],
-            [357616, 5687940],
-            [358828, 5688091],
-            [360192, 5688445],
-            [361202, 5689404],
-            [361606, 5690223],
-            [362161, 5690678]
+            [357190, 5687000]
         ]
     }
 }

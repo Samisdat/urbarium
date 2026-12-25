@@ -1,0 +1,34 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Klingsiepen bis Wipperfürth",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-heerweg-soest", "uraufnahme"],
+        "reason": "Abstieg nach Wipperfürth, nach einem Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [386010, 5663300],
+            [386135, 5663313],
+            [386365, 5663417],
+            [386462, 5663499],
+            [386650, 5663542],
+            [386795, 5663606],
+            [386862, 5663662],
+            [386955, 5663680],
+            [387055, 5663724],
+            [387143, 5663790],
+            [387157, 5663872],
+            [387175, 5663888],
+            [387290, 5663906],
+            [387356, 5663952],
+            [387470, 5663936],
+            [387570, 5663942],
+            [387615, 5663961],
+            [387755, 5664079],
+            [387950, 5664100]
+        ]
+    }
+}

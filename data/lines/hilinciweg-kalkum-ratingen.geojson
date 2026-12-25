@@ -1,18 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Hilinciweg, Kaiserswerth bis Ratingen",
+        "name": "Hilinciweg, Kalkum bis Ratingen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-hoelenderweg", "topplus-open"],
-        "reason": "Banniza lässt den Weg in Kaiserswerth beginnen. Zwischen dort und Ratingen ist keine Station bekannt, gezeichnet ist die heutige Verbindung über Kalkum."
+        "reason": "Zwischen Kaiserswerth und Ratingen ist keine Station bekannt. Dazwischen grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [342176, 5685786],
-            [342970, 5685950],
-            [343878, 5686304],
+            [343780, 5686395],
             [344888, 5686354],
             [345798, 5685950],
             [346757, 5685546],

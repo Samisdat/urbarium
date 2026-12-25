@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Kalkstraße, Eggerscheidt bis Wittlaer",
+        "name": "Kalkstraße, Eggerscheidt bis Heltorf",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-kalkstrasse", "topplus-open"],
-        "reason": "Über Krummenweg, Lintorf und die Heltorfer Mark zum Rhein bei Wittlaer, zwischen den Stationen nach heutigen Straßen verbunden."
+        "reason": "Über Krummenweg, Lintorf und die Heltorfer Mark. Dazwischen grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
@@ -20,11 +20,7 @@
             [347136, 5689522],
             [346000, 5689839],
             [345292, 5689889],
-            [344702, 5690168],
-            [343878, 5689485],
-            [343272, 5688677],
-            [342717, 5688374],
-            [342141, 5688627]
+            [344980, 5689970]
         ]
     }
 }

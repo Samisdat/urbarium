@@ -1,19 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Heerweg Köln–Soest, Mülheim bis Wipperfürth",
+        "name": "Heerweg Köln–Soest, Wichheim bis Klingsiepen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["wikipedia-heerweg-soest", "topplus-open"],
-        "reason": "Über Dellbrück, Romaney, Eikamp, Bechen, Neuensaal, Laudenberg und Lamsfuß, dazwischen etwa wie die heutige B 506."
+        "reason": "Über Dellbrück, Romaney, Eikamp, Bechen, Neuensaal, Laudenberg und Lamsfuß, etwa wie die heutige B 506."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [359494, 5647506],
-            [360302, 5647556],
-            [360908, 5647758],
-            [361918, 5648011],
+            [361970, 5648060],
             [363030, 5648465],
             [364342, 5649071],
             [365000, 5649627],
@@ -51,11 +48,7 @@
             [382828, 5661980],
             [383736, 5662303],
             [384948, 5662667],
-            [385960, 5662890],
-            [386666, 5663041],
-            [387272, 5663748],
-            [387374, 5664203],
-            [387878, 5664203]
+            [386010, 5663300]
         ]
     }
 }

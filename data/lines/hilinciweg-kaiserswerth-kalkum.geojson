@@ -1,0 +1,38 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Hilinciweg, Kaiserswerth bis Kalkum",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-hoelenderweg", "uraufnahme"],
+        "reason": "Banniza lässt den Weg in Kaiserswerth beginnen. Zwischen dort und Ratingen ist keine Station bekannt, gezeichnet ist ein Weg der Uraufnahme nach Kalkum."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [342185, 5685785],
+            [342235, 5685786],
+            [342305, 5685838],
+            [342405, 5685850],
+            [342430, 5685873],
+            [342462, 5685940],
+            [342495, 5685968],
+            [342540, 5685988],
+            [342625, 5685990],
+            [342668, 5686024],
+            [342725, 5686041],
+            [342845, 5686104],
+            [342883, 5686153],
+            [342945, 5686160],
+            [343090, 5686234],
+            [343255, 5686285],
+            [343375, 5686284],
+            [343500, 5686233],
+            [343562, 5686234],
+            [343650, 5686288],
+            [343700, 5686294],
+            [343732, 5686350],
+            [343780, 5686395]
+        ]
+    }
+}

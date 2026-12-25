@@ -1,0 +1,28 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Mülheim bis Wichheim",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-heerweg-soest", "uraufnahme"],
+        "reason": "Nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [359525, 5647615],
+            [359750, 5647602],
+            [359875, 5647502],
+            [360065, 5647498],
+            [360610, 5647652],
+            [360672, 5647688],
+            [360790, 5647709],
+            [361112, 5647808],
+            [361225, 5647829],
+            [361562, 5647938],
+            [361695, 5647960],
+            [361920, 5648030],
+            [361970, 5648060]
+        ]
+    }
+}

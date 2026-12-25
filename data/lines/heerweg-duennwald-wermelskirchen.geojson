@@ -1,23 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Heerweg Köln–Dortmund, Köln bis Wermelskirchen",
+        "name": "Heerweg Köln–Dortmund, Dünnwald bis Wermelskirchen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "topplus-open"],
-        "reason": "Über Mülheim, Dünnwald, Schlebusch, Blecher und Hilgen, dazwischen etwa wie die heutige B 51."
+        "reason": "Über Schlebusch, Blecher und Hilgen, etwa wie die heutige B 51."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [357596, 5645284],
-            [358282, 5646142],
-            [358990, 5647051],
-            [359494, 5647506],
-            [360000, 5648061],
-            [360606, 5648768],
-            [361212, 5649475],
-            [361918, 5650485],
+            [361970, 5651140],
             [362222, 5651293],
             [362656, 5651798],
             [362828, 5653314],

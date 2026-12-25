@@ -13,7 +13,7 @@ stretches:
       - lines: [koelnische-landstrasse-mettmann]
   - name: Velbert bis Werden
     courses:
-      - lines: [koelnische-landstrasse-werden]
+      - lines: [koelnische-landstrasse-velbert-wordenbeck, koelnische-landstrasse-wordenbeck-werden]
 precision:
   '1065': { resolution: gebiet }
 ---

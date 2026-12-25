@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Mauspfad, Ratingen bis Duisburg",
+        "name": "Mauspfad, Ratingen bis Wedau",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["wikipedia-mauspfad", "topplus-open"],
-        "reason": "Über Lintorf, Angermund, Rahm, Großenbaum und Wedau zum Hellweg in Duissern, zwischen den Stationen nach heutigen Straßen verbunden."
+        "reason": "Über Lintorf, Angermund, Rahm und Großenbaum. Dazwischen grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
@@ -22,10 +22,7 @@
             [345737, 5694627],
             [345888, 5695536],
             [346696, 5696142],
-            [346898, 5697354],
-            [346696, 5698768],
-            [346798, 5699980],
-            [346848, 5701041]
+            [347714, 5696675]
         ]
     }
 }
