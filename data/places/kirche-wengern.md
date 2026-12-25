@@ -17,7 +17,7 @@ precision:
 
 - east: 384671
 - north: 5695749
-- level: erschlossen
+- level: vermutet
 - reason: Die heutige Kirche ist mehrfach umgebaut und steht wohl an derselben Stelle, Koordinate nach Wikipedia. Ludorff (S. 64) hält den Turm für romanisch, nennt auf S. 62 aber 1678 als Baujahr des unteren Teils.
 - link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
 

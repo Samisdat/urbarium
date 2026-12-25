@@ -150,7 +150,9 @@ export function parsePlace(
         evidence.positionVerified
     );
     if (levelOf(position.whenChecked) !== noted) {
-        throw new Error(`Lage: Grund „${statements.position.ground}“ passt nicht zur Stufe „${noted}“`);
+        throw new Error(
+            `Lage: Grund „${statements.position.ground}“ und Art der Quelle ergeben „${levelOf(position.whenChecked)}“, nicht „${noted}“`
+        );
     }
     const kind = kinds.find(({ valid }) => holds(valid, period))?.value;
     if (kind === undefined || !holds(statements.position.valid, period)) return undefined;

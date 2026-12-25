@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadDataset } from './load.ts';
 
-const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\ndied: 1900\n---\n';
+const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\nkind: zeitquelle\ndied: 1900\n---\n';
 const TRADE = `---
 name: Teststahl
 kind: geschaeft

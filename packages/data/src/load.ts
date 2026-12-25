@@ -1,8 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-import matter from 'gray-matter';
-
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { originOfLine } from './origin.ts';
@@ -10,8 +8,9 @@ import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
-import { areaSchema, farmsSchema, lineSchema, sourceSchema, terrainSchema } from './schema.ts';
+import { areaSchema, farmsSchema, lineSchema, terrainSchema } from './schema.ts';
 import { readSociety } from './society.ts';
+import { readSources } from './source.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
@@ -26,6 +25,7 @@ import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { ReadAll } from './society.ts';
+import type { Source } from './source.ts';
 import type { Statement } from './statement.ts';
 import type { Trade } from './trade.ts';
 
@@ -46,11 +46,6 @@ export interface Line {
     width?: number | undefined;
     /** East and north in metres. */
     points: [number, number][];
-}
-
-export interface Source {
-    title: string;
-    link: string | undefined;
 }
 
 /** Ground that is baked into the tiles, for now only woods. */
@@ -171,12 +166,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             }
         });
 
-    const sources = Object.fromEntries(
-        readAll('sources', '.md', (id, text): [string, Source] => {
-            const { title, link } = sourceSchema.parse(matter(text).data);
-            return [id, { title, link }];
-        })
-    );
+    const sources = readSources(readAll, errors);
     const places = readAll('places', '.md', (id, text) =>
         parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
     ).filter(place => place !== undefined);

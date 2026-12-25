@@ -24,7 +24,7 @@ beforeEach(() => {
     for (const folder of ['sources', 'places', 'findings', 'rules']) mkdirSync(join(root, folder));
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
     cpSync(new URL('../../../data/sources/bork-1998.md', import.meta.url), join(root, 'sources/bork-1998.md'));
-    write('sources/test.md', '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\n---\n');
+    write('sources/test.md', '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\nkind: forschung\n---\n');
     write(
         'places/hof.md',
         `---\nname: Hof\nkind: hof\nstatements:\n  position:\n    ground: bau\n    sources: [test]\nprecision:\n  '1300': { resolution: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`

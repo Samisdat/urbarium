@@ -3,31 +3,8 @@ import { z } from 'zod';
 
 import { LEVELS } from './level.ts';
 
-/** Only these licences may enter the repository (ADR 0011). */
-const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
-
 export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
 export const text = z.string().trim().min(1);
-
-/** German copyright lasts until the end of the 70th year after the last contributor died. */
-function isPublicDomain(died: number): boolean {
-    return died + 70 < new Date().getFullYear();
-}
-
-export const sourceSchema = z
-    .strictObject({
-        title: text,
-        year: z.number().int(),
-        licence: z.enum(LICENCES),
-        /** Year the last contributor with a copyright died, required for "gemeinfrei". */
-        died: z.number().int().optional(),
-        link: z.url().optional(),
-        note: text.optional(),
-    })
-    .refine(
-        ({ licence, died }) => licence !== 'gemeinfrei' || (died !== undefined && isPublicDomain(died)),
-        'gemeinfrei braucht „died“, und das muss mehr als 70 Jahre her sein'
-    );
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
 export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);

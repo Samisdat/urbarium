@@ -23,7 +23,7 @@ precision:
 
 - east: 387429
 - north: 5692692
-- level: belegt
+- level: erschlossen
 - reason: Die Ruine liegt auf dem Berg über der Ruhr, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Burg_Volmarstein
 
