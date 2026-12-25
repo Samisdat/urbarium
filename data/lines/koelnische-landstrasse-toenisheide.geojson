@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Wülfrath bis Velbert",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-strata-wuelfrath", "wikipedia-toenisheide", "topplus-open"],
+        "reason": "KuLaDig lässt den Weg bei Wülfrath nach Velbert weiterlaufen. Gezeichnet ist er über Tönisheide, zwischen den Stationen nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [363574, 5682517],
+            [363828, 5682789],
+            [364332, 5683748],
+            [364838, 5684758],
+            [365221, 5685768],
+            [365040, 5686980],
+            [364534, 5688091],
+            [364030, 5689101],
+            [363222, 5689920],
+            [362616, 5690425],
+            [362161, 5690678]
+        ]
+    }
+}

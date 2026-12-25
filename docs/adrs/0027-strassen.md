@@ -41,12 +41,14 @@ Die Karte zeigt die schwächere der beiden Stufen (ADR 0008).
 
 ### Stücke und Verläufe
 
+Vereinfachtes Beispiel:
+
 ```yaml
 name: Kölnische Landstraße
 stretches:
   - name: Wülfrath bis zur Düssel
     courses:
-      - line: koelnische-landstrasse
+      - lines: [koelnische-landstrasse]
       - name: Über Mettmann und das Neandertal
         sources: [krumme-1961, eggerath-1992]
         reason: Warum er infrage kommt und noch nicht gezeichnet ist.
@@ -57,8 +59,8 @@ precision:
 - `stretches` sind Stücke von einem Ende zum anderen. So kann ein Stück sicher
   und das nächste umstritten sein.
 - `courses` sind Verläufe, die sich für dieses Stück ausschließen.
-- Ein Verlauf ist entweder gezeichnet (`line`) oder nur aus der Forschung
-  bekannt. Dann braucht er `name`, `sources` und `reason`.
+- Ein Verlauf ist entweder gezeichnet (`lines`, auch mehrere Dateien
+  hintereinander) oder nur aus der Forschung bekannt. Dann braucht er `name`, `sources` und `reason`.
 - Eine Linie gehört zu höchstens einem Stück.
 
 ### Umstrittene Verläufe teilen sich die 100 Prozent
@@ -70,18 +72,37 @@ geteilt durch ihre Anzahl, abgerundet auf Fünferschritte: bei zwei 50, bei drei
 Das gilt sogar für `ueberrest`. Ein Hohlweg zeigt, dass dort ein Weg war, aber
 nicht, dass es diese Straße war.
 
+### Neuer Grund `stationen`: 20 %
+
+Die Literatur nennt oft nur Orte am Weg. Dazwischen ist die Linie dann grob nach
+heutigen Straßen verbunden. Das ist schwächer als `annahme` (30), denn dort
+folgt die Linie dem Gelände. Die Zahl hat Claude gesetzt.
+
+Die Stationen sind in TopPlusOpen abgelesen, auf etwa 50 m genau. Diese
+Genauigkeit gilt nur für den Punkt, nicht für den Weg um 1300. Die Uraufnahme
+war beim Zeichnen nicht erreichbar.
+
 ### Nennungen
 
 Sie haben dieselbe Form wie bei Orten, mit Quelle, Seite und `precision`.
 Grundherr, Inhaber, Abgaben und `stillStanding` gibt es bei Straßen nicht.
 Ungeprüfte Nennungen zählen halb, geprüft wird in solarsteinn (ADR 0010).
 
+Meint eine Nennung die Straße an anderer Stelle oder ohne ihren Namen, steht sie
+unter `indirect` und zählt wie bei Orten halb (ADR 0019).
+
 ## Konsequenzen
 
-- Die Kölnische Landstraße ist der erste Eintrag. Ihre Existenz steht bei 35 %,
-  nach der Prüfung bei 70 %. Ihr Verlauf bleibt bei 40 %, sie erscheint weiter
-  als vermutet.
-- Die Linie selbst ändert sich nicht, die Kacheln bleiben gültig.
+- Acht Straßen haben eine Datei: Kölnische Landstraße, Mauspfad, Hilinciweg,
+  Hellweg, Brüderstraße, Kalkstraße und die Heerwege von Köln nach Dortmund und
+  Soest. Sechs weitere Verläufe ohne datierte Nennung sind ein `weg`.
+- Alle neuen Linien stehen bei 20 % und erscheinen als vermutet. Nur das Stück
+  der Kölnischen Landstraße nach der Uraufnahme bleibt bei 40 %.
+- Am besten belegt ist, dass es Mauspfad (1289) und Heerweg Köln–Dortmund (1339)
+  gab. Beide Nennungen stammen aus zweiter Hand.
+- Fast alle neuen Linien liegen außerhalb des bisher gestickten Ausschnitts. Zu
+  sehen sind sie erst, wenn die Übersicht eingeschaltet ist. Bis dahin fehlen sie
+  wie die Orte auch in der Liste.
 - Beide Zahlen liegen im Datensatz. Das Overlay zeigt bisher nur den Verlauf,
   nennt dort aber schon, dass mehrere infrage kommen.
 - Ein neuer Verlauf senkt unter Umständen die Zahl der anderen. Das ist gewollt.
@@ -89,12 +110,13 @@ Ungeprüfte Nennungen zählen halb, geprüft wird in solarsteinn (ADR 0010).
 ## Offen
 
 - **Overlay:** Existenz, Nennungen und die anderen Verläufe anzeigen.
-- **Zweite Linie:** den Verlauf über Mettmann zeichnen, sobald Krumme oder
-  Eggerath gelesen ist.
+- **Verläufe verbessern:** Alle Linien mit `stationen` an der Uraufnahme
+  nachzeichnen. Dann gilt für sie `verlauf`.
+- **Haus Bürgel:** Der Rhein floss um 1300 anders als heute. Wo die Straßen ihn
+  dort querten, ist offen.
 - **Gemeinsame Stücke:** Zwei Straßen können sich ein Stück teilen, etwa in
   Hilden. Eine Linie kann bisher nur zu einer gehören.
 - **Gewichtung:** Alle Verläufe zählen gleich, auch wenn die Forschung einen
   bevorzugt.
-- **Lücken:** Fehlende Stücke bis Werden und Köln stehen nirgends.
 - **Linien prüfen:** Der Verlauf selbst wird weiterhin nicht in solarsteinn
   geprüft und deshalb nicht halbiert (ADR 0019).

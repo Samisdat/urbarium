@@ -256,7 +256,7 @@ export const lineSchema = z.strictObject({
         name: text,
         kind: z.enum(['strasse', 'weg', 'fluss', 'bach']),
         /** Why the course might be right (ADR 0019). */
-        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf', 'annahme']),
+        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf', 'annahme', 'stationen']),
         /** From bank to bank in metres, for large rivers. */
         width: z.number().positive().optional(),
         sources: z.array(id).min(1),
@@ -266,9 +266,9 @@ export const lineSchema = z.strictObject({
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
 
-/** A course that is drawn as a file in data/lines, or one that so far is only known from research (ADR 0027). */
+/** A course that is drawn, as one or more files in data/lines, or one that is only known from research (ADR 0027). */
 const courseSchema = z.union([
-    z.strictObject({ line: id }),
+    z.strictObject({ lines: z.array(id).min(1) }),
     z.strictObject({ name: text, sources: z.array(id).min(1), reason: text }),
 ]);
 
@@ -276,11 +276,10 @@ export const roadHeadSchema = z.strictObject({
     name: text,
     /** From one end to the other. The courses of a stretch exclude each other. */
     stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
+    /** Mentions that only hint at it, for example because they mean the road elsewhere or leave out its name. */
+    indirect: z.array(mentionTitle).min(1).optional(),
     precision: precisionSchema,
 });
-
-/** What a mention of a road can say. It has no lord and no building. */
-export const roadMentionSchema = z.strictObject({ source: id, page: text, link: z.url().optional() });
 
 const ring = z.array(coordinate).min(4);
 

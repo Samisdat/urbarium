@@ -11,8 +11,8 @@ export function originOfPlace(level: Level, mentions: readonly Mention[], { late
     return mentions.every(({ year }) => year > lateAfter) ? 'zurueckgeschrieben' : 'erschlossen';
 }
 
-/** Lines are drawn after the map of 1846, unless traces in the ground prove them or research has reconstructed them. */
+/** Lines are drawn after the map of 1846, unless traces in the ground prove them or they follow research. */
 export function originOfLine(level: Level, ground: Ground): Origin {
     if (level === 'belegt') return 'belegt';
-    return ground === 'rekonstruktion' ? 'erschlossen' : 'zurueckgeschrieben';
+    return ground === 'rekonstruktion' || ground === 'stationen' ? 'erschlossen' : 'zurueckgeschrieben';
 }

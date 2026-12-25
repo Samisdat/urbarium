@@ -2,7 +2,7 @@ import matter from 'gray-matter';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { roadHeadSchema, roadMentionSchema } from './schema.ts';
+import { mentionSchema, roadHeadSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement } from './statement.ts';
 
@@ -10,6 +10,9 @@ import type { Mention } from './mention.ts';
 import type { Period } from './period.ts';
 import type { Statement } from './statement.ts';
 import type { z } from 'zod';
+
+/** What a mention of a road can say. It has no lord and no building. */
+const roadMentionSchema = mentionSchema.pick({ source: true, page: true, link: true });
 
 type Stretch = z.infer<typeof roadHeadSchema>['stretches'][number];
 
@@ -37,11 +40,13 @@ export function parseRoad(
     period: Period
 ): Road {
     const { data, content } = matter(markdown);
-    const { name, stretches, precision } = roadHeadSchema.parse(data);
+    const { name, stretches, indirect = [], precision } = roadHeadSchema.parse(data);
     const sections = splitSections(content);
     const mentions = withPrecision(readMentions(sections, isVerified), precision);
     for (const { fields } of sections) roadMentionSchema.parse(fields);
-    return { id, name, existence: existenceStatement(mentions, [], period), mentions, stretches };
+    const unknown = indirect.find(title => mentions.every(mention => mention.title !== title));
+    if (unknown !== undefined) throw new Error(`indirect: die Nennung ${unknown} gibt es nicht`);
+    return { id, name, existence: existenceStatement(mentions, indirect, period), mentions, stretches };
 }
 
 /** Finds the road of every line and collects what does not fit together. */
@@ -53,9 +58,7 @@ export function linesOfRoads(
     const errors: string[] = [];
     const stretches = roads.flatMap(road => road.stretches.map(({ courses }) => ({ road, courses })));
     for (const { road, courses } of stretches) {
-        for (const course of courses) {
-            if (!('line' in course)) continue;
-            const { line } = course;
+        for (const line of courses.flatMap(course => ('lines' in course ? course.lines : []))) {
             if (!lineExists(line)) errors.push(`${road.id}: Linie „${line}“ gibt es nicht`);
             if (members.has(line)) errors.push(`${road.id}: Linie „${line}“ gehört schon zu einer Straße`);
             members.set(line, { road, courses: courses.length });
@@ -67,5 +70,5 @@ export function linesOfRoads(
 /** Every source that a road names, for its mentions and for courses that nobody has drawn yet. */
 export const sourcesOfRoad = ({ mentions, stretches }: Road): string[] => [
     ...mentions.map(({ source }) => source),
-    ...stretches.flatMap(({ courses }) => courses.flatMap(course => ('line' in course ? [] : course.sources))),
+    ...stretches.flatMap(({ courses }) => courses.flatMap(course => ('lines' in course ? [] : course.sources))),
 ];

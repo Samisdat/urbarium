@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Hellweg, Essen bis Wattenscheid",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-hellweg", "topplus-open"],
+        "reason": "Nur Essen und Wattenscheid sind als Stationen bekannt. Gezeichnet ist der Weg über Steele, wo eine Straße heute noch Hellweg heißt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362009, 5702402],
+            [362980, 5701940],
+            [363586, 5701485],
+            [364292, 5701334],
+            [365404, 5701283],
+            [366212, 5701637],
+            [366818, 5701839],
+            [367626, 5701667],
+            [368332, 5702041],
+            [369040, 5702344],
+            [369948, 5702293]
+        ]
+    }
+}
