@@ -69,7 +69,7 @@ aus solarsteinn gelten also weiter. Fehlt ein Eintrag, bricht der Build ab.
 
 - solarsteinn sieht nur die Abschnitte, nicht den Kopf. Wie die Genauigkeit
   geprüft wird, ist noch zu klären.
-- Linien haben noch keine Nennungen und damit keine Auflösung. Die Kölnische
-  Landstraße ist für 1065 bezeugt, aber nur als Strecke zwischen Werden und Köln.
+- Linien haben noch keine Nennungen und damit keine Auflösung. Für Straßen steht
+  ein Vorschlag in ADR 0027.
 - Befunde zur Landnutzung (ADR 0016) brauchen dasselbe, sobald es welche gibt.
 - In Städten (ADR 0024) fehlt eine Stufe für die Straße.

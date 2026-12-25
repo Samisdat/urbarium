@@ -6,5 +6,6 @@ export type { Origin } from './origin.ts';
 export type { Mention } from './mention.ts';
 export type { Period } from './period.ts';
 export type { Place, Right } from './place.ts';
+export type { Road } from './road.ts';
 export type { PlaceKind, Resolution } from './schema.ts';
 export type { Statement } from './statement.ts';

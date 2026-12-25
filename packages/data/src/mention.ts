@@ -50,6 +50,14 @@ function toMention(section: Section, verified: boolean): Mention {
     };
 }
 
+/** Reads sections that all have to be mentions. */
+export function readMentions(sections: readonly Section[], isVerified: (section: string) => boolean): Mention[] {
+    const unknown = sections.find(({ title }) => !MENTION_TITLE.test(title));
+    if (unknown !== undefined) throw new Error(`unbekannter Abschnitt „${unknown.title}“`);
+    if (sections.length === 0) throw new Error('mindestens eine Nennung ist nötig');
+    return sections.map(section => toMention(section, isVerified(section.text)));
+}
+
 /** Splits an entry into its one section "Lage" and its mentions. Places and findings share this form. */
 export function readEvidence(
     sections: readonly Section[],
@@ -57,12 +65,9 @@ export function readEvidence(
 ): { position: Section; positionVerified: boolean; mentions: Mention[] } {
     const [position, ...duplicates] = sections.filter(section => section.title === 'Lage');
     if (position === undefined || duplicates.length > 0) throw new Error('genau ein Abschnitt „Lage“ ist nötig');
-    const unknown = sections.find(section => section !== position && !MENTION_TITLE.test(section.title));
-    if (unknown !== undefined) throw new Error(`unbekannter Abschnitt „${unknown.title}“`);
-
-    const mentions = sections
-        .filter(section => section !== position)
-        .map(section => toMention(section, isVerified(section.text)));
-    if (mentions.length === 0) throw new Error('mindestens eine Nennung ist nötig');
+    const mentions = readMentions(
+        sections.filter(section => section !== position),
+        isVerified
+    );
     return { position, positionVerified: isVerified(position.text), mentions };
 }

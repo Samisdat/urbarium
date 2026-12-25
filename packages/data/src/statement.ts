@@ -184,6 +184,18 @@ const GROUNDS = {
 
 export type Ground = keyof typeof GROUNDS;
 
+/** Courses that exclude each other share the hundred percent, so none of them can look settled (ADR 0027). */
+export function disputedStatement(statement: Statement, courses: number): Statement {
+    if (courses < 2) return statement;
+    const most = inSteps(100 / courses);
+    return {
+        ...statement,
+        probability: Math.min(statement.probability, most),
+        whenChecked: Math.min(statement.whenChecked, most),
+        reason: `${statement.reason} Für dieses Stück kommen ${courses} Verläufe infrage.`,
+    };
+}
+
 export function groundStatement(ground: Ground, sources: readonly string[], verified: boolean): Statement {
     const { probability, reason } = GROUNDS[ground];
     return {

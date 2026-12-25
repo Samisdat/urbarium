@@ -119,7 +119,6 @@ zum Grund passen, sonst bricht der Build ab.
 - Zwei Werke können auf derselben Urkunde beruhen, ohne dass wir es merken.
   Dann zählt sie doppelt.
 - Güte einer Quelle: Urkunde, Fachbuch und Webseite zählen gleich viel.
-- Bei Straßen Existenz und Verlauf trennen. Die Kölnische Landstraße ist seit
-  1065 bezeugt, nur ihr Verlauf ist unsicher.
+- Bei Straßen Existenz und Verlauf trennen: Vorschlag in ADR 0027.
 - Wald, Acker und Wiese kommen aus einem Modell (ADR 0015) und haben keine
   Zahl pro Stelle.

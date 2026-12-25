@@ -8,6 +8,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | --- | --- |
 | `sources` | Woher etwas stammt, mit Lizenz |
 | `lords` | Grundherren mit Farbe und Zeichen (ADR 0017) |
+| `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
@@ -79,6 +80,37 @@ rights:
   - kind: stadt
     mention: '1276'
 ```
+
+## Eine Straße eintragen
+
+Nennt eine Quelle die Straße, bekommt sie eine Datei in `roads`. Der Verlauf bleibt als GeoJSON in `lines`. Hier ein erfundenes Beispiel:
+
+```md
+---
+name: Beispielstraße
+stretches:
+  - name: Oberdorf bis zur Furt
+    courses:
+      - line: beispielstrasse-tal
+      - name: Über den Berg
+        sources: [id-der-quelle]
+        reason: Wer diesen Verlauf vertritt und warum er noch nicht gezeichnet ist.
+precision:
+  '1312': { resolution: gebiet }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+
+Was die Quelle sagt.
+```
+
+- `stretches`: Stücke der Straße, von einem Ende zum anderen.
+- `courses`: Verläufe, die für dieses Stück infrage kommen. `line` nennt eine Datei in `lines`. Ein noch nicht gezeichneter Verlauf braucht `name`, `sources` und `reason`.
+- Eine Linie mit `kind: strasse` braucht so eine Datei. Ein Weg ohne Nennung ist ein `weg`.
+- Geprüft wird mit `solarsteinn data/roads --chunk heading:2`.
 
 ## Quellen und Wahrscheinlichkeit
 

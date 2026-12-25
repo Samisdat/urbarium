@@ -266,6 +266,22 @@ export const lineSchema = z.strictObject({
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
 
+/** A course that is drawn as a file in data/lines, or one that so far is only known from research (ADR 0027). */
+const courseSchema = z.union([
+    z.strictObject({ line: id }),
+    z.strictObject({ name: text, sources: z.array(id).min(1), reason: text }),
+]);
+
+export const roadHeadSchema = z.strictObject({
+    name: text,
+    /** From one end to the other. The courses of a stretch exclude each other. */
+    stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
+    precision: precisionSchema,
+});
+
+/** What a mention of a road can say. It has no lord and no building. */
+export const roadMentionSchema = z.strictObject({ source: id, page: text, link: z.url().optional() });
+
 const ring = z.array(coordinate).min(4);
 
 export const areaSchema = z.strictObject({

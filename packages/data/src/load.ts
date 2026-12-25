@@ -4,13 +4,14 @@ import { extname, join } from 'node:path';
 import matter from 'gray-matter';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
-import { levelOf } from './level.ts';
+import { levelOf, weakerLevel } from './level.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
+import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
-import { groundStatement } from './statement.ts';
+import { disputedStatement, groundStatement } from './statement.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
@@ -18,6 +19,7 @@ import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
+import type { Road, RoadOfLine } from './road.ts';
 import type { Statement } from './statement.ts';
 
 export interface Line {
@@ -28,6 +30,10 @@ export interface Line {
     origin: Origin;
     /** How likely it ran like this. Nobody checks lines in solarsteinn yet (ADR 0010). */
     course: Statement;
+    /** Id of the road it is a stretch of, for lines that sources name (ADR 0027). */
+    road: string | undefined;
+    /** That the road existed. Undefined for rivers and for paths that no source names. */
+    existence: Statement | undefined;
     reason: string;
     /** From bank to bank in metres, for large rivers. */
     width?: number | undefined;
@@ -67,6 +73,8 @@ export interface Dataset {
     period: Period;
     places: Place[];
     lines: Line[];
+    /** Roads that sources name (ADR 0027). */
+    roads: Road[];
     areas: Area[];
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
@@ -78,11 +86,22 @@ export interface Dataset {
     errors: string[];
 }
 
-function parseLine(id: string, json: string, period: Period): Line[] {
+function parseLine(id: string, json: string, period: Period, member: RoadOfLine | undefined): Line[] {
     const { properties, geometry } = lineSchema.parse(JSON.parse(json));
+    if (member === undefined && properties.kind === 'strasse') {
+        throw new Error('zu einer „strasse“ gehört eine Datei in data/roads, sonst ist es ein „weg“');
+    }
+    if (member !== undefined && (properties.kind === 'fluss' || properties.kind === 'bach')) {
+        throw new Error(`gehört zur Straße „${member.road.id}“, ist aber ein Gewässer`);
+    }
     if (!holds(properties.valid, period)) return [];
-    const course = groundStatement(properties.ground, properties.sources, true);
-    const level = levelOf(course.probability);
+    const course = disputedStatement(
+        groundStatement(properties.ground, properties.sources, true),
+        member?.courses ?? 1
+    );
+    const existence = member?.road.existence;
+    const ofCourse = levelOf(course.probability);
+    const level = existence ? weakerLevel(levelOf(existence.probability), ofCourse) : ofCourse;
     const line: Line = {
         id,
         name: properties.name,
@@ -90,6 +109,8 @@ function parseLine(id: string, json: string, period: Period): Line[] {
         level,
         origin: originOfLine(level, properties.ground),
         course,
+        road: member?.road.id,
+        existence,
         reason: properties.reason,
         width: properties.width,
         points: geometry.coordinates,
@@ -156,7 +177,10 @@ export function loadDataset(root: string, year?: number): Dataset {
                 errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);
         }
     }
-    const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period)).flat();
+    const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
+    const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
+    errors.push(...misfits);
+    const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period, members.get(id))).flat();
 
     const areas = readAll('areas', '.geojson', parseArea);
 
@@ -184,6 +208,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const references = [
         ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
         ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
+        ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
         ...[
             ...places.flatMap(({ id, position, residents }) => [
                 { id, statement: position },
@@ -198,5 +223,5 @@ export function loadDataset(root: string, year?: number): Dataset {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
     const farms = farmLists.flatMap(({ points }) => points);
-    return { period, places, lines, areas, corrections, farms, findings, lords, sources, errors };
+    return { period, places, lines, roads, areas, corrections, farms, findings, lords, sources, errors };
 }
