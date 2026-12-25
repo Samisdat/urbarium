@@ -14,8 +14,8 @@ export interface Size {
     height: number;
 }
 
-/** Pixels per metre. */
-export const SCALE = { min: 0.04, max: 1, place: 0.5 } as const;
+/** Pixels per metre. At the minimum the whole square fits a phone. */
+export const SCALE = { min: 1 / 160, max: 1, place: 0.5 } as const;
 
 export const WORLD = { width: SHOWN.east - SHOWN.west, height: SHOWN.north - SHOWN.south } as const;
 

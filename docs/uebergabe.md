@@ -50,10 +50,6 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
   Dateien nicht. (ADR 0025)
 - Sind 60 % für `rekonstruktion` und 30 % für `annahme` richtig? Beide Zahlen
   hat Claude gesetzt. (ADR 0019)
-- Die Karte beginnt bei 25 m je Pixel. Für einen Blick auf das ganze Quadrat
-  fehlen die Stufen 0 bis 2. Sollen sie dazukommen?
-- Der Untertitel „Düssel und Umgebung um das Jahr 1300“ passt nicht mehr, sobald
-  das ganze Quadrat zu sehen ist.
 
 ## Aufgaben für Claude
 
