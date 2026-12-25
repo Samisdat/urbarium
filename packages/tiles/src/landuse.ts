@@ -100,8 +100,9 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
     }));
     const { at, gradient } = sampler(terrain);
     const waters = data.lines
-        .filter(({ kind, points }) => (kind === 'fluss' || kind === 'bach') && isNear(points))
-        .map(({ points }) => dense(points));
+        .filter(({ kind }) => kind === 'fluss' || kind === 'bach')
+        .map(({ points }) => dense(points).filter(({ x, y }) => isNear([[x, y]])))
+        .filter(points => points.length > 0);
     const oldWoods = data.areas.flatMap(({ rings }) => rings.map(ring => ring.map(([x, y]) => ({ x, y }))));
     const farms = [
         ...data.farms.map(([x, y]) => ({ x, y })),

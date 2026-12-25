@@ -4,7 +4,7 @@
         "name": "Ruhr von Herdecke bis Witten",
         "kind": "fluss",
         "ground": "tal",
-        "sources": ["uraufnahme-witten"],
+        "sources": ["uraufnahme"],
         "reason": "Lauf nach der Uraufnahme, also noch ohne Harkortsee und Hengsteysee. Um 1300 floss die Ruhr im selben Tal, ihr genaues Bett ist unbekannt. Vor der Schiffbarmachung um 1780 war sie vermutlich flacher und breiter, mit mehr Nebenarmen und Kiesbänken."
     },
     "geometry": {

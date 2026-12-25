@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Ruhr bei Meiderich",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "sources": ["krause-ruhrort"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Das ist der nördliche Lauf der Ruhr. Er verlässt hier den Rand unserer Karte und mündet weiter westlich in den Rhein."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [346788, 5702172],
+            [346850, 5702131],
+            [346402, 5702335],
+            [346069, 5702533],
+            [345793, 5702788]
+        ]
+    }
+}

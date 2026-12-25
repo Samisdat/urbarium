@@ -53,8 +53,8 @@ export function Notes({ landUse, corrections, sources }: NotesProps) {
             </p>
             <p>
                 <small>
-                    Bäche und Wege: nach der Uraufnahme von 1846. Rhein: nach Rudolf Straßer und Hans Scheller,
-                    dazwischen wie heute. Gelände: Geobasis NRW.
+                    Bäche und Wege: nach der Uraufnahme von 1846. Rhein: nach Rudolf Straßer und Hans Scheller, sonst
+                    nach der Uraufnahme. Gelände: Geobasis NRW.
                 </small>
             </p>
             <h2>Anders als heute</h2>
