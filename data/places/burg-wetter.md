@@ -18,7 +18,7 @@ precision:
 
 - east: 388693
 - north: 5694333
-- level: belegt
+- level: erschlossen
 - reason: Bergfried und Reste des Wohnbaus stehen noch, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Burg_Wetter
 

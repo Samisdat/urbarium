@@ -4,6 +4,7 @@ usage: niederwald
 hectares: 8
 radius: 1000
 sources: [chemie-schule-rennofen, linzer-gespraeche-eisenzeit, gechter-2012-bergbau]
+method: taetigkeiten
 ---
 
 # Eisenverhüttung

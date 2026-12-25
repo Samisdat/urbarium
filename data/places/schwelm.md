@@ -15,7 +15,7 @@ precision:
 
 - east: 380967
 - north: 5682753
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Kirche im Ortskern nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Christuskirche_(Schwelm)
 

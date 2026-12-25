@@ -21,7 +21,7 @@ precision:
 
 - east: 390918
 - north: 5695450
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Stiftskirche nach Wikipedia. Sie war auch Pfarrkirche, der Ort lag wohl darum herum.
 - link: https://de.wikipedia.org/wiki/Evangelische_Kirche_Herdecke
 
