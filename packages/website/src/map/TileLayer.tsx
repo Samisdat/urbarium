@@ -1,11 +1,22 @@
 import { styled } from '@linaria/react';
-import { COVERAGE, levelFor, resolutionOf, TILE_SIZE, tileBounds, tilePath, tilesIn } from '@urbarium/grid';
+import {
+    areaOf,
+    levelFor,
+    OVERVIEW_LEVEL,
+    resolutionOf,
+    SHOWN,
+    COVERAGE,
+    TILE_SIZE,
+    tileBounds,
+    tilePath,
+    tilesIn,
+} from '@urbarium/grid';
 import { memo, useCallback, useState } from 'react';
 
 import { intersect, toWorld, visibleBounds } from './camera.ts';
 
 import type { Camera, Size } from './camera.ts';
-import type { TileId } from '@urbarium/grid';
+import type { Bounds, TileId } from '@urbarium/grid';
 
 /** Tiles may move to another host later (ADR 0012). */
 const TILE_BASE = process.env.NEXT_PUBLIC_TILE_BASE ?? 'tiles';
@@ -51,6 +62,20 @@ const Tile = memo(function Tile({ path, left, top, onSettled }: TileProps) {
     );
 });
 
+const isInside = (a: Bounds, b: Bounds) =>
+    a.west >= b.west && a.east <= b.east && a.south >= b.south && a.north <= b.north;
+
+/** Everything but COVERAGE, in pixels of a level. Finer tiles are transparent, so the overview must not show through. */
+function aroundDetail(resolution: number): string {
+    const corner = (east: number, north: number) => {
+        const { x, y } = toWorld(east, north);
+        return `${x / resolution} ${y / resolution}`;
+    };
+    const ring = ({ west, east, south, north }: Bounds) =>
+        `M${corner(west, north)}L${corner(east, north)}L${corner(east, south)}L${corner(west, south)}Z`;
+    return `path(evenodd, "${ring(SHOWN)}${ring(COVERAGE)}")`;
+}
+
 interface TileLayerProps {
     camera: Camera;
     size: Size;
@@ -60,23 +85,31 @@ export function TileLayer({ camera, size }: TileLayerProps) {
     const [settled, setSettled] = useState<ReadonlySet<string>>(new Set());
     const onSettled = useCallback((path: string) => setSettled(paths => new Set(paths).add(path)), []);
 
-    const area = intersect(visibleBounds(camera, size), COVERAGE);
+    const visible = visibleBounds(camera, size);
     const wanted = levelFor(1 / (camera.scale * PIXEL_RATIO));
     const [shown, setShown] = useState(wanted);
-    const tilesOf = (level: number): TileId[] => (area === undefined ? [] : tilesIn(area, level));
+    const tilesOf = (level: number): TileId[] => {
+        const area = intersect(visible, areaOf(level));
+        return area === undefined ? [] : tilesIn(area, level);
+    };
 
     // The old level stays until the new one is complete, so zooming never shows holes.
     const ready = tilesOf(wanted).every(tile => settled.has(tilePath(tile)));
     if (ready && shown !== wanted) setShown(wanted);
 
-    return [...new Set([shown, wanted])].map(level => {
+    // Finer tiles exist only around Düssel. Elsewhere the overview stays below them.
+    const needsOverview = wanted > OVERVIEW_LEVEL && !isInside(visible, COVERAGE) && SHOWN !== COVERAGE;
+    const levels = new Set([...(needsOverview ? [OVERVIEW_LEVEL] : []), shown, wanted]);
+
+    return [...levels].map(level => {
         const resolution = resolutionOf(level);
         return (
             <Level
                 key={level}
                 style={{
+                    clipPath: level < shown && level === OVERVIEW_LEVEL ? aroundDetail(resolution) : undefined,
                     transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale * resolution})`,
-                    visibility: level === shown ? 'visible' : 'hidden',
+                    visibility: level === shown || (needsOverview && level === OVERVIEW_LEVEL) ? 'visible' : 'hidden',
                 }}
             >
                 {tilesOf(level).map(tile => {

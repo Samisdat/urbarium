@@ -4,8 +4,9 @@
         "name": "Ruhr von Mintard bis Duisburg",
         "kind": "fluss",
         "ground": "tal",
+        "width": 80,
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Unterhalb von Mülheim wird die Aue breit, dort kann der Fluss um 1300 anders gelegen haben."
+        "reason": "Lauf nach der Uraufnahme. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Unterhalb von Mülheim wird die Aue breit, dort kann der Fluss um 1300 anders gelegen haben. Die Breite von etwa 80 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

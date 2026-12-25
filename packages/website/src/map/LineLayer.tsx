@@ -10,20 +10,30 @@ import type { Camera } from './camera.ts';
 import type { Level, Line } from '@urbarium/data';
 import type { CSSProperties } from 'react';
 
-/** --k is the drawing scale, --m the length of one drawing unit in metres. */
+/**
+ * --k is the drawing scale, --m the length of one drawing unit in metres and --s the number of pixels per metre.
+ * A river is as wide as it was, but never thinner than its thread. --spread moves its shine apart in the same way.
+ */
 const yarn = css`
     fill: none;
     stroke: var(--stroke);
-    stroke-width: calc(var(--width) * var(--k) * 1px);
+    stroke-width: calc(max(var(--thread) * var(--k), var(--metres) * var(--s)) * 1px + var(--rim) * var(--k) * 1px);
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-    transform: translate(calc(var(--shift) * 0.6px * var(--m)), calc(var(--shift) * 1px * var(--m)));
+    transform: translate(calc(var(--shift) * 0.6px * var(--spread)), calc(var(--shift) * 1px * var(--spread)));
 `;
 
 interface Yarn {
     stroke: string;
+    /** Width of the thread. */
     width: number;
+    /** Added on top, for the ink and the glow around the thread. */
+    rim?: number | undefined;
+    /** Real width in metres, when the thread stands for a wide river. */
+    metres?: number | undefined;
+    /** One unit of shift in metres on a wide river. */
+    spread?: number;
     dash?: string;
     shift?: number;
 }
@@ -75,13 +85,22 @@ const EDGE_DASH: Record<Level, string> = { belegt: 'none', erschlossen: '13 5', 
 const GROUPS: readonly Line['kind'][][] = [['bach', 'fluss'], ['weg'], ['strasse']];
 
 function Stitches({ d, thread }: { d: string; thread: Yarn }) {
-    const { stroke, width, dash = 'none', shift = 0 } = thread;
+    const { stroke, width, rim = 0, metres = 0, spread = 0, dash = 'none', shift = 0 } = thread;
     return (
         <path
             className={yarn}
             d={d}
             strokeDasharray={dash}
-            style={{ '--stroke': stroke, '--width': width, '--shift': shift } as CSSProperties}
+            style={
+                {
+                    '--stroke': stroke,
+                    '--thread': width,
+                    '--rim': rim,
+                    '--metres': metres,
+                    '--shift': shift,
+                    '--spread': `max(var(--m), ${spread})`,
+                } as CSSProperties
+            }
         />
     );
 }
@@ -90,7 +109,7 @@ function Stitches({ d, thread }: { d: string; thread: Yarn }) {
 const target = css`
     fill: none;
     stroke: transparent;
-    stroke-width: 26px;
+    stroke-width: max(26px, calc(var(--metres) * var(--s) * 1px));
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
     pointer-events: stroke;
@@ -117,46 +136,54 @@ const Lines = memo(function Lines({ lines, selected }: LinesProps) {
             <g key={kinds.join()}>
                 {group
                     .filter(({ id }) => id === selected)
-                    .map(({ id, d, style }) => (
+                    .map(({ id, d, width, style }) => (
                         <Stitches
                             key={id}
                             d={d}
-                            thread={{ stroke: 'var(--yarn-gilt)', width: style.core.width + 2 * GLOW }}
+                            thread={{
+                                stroke: 'var(--yarn-gilt)',
+                                width: style.core.width,
+                                rim: 2 * GLOW,
+                                metres: width,
+                            }}
                         />
                     ))}
-                {group.map(({ id, d, level, style: { core, edge } }) => (
+                {group.map(({ id, d, level, width, style: { core, edge } }) => (
                     <Stitches
                         key={id}
                         d={d}
                         thread={{
                             stroke: 'var(--yarn-iron-gall)',
-                            width: core.width + 2 * edge,
+                            width: core.width,
+                            rim: 2 * edge,
+                            metres: width,
                             dash: EDGE_DASH[level],
                         }}
                     />
                 ))}
-                {group.map(({ id, d, style }) => (
+                {group.map(({ id, d, width, style }) => (
                     <Stitches
                         key={id}
                         d={d}
-                        thread={style.core}
+                        thread={{ ...style.core, metres: width }}
                     />
                 ))}
-                {group.flatMap(({ id, d, style }) =>
+                {group.flatMap(({ id, d, width, style }) =>
                     style.shine.map(thread => (
                         <Stitches
                             key={`${id} ${thread.shift ?? 0}`}
                             d={d}
-                            thread={thread}
+                            thread={{ ...thread, spread: (width ?? 0) / style.core.width }}
                         />
                     ))
                 )}
-                {group.map(({ id, d }) => (
+                {group.map(({ id, d, width }) => (
                     <path
                         key={id}
                         className={target}
                         d={d}
                         data-line={id}
+                        style={{ '--metres': width ?? 0 } as CSSProperties}
                     />
                 ))}
             </g>
@@ -177,7 +204,7 @@ export function LineLayer({ camera, lines, selected }: LineLayerProps) {
             className={overlay}
         >
             <g
-                style={{ '--k': k, '--m': k / camera.scale } as CSSProperties}
+                style={{ '--k': k, '--m': k / camera.scale, '--s': camera.scale } as CSSProperties}
                 transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}
             >
                 <Lines

@@ -1,0 +1,72 @@
+import { Resvg } from '@resvg/resvg-js';
+import { loadDataset } from '@urbarium/data';
+import { COVERAGE, EXTENT, TILE_SIZE } from '@urbarium/grid';
+import { describe, expect, it } from 'vitest';
+
+import { DATA_DIR, HEIGHTS_FILE } from './fingerprint.ts';
+import { drawLevel } from './ground.ts';
+import { loadTerrain } from './heights.ts';
+import { estimateLandUse } from './landuse.ts';
+import { estimateOverview } from './overview.ts';
+import { resolveTokens } from './palette.ts';
+
+import type { Ground } from './ground.ts';
+
+const pixelsOf = ({ svg }: Ground) =>
+    new Resvg(resolveTokens(svg), { font: { loadSystemFonts: false } }).render().pixels;
+
+describe('drawLevel', () => {
+    it('leaves no seam between two blocks', async () => {
+        const terrain = await loadTerrain(HEIGHTS_FILE);
+        const data = loadDataset(DATA_DIR);
+        const land = estimateLandUse(terrain, data);
+        const { block } = drawLevel(4, { ...COVERAGE }, terrain, data, land);
+        const both = pixelsOf(block([0, 1], [0, 0]));
+        const right = pixelsOf(block([1, 1], [0, 0]));
+
+        let different = 0;
+        for (let row = 0; row < TILE_SIZE; row++) {
+            for (let column = 0; column < TILE_SIZE; column++) {
+                const a = (row * 2 * TILE_SIZE + TILE_SIZE + column) * 4;
+                const b = (row * TILE_SIZE + column) * 4;
+                if ([0, 1, 2, 3].some(channel => Math.abs((both[a + channel] ?? 0) - (right[b + channel] ?? 0)) > 40)) {
+                    different++;
+                }
+            }
+        }
+        expect(different / TILE_SIZE ** 2).toBeLessThan(0.0005);
+    });
+});
+
+describe('estimateOverview', () => {
+    /** Flat in the west, a steep slope in the east. */
+    const cell = 200;
+    const size = 301;
+    const heights = Float64Array.from({ length: size * size }, (_, index) => Math.max(0, (index % size) - 200) * 60);
+    const terrain = {
+        heights,
+        width: size,
+        height: size,
+        softness: 1,
+        positionOf: (column: number, row: number): [number, number] => [
+            EXTENT.west + column * cell,
+            EXTENT.north - row * cell,
+        ],
+    };
+
+    it('puts woods on slopes and meadows next to rivers, and invents no fields', async () => {
+        const data = loadDataset(DATA_DIR);
+        const detail = estimateLandUse(await loadTerrain(HEIGHTS_FILE), data);
+        const { uses, columns, cell: metres } = estimateOverview(terrain as never, data, detail);
+        const useAt = (east: number, north: number) =>
+            uses[Math.floor((EXTENT.north - north) / metres) * columns + Math.floor((east - EXTENT.west) / metres)];
+
+        const [rhine] = data.lines.filter(({ id }) => id === 'rhein');
+        const [east, north] = rhine?.points[10] ?? [0, 0];
+        expect(useAt(east, north)).toBe('meadow');
+        expect(useAt(340_000, 5_650_000)).toBeUndefined();
+        const outside = uses.filter((_, index) => (index % columns) * metres + EXTENT.west > COVERAGE.east);
+        expect(outside).toContain('wood');
+        expect(outside).not.toContain('arable');
+    });
+});

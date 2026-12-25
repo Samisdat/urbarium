@@ -4,8 +4,9 @@
         "name": "Rhein von Düsseldorf bis Duisburg",
         "kind": "fluss",
         "ground": "verlauf",
+        "width": 400,
         "sources": ["uraufnahme"],
-        "reason": "Mitte des Flusses nach der Uraufnahme, eine Karte des Laufs um 1300 fehlt noch. Bei Kaiserswerth dürfte das passen, denn die Stadt lag schon damals am Ufer. In den Bögen bei Uerdingen und Rheinhausen kann der Rhein anders geflossen sein."
+        "reason": "Mitte des Flusses nach der Uraufnahme, eine Karte des Laufs um 1300 fehlt noch. Bei Kaiserswerth dürfte das passen, denn die Stadt lag schon damals am Ufer. In den Bögen bei Uerdingen und Rheinhausen kann der Rhein anders geflossen sein. Die Breite von etwa 400 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

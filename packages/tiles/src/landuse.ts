@@ -10,7 +10,7 @@ import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
 
 /** What the estimate rests on in every time (ADR 0015). The amounts come from the period (ADR 0023). */
-const ASSUMPTIONS = {
+export const ASSUMPTIONS = {
     /** Metres above the nearest water that count as wet valley floor. */
     wetHeight: 3,
     wetDistance: 170,
@@ -18,16 +18,20 @@ const ASSUMPTIONS = {
 
 /** How much each hint speaks for woods. */
 const WEIGHTS = { oldWood: 1.6, slope: 1.1, remote: 0.9 } as const;
-const STEEP = 0.2;
+export const STEEP = 0.2;
 const REMOTE = 600;
 const CELL = 32;
 
 export interface LandUse {
     columns: number;
     rows: number;
-    /** Metres per cell. The grid starts at the north-west corner of COVERAGE. */
+    /** Metres per cell. */
     cell: number;
-    uses: Use[];
+    /** The north-west corner of the grid. */
+    west: number;
+    north: number;
+    /** Undefined where the overview does not know enough. */
+    uses: (Use | undefined)[];
     /** Why a cell has its use: "befund:…", "regel:…" or "modell". */
     reasons: string[];
     /** Direction of the contour line in every cell, in radians: fields are ploughed along the slope. */
@@ -41,13 +45,13 @@ type LandData = Pick<Dataset, 'period' | 'lines' | 'areas' | 'farms' | 'places' 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** The indices of the `count` highest scores. */
-function best(scores: readonly number[], count: number): Set<number> {
+export function best(scores: readonly number[], count: number): Set<number> {
     const ranked = scores.map((score, index) => ({ score, index })).filter(({ score }) => score > -Infinity);
     ranked.sort((a, b) => b.score - a.score || a.index - b.index);
     return new Set(ranked.slice(0, count).map(({ index }) => index));
 }
 
-function sampler(terrain: Terrain) {
+export function sampler(terrain: Terrain) {
     const [west, north] = terrain.positionOf(0, 0);
     const [east] = terrain.positionOf(1, 0);
     const size = east - west;
@@ -75,7 +79,7 @@ function isWet(point: Point, waters: readonly Point[][], at: (x: number, y: numb
 }
 
 /** Every bend at most 40 m from the next, so the nearest point is close to the nearest spot on the line. */
-function dense(points: readonly (readonly [number, number])[]): Point[] {
+export function dense(points: readonly (readonly [number, number])[]): Point[] {
     return points.flatMap(([x, y], index) => {
         const next = points[index + 1];
         if (next === undefined) return [{ x, y }];
@@ -165,6 +169,8 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
         columns,
         rows,
         cell: CELL,
+        west: COVERAGE.west,
+        north: COVERAGE.north,
         uses,
         reasons: decided.map(({ reason }) => reason),
         along: slopes.map(({ x, y }) => Math.atan2(-x, -y)),

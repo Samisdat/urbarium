@@ -4,8 +4,9 @@
         "name": "Wupper von Wipperfürth bis Krebsöge",
         "kind": "fluss",
         "ground": "tal",
+        "width": 15,
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme, also noch ohne Wuppertalsperre. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Bei Krebsöge liegt neben dem Fluss offenbar eine alte Schlinge. Wann er sie verlassen hat, ist unbekannt."
+        "reason": "Lauf nach der Uraufnahme, also noch ohne Wuppertalsperre. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Bei Krebsöge liegt neben dem Fluss offenbar eine alte Schlinge. Wann er sie verlassen hat, ist unbekannt. Die Breite von etwa 15 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

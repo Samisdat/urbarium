@@ -4,8 +4,9 @@
         "name": "Wupper von Leichlingen bis zum Rhein",
         "kind": "fluss",
         "ground": "tal",
+        "width": 25,
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme. Um 1300 floss die Wupper in derselben Aue, ihr genaues Bett ist unbekannt. Unterhalb von Opladen hat sie viele alte Schlingen hinterlassen. Auch die Mündung lag vermutlich anders, bei Rheindorf zeigt die Karte noch ein altes Bett."
+        "reason": "Lauf nach der Uraufnahme. Um 1300 floss die Wupper in derselben Aue, ihr genaues Bett ist unbekannt. Unterhalb von Opladen hat sie viele alte Schlingen hinterlassen. Auch die Mündung lag vermutlich anders, bei Rheindorf zeigt die Karte noch ein altes Bett. Die Breite von etwa 25 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

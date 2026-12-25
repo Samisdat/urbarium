@@ -21,8 +21,11 @@ Grundherrn. Aus solchen Listen entsteht diese Karte.
 ## Stand
 
 Es gibt einen Prototyp der Karte für 5,4 × 6,1 km um Düssel, Schöller und
-Gruiten, mit zehn Orten, Gewässern, Wegen und der Kölnischen Landstraße. Wald
+Gruiten, mit Gewässern, Wegen und der Kölnischen Landstraße. Erfasst sind
+außerdem 54 Orte im ganzen Quadrat und die großen Flüsse. Wald
 und Feld sind geschätzt (ADR 0015). Die Entscheidungen stehen in [`docs/adrs`](docs/adrs/README.md).
+
+Was offen ist und wie es weitergeht, steht in [`docs/uebergabe.md`](docs/uebergabe.md).
 
 ## Loslegen
 

@@ -100,7 +100,7 @@ statements:
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf oder annahme (nach dem heutigen Gelände)
-- Bei großen Flüssen dazu `width`: Breite von Ufer zu Ufer in Metern. Gezeichnet wird sie noch nicht.
+- Bei großen Flüssen dazu `width`: Breite von Ufer zu Ufer in Metern.
 
 ## Wie genau eine Nennung ist
 

@@ -3,12 +3,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { loadDataset } from '@urbarium/data';
+import { COVERAGE, SHOWN } from '@urbarium/grid';
 
 import { TOKENS_FILE } from './palette.ts';
 
 const local = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export const HEIGHTS_FILE = local('../input/heights.png');
+/** Made by `download hoehen`, only needed when SHOWN is larger than COVERAGE. */
+export const SQUARE_FILE = local('../input/heights-square.png');
 export const TILES_DIR = local('../../website/public/tiles');
 export const DATA_DIR = local('../../../data');
 export const LAND_USE_FILE = `${DATA_DIR}/estimates/land-use.json`;
@@ -23,6 +26,7 @@ const dataFiles = ['areas', 'farms', 'findings', 'lines', 'periods', 'places', '
 const INPUTS = [
     ...dataFiles,
     HEIGHTS_FILE,
+    ...(SHOWN === COVERAGE ? [] : [SQUARE_FILE]),
     TOKENS_FILE,
     ...[
         'evidence',
@@ -31,7 +35,9 @@ const INPUTS = [
         'ground',
         'heights',
         'landuse',
+        'overview',
         'palette',
+        'pieces',
         'population',
         'random',
         'render',

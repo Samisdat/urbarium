@@ -31,6 +31,9 @@ pnpm --filter @urbarium/tiles download
 - `hoehen` holt nur die Höhen und fügt sie zu `download/hoehen-quadrat.png`
   zusammen: 1500 × 1500 Zellen zu je 40 m, 16 Bit, Höhe in Dezimetern, 0 heißt
   unbekannt. Das reicht für die Übersicht (Stufen 3 und 4).
+- Übersicht einschalten: die Datei als `input/heights-square.png` ablegen, in
+  `packages/grid/src/extent.ts` `HAS_OVERVIEW` auf `true` setzen und neu rendern. Das
+  dauert etwa 3 Minuten, braucht 2 GB Speicher und ergibt rund 35 MB Kacheln.
 - `probe` holt nur die beiden Blöcke bei Düssel. Erst ansehen, dann alles laden.
 - Danach liegen Höhen (Raster 10 m) und Uraufnahme (2,5 m je Pixel) in
   `packages/tiles/download`, nicht in Git. Prüfsummen stehen in `SHA256SUMS`.

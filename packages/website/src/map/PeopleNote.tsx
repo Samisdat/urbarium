@@ -1,6 +1,6 @@
-import { WORLD } from './camera.ts';
+import { COVERAGE } from '@urbarium/grid';
 
-const SQUARE_KILOMETRES = (WORLD.width * WORLD.height) / 1e6;
+const SQUARE_KILOMETRES = ((COVERAGE.east - COVERAGE.west) * (COVERAGE.north - COVERAGE.south)) / 1e6;
 
 /** How thinly the land was settled, and what the number rests on (ADR 0017). */
 export function PeopleNote({ people }: { people: readonly [from: number, to: number] }) {

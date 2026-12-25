@@ -1,8 +1,8 @@
-import { COVERAGE } from '@urbarium/grid';
+import { SHOWN } from '@urbarium/grid';
 
 import type { Bounds } from '@urbarium/grid';
 
-/** Screen position = scale * world position + offset. World is metres from the north-west corner of COVERAGE. */
+/** Screen position = scale * world position + offset. World is metres from the north-west corner of SHOWN. */
 export interface Camera {
     x: number;
     y: number;
@@ -17,12 +17,12 @@ export interface Size {
 /** Pixels per metre. */
 export const SCALE = { min: 0.04, max: 1, place: 0.5 } as const;
 
-export const WORLD = { width: COVERAGE.east - COVERAGE.west, height: COVERAGE.north - COVERAGE.south } as const;
+export const WORLD = { width: SHOWN.east - SHOWN.west, height: SHOWN.north - SHOWN.south } as const;
 
-export const toWorld = (east: number, north: number) => ({ x: east - COVERAGE.west, y: COVERAGE.north - north });
+export const toWorld = (east: number, north: number) => ({ x: east - SHOWN.west, y: SHOWN.north - north });
 
 export const isCovered = (east: number, north: number) =>
-    east >= COVERAGE.west && east <= COVERAGE.east && north >= COVERAGE.south && north <= COVERAGE.north;
+    east >= SHOWN.west && east <= SHOWN.east && north >= SHOWN.south && north <= SHOWN.north;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -33,10 +33,10 @@ export function cameraAt(east: number, north: number, scale: number, size: Size)
 
 export function visibleBounds({ x, y, scale }: Camera, { width, height }: Size): Bounds {
     return {
-        west: COVERAGE.west - x / scale,
-        east: COVERAGE.west + (width - x) / scale,
-        north: COVERAGE.north + y / scale,
-        south: COVERAGE.north - (height - y) / scale,
+        west: SHOWN.west - x / scale,
+        east: SHOWN.west + (width - x) / scale,
+        north: SHOWN.north + y / scale,
+        south: SHOWN.north - (height - y) / scale,
     };
 }
 
@@ -62,8 +62,8 @@ export function fromHash(hash: string, size: Size): Camera | undefined {
     if (east === undefined || north === undefined || metresPerPixel === undefined || rest.length > 0) return undefined;
     if (![east, north, metresPerPixel].every(Number.isFinite) || metresPerPixel <= 0) return undefined;
     return cameraAt(
-        clamp(east, COVERAGE.west, COVERAGE.east),
-        clamp(north, COVERAGE.south, COVERAGE.north),
+        clamp(east, SHOWN.west, SHOWN.east),
+        clamp(north, SHOWN.south, SHOWN.north),
         clamp(1 / metresPerPixel, SCALE.min, SCALE.max),
         size
     );

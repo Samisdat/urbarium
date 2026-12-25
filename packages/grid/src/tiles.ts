@@ -1,4 +1,4 @@
-import { EXTENT } from './extent.ts';
+import { COVERAGE, EXTENT, SHOWN } from './extent.ts';
 
 import type { Bounds } from './extent.ts';
 
@@ -9,6 +9,12 @@ const RESOLUTIONS = [64, 32, 16, 8, 4, 2, 1] as const;
 
 /** Levels that exist as image tiles. */
 export const TILE_LEVELS = { min: 3, max: 6 } as const;
+
+/** The finest level of the overview. Finer ones exist only where farms are known (ADR 0007). */
+export const OVERVIEW_LEVEL = 4;
+
+/** Where tiles of a level exist. */
+export const areaOf = (level: number): Bounds => (level <= OVERVIEW_LEVEL ? SHOWN : COVERAGE);
 
 export interface TileId {
     level: number;

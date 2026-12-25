@@ -29,6 +29,8 @@ export interface Line {
     /** How likely it ran like this. Nobody checks lines in solarsteinn yet (ADR 0010). */
     course: Statement;
     reason: string;
+    /** From bank to bank in metres, for large rivers. */
+    width?: number | undefined;
     /** East and north in metres. */
     points: [number, number][];
 }
@@ -89,6 +91,7 @@ function parseLine(id: string, json: string, period: Period): Line[] {
         origin: originOfLine(level, properties.ground),
         course,
         reason: properties.reason,
+        width: properties.width,
         points: geometry.coordinates,
     };
     return [line];

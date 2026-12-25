@@ -35,6 +35,18 @@ Ein Modell in `packages/tiles/src/landuse.ts` teilt den Ausschnitt in Zellen zu
 - Die Fluren sind als Streifen in drei Farben gestickt, nach dem Bild der
   Dreifelderwirtschaft. Form, Größe und Farbe sind Zierde.
 
+### Übersicht über das ganze Quadrat
+
+Für die Stufen 3 und 4 rechnet `packages/tiles/src/overview.ts` gröber, mit
+Zellen zu 50 m. Höfe und alte Wälder sind außerhalb von Düssel nicht erfasst.
+
+- **Wald:** ebenfalls 20 % der Fläche, aber nur nach dem Hang verteilt. In der
+  flachen Rheinebene fehlt er deshalb, obwohl es auch dort Wald gab.
+- **Wiese:** neben Flüssen und Bächen, dieselbe Regel wie oben, gerechnet vom
+  Ufer.
+- **Felder:** keine. Leere Fläche heißt hier „nicht erfasst“, nicht „unbewohnt“.
+- Um Düssel gilt weiter die feine Schätzung.
+
 ## Konsequenzen
 
 - Wald und Feld gelten insgesamt als geschätzt. Keine einzelne Fläche ist ein

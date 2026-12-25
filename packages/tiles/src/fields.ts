@@ -23,7 +23,7 @@ interface Seed extends Point {
 
 interface FieldsOptions {
     seeds: readonly Seed[];
-    size: { width: number; height: number };
+    canvas: { left: number; top: number; width: number; height: number };
     unit: number;
     places: readonly Point[];
     useAt: (point: Point) => LandUse['uses'][number] | undefined;
@@ -31,6 +31,12 @@ interface FieldsOptions {
 }
 
 const round = (value: number) => Math.round(value * 10) / 10;
+
+/** Starts with the highest corner, so the stitches of the outline meet when two blocks draw the same furlong. */
+function fromTop(corners: readonly [number, number][]): [number, number][] {
+    const top = corners.reduce((best, [, y], index) => (y < (corners[best]?.[1] ?? Infinity) ? index : best), 0);
+    return [...corners.slice(top), ...corners.slice(0, top)];
+}
 
 /** Points spread evenly over a polygon. */
 function samples(polygon: readonly Point[]): Point[] {
@@ -62,21 +68,22 @@ function strips(polygon: readonly Point[], angle: number, dyes: readonly Dye[], 
 }
 
 /** Furlongs of a common field: bundles of long strips that follow the slope. Shape and crop are ornament. */
-export function drawFields({ seeds, size, unit, places, useAt, alongAt }: FieldsOptions): string {
+export function drawFields({ seeds, canvas, unit, places, useAt, alongAt }: FieldsOptions): string {
     const cells = Delaunay.from(
         seeds,
         ({ x }) => x,
         ({ y }) => y
-    ).voronoi([0, 0, size.width, size.height]);
+    ).voronoi([canvas.left, canvas.top, canvas.left + canvas.width, canvas.top + canvas.height]);
 
     return seeds
         .map((seed, index) => {
             const cell = cells.cellPolygon(index) as [number, number][] | null;
             if (cell === null || toPoints(seed, places) < 70 * unit) return '';
             // A narrow balk stays between two furlongs.
-            const polygon = cell
-                .slice(1)
-                .map(([x, y]) => ({ x: seed.x + (x - seed.x) * 0.93, y: seed.y + (y - seed.y) * 0.93 }));
+            const polygon = fromTop(cell.slice(1)).map(([x, y]) => ({
+                x: seed.x + (x - seed.x) * 0.93,
+                y: seed.y + (y - seed.y) * 0.93,
+            }));
             const inner = samples(polygon);
             const uses = inner.map(useAt);
             const share = (wanted: string) => uses.filter(use => use === wanted).length / inner.length;

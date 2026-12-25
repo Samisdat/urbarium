@@ -4,8 +4,9 @@
         "name": "Wupper von Krebsöge bis Leichlingen",
         "kind": "fluss",
         "ground": "tal",
+        "width": 30,
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme, also noch ohne den Beyenburger Stausee. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. In der breiteren Aue bei Barmen und Elberfeld kann sie um 1300 anders gelegen haben."
+        "reason": "Lauf nach der Uraufnahme, also noch ohne den Beyenburger Stausee. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. In der breiteren Aue bei Barmen und Elberfeld kann sie um 1300 anders gelegen haben. Die Breite von etwa 30 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

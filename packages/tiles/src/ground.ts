@@ -1,10 +1,9 @@
-import { closedPath, COVERAGE, resolutionOf, smoothPath, TILE_SIZE, tileBounds, tilesIn } from '@urbarium/grid';
-import { blur2 } from 'd3-array';
-import { contours } from 'd3-contour';
+import { COVERAGE, resolutionOf, smoothPath, TILE_SIZE, tileBounds, tilesIn } from '@urbarium/grid';
 
 import { cottage, DEFS, hill, INK, place, satin, tree } from './embroidery/index.ts';
 import { drawFields } from './fields.ts';
 import { isNear, toLines, toPoints } from './geometry.ts';
+import { boxOf, contourPieces, grow, touches, woodPieces } from './pieces.ts';
 import { loneFarms } from './population.ts';
 import { noise } from './random.ts';
 
@@ -12,30 +11,34 @@ import type { Dye } from './embroidery/index.ts';
 import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
 import type { LandUse } from './landuse.ts';
+import type { Box, Piece, ToPixel } from './pieces.ts';
 import type { Dataset } from '@urbarium/data';
-import type { Point } from '@urbarium/grid';
+import type { Bounds, Point } from '@urbarium/grid';
 
 type GroundData = Pick<Dataset, 'places' | 'lines' | 'farms'>;
 
-/** One drawing per zoom level, large enough for all its tiles. Units are tile pixels, two for every CSS pixel. */
+/** One drawing for a block of tiles. Units are tile pixels, two for every CSS pixel. */
 export interface Ground {
     svg: string;
     size: { width: number; height: number };
-    /** Everything right of it lies outside COVERAGE and gets cut off. The other sides end with a tile. */
+    /** Everything right of it lies outside the covered area and gets cut off. */
     right: number;
+    /** The same below. COVERAGE ends with a tile, EXTENT does not. */
+    bottom: number;
     /** Column and row of the first tile. */
     origin: { column: number; row: number };
 }
 
 interface Scene {
     level: number;
+    /** What gets drawn, counted from the first tile of the level. Motifs start a little outside of it. */
+    canvas: Box;
     /** Size of trees, hills and fields. They shrink like the motifs of the website. */
     unit: number;
-    width: number;
-    height: number;
     useAt: (point: Point) => Use | undefined;
     alongAt: (point: Point) => number;
-    lines: { kind: string; points: Point[] }[];
+    /** Width of the water in pixels, 0 when only the thread of the website shows it. */
+    lines: { kind: string; points: Point[]; width: number }[];
     places: Point[];
     /** Farmsteads that have no entry of their own. */
     farms: Point[];
@@ -43,17 +46,7 @@ interface Scene {
     frame: { left: number; top: number; right: number; bottom: number };
 }
 
-/** Metres between two contour lines, and which of them are stitched stronger. */
-const CONTOURS: Record<number, { step: number; strong: number }> = {
-    3: { step: 20, strong: 40 },
-    4: { step: 10, strong: 40 },
-    5: { step: 5, strong: 20 },
-    6: { step: 5, strong: 20 },
-};
 const UNITS: Record<number, number> = { 3: 0.55, 4: 0.8 };
-const SHORTEST_CONTOUR = 170;
-const CONTOUR_BEND = 26;
-
 const TREES: readonly [Dye, Dye, Dye][] = [
     ['weld', 'ochre', 'madder'],
     ['weld', 'madder', 'woad'],
@@ -72,10 +65,10 @@ const pick = <T>(list: readonly T[], share: number): T => {
 };
 
 /** Jittered points on a grid that is fixed to the ground, so a new place only changes its surroundings. */
-function scatter({ level, width, height }: Scene, step: number, seed: number) {
+function scatter({ level, canvas: { left, top, width, height } }: Scene, step: number, seed: number) {
     const points: (Point & { random: (index: number) => number })[] = [];
-    for (let row = 0; row * step < height; row++) {
-        for (let column = 0; column * step < width; column++) {
+    for (let row = Math.floor(top / step); row * step < top + height; row++) {
+        for (let column = Math.floor(left / step); column * step < left + width; column++) {
             const random = (index: number) => noise(column, row, seed * 1000 + level * 32 + index);
             points.push({
                 x: (column + 0.15 + 0.7 * random(0)) * step,
@@ -92,45 +85,12 @@ const isFramed = ({ x, y }: Point, { frame }: Scene, margin: number) =>
     x > frame.left + margin && x < frame.right - margin && y > frame.top + margin && y < frame.bottom - margin;
 const linesOf = (scene: Scene) => scene.lines.map(({ points }) => points);
 
-/** Drops points that are closer than `distance` to the one before. */
-function spaced(points: readonly Point[], distance: number): Point[] {
-    const kept: Point[] = [];
-    for (const point of points) {
-        const last = kept.at(-1);
-        if (last === undefined || Math.hypot(point.x - last.x, point.y - last.y) > distance) kept.push(point);
-    }
-    return kept;
-}
-
-function drawContours(terrain: Terrain, scene: Scene, toPixel: (position: [number, number]) => Point): string {
-    const interval = CONTOURS[scene.level];
-    if (interval === undefined) return '';
-    const { step, strong } = interval;
-    const softened = { data: [...terrain.heights], width: terrain.width, height: terrain.height };
-    blur2(softened, 1.5 + resolutionOf(scene.level) / 2);
-    const steps = Array.from({ length: Math.ceil(300 / step) }, (_, index) => index * step);
-
-    return contours()
-        .size([terrain.width, terrain.height])
-        .thresholds(steps)(softened.data)
-        .flatMap(({ value, coordinates }) =>
-            coordinates.flat().map(ring => {
-                const points = ring.map(([column = 0, row = 0]) => toPixel(terrain.positionOf(column, row)));
-                const bend = spaced(points, CONTOUR_BEND);
-                if (bend.length * CONTOUR_BEND < SHORTEST_CONTOUR) return '';
-                const [width, dash, opacity] = value % strong === 0 ? [3.2, '11 3', 0.85] : [2, '7.5 5', 0.62];
-                return `<path d="${closedPath(bend)}" fill="none" stroke="var(--ink-ochre)" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="round" opacity="${opacity}"/>`;
-            })
-        )
-        .join('');
-}
-
 const MEADOW: Partial<Record<string, number>> = { fluss: 78, bach: 42 };
 
 function drawMeadows({ lines, unit }: Scene): string {
-    const banks = lines.flatMap(({ kind, points }) => {
-        const width = MEADOW[kind];
-        return width === undefined ? [] : [{ d: smoothPath(points), width: width * unit }];
+    const banks = lines.flatMap(({ kind, points, width }) => {
+        const meadow = MEADOW[kind];
+        return meadow === undefined ? [] : [{ d: smoothPath(points), width: meadow * unit + width }];
     });
     const stroke = (color: string, extra: number, opacity: number) =>
         banks
@@ -142,43 +102,12 @@ function drawMeadows({ lines, unit }: Scene): string {
     return `<g opacity=".55">${stroke(INK, 5, 1)}</g>${stroke(satin('weld'), 0, 1)}`;
 }
 
-/** Woods smaller than this many tile pixels across are left out. */
-const SMALLEST_WOOD = 60;
-
-function drawWoods({ uses, columns, rows, cell }: LandUse, toPixel: (position: [number, number]) => Point): string {
-    const mask = { data: uses.map(use => Number(use === 'wood')), width: columns, height: rows };
-    blur2(mask, 1);
-    const [outline] = contours().size([columns, rows]).thresholds([0.5])(mask.data);
-    if (outline === undefined) return '';
-    const shapes = outline.coordinates.map(polygon =>
-        polygon.map(ring => {
-            const points = ring.map(([column = 0, row = 0]) =>
-                toPixel([COVERAGE.west + column * cell, COVERAGE.north - row * cell])
-            );
-            return spaced(points, CONTOUR_BEND);
-        })
-    );
-    return shapes
-        .filter(([outer = []]) => {
-            const xs = outer.map(({ x }) => x);
-            return Math.max(...xs) - Math.min(...xs) > SMALLEST_WOOD;
-        })
-        .map(rings => {
-            const d = rings
-                .filter(ring => ring.length > 4)
-                .map(closedPath)
-                .join('');
-            return `<path d="${d}" fill="${satin('verdigris')}" fill-rule="evenodd" stroke="${INK}" stroke-width="4" stroke-dasharray="10 2" stroke-linecap="round"/>`;
-        })
-        .join('');
-}
-
 const FURLONG = { metres: 175, pixels: 96 };
 
 function drawFurlongs(scene: Scene): string {
-    const { unit, width, height, places, useAt, alongAt } = scene;
+    const { unit, canvas, places, useAt, alongAt } = scene;
     const step = Math.max(FURLONG.metres / resolutionOf(scene.level), FURLONG.pixels * unit);
-    return drawFields({ seeds: scatter(scene, step, 1), size: { width, height }, unit, places, useAt, alongAt });
+    return drawFields({ seeds: scatter(scene, step, 1), canvas, unit, places, useAt, alongAt });
 }
 
 /** One small house for every farmstead of the 1846 map, so the map shows how few there were. */
@@ -222,55 +151,98 @@ function drawTreesAndHills(scene: Scene): string {
         .join('');
 }
 
-export function drawGround(level: number, terrain: Terrain, data: GroundData, land: LandUse): Ground {
-    const tiles = tilesIn(COVERAGE, level);
+/** Motifs that start this far outside of a block still reach into it. */
+const MARGIN = 320;
+
+export interface Drawing {
+    /** Tiles from the first to the last one on each axis. */
+    block: (columns: readonly [number, number], rows: readonly [number, number]) => Ground;
+    columns: number;
+    rows: number;
+}
+
+/**
+ * Prepares one zoom level of an area. All positions count from its first tile, so blocks of any size fit together.
+ */
+export function drawLevel(level: number, area: Bounds, terrain: Terrain, data: GroundData, land: LandUse): Drawing {
+    const tiles = tilesIn(area, level);
     const [first] = tiles;
     const last = tiles.at(-1);
-    if (first === undefined || last === undefined) throw new Error('COVERAGE is empty');
+    if (first === undefined || last === undefined) throw new Error('the area is empty');
 
     const { west, north } = tileBounds(first);
     const resolution = resolutionOf(level);
-    const toPixel = ([east, northing]: readonly [number, number]): Point => ({
+    const toPixel: ToPixel = ([east, northing]) => ({
         x: (east - west) / resolution,
         y: (north - northing) / resolution,
     });
-    const topLeft = toPixel([COVERAGE.west, COVERAGE.north]);
-    const bottomRight = toPixel([COVERAGE.east, COVERAGE.south]);
+    const topLeft = toPixel([area.west, area.north]);
+    const bottomRight = toPixel([area.east, area.south]);
     const cellAt = ({ x, y }: Point): number => {
-        const column = Math.floor((west + x * resolution - COVERAGE.west) / land.cell);
-        const row = Math.floor((COVERAGE.north - north + y * resolution) / land.cell);
+        const column = Math.floor((west + x * resolution - land.west) / land.cell);
+        const row = Math.floor((land.north - north + y * resolution) / land.cell);
         return column < 0 || column >= land.columns || row < 0 ? -1 : row * land.columns + column;
     };
-    const scene: Scene = {
+    const isWhole = area === COVERAGE;
+    const contourLines = contourPieces(terrain, level, toPixel, isWhole);
+    const woods = woodPieces(land, toPixel);
+    const base: Omit<Scene, 'canvas'> = {
         level,
         unit: UNITS[level] ?? 1,
-        width: (last.column - first.column + 1) * TILE_SIZE,
-        height: (last.row - first.row + 1) * TILE_SIZE,
         useAt: point => land.uses[cellAt(point)],
         alongAt: point => land.along[cellAt(point)] ?? 0,
         lines: data.lines
-            .filter(({ points }) => isNear(points))
-            .map(({ kind, points }) => ({ kind, points: points.map(toPixel) })),
+            .filter(({ points }) => isNear(points, area))
+            .map(({ kind, points, width = 0 }) => ({ kind, points: points.map(toPixel), width: width / resolution })),
         places: data.places.map(({ east, north: northing }) => toPixel([east, northing])),
         farms: loneFarms(data).map(toPixel),
         frame: { left: topLeft.x, top: topLeft.y, right: bottomRight.x, bottom: bottomRight.y },
     };
 
-    const { width, height } = scene;
-    const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        `<defs>${DEFS}</defs>` +
-        drawWoods(land, toPixel) +
-        drawMeadows(scene) +
-        drawContours(terrain, scene, toPixel) +
-        drawFurlongs(scene) +
-        drawFarms(scene) +
-        drawTreesAndHills(scene) +
-        '</svg>';
-    return {
-        svg,
-        size: { width, height },
-        right: Math.round(bottomRight.x),
-        origin: { column: first.column, row: first.row },
+    const block: Drawing['block'] = ([firstColumn, lastColumn], [firstRow, lastRow]) => {
+        const box: Box = {
+            left: firstColumn * TILE_SIZE,
+            top: firstRow * TILE_SIZE,
+            width: (lastColumn - firstColumn + 1) * TILE_SIZE,
+            height: (lastRow - firstRow + 1) * TILE_SIZE,
+        };
+        const canvas = isWhole ? box : grow(box, MARGIN);
+        const isHere = (points: readonly Point[]) => touches(boxOf(points), grow(canvas, MARGIN));
+        const scene: Scene = {
+            ...base,
+            canvas,
+            lines: base.lines.filter(({ points }) => isHere(points)),
+            places: base.places.filter(place => isHere([place, { x: place.x + 1, y: place.y + 1 }])),
+            farms: base.farms.filter(farm => isHere([farm, { x: farm.x + 1, y: farm.y + 1 }])),
+        };
+        const join = (pieces: readonly Piece[]) =>
+            pieces
+                .filter(piece => touches(grow(piece.box, 1), canvas))
+                .map(({ svg }) => svg)
+                .join('');
+        const svg =
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}">` +
+            `<defs>${DEFS}</defs>` +
+            join(woods) +
+            drawMeadows(scene) +
+            join(contourLines) +
+            drawFurlongs(scene) +
+            drawFarms(scene) +
+            drawTreesAndHills(scene) +
+            '</svg>';
+        return {
+            svg,
+            size: { width: box.width, height: box.height },
+            right: Math.round(bottomRight.x) - box.left,
+            bottom: Math.round(bottomRight.y) - box.top,
+            origin: { column: first.column + firstColumn, row: first.row + firstRow },
+        };
     };
+    return { block, columns: last.column - first.column + 1, rows: last.row - first.row + 1 };
+}
+
+/** The embroidered area around Düssel in one piece. */
+export function drawGround(level: number, terrain: Terrain, data: GroundData, land: LandUse): Ground {
+    const { block, columns, rows } = drawLevel(level, COVERAGE, terrain, data, land);
+    return block([0, columns - 1], [0, rows - 1]);
 }

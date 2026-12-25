@@ -4,8 +4,9 @@
         "name": "Ruhr von der Lennemündung bis Witten",
         "kind": "fluss",
         "ground": "tal",
+        "width": 80,
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme, also noch ohne Harkortsee und Hengsteysee. Um 1300 floss die Ruhr im selben Tal, ihr genaues Bett ist unbekannt. Vor der Schiffbarmachung um 1780 war sie vermutlich flacher und breiter, mit mehr Nebenarmen und Kiesbänken."
+        "reason": "Lauf nach der Uraufnahme, also noch ohne Harkortsee und Hengsteysee. Um 1300 floss die Ruhr im selben Tal, ihr genaues Bett ist unbekannt. Vor der Schiffbarmachung um 1780 war sie vermutlich flacher und breiter, mit mehr Nebenarmen und Kiesbänken. Die Breite von etwa 80 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

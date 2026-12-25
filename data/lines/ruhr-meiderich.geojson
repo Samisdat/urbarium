@@ -4,8 +4,9 @@
         "name": "Ruhr bei Meiderich",
         "kind": "fluss",
         "ground": "rekonstruktion",
-        "sources": ["krause-ruhrort"],
-        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Das ist der nördliche Lauf der Ruhr. Er verlässt hier den Rand unserer Karte und mündet weiter westlich in den Rhein."
+        "width": 70,
+        "sources": ["krause-ruhrort", "uraufnahme"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Das ist der nördliche Lauf der Ruhr. Er verlässt hier den Rand unserer Karte und mündet weiter westlich in den Rhein. Die Breite von etwa 70 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
     },
     "geometry": {
         "type": "LineString",

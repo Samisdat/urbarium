@@ -33,6 +33,10 @@ Kacheln haben 1024 px Kantenlänge.
 
 Die Stufen 0 bis 4 ergeben zusammen 310 Kacheln je Kachelebene.
 
+Gerendert werden bisher nur die Stufen 3 bis 6. `SHOWN` in `packages/grid`
+legt fest, welches Gebiet die Stufen 3 und 4 zeigen. Näher herangezoomt bleibt
+außerhalb von Düssel Stufe 4 stehen.
+
 ## Stop-Gate
 
 Der Prototyp aus ADR 0005 umfasst Schieben, Pinch-Zoom, Tastatur und eine
