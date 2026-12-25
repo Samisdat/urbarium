@@ -1,6 +1,6 @@
 # ADR 0017: Menschen und Grundherren an jedem Ort
 
-Datum: 2026-12-23 · Status: Akzeptiert
+Datum: 2026-12-23 · Status: Akzeptiert, Wappen geändert durch ADR 0030
 
 ## Kontext
 
@@ -35,7 +35,7 @@ auch in der Liste, damit Tastatur und VoiceOver es erreichen (ADR 0013).
 - Neben dem Grundherrn steht der Inhaber, also wer dort saß. Beides war oft
   nicht dieselbe Person.
 - Ein Wappen zeigt den Grundherrn mit Farbe und Buchstabe. Farbe und Zeichen
-  sind erfunden.
+  sind erfunden, solange kein echtes Wappen bekannt ist (ADR 0030).
 - Ist der Grundherr unbekannt, bleibt das Wappen leer. Geraten wird nicht.
 
 ## Konsequenzen

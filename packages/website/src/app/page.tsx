@@ -11,7 +11,7 @@ import type { LandShares } from '../map/LandUseNote.tsx';
 const DATA = resolve(process.cwd(), '../../data');
 
 export default function Home() {
-    const { places, lines, trade, corrections, lords, sources, errors } = loadDataset(DATA);
+    const { places, lines, trade, people, families, corrections, lords, sources, errors } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
 
     // Written together with the tiles, so text and map always agree (ADR 0015).
@@ -20,14 +20,20 @@ export default function Home() {
         // Places outside the drawn area wait in the data until the map reaches them.
         .filter(({ east, north }) => isCovered(east, north))
         .toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
+    const byName = <T extends { name: string }>(entries: readonly T[]) =>
+        entries.toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
+    const spots = Object.fromEntries(places.map(({ id, name, east, north }) => [id, { name, east, north }]));
     return (
         <MapApp
             corrections={corrections}
+            families={byName(families)}
             landUse={landUse}
             lines={lines}
             lords={lords}
+            people={byName(people)}
             places={sorted}
             sources={sources}
+            spots={spots}
             trade={trade.filter(entry => entry.places.some(id => sorted.some(place => place.id === id)))}
         />
     );

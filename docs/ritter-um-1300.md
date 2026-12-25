@@ -1,6 +1,6 @@
 # Ritter und Bewaffnete um 1300
 
-Arbeitsliste zu den Orten in `data/places`. Sie ist keine Datenquelle der Karte: Das Datenmodell kennt Orte, aber noch keine Personen.
+Arbeitsliste: Wer hier steht, hat noch keine Datei in `data/people`, meist weil der Ort dazu fehlt (ADR 0030). Wer eine bekommt, fällt hier weg. Die Karte liest diese Datei nicht.
 
 - **B** ist Albrecht Brendler, Auf dem Weg zum Territorium (2015), gedruckte Seite. Im PDF sind es 6 Seiten mehr.
 - **L** ist Ulrich Lehnart, Teilnehmer der Schlacht bei Worringen (1988), mit Nummer im Katalog.
@@ -12,24 +12,9 @@ Arbeitsliste zu den Orten in `data/places`. Sie ist keine Datenquelle der Karte:
 
 | Person | Stand | Jahre | Sitz oder Bezug | Funktion | Beleg |
 | --- | --- | --- | --- | --- | --- |
-| Heinrich von der Horst | Ritter | 1277–1298 | Haus Horst, Hilden | Drost 1280–81 und 1297–98 | B 318–321 |
-| Engelbert Ruselpaffe | Ritter | 1266–1303 | Burg an der Wupper | Kastellan um 1292, Drost 1300 | B 385–388 |
-| Puls von Stammheim | nicht genannt | 1285–1318 | Burg an der Wupper | Burgmann | B 403 |
-| Philipp von Landsberg | Ritter | 1276–1299 | Burg Landsberg | Kastellan 1289 | B 66, 332–333 |
-| Adolf von Lohausen | Ritter | 1289 | Haus Lohausen | Schlichter für den Grafen | B 46, 409 |
 | Ludolf von Winkelhausen | Ritter | 1289, 1300 | Winkelhausen, Angermund | Schlichter für den Grafen | B 46, 409 |
-| Gottschalk von Kalkum | Ritter | 1297, 1300 | Kalkum | Rat des Grafen | B 46, 322 |
-| Hermann von Kalkum | Ritter spätestens 1315 | 1311–1332 | Kalkum | Schultheiß von Angermund 1311–17 | B 321–322 |
-| Albert Sobbe von Heltorf | 1288 Knappe, dann Ritter | 1282–1314 | Heltorf | Amtmann von Angermund 1303 | B 304–305 |
 | Adolf von Urbach | Ritter | 1289–1304 | Urbach, außerhalb der Karte | Amtmann in Ratingen 1289 | B 409–410 |
-| Erwin | nicht genannt | 1309–1313 | Mettmann | Vogt von Mettmann | B 82, 91 |
-| Ludwig von Eller | wohl kein Ritter | 1288–1305 | Familie von Haus Eller | Kämmerer 1302–05 | B 274–275 |
 | Dietrich von Eller | nicht genannt | 1299 | Familie von Haus Eller | Schiedsrichter für den Grafen | B 387, Anm. 2447 |
-| Adolf (III.) von Stammheim | Ritter | 1271–1301 | Stammheim | – | B 403–404 |
-| Adolf (IV.) von Stammheim | Knappe | 1301–1304 | Stammheim | Küchenmeister 1304 | B 403–404 |
-| Rupert von Deutz | ritterlich | 1305–1320 | Deutz | Drost 1318–20 | B 267–269 |
-| Heinrich Smende | nicht genannt | 1303–1322 | Monheim | Vogt von Monheim | B 397–398 |
-| Engelbert von dem Bottlenberg | Ritter | 1297–1318 | offen: Burg oder Serm | Amtmann 1297, Vogt von Siegburg 1310 | B 256–258 |
 | Jakob von Ophoven, auch von Opladen | Ritter | 1265–1290 | Ophoven bei Opladen | Drost 1271 und 1279 | B 371–374 |
 | Johann Quad, auch von Blegge | Ritter | 1282–1330 | wohl zeitweise Hof Saal bei Bensberg | Vogt von Windeck 1313 | B 374–376 |
 | Adolf Kase | nicht genannt | 1299–1313 | Familie mit Hof Kappel bei Urdenbach, 1299 verkauft | Schultheiß von Bensberg 1313 | B 326–327 |
@@ -43,9 +28,8 @@ Arbeitsliste zu den Orten in `data/places`. Sie ist keine Datenquelle der Karte:
 | --- | --- | --- | --- | --- | --- |
 | Konrad von Elverfeldt | 1303 ein Ritter dieses Namens | 1277–1303 | Elberfeld | 1277 Burgmann des Grafen von Berg, zugleich Marschall des Erzbischofs in Westfalen. Ob 1303 dieselbe Person gemeint ist, ist offen. | B 11, 319, 327 |
 | Arnold von Elverfeldt | Ritter | 1295 | Elberfeld | Kauft sich mit dem Hof Elb bei Hilden aus bergischer Gefangenschaft frei. | B 115 |
-| Heinrich von Oefte | Ritter | 1269–1294 | Oefte | 1274 bergischer, 1279 märkischer Drost | B 369–371 |
 | Dietrich Flecke von Holstein | Ritter | 1274–1307 | Höfe bei Richrath und Monheim | Kämpft bei Worringen für den Erzbischof, wird vom Grafen von Jülich gefangen. | B 313–316, L A27 |
-| Heinrich Flecke von Holstein | nicht genannt | 1270–1303 | Burg an der Wupper | Verliert 1290 seine Burglehen dort. | B 316 |
+| Heinrich Flecke von Holstein | nicht genannt | 1270–1303 | Burg an der Wupper | Verliert 1290 seine Burglehen dort. Nicht zu verwechseln mit Heinrich Flecke von Heltorf. | B 316 |
 
 ## Bei Worringen 1288, mit Bezug zum Kartenausschnitt
 

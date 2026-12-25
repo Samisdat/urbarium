@@ -155,9 +155,19 @@ export function lordStatement(
     );
 }
 
-/** Something that only claims to be true for the year of its mention, like who held a farm in 1182. */
-export const yearStatement = (mention: Mention): Statement =>
-    fromMentions([mention], () => ({ probability: 90, reason: `Gilt für das Jahr ${mention.title}.` }));
+/**
+ * Something that only claims to be true for the year of its mention, like who held a farm in 1182.
+ * If only research says who is meant, it counts half (ADR 0030).
+ */
+export const yearStatement = (mention: Mention, indirect = false): Statement =>
+    fromMentions([mention], () =>
+        indirect
+            ? {
+                  probability: 45,
+                  reason: `Gilt für das Jahr ${mention.title}. Wer gemeint ist, sagt nur die Forschung.`,
+              }
+            : { probability: 90, reason: `Gilt für das Jahr ${mention.title}.` }
+    );
 
 const GROUNDS = {
     /** Of a position: the place lay at most 200 m from the point. */
@@ -174,6 +184,9 @@ const GROUNDS = {
     /** Of ground that people changed later: the height is right to about ten metres. */
     altkarte: { probability: 80, reason: 'Höhen nach einer Karte von vor dem Eingriff.' },
     umgebung: { probability: 50, reason: 'Höhen aus dem unveränderten Gelände ringsum geschätzt.' },
+    /** Of a tie of blood or marriage, or of somebody to a family (ADR 0030). */
+    genannt: { probability: 90, reason: 'Eine Quelle nennt die Verwandtschaft.' },
+    erschlossen: { probability: 60, reason: 'Die Forschung schließt darauf.' },
     /** Of the course of a line. */
     ueberrest: { probability: 100, reason: 'Der Verlauf ist im Gelände noch zu sehen.' },
     tal: { probability: 80, reason: 'Das Tal ist alt, das genaue Bett ist unbekannt.' },

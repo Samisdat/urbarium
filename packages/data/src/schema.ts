@@ -232,14 +232,6 @@ export const residentsSchema = z.strictObject({
     reason: text,
 });
 
-export const lordSchema = z.strictObject({
-    name: text,
-    kind: z.enum(['stift', 'kloster', 'adel', 'landesherr']),
-    dye: z.enum(['madder', 'vermilion', 'woad', 'lapis', 'verdigris']),
-    /** One letter on the shield, so nobody has to tell lords apart by colour. */
-    sign: z.string().length(1),
-});
-
 export const mentionSchema = z.strictObject({
     source: id,
     page: text,
