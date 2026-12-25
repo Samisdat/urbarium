@@ -243,7 +243,8 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 ## Konsequenzen
 
 - Im Code stehen vorerst nur die Arten, die ein Eintrag braucht. Neu sind
-  `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`.
+  `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`, seit dem 2026-12-25
+  auch `bergwerk`.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.

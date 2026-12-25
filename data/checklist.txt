@@ -50,3 +50,7 @@ data/places/landzoll-beyenburg.md
 data/places/koeln.md
 data/places/wipperfuerth.md
 data/places/struenken.md
+data/places/bergwerk-silberberg.md
+data/places/bergwerk-silberkaule.md
+data/places/bergwerk-bliesenbach.md
+data/places/bergwerk-luederich.md

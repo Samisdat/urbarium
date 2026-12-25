@@ -91,7 +91,8 @@ als Ganzes, nicht jede Stelle.
 - **Bausteine für die Köhlerei** (ADR 0029): KuLaDig nennt bei Radevormwald und
   Hückeswagen einen Verhüttungsbezirk mit Waldschmieden des 13. Jahrhunderts in den
   Quellmulden der Bäche und Meilerplätzen in den Wäldern daneben
-  ([Objekt](https://www.kuladig.de/Objektansicht/A-EK-20080730-0131)). Das belegt
+  ([Objekt](https://www.kuladig.de/Objektansicht/A-EK-20080730-0131)). Auch
+  Gechter (2012, S. 418) setzt die Öfen an die Oberläufe der Bäche. Das belegt
   Vorkommen und Platzierung, aber keine Dichte.
 - Kohlenmeiler standen nur kurz an einer Stelle. Gezeigt wird ein Platz, kein
   dauerhafter Betrieb.
