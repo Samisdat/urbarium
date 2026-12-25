@@ -17,6 +17,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
+| `methods` | Artikel, die unser Vorgehen und unsere Annahmen erklären (ADR 0031) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
 
 ## Eine Nutzung eintragen
