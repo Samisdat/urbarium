@@ -43,18 +43,23 @@ describe('fetchLists', () => {
     });
 });
 
+/** Shortened from a real answer of 2026-12-25. */
 const member = (id: string, name: string, position: string) =>
-    `<wfs:member><ps:ProtectedSite gml:id="${id}">${position}<gn:text>${name}</gn:text></ps:ProtectedSite></wfs:member>`;
+    `<wfs:member><ps:ProtectedSites_Archaeological_Point gml:id="ProtectedSites_Archaeological_Point.${id}">` +
+    `<ps:SHAPE><gml:Point gml:id="p.${id}" srsName="urn:ogc:def:crs:EPSG::25832">${position}</gml:Point></ps:SHAPE>` +
+    `<ps:nummer>${id}</ps:nummer>${name === '' ? '' : `<ps:sitename>${name}</ps:sitename>`}` +
+    '<ps:designation>Bodendenkmal</ps:designation></ps:ProtectedSites_Archaeological_Point></wfs:member>';
 const collection = (matched: number, returned: number, members = '') =>
     `<wfs:FeatureCollection numberMatched="${matched}" numberReturned="${returned}">${members}</wfs:FeatureCollection>`;
 
 describe('land', () => {
     it('reads points and the middle of outlines', () => {
         const xml =
-            member('a', 'Haus &amp; Hof', '<gml:pos>364543 5680680</gml:pos>') +
+            member('a', 'Haus &amp; Hof', '<gml:pos>382199.53700000 5697740.15020000</gml:pos>') +
+            member('ohne-namen', '', '<gml:pos>1 2</gml:pos>') +
             member('b', 'Wall', '<gml:posList>0 0 10 0 10 20 0 20 0 0</gml:posList>');
         expect(readMonuments(xml)).toEqual([
-            { id: 'a', name: 'Haus & Hof', east: 364_543, north: 5_680_680 },
+            { id: 'a', name: 'Haus & Hof', east: 382_200, north: 5_697_740 },
             { id: 'b', name: 'Wall', east: 5, north: 10 },
         ]);
     });

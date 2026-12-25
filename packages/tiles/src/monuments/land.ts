@@ -13,6 +13,7 @@ const BLOCK = 10_000;
 const SMALLEST = 500;
 
 export interface LandMonument extends Point {
+    /** Municipality and number in its list, for example DE_5954036_b2. Point and outline share it. */
     id: string;
     name: string;
 }
@@ -20,6 +21,8 @@ export interface LandMonument extends Point {
 const urlFor = (type: string, { west, south, east, north }: Bounds) =>
     `${WFS}?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ps:ProtectedSites_${type}` +
     `&SRSNAME=urn:ogc:def:crs:EPSG::25832&BBOX=${west},${south},${east},${north},urn:ogc:def:crs:EPSG::25832`;
+
+const NUMBER = /<ps:nummer>([^<]+)</;
 
 const decode = (text: string) =>
     text
@@ -45,8 +48,8 @@ export function readMonuments(xml: string): LandMonument[] {
         .split(/<(?:wfs|gml):(?:member|featureMember)\b[^>]*>/)
         .slice(1)
         .flatMap(member => {
-            const id = /\bgml:id="([^"]+)"/.exec(member)?.[1];
-            const name = /<(?:gn:text|gml:name)\b[^>]*>([^<]+)</.exec(member)?.[1];
+            const id = NUMBER.exec(member)?.[1];
+            const name = /<ps:sitename>([^<]+)</.exec(member)?.[1];
             const point = middleOf(member);
             return id === undefined || name === undefined || point === undefined
                 ? []
@@ -66,18 +69,20 @@ async function fetchBlock(type: string, block: Bounds, net: Net): Promise<LandMo
         for (const part of blocksOf(block, half)) parts.push(...(await fetchBlock(type, part, net)));
         return parts;
     }
-    const monuments = readMonuments(xml);
-    if (returned > 0 && monuments.length === 0) {
+    // Single monuments have no name. Without any number the format has changed.
+    if (returned > 0 && !NUMBER.test(xml)) {
         throw new Error(`Die Antwort des Landesdienstes sieht anders aus als erwartet: ${xml.slice(0, 1500)}`);
     }
-    return monuments;
+    return readMonuments(xml);
 }
 
 export async function fetchLand(net: Net, onProgress: (done: number, all: number) => void): Promise<LandMonument[]> {
     const found = new Map<string, LandMonument>();
     const jobs = TYPES.flatMap(type => blocksOf(EXTENT, BLOCK).map(block => ({ type, block })));
     for (const [index, { type, block }] of jobs.entries()) {
-        for (const monument of await fetchBlock(type, block, net)) found.set(monument.id, monument);
+        for (const monument of await fetchBlock(type, block, net)) {
+            if (!found.has(monument.id)) found.set(monument.id, monument);
+        }
         onProgress(index + 1, jobs.length);
     }
     return [...found.values()];
