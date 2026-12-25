@@ -12,6 +12,7 @@ statements:
 precision:
   '1093': { resolution: ort }
   '1246': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1302': { resolution: kirchspiel }
 ---
 
@@ -40,6 +41,14 @@ Vor dem Grafengericht in Mülheim wird der Abtei Werden Besitz in Dahl geschenkt
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Vor Richtern und Schöffen in Mülheim verkauft Goswin einen Hof in Haarzopf an das Johanniterhospital in Duisburg.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 267, Dekanat Duisburg Nr. 3
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Molenheym“ im Dekanat Duisburg. Die Einkünfte sind mit 20 Mark im Jahr angesetzt.
 
 ## Nennung 1302
 

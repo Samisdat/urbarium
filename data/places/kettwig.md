@@ -8,6 +8,7 @@ statements:
 precision:
   '1199': { resolution: bau }
   '1282': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # Kettwig
@@ -36,3 +37,11 @@ Die Pfarrkirche St. Petrus wird genannt. Sie zahlt Zins an den Abt von Werden.
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-FJK-20100511-0010
 
 Eine Brücke über die Ruhr ist bezeugt.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 267, Dekanat Duisburg Nr. 4
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Ketwich“ im Dekanat Duisburg. Die Einkünfte sind mit 10 Mark im Jahr angesetzt.
