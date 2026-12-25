@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Krummenweg nach Kettwig",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["kuladig-landsberger-busch", "topplus-open"],
+        "reason": "Zweig der Kölnischen Straße über den Höhenrücken von Landsberg zur Ruhrfurt bei Kettwig. Im Landsberger Busch sind Hohlwege erhalten, der Rest ist grob verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [351596, 5689586],
+            [352374, 5690142],
+            [353384, 5690697],
+            [354558, 5691157],
+            [355606, 5691556],
+            [356201, 5691788]
+        ]
+    }
+}

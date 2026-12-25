@@ -19,6 +19,7 @@ describe('origin (ADR 0022)', () => {
 
     it('tells a river reconstructed by research from a line of 1846', () => {
         expect(originOfLine('erschlossen', 'rekonstruktion')).toBe('erschlossen');
+        expect(originOfLine('vermutet', 'stationen')).toBe('erschlossen');
         expect(originOfLine('erschlossen', 'tal')).toBe('zurueckgeschrieben');
     });
 });

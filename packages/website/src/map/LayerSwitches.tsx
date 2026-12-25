@@ -8,7 +8,7 @@ import type { CSSProperties } from 'react';
 /** Lines are switched in groups. */
 const LAYERS = [
     { id: 'gewaesser', name: 'Gewässer', kinds: ['fluss', 'bach'], color: 'var(--ink-lapis)' },
-    { id: 'strassen', name: 'Kölnische Landstraße', kinds: ['strasse'], color: 'var(--ink-vermilion)' },
+    { id: 'strassen', name: 'Straßen', kinds: ['strasse'], color: 'var(--ink-vermilion)' },
     { id: 'wege', name: 'Wege', kinds: ['weg'], color: 'var(--ink-verdigris)' },
 ] as const satisfies readonly { id: string; name: string; kinds: readonly Line['kind'][]; color: string }[];
 

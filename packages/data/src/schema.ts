@@ -33,7 +33,7 @@ export const sourceSchema = z
 export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
 
 /** A year as in the title of a mention. */
-const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
+export const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
 const hints = z.strictObject({ indirect: z.array(mentionTitle).min(1) });
 
 /** "1400" or "um 1400" */
@@ -264,7 +264,7 @@ export const lineSchema = z.strictObject({
         name: text,
         kind: z.enum(['strasse', 'weg', 'fluss', 'bach']),
         /** Why the course might be right (ADR 0019). */
-        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf', 'annahme']),
+        ground: z.enum(['ueberrest', 'tal', 'rekonstruktion', 'verlauf', 'annahme', 'stationen']),
         /** From bank to bank in metres, for large rivers. */
         width: z.number().positive().optional(),
         sources: z.array(id).min(1),

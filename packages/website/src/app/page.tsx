@@ -17,14 +17,15 @@ export default function Home() {
     // Written together with the tiles, so text and map always agree (ADR 0015).
     const landUse = JSON.parse(readFileSync(resolve(DATA, 'estimates/land-use.json'), 'utf8')) as LandShares;
     const sorted = places
-        // Places outside the drawn area wait in the data until the map reaches them.
+        // Places and lines outside the drawn area wait in the data until the map reaches them.
         .filter(({ east, north }) => isCovered(east, north))
         .toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
+    const nearby = lines.filter(({ points }) => points.some(([east, north]) => isCovered(east, north)));
     return (
         <MapApp
             corrections={corrections}
             landUse={landUse}
-            lines={lines}
+            lines={nearby}
             lords={lords}
             places={sorted}
             sources={sources}

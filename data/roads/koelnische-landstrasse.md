@@ -1,12 +1,19 @@
 ---
 name: Kölnische Landstraße
 stretches:
-  - name: Wülfrath bis zur Düssel
+  - name: Rhein bis Trills
     courses:
-      - line: koelnische-landstrasse
-      - name: Über Mettmann und das Neandertal
-        sources: [krumme-1961, eggerath-1992]
-        reason: Krumme und Eggerath führen die Straße über Mettmann, nach Berichten Dritter. Noch nicht gezeichnet.
+      - lines: [koelnische-landstrasse-hilden]
+      - name: Über Gerresheim zum Rhein bei Neuss
+        sources: [herzog-strata-coloniensis]
+        reason: Herzog berichtet, dass andere Forscher die Straße von Mettmann über Hubbelrath und Gerresheim führen. Noch nicht gezeichnet.
+  - name: Trills bis Velbert
+    courses:
+      - lines: [koelnische-landstrasse-thunis, koelnische-landstrasse, koelnische-landstrasse-toenisheide]
+      - lines: [koelnische-landstrasse-mettmann]
+  - name: Velbert bis Werden
+    courses:
+      - lines: [koelnische-landstrasse-werden]
 precision:
   '1065': { resolution: gebiet }
 ---

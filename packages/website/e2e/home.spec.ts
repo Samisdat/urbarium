@@ -115,7 +115,7 @@ test('a brook opens with a tap and from the list', async ({ page }) => {
     await expect(river).toContainText('Fluss, ');
     await river.getByRole('button', { name: 'Schließen' }).click();
 
-    await page.getByRole('button', { name: /^Kölnische Landstraße/ }).click();
+    await page.getByRole('button', { name: /^Kölnische Landstraße Rekonstruiert/ }).click();
     await expect(card(page, 'Kölnische Landstraße')).toContainText('1065');
 });
 
@@ -145,7 +145,7 @@ test('a single tap centres the map, a drag moves it', async ({ page }) => {
 test('a layer can be switched off and on', async ({ page }) => {
     const paths = map(page).locator('svg path[style]');
     const before = await paths.count();
-    const road = page.getByRole('checkbox', { name: /Kölnische Landstraße/ });
+    const road = page.getByRole('checkbox', { name: /^Straßen/ });
 
     await road.uncheck();
     expect(await paths.count()).toBeLessThan(before);
