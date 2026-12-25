@@ -8,12 +8,15 @@ kind:
 rights:
   - kind: stadt
     mention: '1276'
+  - kind: gericht
+    mention: '1338'
 statements:
   position:
     ground: ortskern
     sources: [kuladig-ratingen]
 precision:
   '1276': { resolution: ort }
+  '1338': { resolution: ort }
 ---
 
 # Ratingen
@@ -33,3 +36,11 @@ precision:
 - link: https://digital.ub.uni-paderborn.de/download/pdf/7854418.pdf
 
 Ratingen wird zur Stadt erhoben.
+
+## Nennung 1338
+
+- source: brendler-2015
+- page: S. 70, mit Fußnote 387
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Schöffen und Rat der Stadt einigen sich in einem Rechtsstreit mit den Kölner Johannitern. Das Stadtgericht mit acht Schöffen geht nach Brendler auf das Stadtrecht von 1276 zurück.

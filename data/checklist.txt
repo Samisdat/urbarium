@@ -84,3 +84,15 @@ data/places/kloster-st-mauritius.md
 data/places/kloster-st-maximin.md
 data/places/kloster-augustinereremiten.md
 data/places/struenken.md
+data/places/gericht-kreuzberg.md
+data/places/gericht-werden.md
+data/places/hochgericht-koeln.md
+data/places/gericht-in-der-brueggen.md
+data/places/richtstaette-rabenstein.md
+data/places/muelheim-ruhr.md
+data/places/monheim.md
+data/places/solingen.md
+data/places/hilden.md
+data/places/bilk.md
+data/places/hitdorf.md
+data/places/deutz.md

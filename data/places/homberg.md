@@ -1,6 +1,9 @@
 ---
 name: Homberg
 kind: dorf
+rights:
+  - kind: gericht
+    mention: '1317'
 statements:
   position:
     ground: ortskern
@@ -9,6 +12,7 @@ precision:
   '1057': { resolution: ort }
   '1065': { resolution: ort }
   '1067': { resolution: bau }
+  '1317': { resolution: ort }
 ---
 
 # Homberg
@@ -44,3 +48,11 @@ Eine Urkunde des Klosters Werden nennt Homberg. KuLaDig hält das für die erste
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-29025-13062019-293809
 
 Der Kölner Erzbischof überträgt dem Stift St. Georg die Hälfte des Patronats über die Kirche in Homberg.
+
+## Nennung 1317
+
+- source: brendler-2015
+- page: S. 63, nach Kötzschke 1906, Nr. 20
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Vor dem Gericht in Homberg wird der Hof Hetterscheidt an die Abtei Werden verkauft. Unter den Schöffen ist einer aus Flandersbach (S. 89).

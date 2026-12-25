@@ -1,12 +1,16 @@
 ---
 name: Damenstift Gerresheim
 kind: stift
+rights:
+  - kind: gericht
+    mention: '1218'
 statements:
   position:
     ground: bau
     sources: [kuladig-gerresheim]
 precision:
   um 1200: { from: 1190, to: 1210, resolution: anlage }
+  '1218': { resolution: kirchspiel }
   '1236': { resolution: bau }
   um 1300: { from: 1290, to: 1310, resolution: anlage }
 ---
@@ -28,6 +32,14 @@ precision:
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-13324-20110715-5
 
 Ein Urbar des Stifts zählt zwölf Fronhöfe auf.
+
+## Nennung 1218
+
+- source: brendler-2015
+- page: S. 84, mit Fußnote 472, nach Lacomblet II, Nr. 78
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Der Schultheiß der Äbtissin ist belegt. Er leitete ein Schöffengericht, das wohl für das ganze Kirchspiel Gerresheim galt.
 
 ## Nennung 1236
 

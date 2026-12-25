@@ -2,12 +2,17 @@
 name: Mettmann
 kind: dorf
 kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
+rights:
+  - kind: gericht
+    mention: um 1281
 statements:
   position:
     ground: ortskern
     sources: [kuladig-mettmann]
 precision:
   '904': { resolution: anlage }
+  um 1281: { from: 1271, to: 1291, resolution: ort }
+  '1314': { resolution: ort }
   '1363': { resolution: ort }
 ---
 
@@ -28,6 +33,22 @@ precision:
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-59330-26022017-265421
 
 Eine Urkunde nennt den fränkischen Königshof Medamana.
+
+## Nennung um 1281
+
+- source: brendler-2015
+- page: S. 82, nach Kelleter 1904, Nr. 95
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Das „weltliche Gericht“ in Mettmann zwingt den Pächter des Hofs Goldberg, den Lammzehnt zu zahlen. Das berichten Zeugen 18 Jahre später.
+
+## Nennung 1314
+
+- source: brendler-2015
+- page: S. 82, Fußnote 463, nach Kelleter 1904, Nr. 141
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Sechs Mettmanner Schöffen bezeugen eine Urkunde mit Namen.
 
 ## Nennung 1363
 

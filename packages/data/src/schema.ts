@@ -30,7 +30,7 @@ export const sourceSchema = z
     );
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
-export const rightSchema = z.enum(['stadt', 'oberhof']);
+export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
 
 /** A year as in the title of a mention. */
 const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
@@ -105,6 +105,8 @@ const kindSchema = z.enum([
     'muehle',
     'rheinzoll',
     'landzoll',
+    'gericht',
+    'richtstaette',
 ]);
 export type PlaceKind = z.infer<typeof kindSchema>;
 

@@ -39,14 +39,21 @@ const KINDS: Record<Place['kind'], string> = {
     muehle: 'Mühle',
     rheinzoll: 'Rheinzoll',
     landzoll: 'Landzoll',
+    gericht: 'Gericht',
+    richtstaette: 'Richtstätte',
 };
-const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof' };
+const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof', gericht: 'Gericht' };
+
+function lordTerm(kind: Place['kind']): string {
+    if (kind.endsWith('zoll')) return 'Zollherr';
+    return kind === 'gericht' || kind === 'richtstaette' ? 'Gerichtsherr' : 'Grundherr';
+}
 
 function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places' | 'trade'>) {
     const lord = place.lord && lords[place.lord.name];
     return (
         <>
-            <dt>{place.kind.endsWith('zoll') ? 'Zollherr' : 'Grundherr'}</dt>
+            <dt>{lordTerm(place.kind)}</dt>
             <LordName>
                 <svg
                     aria-hidden="true"

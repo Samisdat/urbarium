@@ -244,6 +244,8 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 
 - Im Code stehen vorerst nur die Arten, die ein Eintrag braucht. Neu sind
   `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`.
+- Seit dem 2026-12-25 gibt es auch die Arten `gericht` und `richtstaette` und das
+  Recht `gericht`. Bei beiden Arten steht im Feld `lord` der Gerichtsherr.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.

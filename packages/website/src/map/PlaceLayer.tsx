@@ -18,6 +18,8 @@ const RANK: Record<PlaceKind, number> = {
     burg: 4,
     rheinzoll: 5,
     landzoll: 5,
+    gericht: 5,
+    richtstaette: 5,
     hof: 6,
     muehle: 7,
     weiler: 8,
