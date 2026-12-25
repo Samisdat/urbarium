@@ -1,4 +1,4 @@
-import { church, cottage, emptyShield, hall, place, shield, tenant, tower } from '@urbarium/tiles/embroidery';
+import { drawArms, church, cottage, emptyShield, hall, place, shield, tenant, tower } from '@urbarium/tiles/embroidery';
 
 import type { Level, Lord, Place } from '@urbarium/data';
 import type { Outline } from '@urbarium/tiles/embroidery';
@@ -84,10 +84,11 @@ export function motifOf({
 /** Motifs and lines shrink when the map is zoomed out, but much slower than the map. */
 export const drawingScale = (scale: number) => Math.min(1.15, Math.max(0.5, Math.sqrt(scale / 0.26)));
 
-/** The shield of the lord, empty while nobody has found out who it was. */
+/** The real arms of the lord where they are known, else an invented shield. Empty while nobody knows the lord. */
 export function shieldOf({ lord }: Place, lords: Record<string, Lord>): string {
     const owner = lord && lords[lord.name];
-    return owner === undefined ? emptyShield : shield(owner.dye, owner.sign);
+    if (owner === undefined) return emptyShield;
+    return (owner.arms && drawArms(owner.arms)) ?? shield(owner.dye, owner.sign);
 }
 
 /** Steps of five, because the estimate is no better than that. Only a handful is counted one by one. */

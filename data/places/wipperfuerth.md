@@ -18,6 +18,7 @@ precision:
   um 1236: { from: 1225, to: 1247, resolution: ort }
   '1275': { resolution: ort }
   '1283': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # Wipperfürth
@@ -69,3 +70,11 @@ König Rudolf erlaubt dem Grafen von Berg, seine Münze von Wildberg nach Wipper
 - link: https://de.wikipedia.org/wiki/Wipperf%C3%BCrth
 
 Graf Adolf V. von Berg regelt die Verwaltung der Stadt.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 310, Dekanat Deutz Nr. 15
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Wippervuerde“ im Dekanat Deutz. Die Einkünfte sind mit 16 Mark im Jahr angesetzt.

@@ -1,12 +1,16 @@
 import { styled } from '@linaria/react';
 
-import { Certainty, SourceLink } from './Certainty.tsx';
-import { Motif } from './Embroidery.tsx';
+import { Certainty } from './Certainty.tsx';
+import { EntryLink } from './EntryLink.tsx';
+import { MentionFact } from './MentionFact.tsx';
 import { people, shieldOf } from './motifs.ts';
 import { OriginNote } from './OriginNote.tsx';
-import { spaceOf, timeOf } from './precision.ts';
+import { PeopleHere } from './PeopleHere.tsx';
+import { spaceOf } from './precision.ts';
+import { Shield } from './Shield.tsx';
 
-import type { Lord, Mention, Place, Right, Source, Trade } from '@urbarium/data';
+import type { Directory } from './directory.ts';
+import type { Lord, Place, Right, Trade } from '@urbarium/data';
 
 const LordName = styled.dd`
     display: flex;
@@ -22,7 +26,7 @@ interface PlaceInfoProps {
     place: Place;
     places: readonly Place[];
     lords: Record<string, Lord>;
-    sources: Record<string, Source>;
+    directory: Directory;
     /** Only what concerns this place. */
     trade: readonly Trade[];
 }
@@ -50,26 +54,34 @@ function lordTerm(kind: Place['kind']): string {
     return kind === 'gericht' || kind === 'richtstaette' ? 'Gerichtsherr' : 'Grundherr';
 }
 
-function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places' | 'trade'>) {
+function LordFact({ place, lords, directory }: Omit<PlaceInfoProps, 'places' | 'trade'>) {
     const lord = place.lord && lords[place.lord.name];
     return (
         <>
             <dt>{lordTerm(place.kind)}</dt>
             <LordName>
-                <svg
-                    aria-hidden="true"
-                    height="38"
-                    viewBox="-17 -19 34 42"
-                    width="31"
-                >
-                    <Motif markup={shieldOf(place, lords)} />
-                </svg>
-                {place.lord && lord ? `${lord.name}, genannt ${place.lord.when}` : 'noch unbekannt'}
+                <Shield markup={shieldOf(place, lords)} />
+                {place.lord && lord ? (
+                    <span>
+                        {lord.family === undefined ? (
+                            lord.name
+                        ) : (
+                            <EntryLink
+                                directory={directory}
+                                to={{ kind: 'family', id: lord.family }}
+                            />
+                        )}
+                        , genannt {place.lord.when}
+                        <small>{lord.arms ? `Wappen: ${lord.arms.text}` : 'Das Wappen ist erfunden.'}</small>
+                    </span>
+                ) : (
+                    'noch unbekannt'
+                )}
             </LordName>
             {place.lord && (
                 <dd>
                     <Certainty
-                        sources={sources}
+                        sources={directory.sources}
                         statement={place.lord.statement}
                     />
                 </dd>
@@ -78,7 +90,7 @@ function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places' | 'tr
     );
 }
 
-function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords' | 'trade'>) {
+function ResidentsFact({ place, places, directory }: Omit<PlaceInfoProps, 'lords' | 'trade'>) {
     const elsewhere = places.find(({ id }) => id === place.residentsAt);
     if (place.residents === undefined && elsewhere === undefined) return null;
     return (
@@ -90,7 +102,7 @@ function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords' 
                     <>
                         {people(place.residents.range)}, geschätzt
                         <Certainty
-                            sources={sources}
+                            sources={directory.sources}
                             statement={place.residents.statement}
                         />
                     </>
@@ -110,25 +122,8 @@ function positionText({ resolution }: Place): string {
     return `${text} Die genaueste alte Quelle ${spaceOf(resolution)}.`;
 }
 
-function MentionFact({ term, mention, sources }: { term: string; mention: Mention } & Pick<PlaceInfoProps, 'sources'>) {
-    const { source, statement, page, link, verified, resolution, ...time } = mention;
-    return (
-        <div>
-            <dt>{term}</dt>
-            <dd>
-                {statement}
-                <small>
-                    Genau {timeOf(time)}
-                    {resolution && `, ${spaceOf(resolution)}`}. {sources[source]?.title},{' '}
-                    {link === undefined ? page : <SourceLink href={link}>{page}</SourceLink>}.{' '}
-                    {verified ? 'Geprüft.' : 'Noch nicht geprüft.'}
-                </small>
-            </dd>
-        </div>
-    );
-}
-
-export function PlaceInfo({ place, places, lords, sources, trade }: PlaceInfoProps) {
+export function PlaceInfo({ place, places, lords, directory, trade }: PlaceInfoProps) {
+    const { sources } = directory;
     const facts = [
         { term: 'Um 1300 schon da', text: kindText(place), statement: place.existence },
         ...place.rights.map(({ kind, when, statement }) => ({
@@ -155,14 +150,14 @@ export function PlaceInfo({ place, places, lords, sources, trade }: PlaceInfoPro
             />
             <dl>
                 <LordFact
+                    directory={directory}
                     lords={lords}
                     place={place}
-                    sources={sources}
                 />
                 <ResidentsFact
+                    directory={directory}
                     place={place}
                     places={places}
-                    sources={sources}
                 />
                 {facts.map(({ term, text, statement }) => (
                     <div key={term}>
@@ -176,6 +171,10 @@ export function PlaceInfo({ place, places, lords, sources, trade }: PlaceInfoPro
                         </dd>
                     </div>
                 ))}
+                <PeopleHere
+                    directory={directory}
+                    place={place.id}
+                />
                 {place.mentions.map(mention => (
                     <MentionFact
                         key={`${mention.title}${mention.source}`}

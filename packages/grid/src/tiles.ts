@@ -8,7 +8,7 @@ export const TILE_SIZE = 1024;
 const RESOLUTIONS = [64, 32, 16, 8, 4, 2, 1] as const;
 
 /** Levels that exist as image tiles. */
-export const TILE_LEVELS = { min: 3, max: 6 } as const;
+export const TILE_LEVELS = { min: 0, max: 6 } as const;
 
 /** The finest level of the overview. Finer ones exist only where farms are known (ADR 0007). */
 export const OVERVIEW_LEVEL = 4;

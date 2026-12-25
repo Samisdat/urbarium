@@ -1,10 +1,13 @@
 export { loadDataset } from './load.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
+export type { Kin, Person, Role } from './kinship.ts';
 export type { Level } from './level.ts';
-export type { Area, Correction, Dataset, Line, Lord, Source } from './load.ts';
+export type { Area, Correction, Dataset, Line, Source } from './load.ts';
+export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Origin } from './origin.ts';
 export type { Mention } from './mention.ts';
 export type { Period } from './period.ts';
+export type { Family, PersonMention } from './person.ts';
 export type { Place, Right } from './place.ts';
 export type { Road } from './road.ts';
 export type { PlaceKind, Resolution } from './schema.ts';

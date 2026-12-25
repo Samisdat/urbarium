@@ -10,17 +10,22 @@ import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
-import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
+import { areaSchema, farmsSchema, lineSchema, sourceSchema, terrainSchema } from './schema.ts';
+import { readSociety } from './society.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { Findings } from './finding.ts';
+import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
+import type { Lord } from './lord.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
+import type { Family } from './person.ts';
 import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
+import type { ReadAll } from './society.ts';
 import type { Statement } from './statement.ts';
 import type { Trade } from './trade.ts';
 
@@ -64,13 +69,6 @@ export interface Correction {
     statement: Statement;
 }
 
-export interface Lord {
-    name: string;
-    kind: 'stift' | 'kloster' | 'adel' | 'landesherr';
-    dye: 'madder' | 'vermilion' | 'woad' | 'lapis' | 'verdigris';
-    sign: string;
-}
-
 export interface Dataset {
     period: Period;
     places: Place[];
@@ -79,6 +77,9 @@ export interface Dataset {
     roads: Road[];
     /** What sources say about trade, shown on the cards of the places it names (ADR 0028). */
     trade: Trade[];
+    /** Everybody named in the time of the map, with their ties (ADR 0030). */
+    people: Person[];
+    families: Family[];
     areas: Area[];
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
@@ -134,6 +135,20 @@ function parseCorrection(id: string, json: string, period: Period): Correction[]
     return [{ id, name: properties.name, reason: properties.reason, statement }];
 }
 
+/** Places that point to a lord or to other people's homes that do not exist. */
+const misfitsOf = (places: readonly Place[], lords: Record<string, Lord>): string[] =>
+    places.flatMap(({ id, residentsAt, mentions }) => {
+        const counted = places.find(place => place.id === residentsAt);
+        return [
+            ...(residentsAt !== undefined && counted?.residents === undefined
+                ? [`${id}: „${residentsAt}“ hat keine Einwohnerzahl, zu der etwas zählen kann`]
+                : []),
+            ...mentions.flatMap(({ lord }) =>
+                lord === undefined || Object.hasOwn(lords, lord) ? [] : [`${id}: Grundherr „${lord}“ gibt es nicht`]
+            ),
+        ];
+    });
+
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string, year?: number): Dataset {
     const period = readPeriod(root, year);
@@ -145,7 +160,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         errors.push(`Protokoll von solarsteinn: ${error instanceof Error ? error.message : String(error)}`);
     }
     const verifiedIn = (file: string) => (section: string) => isVerified(file, section);
-    const readAll = <T>(folder: string, extension: string, parse: (id: string, text: string) => T): T[] =>
+    const readAll: ReadAll = (folder, extension, parse) =>
         (existsSync(join(root, folder)) ? readdirSync(join(root, folder)) : []).sort().flatMap(file => {
             try {
                 if (extname(file) !== extension) throw new Error(`nur ${extension}-Dateien sind erlaubt`);
@@ -165,29 +180,17 @@ export function loadDataset(root: string, year?: number): Dataset {
     const places = readAll('places', '.md', (id, text) =>
         parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
     ).filter(place => place !== undefined);
-    const lords = Object.fromEntries(
-        readAll('lords', '.md', (id, text): [string, Lord] => {
-            const { name, kind, dye, sign } = lordSchema.parse(matter(text).data);
-            return [id, { name, kind, dye, sign }];
-        })
-    );
-    for (const { id, residentsAt, mentions } of places) {
-        const counted = places.find(place => place.id === residentsAt);
-        if (residentsAt !== undefined && counted?.residents === undefined) {
-            errors.push(`${id}: „${residentsAt}“ hat keine Einwohnerzahl, zu der etwas zählen kann`);
-        }
-        for (const { lord } of mentions) {
-            if (lord !== undefined && !Object.hasOwn(lords, lord))
-                errors.push(`${id}: Grundherr „${lord}“ gibt es nicht`);
-        }
-    }
+    const placeExists = (id: string) => existsSync(join(root, `places/${id}.md`));
+    const society = readSociety({ readAll, verifiedIn, placeExists, period });
+    const { lords, people, families } = society;
+    errors.push(...society.errors);
+    errors.push(...misfitsOf(places, lords));
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
     errors.push(...misfits);
     const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period, members.get(id))).flat();
 
     const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
-    const placeExists = (id: string) => existsSync(join(root, `places/${id}.md`));
     errors.push(...unknownPlaces(trade, placeExists));
 
     const areas = readAll('areas', '.geojson', parseArea);
@@ -227,11 +230,27 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...lines.map(({ id, course }) => ({ id, statement: course })),
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
+        ...society.references,
         ...[...areas, ...farmLists, ...rules].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
     const farms = farmLists.flatMap(({ points }) => points);
-    return { period, places, lines, roads, trade, areas, corrections, farms, findings, lords, sources, errors };
+    return {
+        period,
+        places,
+        lines,
+        roads,
+        trade,
+        people,
+        families,
+        areas,
+        corrections,
+        farms,
+        findings,
+        lords,
+        sources,
+        errors,
+    };
 }

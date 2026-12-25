@@ -16,6 +16,8 @@ statements:
     sources: [kuladig-ratingen]
 precision:
   '1276': { resolution: ort }
+  '1289': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1338': { resolution: ort }
 ---
 
@@ -36,6 +38,23 @@ precision:
 - link: https://digital.ub.uni-paderborn.de/download/pdf/7854418.pdf
 
 Ratingen wird zur Stadt erhoben.
+
+## Nennung 1289
+
+- source: brendler-2015
+- page: S. 409, Anm. 2608
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+- lord: grafen-von-berg
+
+Der Ritter Adolf von Urbach ist Amtmann des Grafen von Berg in Ratingen.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 31
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Ratingen“ im Dekanat Neuss. Die Einkünfte sind mit 31 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung 1338
 

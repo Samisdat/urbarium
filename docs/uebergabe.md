@@ -21,18 +21,11 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
 
 ## Aufgaben für Bastian
 
-1. **Höhen laden.** `pnpm --filter @urbarium/tiles download hoehen` holt 900
-   Blöcke vom Land NRW. Das Skript lief bisher nur gegen einen nachgestellten
-   Server. Es lädt zuerst einen Block zur Probe und bricht ab, wenn etwas nicht
-   stimmt.
-2. **Übersicht einschalten.** Schritte in
-   [`packages/tiles/input/README.md`](../packages/tiles/input/README.md). Das
-   kann auch Claude in der CLI erledigen.
-3. **PR #1 mergen** (`feature/geruest`), danach einen PR für
+1. **PR #1 mergen** (`feature/geruest`), danach einen PR für
    `feature/prototyp` anlegen. `main` ist weit zurück.
-4. **Handytest** nach dem Stop-Gate in ADR 0007: Schieben, Zoomen, Antippen,
+2. **Handytest** nach dem Stop-Gate in ADR 0007: Schieben, Zoomen, Antippen,
    VoiceOver. Safari ist auch noch ungetestet.
-5. **Daten prüfen.** Bisher ist keine einzige Nennung geprüft:
+3. **Daten prüfen.** Bisher ist keine einzige Nennung geprüft:
 
    ```sh
    solarsteinn data/places --inbox data/checklist.txt --chunk heading:2
@@ -40,10 +33,10 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
 
    Linien und Flüsse stehen nicht in dieser Liste.
 
-6. **Dissertationen herunterladen**, falls der Server der Universität Düsseldorf
+4. **Dissertationen herunterladen**, falls der Server der Universität Düsseldorf
    wieder antwortet: Zhou 2000 (`docserv.uni-duesseldorf.de`, Derivate-2019,
    `19.pdf`) und Shala 2001 (Derivate-2085, `85.pdf`). Beide behandeln den Rhein.
-7. **Bibliothek:** Straßer, „Die Veränderungen des Rheinstromes in historischer
+5. **Bibliothek:** Straßer, „Die Veränderungen des Rheinstromes in historischer
    Zeit“, Band 1. Für den Rhein bei Köln und zwischen Kaiserswerth und
    Rheinhausen. Außerdem Keussen als PDF, falls erreichbar.
 
@@ -57,20 +50,11 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
   Dateien nicht. (ADR 0025)
 - Sind 60 % für `rekonstruktion` und 30 % für `annahme` richtig? Beide Zahlen
   hat Claude gesetzt. (ADR 0019)
-- Die Karte beginnt bei 25 m je Pixel. Für einen Blick auf das ganze Quadrat
-  fehlen die Stufen 0 bis 2. Sollen sie dazukommen?
-- Der Untertitel „Düssel und Umgebung um das Jahr 1300“ passt nicht mehr, sobald
-  das ganze Quadrat zu sehen ist.
 
 ## Aufgaben für Claude
 
 ### Als Nächstes
 
-- Übersicht mit den echten Höhen rendern und ansehen: Sitzen Flüsse in ihren
-  Tälern? Ist der Wald in den Bergen glaubwürdig? Bisher lief sie nur mit
-  erfundenem Gelände (35 MB, 2,5 Minuten, knapp 2 GB Speicher). Die Höhen sind
-  von heute: Tagebaue, Halden und Stauseen sind außerhalb von Düssel nicht
-  herausgerechnet (ADR 0021).
 - Die Höhen um Düssel kommen noch aus dem Bilddienst: nur ganze Meter, Schluss
   bei 255 m. Sie lassen sich durch die neuen Daten ersetzen. Die Maske für
   Steinbrüche und Halden muss dabei erhalten bleiben.

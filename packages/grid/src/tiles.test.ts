@@ -33,6 +33,6 @@ describe('tile scheme (ADR 0007)', () => {
     });
 
     it('picks finer levels when zooming in and stays inside the existing ones', () => {
-        expect([100, 8, 4, 2, 1, 0.1].map(levelFor)).toEqual([3, 3, 4, 5, 6, 6]);
+        expect([100, 8, 4, 2, 1, 0.1].map(levelFor)).toEqual([0, 3, 4, 5, 6, 6]);
     });
 });

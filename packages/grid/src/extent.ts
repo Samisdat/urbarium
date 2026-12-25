@@ -15,7 +15,7 @@ export const COVERAGE: Bounds = { west: 359_576, east: 365_000, south: 5_676_376
  * Turn it on as soon as packages/tiles/input/heights-square.png exists, and render again: levels up to
  * OVERVIEW_LEVEL then cover the whole square.
  */
-const HAS_OVERVIEW: boolean = false;
+const HAS_OVERVIEW: boolean = true;
 
 /** What the map shows. */
 export const SHOWN: Bounds = HAS_OVERVIEW ? EXTENT : COVERAGE;

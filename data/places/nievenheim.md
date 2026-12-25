@@ -1,0 +1,28 @@
+---
+name: Nievenheim
+kind: dorf
+statements:
+  position:
+    ground: ungefaehr
+    sources: [wikipedia-nievenheim]
+precision:
+  um 1300: { from: 1290, to: 1310, resolution: ort }
+---
+
+# Nievenheim
+
+## Lage
+
+- east: 343817
+- north: 5664889
+- level: vermutet
+- reason: Punkt des heutigen Orts nach Wikipedia. Wo die alte Kirche stand, ist noch zu prüfen.
+- link: https://de.wikipedia.org/wiki/Nievenheim
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 9
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Nyuenheim“ im Dekanat Neuss. Die Einkünfte sind mit 7 Mark im Jahr angesetzt.

@@ -41,8 +41,8 @@ export function Notes({ landUse, corrections, sources }: NotesProps) {
             <p>
                 <small>
                     Wie ein Dorf oder Hof gezeichnet ist, ist typisch ergänzt und kein Abbild. Die Strohdächer sind eine
-                    Annahme, für die noch eine Quelle fehlt. Bäume, Hügel, Figuren und die Zeichen auf den Wappen sind
-                    Zierde.
+                    Annahme, für die noch eine Quelle fehlt. Bäume, Hügel, Figuren sind Zierde. Wappen sind echt, wo wir
+                    sie gefunden haben, sonst sind Farbe und Buchstabe erfunden. Das Overlay sagt, welches es ist.
                 </small>
             </p>
             <p>

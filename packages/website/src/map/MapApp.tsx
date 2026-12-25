@@ -1,21 +1,21 @@
 'use client';
 
 import { styled } from '@linaria/react';
+import { useMemo } from 'react';
 
 import { AttestedSwitch } from './AttestedSwitch.tsx';
 import { EmbroideryDefs } from './Embroidery.tsx';
-import { EntryList } from './EntryList.tsx';
+import { Entries } from './Entries.tsx';
 import { Frieze } from './Frieze.tsx';
-import { InfoCard } from './InfoCard.tsx';
 import { LayerSwitches } from './LayerSwitches.tsx';
-import { LineInfo } from './LineInfo.tsx';
 import { MapView } from './MapView.tsx';
 import { Notes } from './Notes.tsx';
-import { PlaceInfo } from './PlaceInfo.tsx';
+import { SelectedCard } from './SelectedCard.tsx';
 import { useSelection } from './useSelection.ts';
 
+import type { Directory, Spot } from './directory.ts';
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Line, Lord, Place, Source, Trade } from '@urbarium/data';
+import type { Correction, Family, Line, Lord, Person, Place, Source, Trade } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -81,13 +81,18 @@ interface MapAppProps {
     corrections: readonly Correction[];
     sources: Record<string, Source>;
     trade: readonly Trade[];
+    people: readonly Person[];
+    families: readonly Family[];
+    /** Names and points of all places, also beyond the edge of the map. */
+    spots: Record<string, Spot>;
 }
 
-export function MapApp({ landUse, places, lines, corrections, lords, sources, trade }: MapAppProps) {
-    const map = useSelection(places, lines);
+export function MapApp(props: MapAppProps) {
+    const { landUse, places, lines, corrections, sources, people, families, spots } = props;
+    const map = useSelection(places, lines, people);
+    const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
+    const directory: Directory = { people, families, spots, shown, sources, open: map.show };
     const { selected, close } = map;
-    const place = selected?.kind === 'place' ? places.find(({ id }) => id === selected.id) : undefined;
-    const line = selected?.kind === 'line' ? lines.find(({ id }) => id === selected.id) : undefined;
 
     return (
         <Layout>
@@ -104,61 +109,36 @@ export function MapApp({ landUse, places, lines, corrections, lords, sources, tr
             <Side>
                 <Panel inert={selected !== undefined}>
                     <h1>urbarium</h1>
-                    <p>Düssel und Umgebung um das Jahr 1300</p>
-                    <LayerSwitches
-                        hidden={map.hidden}
+                    <p>1300</p>
+                    <Entries
+                        directory={directory}
                         lines={lines}
-                        onToggle={map.toggleLayer}
-                    />
-                    <AttestedSwitch
-                        checked={map.attestedOnly}
-                        lines={lines}
-                        onToggle={map.toggleAttested}
                         places={places}
-                    />
-                    <h2>Orte</h2>
-                    <EntryList
-                        entries={places}
-                        onSelect={map.showPlace}
-                    />
-                    <h2>Gewässer und Straßen</h2>
-                    <EntryList
-                        entries={lines}
-                        onSelect={map.showLine}
-                    />
+                    >
+                        <LayerSwitches
+                            hidden={map.hidden}
+                            lines={lines}
+                            onToggle={map.toggleLayer}
+                        />
+                        <AttestedSwitch
+                            checked={map.attestedOnly}
+                            lines={lines}
+                            onToggle={map.toggleAttested}
+                            places={places}
+                        />
+                    </Entries>
                     <Notes
                         corrections={corrections}
                         landUse={landUse}
                         sources={sources}
                     />
                 </Panel>
-                {place && (
-                    <InfoCard
-                        key={place.id}
-                        name={place.name}
-                        onClose={close}
-                    >
-                        <PlaceInfo
-                            lords={lords}
-                            place={place}
-                            places={places}
-                            sources={sources}
-                            trade={trade.filter(entry => entry.places.includes(place.id))}
-                        />
-                    </InfoCard>
-                )}
-                {line && (
-                    <InfoCard
-                        key={line.id}
-                        name={line.name}
-                        onClose={close}
-                    >
-                        <LineInfo
-                            line={line}
-                            sources={sources}
-                        />
-                    </InfoCard>
-                )}
+                <SelectedCard
+                    {...props}
+                    directory={directory}
+                    onClose={close}
+                    selected={selected}
+                />
             </Side>
             <Frieze id="frieze-bottom" />
         </Layout>

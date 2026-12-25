@@ -8,6 +8,8 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | --- | --- |
 | `sources` | Woher etwas stammt, mit Lizenz |
 | `lords` | Grundherren mit Farbe und Zeichen (ADR 0017) |
+| `people` | Personen mit ihren Nennungen und Verwandten (ADR 0030) |
+| `families` | Adelsfamilien mit Wappen und Sitz (ADR 0030) |
 | `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
 | `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
@@ -152,6 +154,71 @@ Was die Quelle sagt.
 - Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
 - Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
 
+## Personen, Familien und Verwandtschaft eintragen
+
+Datei `people/beispiel.md`, hier erfunden:
+
+```md
+---
+name: Arnold von Beispiel
+sex: mann
+aliases: [Arnold der Lange]
+statements:
+  family:
+    id: von-beispiel
+    ground: genannt
+    sources: [id-der-quelle]
+precision:
+  '1312': { resolution: anlage }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+- place: beispielburg
+- relation: sitz
+- rank: ritter
+- office: Drost
+- namedAs: Arnoldus miles
+
+Was die Quelle sagt.
+
+## Verwandt mit Berta von Muster
+
+- person: berta-von-muster
+- relation: schwiegerelternteil
+- ground: genannt
+- source: id-der-quelle
+- page: 12
+
+Arnold ist Bertas Schwiegersohn.
+```
+
+- `relation` bei `place`: sitz, besitz, amt oder herkunft. Belegt nur der Name den Ort, ist es `herkunft`. `place` und `relation` stehen immer zusammen.
+- `rank`, freiwillig: ritter, knappe, edelherr, graf oder buerger. Sagt die Quelle nichts, bleibt es leer.
+- `office` und `namedAs` sind freiwillig: das Amt und die Schreibweise der Quelle.
+- Hält erst die Forschung zwei Namen für dieselbe Person, steht die Nennung unter `statements: identity: indirect`.
+- `relation` bei „Verwandt mit“ sagt, wer der andere ist: elternteil, geschwister, ehe, schwiegerelternteil oder onkel-tante.
+- Eine Verwandtschaft steht nur bei einer der beiden Personen. Die Gegenseite, Schwager, Großeltern und Ähnliches rechnet der Build aus.
+- Der Satz darunter erscheint auf beiden Karten, also Namen statt „er“ und „sie“.
+- `ground`: genannt (die Quelle sagt es) oder erschlossen (Forschung schließt darauf)
+- Familien stehen in `families`, mit Nennungen wie oben, aber ohne `rank`, `office` und `amt`. `branchOf` nennt die Familie, von der ein Zweig abstammt.
+
+Ein Wappen steht im Kopf der Familie, sonst beim Grundherrn:
+
+```yaml
+arms:
+  text: Roter Löwe in Silber.
+  charge: loewe
+  colours: [silber, rot]
+  sources: [id-der-quelle]
+```
+
+- `charge`, freiwillig: loewe, kreuz, schachbalken oder wechselzinnenbalken. Ohne `charge` zeigt die Karte nur den Text.
+- `colours`, freiwillig: Grund, Figur und bei Bedarf eine zweite Farbe der Figur.
+- Geprüft wird mit `solarsteinn data/people --chunk heading:2`, ebenso `data/families`.
+
 ## Quellen und Wahrscheinlichkeit
 
 Jede Angabe braucht eine Quelle und bekommt daraus eine Wahrscheinlichkeit (ADR 0019). Die Zahl rechnet der Build aus, eingetragen wird nur der Grund:
@@ -228,7 +295,7 @@ Was die Quelle sagt.
 - Wohnte dort niemand, etwa in einer Kirche, steht statt `households` `- countedAt: duessel`.
 - `link` ist freiwillig und führt direkt zur Seite der Quelle. Beim Prüfen spart er das Suchen.
 - `householdSize` (Personen je Haushalt) ist freiwillig, sonst gelten 5 bis 7.
-- Für einen neuen Grundherrn kommt eine Datei in `lords` dazu.
+- Für einen neuen Grundherrn kommt eine Datei in `lords` dazu. Ist er eine Adelsfamilie, verweist `family` auf ihre Datei.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
 
 ## Prüfen in solarsteinn

@@ -5,8 +5,11 @@ statements:
   position:
     ground: nachfolger
     sources: [kuladig-heltorf]
+  existence:
+    indirect: ['1303']
 precision:
   um 1050: { from: 1001, to: 1100, resolution: anlage }
+  '1303': { resolution: ort }
 ---
 
 # Heltorf
@@ -27,3 +30,11 @@ precision:
 - lord: stift-kaiserswerth
 
 Ein Rentenverzeichnis des Stifts Kaiserswerth nennt den Hof „Heletorpe“.
+
+## Nennung 1303
+
+- source: brendler-2015
+- page: S. 304, nach der Urkunde des Klosters Saarn vom 30. Oktober
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Ein Ritter Zobbo ist Amtsträger des Grafen von Berg in Angermund. Brendler setzt ihn mit Albert Sobbe von Heltorf gleich, der von 1282 bis 1314 bezeugt ist. Genannt ist die Person, nicht der Hof.
