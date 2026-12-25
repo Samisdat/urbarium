@@ -109,7 +109,7 @@ export function MapApp(props: MapAppProps) {
             <Side>
                 <Panel inert={selected !== undefined}>
                     <h1>urbarium</h1>
-                    <p>Düssel und Umgebung um das Jahr 1300</p>
+                    <p>1300</p>
                     <Entries
                         directory={directory}
                         lines={lines}
