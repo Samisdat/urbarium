@@ -38,3 +38,19 @@ pnpm --filter @urbarium/tiles download
 - Danach liegen Höhen (Raster 10 m) und Uraufnahme (2,5 m je Pixel) in
   `packages/tiles/download`, nicht in Git. Prüfsummen stehen in `SHA256SUMS`.
 - Ein zweiter Aufruf macht dort weiter, wo der erste aufgehört hat.
+
+## Höhen für die Übersicht
+
+`heights-square.png` ist `download/hoehen-quadrat.png` aus `download hoehen`.
+
+- Quelle: Geobasis NRW, Digitales Geländemodell, Lizenz dl-de/zero-2-0
+- Abruf: 2026-12-25 über den WCS `wcs_nw_dgm`, 900 Blöcke vom Mac aus
+- Ausschnitt: das ganze Quadrat, Ost 335 000 bis 395 000, Nord 5 643 000 bis
+  5 703 000
+- Format: 16 Bit, Höhe in Dezimetern, 1500 × 1500 Zellen zu je 40 m
+- Keine Zelle ist 0, es gibt also keine Lücken. Die Höhen reichen von 0,1 m bis
+  446,9 m. 124 Zellen in der Rheinebene liegen unter 20 m, vermutlich Baggerseen
+  und Kiesgruben von heute.
+- Nicht bearbeitet: Tagebaue, Halden und Stauseen sind nicht herausgerechnet
+  (ADR 0021).
+- Gerendert: 334 Kacheln, 41,2 MB, knapp 2 Minuten, 1,2 GB Speicher.
