@@ -1,7 +1,6 @@
 ---
 name: Solingen
 kind: dorf
-kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
 rights:
   - kind: gericht
     mention: '1302'
@@ -10,8 +9,10 @@ statements:
     ground: ortskern
     sources: [kuladig-solingen]
 precision:
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1302': { resolution: ort }
   '1303': { resolution: ort }
+  '1312': { resolution: kirchspiel }
 ---
 
 # Solingen
@@ -23,6 +24,14 @@ precision:
 - level: erschlossen
 - reason: Punkt der Stadtkirche am Fronhof nach KuLaDig. Auf dem Fronhof tagte später auch das Landgericht (Brendler, S. 109).
 - link: https://www.kuladig.de/Objektansicht/Drucken/KLD-262022
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 310, Dekanat Deutz Nr. 10
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Solingen“ im Dekanat Deutz. Die Einkünfte sind mit 5 Mark im Jahr angesetzt. Der Vikar bekommt acht Mark.
 
 ## Nennung 1302
 
@@ -39,3 +48,13 @@ Das Gericht des Grafen Wilhelm von Berg in Solingen wird mit seinen Schöffen zu
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Der Vogt von Solingen vertritt den Grafen, als ein Hof der Johanniter von seinen Pflichten befreit wird.
+
+## Nennung 1312
+
+- source: harless-1868-heberegister
+- page: S. 143
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„In parrochia Salingen“ Auf Deutsch: Im Kirchspiel Solingen.
+
+Hier wohnen Wachszinsige des Stifts Gerresheim: Arnold von Winthovel, Christina von Katternberg und viele andere. Der Ort hatte also eine Pfarrkirche. Das Jahr ist ergänzt, erhalten ist nur das Ende der Zahl.

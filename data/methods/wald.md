@@ -1,11 +1,11 @@
 ---
-title: Wie ich den Wald von 1300 schätzen
+title: Wie ich den Wald von 1300 schätze
 summary: Keine Karte zeigt den Wald um 1300. Ich setze eine Menge aus der Forschung an und verteile sie nach Hinweisen im Gelände.
 sources: [bork-1998, mies-2000, uraufnahme-1846, geobasis-dgm]
 adrs: ['0015', '0016', '0029']
 ---
 
-# Wie ich den Wald von 1300 schätzen
+# Wie ich den Wald von 1300 schätze
 
 Eine Karte des Waldes um 1300 gibt es nicht. Auch Pollenprofile, aus denen
 sich der Wald einer Gegend ablesen ließe, fehlen im Bergischen Land

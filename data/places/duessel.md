@@ -33,10 +33,11 @@ precision:
 
 ## Nennung um 1300
 
-- source: mooren-1892
-- page: Inhaltsverzeichnis, Dekanat Neuss Nr. 33
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 34
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
 
-Der Liber valoris, ein Verzeichnis für den Zehnt um 1300, führt Düssel als „Dussel“.
+Der Liber valoris führt „Dusele“ im Dekanat Neuss. Die Einkünfte sind mit 7 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer. Der Vikar bekommt vier Mark.
 
 ## Nennung 1324
 

@@ -31,7 +31,15 @@ const horses: ActivityFinding = {
     east: 362_385,
     north: 5_678_897,
     level: 'vermutet',
-    rule: { id: 'pferdezucht', name: 'Pferdezucht', usage: 'weide', hectares: 20, radius: 1000, sources: [] },
+    rule: {
+        id: 'pferdezucht',
+        name: 'Pferdezucht',
+        usage: 'weide',
+        hectares: 20,
+        radius: 1000,
+        sources: [],
+        method: 'taetigkeiten',
+    },
 };
 
 function around(land: LandUse, spot: { east: number; north: number }, radius: number) {

@@ -8,6 +8,7 @@ statements:
     sources: [kuladig-eller]
 precision:
   '1081': { resolution: ort }
+  um 1225: { from: 1218, to: 1231, resolution: ort }
   '1309': { resolution: anlage }
 ---
 
@@ -28,6 +29,16 @@ precision:
 - link: https://digital.ub.uni-paderborn.de/download/pdf/7854387.pdf
 
 Der Ort wird zum ersten Mal genannt.
+
+## Nennung um 1225
+
+- source: harless-1868-heberegister
+- page: S. 119
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„Elnere quindecim denarios et obulum.“ Auf Deutsch: Eller 15 Pfennige und einen halben.
+
+Ein Gut in Eller zahlt Zins an den Derner Hof des Stifts Gerresheim.
 
 ## Nennung 1309
 

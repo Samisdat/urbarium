@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { readPeriod } from './period.ts';
-import { existenceStatement, groundStatement, lordStatement } from './statement.ts';
+import { existenceStatement, groundStatement, lordStatement, useSourceKinds } from './statement.ts';
 
 import type { Mention } from './mention.ts';
 
@@ -20,6 +20,7 @@ const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     holder: undefined,
     stillStanding: false,
     statement: 'Test',
+    quote: undefined,
     verified: true,
     ...extra,
 });
@@ -109,5 +110,18 @@ describe('position, people and course', () => {
         expect(groundStatement('bau', ['test'], false)).toMatchObject({ probability: 50, whenChecked: 100 });
         expect(groundStatement('umgebung', ['test'], true).probability).toBe(50);
         expect(groundStatement('angenommen', [], true)).toMatchObject({ probability: 20, references: [] });
+    });
+});
+
+describe('kinds of sources (ADR 0031)', () => {
+    it('weigh by the strongest source and round down to steps of five', () => {
+        useSourceKinds({ thesis: 'forschung', inventory: 'inventar', society: 'heimatkunde', wiki: 'nachschlagewerk' });
+        const within = (...sources: string[]) =>
+            existence(...sources.map((source, index) => at(1290 + 2 * index, { source })));
+        expect([within('thesis'), within('inventory'), within('society'), within('wiki')]).toEqual([90, 80, 60, 50]);
+        expect(within('wiki', 'thesis')).toBe(95);
+        expect(groundStatement('nachfolger', ['inventory'], true).probability).toBe(70);
+        expect(groundStatement('angenommen', [], true).probability).toBe(20);
+        useSourceKinds({});
     });
 });

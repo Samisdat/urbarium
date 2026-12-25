@@ -20,7 +20,7 @@ precision:
 
 - east: 380741
 - north: 5698561
-- level: erschlossen
+- level: vermutet
 - reason: Das spätere Haus steht noch und hat einen mittelalterlichen Keller, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Haus_Herbede
 

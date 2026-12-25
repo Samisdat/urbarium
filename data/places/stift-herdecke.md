@@ -22,7 +22,7 @@ precision:
 
 - east: 390918
 - north: 5695450
-- level: belegt
+- level: erschlossen
 - reason: Die Stiftskirche steht noch, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Evangelische_Kirche_Herdecke
 

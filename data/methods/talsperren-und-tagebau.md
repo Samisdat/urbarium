@@ -1,11 +1,11 @@
 ---
-title: Wie ich Tagebaue auffüllen und Talsperren leeren
+title: Wie ich Tagebaue auffülle und Talsperren leere
 summary: Die Höhen stammen von heute. Wo Menschen das Gelände nach 1300 verändert haben, ersetze ich es durch eine begründete Schätzung.
 sources: [geobasis-dgm, uraufnahme-1846, uraufnahme]
 adrs: ['0021', '0022']
 ---
 
-# Wie ich Tagebaue auffüllen und Talsperren leeren
+# Wie ich Tagebaue auffülle und Talsperren leere
 
 Die Höhen der Karte stammen aus dem Geländemodell des Landes von heute
 (`geobasis-dgm`). Täler und Hügel sind über 700 Jahre weitgehend gleich
@@ -23,10 +23,8 @@ und Quelle. Die Seite nennt sie alle unter „Anders als heute“.
 Wie wahrscheinlich die geschätzte Höhe stimmt, hängt davon ab, woher sie kommt.
 Die Zahl meint: Die Höhe stimmt auf etwa zehn Meter.
 
-| Woher | Prozent |
-| --- | --- |
-| Eine alte Karte zeigt die Höhen von vor dem Eingriff | 80 |
-| Aus dem Gelände ringsum geschätzt | 50 |
+- **Alte Karte:** Sie zeigt die Höhen von vor dem Eingriff. 80 %.
+- **Gelände ringsum:** Die Höhe ist aus der Umgebung geschätzt. 50 %.
 
 Bisher kenne ich für keine Stelle eine alte Karte mit Höhen. Alle
 Schätzungen kommen deshalb aus dem Gelände ringsum.

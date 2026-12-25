@@ -24,6 +24,7 @@ export interface Rule {
     hectares: number;
     radius: number;
     sources: string[];
+    method: string | undefined;
 }
 
 interface Spot {
@@ -86,6 +87,7 @@ export function parseRule(id: string, markdown: string): Rule {
         hectares: rule.hectares,
         radius: rule.radius,
         sources: rule.sources,
+        method: rule.method,
     };
 }
 
