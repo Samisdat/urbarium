@@ -87,6 +87,14 @@ const statementsSchema = z.strictObject({
             'ohne Quelle ist der Grund „angenommen“, sonst nicht'
         )
         .optional(),
+    /** That people were buried around the church (ADR 0033). */
+    churchyard: z
+        .strictObject({
+            ground: z.enum(['kirchhof', 'pfarrkirche']),
+            sources: z.array(id).min(1),
+            valid: validitySchema.optional(),
+        })
+        .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
     existence: hints.optional(),
     lord: hints.optional(),

@@ -223,9 +223,10 @@ export function loadDataset(root: string, year?: number): Dataset {
         ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
         ...[
-            ...places.flatMap(({ id, position, residents }) => [
+            ...places.flatMap(({ id, position, residents, churchyard }) => [
                 { id, statement: position },
                 ...(residents ? [{ id, statement: residents.statement }] : []),
+                ...(churchyard ? [{ id, statement: churchyard.statement }] : []),
             ]),
             ...lines.map(({ id, course }) => ({ id, statement: course })),
             ...corrections,
