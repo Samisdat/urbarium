@@ -33,6 +33,7 @@ die Pferdezucht als Tätigkeit.
 | Tätigkeit | Nutzung | Fläche | Grundlage |
 | --- | --- | --- | --- |
 | Eisenverhüttung | Niederwald | 8 ha | Kohlebedarf aus Quellen, Menge an Eisen angenommen |
+| Bergbausiedlung | Niederwald | 100 ha | Holzertrag aus einer Quelle, Bedarf je Haus angenommen |
 | Schweinemast | Hutewald | 20 ha | angenommen |
 | Schafhaltung | Weide | 15 ha | angenommen |
 
@@ -48,7 +49,12 @@ aussehen. Der Waldanteil insgesamt bleibt gleich (ADR 0015).
 
 - Erster Befund ist die Verhüttung in Strünken an der Dhünn. Der Hof gehörte 1340
   St. Gereon und ist auch als Ort eingetragen.
-- Die Karte um Düssel ändert sich nicht, Strünken liegt außerhalb.
+- Zweiter Befund ist die Bergbausiedlung an der Silberkaule. Sie und drei weitere
+  Bergwerke sind auch Orte.
+- **Bergwerke sind um 1300 unsicher.** Die Blüte lag im 12. und 13. Jahrhundert, aus
+  dem 14. kennt Gechter in der Region keine Grube. Der Grund steht in
+  `kindAssumed`.
+- Die Karte um Düssel ändert sich nicht, alle Befunde liegen außerhalb.
 
 ## Offen
 
@@ -57,9 +63,21 @@ aussehen. Der Waldanteil insgesamt bleibt gleich (ADR 0015).
     außerhalb des Quadrats liegen.
   - Asmannskotten bei Wermelskirchen: Tutlies und Stapel, Archäologisches
     Korrespondenzblatt 22, 1992, S. 137 ff.
-  - Wermelskirchen, Odenthal, Kürten, Overath und Engelskirchen: Gechter, nur die
-    Orte sind bekannt. Aufsätze liegen bei der UB Heidelberg, die Seite sperrt
-    automatische Zugriffe.
+  - Wermelskirchen, Odenthal, Kürten, Overath und Engelskirchen: Gechter 2012 nennt
+    nur die Gemeinden. Lagen könnten in seinem Überblick von 2002 stehen
+    (Schriftenreihe des Geschichtsvereins Rösrath 32, S. 25 bis 42)
+    oder in den Grabungsberichten zur Großen Dhünntalsperre. Rech 1994 ist gelesen
+    und nennt keine einzelnen Plätze.
+- **Handel mit Eisen aus dem Bergischen:** Rech hält es für wahrscheinlich, dass die
+  Barren von 6 bis 10 cm Länge von den Verhüttungsplätzen aus verhandelt wurden. Ohne
+  Jahr, Kaufmann und Ort ist das kein Beleg für `data/trade`.
+- **Bergbau in Wülfrath:**
+  - Drozdzewski, Juch und Heckmann, Hochmittelalterliches Bleibergwerk in
+    Wülfrath-Rützkausen entdeckt, 25 Jahre Archäologie im Rheinland, S. 162 bis 164.
+  - Schächte des 13. Jahrhunderts, die beim Kalkabbau gefunden wurden (Gechter,
+    S. 419). Welcher Steinbruch gemeint ist, steht dort nicht.
+  - Die Nennung eines Silberbergwerks von 1301: Urkunde suchen, Wesoly im
+    Rheinischen Städteatlas lesen.
 - **Abgaben auswerten:** zuerst die Urbare der Abtei Werden.
 - **Quellen für die Annahmen** bei Schweinen, Schafen und Pferden.
 - Eigene Zeichnung für Niederwald und Hutewald.

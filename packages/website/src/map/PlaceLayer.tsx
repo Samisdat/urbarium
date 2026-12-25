@@ -20,6 +20,7 @@ const RANK: Record<PlaceKind, number> = {
     landzoll: 5,
     gericht: 5,
     richtstaette: 5,
+    bergwerk: 5,
     hof: 6,
     muehle: 7,
     weiler: 8,

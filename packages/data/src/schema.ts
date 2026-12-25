@@ -107,6 +107,7 @@ const kindSchema = z.enum([
     'landzoll',
     'gericht',
     'richtstaette',
+    'bergwerk',
 ]);
 export type PlaceKind = z.infer<typeof kindSchema>;
 

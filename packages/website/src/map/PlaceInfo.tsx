@@ -41,6 +41,7 @@ const KINDS: Record<Place['kind'], string> = {
     landzoll: 'Landzoll',
     gericht: 'Gericht',
     richtstaette: 'Richtstätte',
+    bergwerk: 'Bergwerk',
 };
 const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof', gericht: 'Gericht' };
 
