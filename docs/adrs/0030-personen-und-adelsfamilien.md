@@ -223,7 +223,7 @@ Ein Vertrag über eine Erbteilung nennt Haus Eller und bezeichnet es als Burg.
   verwandt ist oder eine Verwandtschaft doppelt eingetragen ist.
 - `resolution` ist bisher Pflicht, passt aber nur auf Nennungen mit Ort. Bis auf
   Weiteres steht sonst `gebiet`.
-- 32 Personen und 14 Familien sind eingetragen, alle ungeprüft. Auch jeder
+- 46 Personen und 19 Familien sind eingetragen, alle ungeprüft. Auch jeder
   Abschnitt zur Verwandtschaft braucht ein Urteil in solarsteinn.
 - `docs/ritter-um-1300.md` nennt nur noch, wer keine Datei hat, meist weil der Ort
   fehlt.
