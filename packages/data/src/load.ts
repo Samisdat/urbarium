@@ -12,6 +12,7 @@ import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
+import { parseTrade } from './trade.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
@@ -21,6 +22,7 @@ import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { Statement } from './statement.ts';
+import type { Trade } from './trade.ts';
 
 export interface Line {
     id: string;
@@ -75,6 +77,8 @@ export interface Dataset {
     lines: Line[];
     /** Roads that sources name (ADR 0027). */
     roads: Road[];
+    /** What sources say about trade, not shown on the map yet (ADR 0028). */
+    trade: Trade[];
     areas: Area[];
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
@@ -182,6 +186,8 @@ export function loadDataset(root: string, year?: number): Dataset {
     errors.push(...misfits);
     const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period, members.get(id))).flat();
 
+    const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
+
     const areas = readAll('areas', '.geojson', parseArea);
 
     const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
@@ -207,7 +213,9 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const references = [
         ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
-        ...[...places, ...rawFindings].flatMap(({ id, mentions }) => mentions.map(({ source }) => ({ id, source }))),
+        ...[...places, ...rawFindings, ...trade].flatMap(({ id, mentions }) =>
+            mentions.map(({ source }) => ({ id, source }))
+        ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
         ...[
             ...places.flatMap(({ id, position, residents }) => [
@@ -223,5 +231,5 @@ export function loadDataset(root: string, year?: number): Dataset {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
     }
     const farms = farmLists.flatMap(({ points }) => points);
-    return { period, places, lines, roads, areas, corrections, farms, findings, lords, sources, errors };
+    return { period, places, lines, roads, trade, areas, corrections, farms, findings, lords, sources, errors };
 }

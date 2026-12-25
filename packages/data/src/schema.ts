@@ -7,7 +7,7 @@ import { LEVELS } from './level.ts';
 const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
-const text = z.string().trim().min(1);
+export const text = z.string().trim().min(1);
 
 /** German copyright lasts until the end of the 70th year after the last contributor died. */
 function isPublicDomain(died: number): boolean {
@@ -134,7 +134,7 @@ const kindsSchema = z.union([
 export const RESOLUTIONS = ['bau', 'anlage', 'ort', 'kirchspiel', 'gebiet'] as const;
 export type Resolution = (typeof RESOLUTIONS)[number];
 
-const precisionSchema = z.record(
+export const precisionSchema = z.record(
     mentionTitle,
     z.strictObject({
         resolution: z.enum(RESOLUTIONS),
@@ -279,7 +279,7 @@ export const roadHeadSchema = z.strictObject({
     precision: precisionSchema,
 });
 
-/** What a mention of a road can say. It has no lord and no building. */
+/** What a mention of a road or of trade can say. It has no lord and no building. */
 export const roadMentionSchema = z.strictObject({ source: id, page: text, link: z.url().optional() });
 
 const ring = z.array(coordinate).min(4);

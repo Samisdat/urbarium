@@ -9,6 +9,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `sources` | Woher etwas stammt, mit Lizenz |
 | `lords` | Grundherren mit Farbe und Zeichen (ADR 0017) |
 | `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
+| `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
@@ -111,6 +112,38 @@ Was die Quelle sagt.
 - `courses`: Verläufe, die für dieses Stück infrage kommen. `line` nennt eine Datei in `lines`. Ein noch nicht gezeichneter Verlauf braucht `name`, `sources` und `reason`.
 - Eine Linie mit `kind: strasse` braucht so eine Datei. Ein Weg ohne Nennung ist ein `weg`.
 - Geprüft wird mit `solarsteinn data/roads --chunk heading:2`.
+
+## Handel eintragen
+
+Datei `trade/beispiel.md`, hier erfunden:
+
+```md
+---
+name: Beispielwolle in London
+kind: geschaeft
+merchants: [Beispielstadt]
+goods: [Wolle]
+seenAt: London
+direction: ausfuhr
+precision:
+  '1312': { resolution: ort }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+
+Was die Quelle sagt.
+```
+
+- `kind`: geschaeft (Ware oder Kaufleute waren wirklich dort) oder recht (Zolltarif, Privileg, Stapel)
+- `merchants`: Heimatorte der Kaufleute. Bei `recht` darf die Liste leer sein.
+- `goods`: darf leer sein, wenn die Quelle keine Ware nennt.
+- `seenAt`, freiwillig: wo die Quelle Ware oder Kaufleute sieht oder wo das Recht gilt.
+- `direction`, freiwillig: einfuhr oder ausfuhr, von `seenAt` aus gesehen.
+- Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
+- Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
 
 ## Quellen und Wahrscheinlichkeit
 

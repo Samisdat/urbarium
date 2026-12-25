@@ -29,3 +29,4 @@
 | [0025](0025-genauigkeit.md) | Wie genau ein Beleg in Zeit und Raum ist | Akzeptiert |
 | [0026](0026-arten-von-eintraegen.md) | Welche Arten von Einträgen es gibt | Akzeptiert |
 | [0027](0027-strassen.md) | Straßen mit Nennungen und mehreren Verläufen | Vorgeschlagen |
+| [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
