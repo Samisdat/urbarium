@@ -189,6 +189,23 @@ test('a son-in-law links to his father-in-law, whose card names the seat', async
     await expect(page.getByRole('button', { name: /^Gottschalk von dem/ })).toBeFocused();
 });
 
+test('the seat of a relative leads to the place on the map, outside the fine coverage too', async ({ page }) => {
+    await search(page).fill('gottschalk bott');
+    await page.getByRole('button', { name: /^Gottschalk von dem/ }).click();
+    const son = card(page, 'Gottschalk von dem Bottlenberg');
+    for (const relative of ['Ludwig von Eller', 'Heinrich von Eller', 'Katharina von Eller']) {
+        await expect(son.getByRole('button', { name: relative })).toBeVisible();
+    }
+
+    await son
+        .getByRole('listitem')
+        .filter({ hasText: 'Schwiegersohn von Ludwig von Eller' })
+        .getByRole('button', { name: 'Eller', exact: true })
+        .click();
+    await expect(card(page, 'Eller').getByRole('heading')).toBeFocused();
+    await expect.poll(() => position(page)).toEqual([349731, 5673724, 2]);
+});
+
 test('a family links to its seat on the map, and the place links back', async ({ page }) => {
     await farm(page).click();
     await card(page, 'Hof zu Düssel').getByRole('button', { name: 'Herren von Düssel' }).click();
