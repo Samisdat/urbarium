@@ -11,6 +11,7 @@ statements:
     sources: [kuladig-abtei-deutz]
 precision:
   '1289': { resolution: kirchspiel }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # Deutz
@@ -30,3 +31,11 @@ precision:
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Von diesem Jahr an ist überliefert, wo Pfarre und Gericht Deutz endeten.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 310, Dekanat Deutz Nr. 2
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Tuytium“ im Dekanat Deutz. Die Einkünfte sind mit 18 Mark im Jahr angesetzt.

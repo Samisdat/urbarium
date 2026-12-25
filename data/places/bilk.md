@@ -1,7 +1,6 @@
 ---
 name: Bilk
 kind: dorf
-kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
 rights:
   - kind: gericht
     mention: '1301'
@@ -10,6 +9,8 @@ statements:
     ground: ortskern
     sources: [wikipedia-alt-st-martin]
 precision:
+  um 1225: { from: 1218, to: 1231, resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1301': { resolution: ort }
 ---
 
@@ -22,6 +23,24 @@ precision:
 - level: vermutet
 - reason: Punkt der alten Pfarrkirche St. Martin nach Wikipedia, umgerechnet nach UTM.
 - link: https://de.wikipedia.org/wiki/Alt_St._Martin_(D%C3%BCsseldorf)
+
+## Nennung um 1225
+
+- source: harless-1868-heberegister
+- page: S. 119
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„Unus in bilke quinque solidos et unum denarium et duos sextarios auene“ Auf Deutsch: Einer in Bilk fünf Schilling, einen Pfennig und zwei Sester Hafer.
+
+Drei Leute in Bilk zahlen Zins an den Derner Hof des Stifts Gerresheim. Im maschinell erkannten Text steht „büke“, die Lesung „bilke“ ist am Scan zu prüfen.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 26
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Bilke“ im Dekanat Neuss. Die Einkünfte sind mit 40 Schilling im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung 1301
 

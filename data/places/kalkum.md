@@ -11,6 +11,7 @@ statements:
 precision:
   '1176': { resolution: ort }
   '1265': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1300': { resolution: ort }
   '1317': { resolution: ort }
 ---
@@ -48,6 +49,14 @@ Der Ritter Hermann und der Vogt Heinrich von Kalkum sind Lehnsleute des Stifts G
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Graf Wilhelm I. von Berg zählt Gottschalk von Kalkum zu seinen treuen Rittern. Genannt ist die Person, nicht der Hof.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 28
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Calicheim“ im Dekanat Neuss. Die Einkünfte sind mit 23 und einer halben Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung 1317
 
