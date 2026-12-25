@@ -15,7 +15,7 @@ precision:
 
 - east: 386121
 - north: 5653233
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Kirche im Ortskern nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Severin_(Lindlar)
 

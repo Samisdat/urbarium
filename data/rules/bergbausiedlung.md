@@ -4,6 +4,7 @@ usage: niederwald
 hectares: 100
 radius: 1500
 sources: [linzer-gespraeche-eisenzeit]
+method: taetigkeiten
 ---
 
 # Bergbausiedlung

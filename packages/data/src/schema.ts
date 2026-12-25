@@ -3,31 +3,8 @@ import { z } from 'zod';
 
 import { LEVELS } from './level.ts';
 
-/** Only these licences may enter the repository (ADR 0011). */
-const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
-
 export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
 export const text = z.string().trim().min(1);
-
-/** German copyright lasts until the end of the 70th year after the last contributor died. */
-function isPublicDomain(died: number): boolean {
-    return died + 70 < new Date().getFullYear();
-}
-
-export const sourceSchema = z
-    .strictObject({
-        title: text,
-        year: z.number().int(),
-        licence: z.enum(LICENCES),
-        /** Year the last contributor with a copyright died, required for "gemeinfrei". */
-        died: z.number().int().optional(),
-        link: z.url().optional(),
-        note: text.optional(),
-    })
-    .refine(
-        ({ licence, died }) => licence !== 'gemeinfrei' || (died !== undefined && isPublicDomain(died)),
-        'gemeinfrei braucht „died“, und das muss mehr als 70 Jahre her sein'
-    );
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
 export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
@@ -62,6 +39,8 @@ export const periodSchema = z
             woodShare: z.number().min(0).max(1),
             arablePerFarm: z.number().positive(),
             sources: z.array(id).min(1),
+            /** The article that explains what of it is assumed (ADR 0031). */
+            method: id,
         }),
     })
     .refine(
@@ -80,11 +59,16 @@ const statementsSchema = z.strictObject({
         .strictObject({
             ground: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
             sources: z.array(id),
+            method: id.optional(),
             valid: validitySchema.optional(),
         })
         .refine(
             ({ ground, sources }) => (ground === 'angenommen') === (sources.length === 0),
             'ohne Quelle ist der Grund „angenommen“, sonst nicht'
+        )
+        .refine(
+            ({ ground, method }) => ground !== 'angenommen' || method !== undefined,
+            'eine Annahme braucht „method“, den Artikel, der sie erklärt'
         )
         .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
@@ -205,14 +189,20 @@ export const findingPositionSchema = z.union([
     positionSchema.extend({ radius: radius.optional() }),
 ]);
 
-export const ruleSchema = z.strictObject({
-    name: text,
-    usage: usageSchema,
-    hectares: z.number().positive().max(500),
-    radius: radius,
-    /** Empty means that the numbers are our own assumption. */
-    sources: z.array(id),
-});
+export const ruleSchema = z
+    .strictObject({
+        name: text,
+        usage: usageSchema,
+        hectares: z.number().positive().max(500),
+        radius: radius,
+        /** Empty means that the numbers are an own assumption, explained in the article `method`. */
+        sources: z.array(id),
+        method: id.optional(),
+    })
+    .refine(
+        ({ sources, method }) => sources.length > 0 || method !== undefined,
+        'ohne Quelle braucht die Regel „method“, den Artikel, der die Annahme erklärt'
+    );
 
 /** "4" or "3 bis 5" */
 const range = z
@@ -242,6 +232,8 @@ export const mentionSchema = z.strictObject({
     /** Who held the place for the lord. */
     holder: text.optional(),
     dues: text.optional(),
+    /** Word for word, only from openly licensed sources (ADR 0031). */
+    quote: text.optional(),
     stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 

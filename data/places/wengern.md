@@ -18,7 +18,7 @@ precision:
 
 - east: 384671
 - north: 5695749
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Dorfkirche nach Wikipedia, der Ort lag darum herum.
 - link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
 

@@ -17,7 +17,7 @@ precision:
 
 - east: 369286
 - north: 5674345
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der reformierten Kirche im Ortskern nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Reformierte_Kirche_Cronenberg
 

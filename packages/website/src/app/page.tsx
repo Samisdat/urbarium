@@ -11,7 +11,7 @@ import type { LandShares } from '../map/LandUseNote.tsx';
 const DATA = resolve(process.cwd(), '../../data');
 
 export default function Home() {
-    const { places, lines, trade, people, families, corrections, lords, sources, errors } = loadDataset(DATA);
+    const { places, lines, trade, people, families, corrections, lords, sources, methods, errors } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
 
     // Written together with the tiles, so text and map always agree (ADR 0015).
@@ -31,6 +31,7 @@ export default function Home() {
             landUse={landUse}
             lines={nearby}
             lords={lords}
+            methods={methods.map(({ id, title }) => ({ id, title }))}
             people={byName(people)}
             places={sorted}
             sources={sources}
