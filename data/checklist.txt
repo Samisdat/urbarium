@@ -179,3 +179,13 @@ data/places/hagen.md
 data/places/radevormwald.md
 data/places/breckerfeld.md
 data/places/lennep.md
+data/places/barkhoven.md
+data/places/kalkhoven.md
+data/places/einern.md
+data/places/hetterscheidt.md
+data/places/dahlhausen.md
+data/places/linden.md
+data/places/heisingen.md
+data/places/ruetzkausen.md
+data/places/flandersbach.md
+data/places/katernberg.md

@@ -10,6 +10,7 @@ statements:
 precision:
   um 900: { from: 890, to: 910, resolution: ort }
   '1001': { resolution: anlage }
+  um 1150: { from: 1101, to: 1200, resolution: ort }
   '1194': { resolution: ort }
 ---
 
@@ -39,6 +40,17 @@ Die Abtei Werden hat Land in der „villa Stipula“.
 - holder: Graf Liutger
 
 Kaiser Otto III. gibt den Haupthof „Stipenlo“ an Graf Liutger.
+
+## Nennung um 1150
+
+- source: lacomblet-1857-werden
+- page: S. 268
+- link: https://archive.org/details/archivfurdiegesc2185unse
+- holder: Ricwin, zinspflichtig an die Abtei Werden
+
+„De Stiple Ricwinus obulum. II solid. VI mod. silig.“ Auf Deutsch: Von Stiepel gibt Ricwin einen halben Pfennig, zwei Schilling und sechs Scheffel Roggen.
+
+Er zahlt an den Hof Krawinkel der Abtei Werden bei Bochum.
 
 ## Nennung 1194
 
