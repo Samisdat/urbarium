@@ -1,7 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import { loadDataset } from '@urbarium/data';
 import { COVERAGE, EXTENT, TILE_SIZE } from '@urbarium/grid';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import { DATA_DIR, HEIGHTS_FILE } from './fingerprint.ts';
 import { drawLevel } from './ground.ts';
@@ -15,11 +15,20 @@ import type { Ground } from './ground.ts';
 const pixelsOf = ({ svg }: Ground) =>
     new Resvg(resolveTokens(svg), { font: { loadSystemFonts: false } }).render().pixels;
 
+/** Both tests need the real map, and reading it takes seconds. */
+const loadMap = async () => {
+    const terrain = await loadTerrain(HEIGHTS_FILE);
+    const data = loadDataset(DATA_DIR);
+    return { terrain, data, land: estimateLandUse(terrain, data) };
+};
+let map: Awaited<ReturnType<typeof loadMap>>;
+beforeAll(async () => {
+    map = await loadMap();
+});
+
 describe('drawLevel', () => {
-    it('leaves no seam between two blocks', async () => {
-        const terrain = await loadTerrain(HEIGHTS_FILE);
-        const data = loadDataset(DATA_DIR);
-        const land = estimateLandUse(terrain, data);
+    it('leaves no seam between two blocks', () => {
+        const { terrain, data, land } = map;
         const { block } = drawLevel(4, { ...COVERAGE }, terrain, data, land);
         const both = pixelsOf(block([0, 1], [0, 0]));
         const right = pixelsOf(block([1, 1], [0, 0]));
@@ -54,9 +63,8 @@ describe('estimateOverview', () => {
         ],
     };
 
-    it('puts woods on slopes and meadows next to rivers, and invents no fields', async () => {
-        const data = loadDataset(DATA_DIR);
-        const detail = estimateLandUse(await loadTerrain(HEIGHTS_FILE), data);
+    it('puts woods on slopes and meadows next to rivers, and invents no fields', () => {
+        const { data, land: detail } = map;
         const { uses, columns, cell: metres } = estimateOverview(terrain as never, data, detail);
         const useAt = (east: number, north: number) =>
             uses[Math.floor((EXTENT.north - north) / metres) * columns + Math.floor((east - EXTENT.west) / metres)];
