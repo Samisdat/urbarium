@@ -17,6 +17,7 @@ statements:
 precision:
   '1276': { resolution: ort }
   '1289': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1338': { resolution: ort }
 ---
 
@@ -46,6 +47,14 @@ Ratingen wird zur Stadt erhoben.
 - lord: grafen-von-berg
 
 Der Ritter Adolf von Urbach ist Amtmann des Grafen von Berg in Ratingen.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 31
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Ratingen“ im Dekanat Neuss. Die Einkünfte sind mit 31 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung 1338
 
