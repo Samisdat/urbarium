@@ -83,3 +83,4 @@ data/places/kloster-makkabaeer.md
 data/places/kloster-st-mauritius.md
 data/places/kloster-st-maximin.md
 data/places/kloster-augustinereremiten.md
+data/places/struenken.md

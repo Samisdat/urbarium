@@ -26,6 +26,8 @@ Datei `findings/obstwiese-beispiel.md`:
 name: Obstwiese am Beispielhof
 usage: obst
 effect: ist
+precision:
+  '1312': { resolution: anlage }
 ---
 
 ## Lage
@@ -44,7 +46,8 @@ effect: ist
 Was die Quelle sagt.
 ```
 
-- `usage`: wald, acker, wiese, weide oder obst
+- `usage`: wald, niederwald, hutewald, acker, wiese, weide oder obst. Niederwald und Hutewald sind Arten von Wald (ADR 0029).
+- `precision`: wie bei Orten, siehe unten
 - `effect`: ist oder ist-nicht
 - Statt Koordinaten geht auch `- place: hof-duessel`.
 
@@ -56,6 +59,8 @@ Datei `findings/pferde-beispiel.md`, der Rest wie oben:
 ---
 name: Pferdezucht am Beispielhof
 activity: pferdezucht
+precision:
+  '1312': { resolution: anlage }
 ---
 
 ## Lage
@@ -63,7 +68,7 @@ activity: pferdezucht
 - place: hof-duessel
 ```
 
-Die Fläche steht in `rules/pferdezucht.md`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
+Die Fläche steht in `rules/pferdezucht.md`. Regeln gibt es auch für `eisenverhuettung`, `schweinemast` und `schafhaltung`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
 
 ## Art und Recht eines Orts
 

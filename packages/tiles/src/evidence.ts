@@ -3,7 +3,16 @@ import type { Point } from '@urbarium/grid';
 
 export type Use = 'wood' | 'arable' | 'meadow' | 'pasture' | 'orchard';
 
-const USE: Record<Usage, Use> = { wald: 'wood', acker: 'arable', wiese: 'meadow', weide: 'pasture', obst: 'orchard' };
+/** Kinds of woods look the same on the map so far, only the reason of a cell tells them apart (ADR 0029). */
+const USE: Record<Usage, Use> = {
+    wald: 'wood',
+    niederwald: 'wood',
+    hutewald: 'wood',
+    acker: 'arable',
+    wiese: 'meadow',
+    weide: 'pasture',
+    obst: 'orchard',
+};
 /** How far an unsettled finding moves the score of a cell. An old wood weighs 1.6. */
 const HINT: Record<Level, number> = { belegt: 0, erschlossen: 1.5, vermutet: 0.7 };
 
@@ -33,7 +42,9 @@ export function readFindings(cells: readonly Point[], { usages }: Findings): Evi
     const forbidden = new Map<number, Set<Use>>();
     const bonus = new Map<string, number>();
 
-    for (const finding of usages) {
+    // "Not a coppice" still leaves room for other woods, so only "not a wood" speaks against woods.
+    const telling = usages.filter(({ usage, excluded }) => !excluded || usage === 'wald' || USE[usage] !== 'wood');
+    for (const finding of telling) {
         const use = USE[finding.usage];
         const reason = `befund:${finding.id}`;
         const reached = cells.flatMap((cell, index) => (distance(cell, finding) <= finding.radius ? [index] : []));
@@ -66,6 +77,9 @@ export function readFindings(cells: readonly Point[], { usages }: Findings): Evi
         },
     };
 }
+
+/** How much a cell looks like something else than `use`. Land for charcoal is best where there are woods anyway. */
+export const resistanceOf = (use: Use, woodiness: number) => (use === 'wood' ? -woodiness : woodiness);
 
 /**
  * Reserves the land an activity needs, as close to it as possible. `resistance` is how much a cell looks

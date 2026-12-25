@@ -180,16 +180,21 @@ export const positionSchema = z.strictObject({
     link: z.url().optional(),
 });
 
-/** What land can be used for. "obst" stands for orchards and gardens. */
-export const usageSchema = z.enum(['wald', 'acker', 'wiese', 'weide', 'obst']);
+/** What land can be used for. "obst" stands for orchards and gardens. The last two are kinds of "wald" (ADR 0029). */
+export const usageSchema = z.enum(['wald', 'acker', 'wiese', 'weide', 'obst', 'niederwald', 'hutewald']);
 
 const RADIUS = { min: 20, max: 2000 } as const;
 const radius = z.coerce.number().min(RADIUS.min).max(RADIUS.max);
 
 /** Either a use of the land itself or an activity that a rule translates into one (ADR 0016). */
 export const findingHeadSchema = z.union([
-    z.strictObject({ name: text, usage: usageSchema, effect: z.enum(['ist', 'ist-nicht']) }),
-    z.strictObject({ name: text, activity: id }),
+    z.strictObject({
+        name: text,
+        usage: usageSchema,
+        effect: z.enum(['ist', 'ist-nicht']),
+        precision: precisionSchema,
+    }),
+    z.strictObject({ name: text, activity: id, precision: precisionSchema }),
 ]);
 
 export const findingPositionSchema = z.union([
@@ -264,19 +269,6 @@ export const lineSchema = z.strictObject({
         valid: validitySchema.optional(),
     }),
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
-});
-
-/** A course that is drawn as a file in data/lines, or one that so far is only known from research (ADR 0027). */
-const courseSchema = z.union([
-    z.strictObject({ line: id }),
-    z.strictObject({ name: text, sources: z.array(id).min(1), reason: text }),
-]);
-
-export const roadHeadSchema = z.strictObject({
-    name: text,
-    /** From one end to the other. The courses of a stretch exclude each other. */
-    stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
-    precision: precisionSchema,
 });
 
 /** What a mention of a road or of trade can say. It has no lord and no building. */

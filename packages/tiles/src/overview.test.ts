@@ -65,6 +65,10 @@ describe('estimateOverview', () => {
         const [east, north] = rhine?.points[10] ?? [0, 0];
         expect(useAt(east, north)).toBe('meadow');
         expect(useAt(340_000, 5_650_000)).toBeUndefined();
+
+        // Flat land on purpose: without the iron works nothing would grow there.
+        const [iron] = data.findings.activities.filter(({ id }) => id === 'eisen-struenken');
+        expect(useAt(iron?.east ?? 0, iron?.north ?? 0)).toBe('wood');
         const outside = uses.filter((_, index) => (index % columns) * metres + EXTENT.west > COVERAGE.east);
         expect(outside).toContain('wood');
         expect(outside).not.toContain('arable');

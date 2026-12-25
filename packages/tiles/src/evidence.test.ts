@@ -58,6 +58,11 @@ describe('a settled finding', () => {
         expect(around(after, OSTERHOLZ, 100).some(({ use }) => use === 'wood')).toBe(false);
     });
 
+    it('leaves other woods alone when it only rules out a coppice', () => {
+        const after = estimate({ usages: [{ ...orchard, usage: 'niederwald', excluded: true }] });
+        expect(after.uses).toEqual(before.uses);
+    });
+
     it('beats a rule', () => {
         const field: UsageFinding = { ...orchard, ...horses, usage: 'acker', level: 'belegt', radius: 200 };
         const after = estimate({ usages: [field], activities: [horses] });
@@ -86,5 +91,16 @@ describe('an activity', () => {
         expect(reserved.length * 0.1024).toBeCloseTo(20, 0);
         expect(reserved.every(({ use }) => use === 'pasture')).toBe(true);
         expect(after.shares.arable).toBeCloseTo(before.shares.arable, 3);
+    });
+
+    it('takes its charcoal from woods and keeps their total share', () => {
+        const rule = { ...horses.rule, id: 'eisenverhuettung', usage: 'niederwald' as const, hectares: 8 };
+        const after = estimate({ activities: [{ ...horses, ...OSTERHOLZ, rule }] });
+        const reserved = after.uses.flatMap((use, index) =>
+            after.reasons[index]?.startsWith('regel:eisen') === true ? [{ use, was: before.uses[index] }] : []
+        );
+        expect(reserved.length * 0.1024).toBeCloseTo(8, 0);
+        expect(reserved.every(({ use, was }) => use === 'wood' && was === 'wood')).toBe(true);
+        expect(after.shares.wood).toBeCloseTo(before.shares.wood, 3);
     });
 });

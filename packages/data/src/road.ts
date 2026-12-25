@@ -1,15 +1,28 @@
 import matter from 'gray-matter';
+import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { roadHeadSchema, roadMentionSchema } from './schema.ts';
+import { id as idSchema, precisionSchema, roadMentionSchema, text } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement } from './statement.ts';
 
 import type { Mention } from './mention.ts';
 import type { Period } from './period.ts';
 import type { Statement } from './statement.ts';
-import type { z } from 'zod';
+
+/** A course that is drawn as a file in data/lines, or one that so far is only known from research (ADR 0027). */
+const courseSchema = z.union([
+    z.strictObject({ line: idSchema }),
+    z.strictObject({ name: text, sources: z.array(idSchema).min(1), reason: text }),
+]);
+
+const roadHeadSchema = z.strictObject({
+    name: text,
+    /** From one end to the other. The courses of a stretch exclude each other. */
+    stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
+    precision: precisionSchema,
+});
 
 type Stretch = z.infer<typeof roadHeadSchema>['stretches'][number];
 

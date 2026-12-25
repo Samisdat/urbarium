@@ -88,5 +88,10 @@ als Ganzes, nicht jede Stelle.
 - Wie Hochgerechnetes auf der Karte aussieht. Der Schalter „Nur Belegtes
   zeigen“ (ADR 0022) blendet es in jedem Fall aus.
 - Quellen für die Dichte. Ohne sie ist Glied 2 nur angenommen.
+- **Bausteine für die Köhlerei** (ADR 0029): KuLaDig nennt bei Radevormwald und
+  Hückeswagen einen Verhüttungsbezirk mit Waldschmieden des 13. Jahrhunderts in den
+  Quellmulden der Bäche und Meilerplätzen in den Wäldern daneben
+  ([Objekt](https://www.kuladig.de/Objektansicht/A-EK-20080730-0131)). Das belegt
+  Vorkommen und Platzierung, aber keine Dichte.
 - Kohlenmeiler standen nur kurz an einer Stelle. Gezeigt wird ein Platz, kein
   dauerhafter Betrieb.

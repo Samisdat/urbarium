@@ -187,7 +187,8 @@ export function loadDataset(root: string, year?: number): Dataset {
     const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period, members.get(id))).flat();
 
     const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
-    errors.push(...unknownPlaces(trade, id => existsSync(join(root, `places/${id}.md`))));
+    const placeExists = (id: string) => existsSync(join(root, `places/${id}.md`));
+    errors.push(...unknownPlaces(trade, placeExists));
 
     const areas = readAll('areas', '.geojson', parseArea);
 
@@ -205,7 +206,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const findings: Findings = { usages: [], activities: [] };
     for (const raw of rawFindings) {
         try {
-            addFinding(findings, raw, { places, rules, period });
+            addFinding(findings, raw, { places, rules, period, placeExists });
         } catch (error) {
             errors.push(`findings/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
         }
