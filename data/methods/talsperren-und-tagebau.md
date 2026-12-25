@@ -1,11 +1,11 @@
 ---
-title: Wie wir Tagebaue auffüllen und Talsperren leeren
-summary: Die Höhen stammen von heute. Wo Menschen das Gelände nach 1300 verändert haben, ersetzen wir es durch eine begründete Schätzung.
+title: Wie ich Tagebaue auffüllen und Talsperren leeren
+summary: Die Höhen stammen von heute. Wo Menschen das Gelände nach 1300 verändert haben, ersetze ich es durch eine begründete Schätzung.
 sources: [geobasis-dgm, uraufnahme-1846, uraufnahme]
 adrs: ['0021', '0022']
 ---
 
-# Wie wir Tagebaue auffüllen und Talsperren leeren
+# Wie ich Tagebaue auffüllen und Talsperren leeren
 
 Die Höhen der Karte stammen aus dem Geländemodell des Landes von heute
 (`geobasis-dgm`). Täler und Hügel sind über 700 Jahre weitgehend gleich
@@ -13,8 +13,8 @@ geblieben. Das gilt nicht überall: Kalk wird in großen Gruben abgebaut,
 daneben liegen Halden. Bahnen haben Dämme und Einschnitte, Talsperren stauen
 ganze Täler. Nichts davon gab es um 1300.
 
-Unser Grundsatz: Das heutige Gelände gilt, solange nichts dagegen spricht. Wo
-der Mensch es nach 1300 erkennbar verändert hat, ersetzen wir es durch eine
+Mein Grundsatz: Das heutige Gelände gilt, solange nichts dagegen spricht. Wo
+der Mensch es nach 1300 erkennbar verändert hat, ersetze ich es durch eine
 Schätzung. Jede solche Stelle steht in `data/terrain`, mit Umriss, Begründung
 und Quelle. Die Seite nennt sie alle unter „Anders als heute“.
 
@@ -28,17 +28,17 @@ Die Zahl meint: Die Höhe stimmt auf etwa zehn Meter.
 | Eine alte Karte zeigt die Höhen von vor dem Eingriff | 80 |
 | Aus dem Gelände ringsum geschätzt | 50 |
 
-Bisher kennen wir für keine Stelle eine alte Karte mit Höhen. Alle
+Bisher kenne ich für keine Stelle eine alte Karte mit Höhen. Alle
 Schätzungen kommen deshalb aus dem Gelände ringsum.
 
 ## Tagebaue und Halden auffüllen
 
 Südlich von Düssel und Schöller zeigt das heutige Gelände tiefe Gruben und
-hohe Halden des Kalkabbaus. So gehen wir vor:
+hohe Halden des Kalkabbaus. So gehe ich vor:
 
-1. Wir zeichnen den Umriss von Gruben und Halden ein.
-2. Innerhalb des Umrisses vergessen wir die heutigen Höhen.
-3. Wir füllen die Fläche aus den Höhen am Rand und glätten sie, sodass Hänge
+1. Ich zeichne den Umriss von Gruben und Halden ein.
+2. Innerhalb des Umrisses vergesse ich die heutigen Höhen.
+3. Ich fülle die Fläche aus den Höhen am Rand und glätte sie, sodass Hänge
    und Täler von außen weiterlaufen.
 
 Dahinter steht eine Annahme: Vor dem Abbau lief das Gelände ungefähr so weiter
@@ -49,7 +49,7 @@ Dass der große Tagebau fehlt, heißt nicht, dass es keinen Kalk gab. Kleine
 Gruben und Öfen sind möglich. Sie kämen als eigener Eintrag auf die Karte, mit
 Quelle oder als Hochrechnung.
 
-Bahndämme und Einschnitte behandeln wir genauso. Wo Bäche an den Gruben
+Bahndämme und Einschnitte behandle ich genauso. Wo Bäche an den Gruben
 verlegt wurden, folgt die Karte dem Lauf der Uraufnahme von 1846
 (`uraufnahme-1846`).
 
@@ -57,12 +57,12 @@ verlegt wurden, folgt die Karte dem Lauf der Uraufnahme von 1846
 
 Bei einer Talsperre ist es umgekehrt: Es fehlt nichts, es ist etwas zu viel da.
 Der Damm sperrt das Tal, und unter dem Wasser liegt der alte Talboden, den das
-Geländemodell nicht zeigt. So wollen wir vorgehen:
+Geländemodell nicht zeigt. So will ich vorgehen:
 
 1. Den Damm herausnehmen wie eine Halde.
 2. Den Lauf des Bachs von vor dem Bau aus der Uraufnahme übernehmen
    (`uraufnahme`). Das geht nur, wenn die Talsperre jünger ist als die
-   Uraufnahme. Das prüfen wir für jede einzeln.
+   Uraufnahme. Das prüfe ich für jede einzeln.
 3. Den Talboden entlang dieses Laufs gleichmäßig fallen lassen, von der Höhe
    oberhalb des Sees bis zur Höhe unterhalb des Damms.
 4. Die Hänge von beiden Seiten bis zu diesem Boden weiterführen.

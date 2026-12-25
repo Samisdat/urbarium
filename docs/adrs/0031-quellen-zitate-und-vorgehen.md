@@ -5,8 +5,8 @@ Datum: 2026-12-25 · Status: Vorgeschlagen
 ## Kontext
 
 Bastian am 2026-12-25: Alles, was sich belegen lässt, soll verlinkt sein. Eine
-Dissertation soll mehr zählen als die Seite eines Heimatvereins. Auch unsere
-eigenen Annahmen sollen verlinkt sein, auf Artikel, die unser Vorgehen
+Dissertation soll mehr zählen als die Seite eines Heimatvereins. Auch seine
+eigenen Annahmen sollen verlinkt sein, auf Artikel, die sein Vorgehen
 erklären.
 
 Bisher zählen Urkunde, Fachbuch und Webseite gleich viel (ADR 0019, Offen). Von
@@ -89,9 +89,10 @@ gelesen wurde. Steht `via` nicht da, gilt die Quelle als selbst gelesen.
 - Die Artikel stehen in `data/methods`, je Thema eine Datei. Im Kopf stehen
   Titel, ein Satz Zusammenfassung, die Quellen und die ADRs, auf denen er
   beruht.
-- Die Seite zeigt sie unter „So gehen wir vor“, jeder Artikel hat eine eigene
+- Die Seite zeigt sie unter „So gehe ich vor“, jeder Artikel hat eine eigene
   Adresse.
-- Ein Artikel erklärt für Leser ohne Vorwissen, was wir tun und warum. Ein ADR
+- Ein Artikel spricht in der Ich-Form (Bastian am 2026-12-25).
+- Ein Artikel erklärt für Leser ohne Vorwissen, was ich tue und warum. Ein ADR
   hält die Entscheidung für die Entwicklung fest. Beide müssen übereinstimmen.
 - Ein Artikel nennt Quellen wie die Daten, über ihre Kennung. Er beschreibt
   den Stand im Repo und sagt, was noch fehlt.
@@ -118,6 +119,6 @@ gelesen wurde. Steht `via` nicht da, gilt die Quelle als selbst gelesen.
   Die Datenbank nennt das nicht immer. Vorerst zählt jeder Eintrag als
   `inventar`.
 - Kurze Zitate aus geschützter Forschung wären nach dem Zitatrecht wohl
-  erlaubt. Ob wir das wollen, entscheidet Bastian.
+  erlaubt. Ob das gewollt ist, entscheidet Bastian.
 - Zwei Werke können auf derselben Urkunde beruhen (ADR 0019). Mit `via` lässt
   sich das künftig wenigstens ausdrücken.
