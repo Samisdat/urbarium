@@ -9,6 +9,7 @@
   },
   "scripts": {
     "download": "tsx scripts/download.ts",
+    "monuments": "tsx scripts/monuments.ts",
     "render": "tsx scripts/render.ts"
   },
   "dependencies": {
@@ -19,7 +20,9 @@
     "d3-array": "^3.2.4",
     "d3-contour": "^4.0.2",
     "d3-delaunay": "^6.0.4",
-    "sharp": "^0.34.5"
+    "proj4": "^2.23.0",
+    "sharp": "^0.34.5",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/culori": "^4.0.1",

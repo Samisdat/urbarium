@@ -54,3 +54,21 @@ pnpm --filter @urbarium/tiles download
 - Nicht bearbeitet: Tagebaue, Halden und Stauseen sind nicht herausgerechnet
   (ADR 0021).
 - Gerendert: 334 Kacheln, 41,2 MB, knapp 2 Minuten, 1,2 GB Speicher.
+
+## Denkmäler als Kandidaten
+
+```sh
+pnpm --filter @urbarium/tiles monuments
+pnpm --filter @urbarium/tiles monuments wikipedia
+```
+
+- Liest alle Wikipedia-Listen der Bau- und Bodendenkmäler in NRW und sucht
+  heraus, was im Quadrat liegt und vor 1350 entstanden sein kann: nach Bauzeit,
+  nach Hinweisen in der Beschreibung und nach Stichworten wie Motte oder Wüstung.
+- Fehlende Lagen kommen aus dem Denkmaldienst des Landes (dl-de/zero-2-0), wenn
+  der Name dort genau einmal vorkommt. Fällt der Dienst aus, läuft das Skript
+  weiter. Mit `wikipedia` fragt es ihn gar nicht erst.
+- Das Ergebnis `download/denkmaeler/kandidaten.csv` kommt nicht in Git.
+  Wikipedia steht unter CC BY-SA und dient nur als Suchhilfe (ADR 0011).
+- Jeder Kandidat braucht vor dem Eintragen eine eigene Quelle für sein Alter
+  (ADR 0008).
