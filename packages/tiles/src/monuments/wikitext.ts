@@ -64,7 +64,8 @@ export function readRows(wikitext: string): Row[] {
         const get = (key: string) => fields.get(key) ?? '';
         const described = get('Beschreibung');
         const name = get('Bezeichnung') || get('Beschriftung');
-        const hint = /mittelalter|(?:7|8|9|1[0-3])\. ?(?:Jh|Jahrhundert)/i.exec(`${name} ${described}`)?.[0] ?? '';
+        const hint =
+            /mittelalter|(?<!\d)(?:7|8|9|1[0-3])\. ?(?:Jh|Jahrhundert)/i.exec(`${name} ${described}`)?.[0] ?? '';
         return {
             name,
             address: [get('Adresse'), get('Ortsteil')].filter(Boolean).join(', '),

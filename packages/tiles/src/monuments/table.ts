@@ -16,7 +16,7 @@ interface KnownPlace extends Point {
     seeksChurch: boolean;
 }
 
-export interface Candidate extends Pick<Row, 'name' | 'address' | 'built' | 'number'> {
+export interface Candidate extends Pick<Row, 'name' | 'address' | 'built' | 'number' | 'hint'> {
     list: string;
     reason: Reason;
     point: Point | undefined;
@@ -33,9 +33,19 @@ export function candidatesOf(list: string, wikitext: string): Candidate[] {
     return rows.flatMap(({ row, point }) => {
         const reason = reasonFor(row);
         if (reason === undefined || !(point === undefined ? isIn : isInside(point))) return [];
-        const { name, address, built, number } = row;
+        const { name, address, built, number, hint } = row;
         return [
-            { list, name, address, built, number, reason, point, pointFrom: point === undefined ? '' : 'Wikipedia' },
+            {
+                list,
+                name,
+                address,
+                built,
+                number,
+                hint,
+                reason,
+                point,
+                pointFrom: point === undefined ? '' : 'Wikipedia',
+            },
         ];
     });
 }
@@ -57,7 +67,19 @@ export function withLandPoints(candidates: readonly Candidate[], land: readonly 
 }
 
 const HEAD = [
-    ['Grund', 'Name', 'Bauzeit', 'Adresse', 'Ost', 'Nord', 'Lage aus', 'Nächster Ort', 'Abstand in m', 'Hinweis'],
+    [
+        'Grund',
+        'Name',
+        'Bauzeit',
+        'Beschreibung nennt',
+        'Adresse',
+        'Ost',
+        'Nord',
+        'Lage aus',
+        'Nächster Ort',
+        'Abstand in m',
+        'Hinweis',
+    ],
     ['Nummer', 'Liste', 'Link'],
 ].flat();
 const ORDER: readonly Reason[] = ['Bauzeit', 'Beschreibung', 'Stichwort'];
@@ -89,11 +111,11 @@ export function toCsv(candidates: readonly Candidate[], places: readonly KnownPl
                 a.list.localeCompare(b.list, 'de') ||
                 a.name.localeCompare(b.name, 'de')
         )
-        .map(({ reason, name, built, address, point, pointFrom, number, list }) => {
+        .map(({ reason, name, built, hint, address, point, pointFrom, number, list }) => {
             const next = nearest(point, places);
             const link = `https://de.wikipedia.org/wiki/${encodeURIComponent(list.replaceAll(' ', '_'))}`;
             const where = [point?.east ?? '', point?.north ?? '', pointFrom, next?.place.id ?? '', next?.metres ?? ''];
-            return [reason, name, built, address, ...where, noteFor(name, next), number, list, link];
+            return [reason, name, built, hint, address, ...where, noteFor(name, next), number, list, link];
         });
     return `\uFEFF${[HEAD, ...lines].map(line => line.map(cell).join(';')).join('\n')}\n`;
 }

@@ -34,6 +34,15 @@ describe('readRows', () => {
         expect(ford).toMatchObject({ name: 'Furt', built: '', hint: '', latitude: undefined });
     });
 
+    it.each([
+        ['aus dem 17. Jahrhundert', ''],
+        ['im 18. Jh. erneuert', ''],
+        ['Vorgänger 7. Jh.', '7. Jh'],
+    ])('looks for old centuries only: %s', (text, hint) => {
+        const [row] = readRows(`{{Denkmalliste1 Tabellenzeile|Bezeichnung=Haus|Beschreibung=${text}}}`);
+        expect(row?.hint).toBe(hint);
+    });
+
     it('reads the template of Cologne', () => {
         expect(readRows(COLOGNE)).toMatchObject([
             { name: 'alte Kirche', built: '13. Jahrhundert', number: '1268', address: 'Am Hof, Junkersdorf' },
