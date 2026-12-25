@@ -4,6 +4,7 @@ kind: geschaeft
 merchants: [Soest, Dortmund, Wipperfürth]
 goods: []
 seenAt: Boston (England)
+places: [wipperfuerth]
 precision:
   '1345': { resolution: ort }
 ---

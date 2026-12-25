@@ -15,7 +15,7 @@ import { PlaceInfo } from './PlaceInfo.tsx';
 import { useSelection } from './useSelection.ts';
 
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Line, Lord, Place, Source } from '@urbarium/data';
+import type { Correction, Line, Lord, Place, Source, Trade } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -80,9 +80,10 @@ interface MapAppProps {
     lords: Record<string, Lord>;
     corrections: readonly Correction[];
     sources: Record<string, Source>;
+    trade: readonly Trade[];
 }
 
-export function MapApp({ landUse, places, lines, corrections, lords, sources }: MapAppProps) {
+export function MapApp({ landUse, places, lines, corrections, lords, sources, trade }: MapAppProps) {
     const map = useSelection(places, lines);
     const { selected, close } = map;
     const place = selected?.kind === 'place' ? places.find(({ id }) => id === selected.id) : undefined;
@@ -142,6 +143,7 @@ export function MapApp({ landUse, places, lines, corrections, lords, sources }: 
                             place={place}
                             places={places}
                             sources={sources}
+                            trade={trade.filter(entry => entry.places.includes(place.id))}
                         />
                     </InfoCard>
                 )}

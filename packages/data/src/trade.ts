@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { precisionSchema, roadMentionSchema, text } from './schema.ts';
+import { id as idSchema, precisionSchema, roadMentionSchema, text } from './schema.ts';
 import { splitSections } from './sections.ts';
 
 import type { Mention } from './mention.ts';
@@ -21,6 +21,8 @@ const tradeHeadSchema = z
         seenAt: text.optional(),
         /** Seen from `seenAt`, and only if the source says so. */
         direction: z.enum(['einfuhr', 'ausfuhr']).optional(),
+        /** Places on the map whose card shows it. The others are only names. */
+        places: z.array(idSchema).default([]),
         precision: precisionSchema,
     })
     .refine(
@@ -46,3 +48,9 @@ export function parseTrade(id: string, markdown: string, isVerified: (section: s
     for (const { fields } of sections) roadMentionSchema.parse(fields);
     return { id, ...head, mentions };
 }
+
+/** One error for every place that a trade entry wants to be shown at and that has no file. A place may be missing in the year of the map. */
+export const unknownPlaces = (trade: readonly Trade[], placeExists: (id: string) => boolean): string[] =>
+    trade.flatMap(entry =>
+        entry.places.filter(wanted => !placeExists(wanted)).map(wanted => `${entry.id}: Ort „${wanted}“ gibt es nicht`)
+    );

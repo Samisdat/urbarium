@@ -12,7 +12,7 @@ import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, lordSchema, sourceSchema, terrainSchema } from './schema.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
-import { parseTrade } from './trade.ts';
+import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { Findings } from './finding.ts';
 import type { Level } from './level.ts';
@@ -77,7 +77,7 @@ export interface Dataset {
     lines: Line[];
     /** Roads that sources name (ADR 0027). */
     roads: Road[];
-    /** What sources say about trade, not shown on the map yet (ADR 0028). */
+    /** What sources say about trade, shown on the cards of the places it names (ADR 0028). */
     trade: Trade[];
     areas: Area[];
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
@@ -187,6 +187,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const lines = readAll('lines', '.geojson', (id, json) => parseLine(id, json, period, members.get(id))).flat();
 
     const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
+    errors.push(...unknownPlaces(trade, id => existsSync(join(root, `places/${id}.md`))));
 
     const areas = readAll('areas', '.geojson', parseArea);
 

@@ -6,7 +6,7 @@ import { LEVELS } from './level.ts';
 /** Only these licences may enter the repository (ADR 0011). */
 const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
 
-const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
+export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
 export const text = z.string().trim().min(1);
 
 /** German copyright lasts until the end of the 70th year after the last contributor died. */

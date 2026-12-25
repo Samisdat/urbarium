@@ -142,6 +142,7 @@ Was die Quelle sagt.
 - `goods`: darf leer sein, wenn die Quelle keine Ware nennt.
 - `seenAt`, freiwillig: wo die Quelle Ware oder Kaufleute sieht oder wo das Recht gilt.
 - `direction`, freiwillig: einfuhr oder ausfuhr, von `seenAt` aus gesehen.
+- `places`, freiwillig: Orte aus `data/places`, in deren Overlay der Beleg erscheint.
 - Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
 - Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
 

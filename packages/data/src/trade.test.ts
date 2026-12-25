@@ -63,6 +63,7 @@ describe('trade', () => {
         ['an unknown source', TRADE.replace('source: test', 'source: fehlt')],
         ['a mention without its precision', TRADE.replace("'1316'", "'1317'")],
         ['a route', TRADE.replace('goods:', 'route: Rhein\ngoods:')],
+        ['an unknown place', TRADE.replace('goods:', 'places: [fehlt]\ngoods:')],
         ['a lord', TRADE.replace('- page: 8', '- page: 8\n- lord: stift')],
     ])('rejects %s', (_, trade) => {
         expect(load(trade).errors.length).toBeGreaterThan(0);

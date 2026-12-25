@@ -6,7 +6,7 @@ import { people, shieldOf } from './motifs.ts';
 import { OriginNote } from './OriginNote.tsx';
 import { spaceOf, timeOf } from './precision.ts';
 
-import type { Lord, Place, Right, Source } from '@urbarium/data';
+import type { Lord, Mention, Place, Right, Source, Trade } from '@urbarium/data';
 
 const LordName = styled.dd`
     display: flex;
@@ -23,6 +23,8 @@ interface PlaceInfoProps {
     places: readonly Place[];
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
+    /** Only what concerns this place. */
+    trade: readonly Trade[];
 }
 
 const KINDS: Record<Place['kind'], string> = {
@@ -40,7 +42,7 @@ const KINDS: Record<Place['kind'], string> = {
 };
 const RIGHTS: Record<Right['kind'], string> = { stadt: 'Stadt', oberhof: 'Oberhof' };
 
-function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places'>) {
+function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places' | 'trade'>) {
     const lord = place.lord && lords[place.lord.name];
     return (
         <>
@@ -68,7 +70,7 @@ function LordFact({ place, lords, sources }: Omit<PlaceInfoProps, 'places'>) {
     );
 }
 
-function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords'>) {
+function ResidentsFact({ place, places, sources }: Omit<PlaceInfoProps, 'lords' | 'trade'>) {
     const elsewhere = places.find(({ id }) => id === place.residentsAt);
     if (place.residents === undefined && elsewhere === undefined) return null;
     return (
@@ -100,10 +102,11 @@ function positionText({ resolution }: Place): string {
     return `${text} Die genaueste alte Quelle ${spaceOf(resolution)}.`;
 }
 
-function Mentions({ place, sources }: Pick<PlaceInfoProps, 'place' | 'sources'>) {
-    return place.mentions.map(({ title, source, statement, page, link, verified, resolution, ...time }) => (
-        <div key={`${title}${source}`}>
-            <dt>Nennung {title}</dt>
+function MentionFact({ term, mention, sources }: { term: string; mention: Mention } & Pick<PlaceInfoProps, 'sources'>) {
+    const { source, statement, page, link, verified, resolution, ...time } = mention;
+    return (
+        <div>
+            <dt>{term}</dt>
             <dd>
                 {statement}
                 <small>
@@ -114,10 +117,10 @@ function Mentions({ place, sources }: Pick<PlaceInfoProps, 'place' | 'sources'>)
                 </small>
             </dd>
         </div>
-    ));
+    );
 }
 
-export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
+export function PlaceInfo({ place, places, lords, sources, trade }: PlaceInfoProps) {
     const facts = [
         { term: 'Um 1300 schon da', text: kindText(place), statement: place.existence },
         ...place.rights.map(({ kind, when, statement }) => ({
@@ -165,10 +168,24 @@ export function PlaceInfo({ place, places, lords, sources }: PlaceInfoProps) {
                         </dd>
                     </div>
                 ))}
-                <Mentions
-                    place={place}
-                    sources={sources}
-                />
+                {place.mentions.map(mention => (
+                    <MentionFact
+                        key={`${mention.title}${mention.source}`}
+                        mention={mention}
+                        sources={sources}
+                        term={`Nennung ${mention.title}`}
+                    />
+                ))}
+                {trade.flatMap(({ id, name, mentions }) =>
+                    mentions.map(mention => (
+                        <MentionFact
+                            key={`${id}${mention.title}${mention.source}`}
+                            mention={mention}
+                            sources={sources}
+                            term={`Handel ${mention.title}: ${name}`}
+                        />
+                    ))
+                )}
             </dl>
         </>
     );

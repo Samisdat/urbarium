@@ -4,6 +4,7 @@ kind: recht
 merchants: [Köln, Dortmund, Soest, Münster]
 goods: []
 seenAt: Damme
+places: [koeln]
 precision:
   '1252': { resolution: ort }
 ---
