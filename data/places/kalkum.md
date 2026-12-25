@@ -1,0 +1,58 @@
+---
+name: Kalkum
+kind: hof
+kindAssumed: Um 1300 kann hier schon ein befestigter Rittersitz gestanden haben. Belegt sind nur die Familie und der Oberhof.
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-schloss-kalkum]
+  existence:
+    indirect: ['1176', '1265', '1300', '1317']
+precision:
+  '1176': { resolution: ort }
+  '1265': { resolution: ort }
+  '1300': { resolution: ort }
+  '1317': { resolution: ort }
+---
+
+# Kalkum
+
+## Lage
+
+- east: 343672
+- north: 5686042
+- level: erschlossen
+- reason: Koordinate von Schloss Kalkum nach KuLaDig. Es ging aus dem alten Oberhof hervor.
+- link: https://www.kuladig.de/Objektansicht/Drucken/O-103345-20140916-2
+
+## Nennung 1176
+
+- source: brendler-2015
+- page: S. 321
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Willelmus de Calecheim ist der erste bekannte Dienstmann dieses Namens. Genannt ist die Familie, nicht der Hof.
+
+## Nennung 1265
+
+- source: brendler-2015
+- page: S. 321 bis 322
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Der Ritter Hermann und der Vogt Heinrich von Kalkum sind Lehnsleute des Stifts Gandersheim. Die Familie saß wahrscheinlich schon auf dem Oberhof, der dem Stift entfremdet war.
+
+## Nennung 1300
+
+- source: brendler-2015
+- page: S. 46, Anm. 258
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Graf Wilhelm I. von Berg zählt Gottschalk von Kalkum zu seinen treuen Rittern. Genannt ist die Person, nicht der Hof.
+
+## Nennung 1317
+
+- source: brendler-2015
+- page: S. 322
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Hermann von Kalkum ist Ritter und Schultheiß von Angermund. Genannt ist die Person, nicht der Hof.

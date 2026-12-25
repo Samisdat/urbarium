@@ -16,6 +16,7 @@ statements:
     sources: [kuladig-ratingen]
 precision:
   '1276': { resolution: ort }
+  '1289': { resolution: ort }
   '1338': { resolution: ort }
 ---
 
@@ -36,6 +37,15 @@ precision:
 - link: https://digital.ub.uni-paderborn.de/download/pdf/7854418.pdf
 
 Ratingen wird zur Stadt erhoben.
+
+## Nennung 1289
+
+- source: brendler-2015
+- page: S. 409, Anm. 2608
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+- lord: grafen-von-berg
+
+Der Ritter Adolf von Urbach ist Amtmann des Grafen von Berg in Ratingen.
 
 ## Nennung 1338
 

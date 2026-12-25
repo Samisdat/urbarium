@@ -12,6 +12,7 @@ statements:
 precision:
   '904': { resolution: anlage }
   um 1281: { from: 1271, to: 1291, resolution: ort }
+  '1309': { resolution: ort }
   '1314': { resolution: ort }
   '1363': { resolution: ort }
 ---
@@ -41,6 +42,14 @@ Eine Urkunde nennt den fränkischen Königshof Medamana.
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Das „weltliche Gericht“ in Mettmann zwingt den Pächter des Hofs Goldberg, den Lammzehnt zu zahlen. Das berichten Zeugen 18 Jahre später.
+
+## Nennung 1309
+
+- source: brendler-2015
+- page: S. 82 und S. 91
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Erwin ist Vogt von Mettmann, also Amtsträger der Grafen von Berg.
 
 ## Nennung 1314
 
