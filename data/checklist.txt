@@ -49,3 +49,4 @@ data/places/landzoll-monheim.md
 data/places/landzoll-beyenburg.md
 data/places/koeln.md
 data/places/wipperfuerth.md
+data/places/struenken.md

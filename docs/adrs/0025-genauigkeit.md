@@ -71,5 +71,5 @@ aus solarsteinn gelten also weiter. Fehlt ein Eintrag, bricht der Build ab.
   geprüft wird, ist noch zu klären.
 - Linien haben noch keine Nennungen und damit keine Auflösung. Für Straßen steht
   ein Vorschlag in ADR 0027.
-- Befunde zur Landnutzung (ADR 0016) brauchen dasselbe, sobald es welche gibt.
+- Befunde zur Landnutzung haben seit ADR 0029 denselben Block.
 - In Städten (ADR 0024) fehlt eine Stufe für die Straße.

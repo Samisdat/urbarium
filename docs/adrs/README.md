@@ -30,3 +30,4 @@
 | [0026](0026-arten-von-eintraegen.md) | Welche Arten von Einträgen es gibt | Akzeptiert |
 | [0027](0027-strassen.md) | Straßen mit Nennungen und mehreren Verläufen | Vorgeschlagen |
 | [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
+| [0029](0029-landschaft-aus-handel-und-abgaben.md) | Aus Handel und Abgaben auf die Landschaft schließen | Vorgeschlagen |
