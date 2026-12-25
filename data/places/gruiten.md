@@ -63,11 +63,11 @@ Die Güter stehen in einem Nachtrag des Stifts Gerresheim. Beim Tod des Inhabers
 
 ## Nennung um 1300
 
-- source: clemen-1894-mettmann
-- page: S. 236 (im Heft S. 64), nach Binterim und Mooren I, S. 262
-- link: https://digital.ub.uni-paderborn.de/download/pdf/7849589.pdf
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 49
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
 
-Der Liber valoris, ein Verzeichnis für den Zehnt um 1300, führt die Kirche als Kapelle.
+Der Liber valoris führt „Grutene“ im Dekanat Neuss als Kapelle. Die Einkünfte sind mit 5 Mark im Jahr angesetzt.
 
 ## Nennung 1846
 

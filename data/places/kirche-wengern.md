@@ -8,6 +8,7 @@ statements:
 precision:
   '1246': { resolution: bau }
   '1264': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   um 1310: { from: 1300, to: 1320, resolution: kirchspiel }
 ---
 
@@ -36,6 +37,14 @@ Die Kirche des heiligen Liborius besteht schon. Wikipedia nennt dafür einen Bri
 - link: https://digital.ub.uni-paderborn.de/download/pdf/8290935.pdf
 
 Die Kirche wird größer erneuert. Ludorff selbst setzt hinter den Beleg ein Fragezeichen.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 288, Dekanat Lüdenscheid Nr. 3
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Wenengere“ im Dekanat Lüdenscheid. Die Einkünfte sind mit 4 Mark im Jahr angesetzt.
 
 ## Nennung um 1310
 

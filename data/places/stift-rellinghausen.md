@@ -7,6 +7,7 @@ statements:
     sources: [kuladig-stift-rellinghausen]
 precision:
   um 1170: { from: 1165, to: 1175, resolution: anlage }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1802': { resolution: anlage }
 ---
 
@@ -27,6 +28,14 @@ precision:
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-13269-20110712-15
 
 Das Frauenstift wird vermutlich um diese Zeit gegründet. Eine Gründung um 998 gilt als wenig wahrscheinlich.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 283, Dekanat Essen Nr. 5
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Bellinghusen“ im Dekanat Essen. Die Einkünfte sind mit 6 Mark im Jahr angesetzt. Die Herausgeber beziehen den Eintrag auf Rellinghausen.
 
 ## Nennung 1802
 

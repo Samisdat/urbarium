@@ -9,6 +9,7 @@ precision:
   '1133': { resolution: anlage }
   '1247': { resolution: anlage }
   '1292': { resolution: anlage }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # Burg an der Wupper
@@ -48,3 +49,11 @@ Ein Vergleich teilt die Burgen der Grafschaft Berg auf. Burg an der Wupper und A
 - holder: Engelbert Ruselpaffe, Ritter und Kastellan
 
 Engelbert Ruselpaffe ist in diesen Jahren Kastellan der Burg. Graf Adolf V. und Gräfin Elisabeth verpfänden ihm hier ihre Mühle. Burgmann war zwischen 1285 und 1318 auch Puls von Stammheim (S. 403).
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 310, Dekanat Deutz Nr. 8
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Burge“ im Dekanat Deutz. Die Einkünfte sind mit 3 Mark im Jahr angesetzt.

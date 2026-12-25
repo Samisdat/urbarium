@@ -8,6 +8,7 @@ statements:
     sources: [kuladig-haan]
 precision:
   '935': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1312': { resolution: kirchspiel }
 ---
 
@@ -28,6 +29,14 @@ precision:
 - link: https://www.kuladig.de/Objektansicht/BODEON-59317-13012017-263147
 
 Eine Inschrift nennt die Weihe der Kirche St. Chrysanthus und Daria.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 50
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Hagene“ im Dekanat Neuss als Kapelle. Die Einkünfte sind im maschinell erkannten Text nicht sicher zu lesen.
 
 ## Nennung 1312
 

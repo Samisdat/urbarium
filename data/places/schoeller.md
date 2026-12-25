@@ -1,7 +1,6 @@
 ---
 name: Schöller
 kind: dorf
-kindAssumed: Es waren wohl weniger als zehn Höfe. Ob die Kirche Pfarrkirche war, ist offen.
 symbol: turm
 statements:
   position:
@@ -65,7 +64,8 @@ Haus Schöller wird zum ersten Mal genannt. Es war Sitz der Herren von Schöller
 
 ## Nennung um 1300
 
-- source: mooren-1892
-- page: Inhaltsverzeichnis, Dekanat Neuss Nr. 38
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 39
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
 
-Der Liber valoris, ein Verzeichnis für den Zehnt um 1300, führt Schöller.
+Der Liber valoris führt „Scolie“ im Dekanat Neuss. Die Einkünfte sind mit 3 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer. Der Vikar bekommt sechs Mark.

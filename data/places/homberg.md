@@ -12,6 +12,7 @@ precision:
   '1057': { resolution: ort }
   '1065': { resolution: ort }
   '1067': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1317': { resolution: ort }
   um 1325: { from: 1301, to: 1350, resolution: kirchspiel }
 ---
@@ -49,6 +50,14 @@ Eine Urkunde des Klosters Werden nennt Homberg. KuLaDig hält das für die erste
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-29025-13062019-293809
 
 Der Kölner Erzbischof überträgt dem Stift St. Georg die Hälfte des Patronats über die Kirche in Homberg.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 32
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Hoyenbarg“ im Dekanat Neuss. Die Einkünfte sind mit 3 Mark im Jahr angesetzt.
 
 ## Nennung 1317
 
