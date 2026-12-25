@@ -11,6 +11,7 @@ statements:
   residents:
     ground: angenommen
     sources: []
+    method: einwohner
   existence:
     indirect: ['1298']
 precision:

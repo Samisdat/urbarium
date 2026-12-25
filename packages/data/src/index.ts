@@ -7,6 +7,7 @@ export type { Source } from './source.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Origin } from './origin.ts';
 export type { Mention } from './mention.ts';
+export type { Method } from './method.ts';
 export type { Period } from './period.ts';
 export type { Family, PersonMention } from './person.ts';
 export type { Place, Right } from './place.ts';

@@ -18,6 +18,8 @@ export interface Statement {
     whenChecked: number;
     reason: string;
     references: Reference[];
+    /** The article that explains an own assumption (ADR 0031). */
+    method?: string | undefined;
 }
 
 interface Estimate {
@@ -236,7 +238,12 @@ export function disputedStatement(statement: Statement, courses: number): Statem
     };
 }
 
-export function groundStatement(ground: Ground, sources: readonly string[], verified: boolean): Statement {
+export function groundStatement(
+    ground: Ground,
+    sources: readonly string[],
+    verified: boolean,
+    method?: string
+): Statement {
     const probability = weighed(GROUNDS[ground].probability, sources);
     const { reason } = GROUNDS[ground];
     return {
@@ -244,5 +251,6 @@ export function groundStatement(ground: Ground, sources: readonly string[], veri
         whenChecked: probability,
         reason,
         references: sources.map(source => ({ source, mention: undefined, link: undefined })),
+        method,
     };
 }

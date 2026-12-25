@@ -20,6 +20,7 @@ const at = (year: number, extra: Partial<Mention> = {}): Mention => ({
     holder: undefined,
     stillStanding: false,
     statement: 'Test',
+    quote: undefined,
     verified: true,
     ...extra,
 });

@@ -119,7 +119,7 @@ function readResidents(
     if (!holds(basis?.valid, period)) return { residents: undefined, residentsAt: undefined };
     if (!counted || basis === undefined) return { residents: undefined, residentsAt: elsewhere };
     // An estimate has nothing to compare with a source, so it needs no verdict (ADR 0010).
-    const statement = groundStatement(basis.ground, basis.sources, true);
+    const statement = groundStatement(basis.ground, basis.sources, true, basis.method);
     return { residents: { range: countResidents(fields), statement }, residentsAt: undefined };
 }
 

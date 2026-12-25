@@ -6,7 +6,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadDataset } from './load.ts';
 
-const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\nkind: zeitquelle\ndied: 1900\n---\n';
+const SOURCE =
+    '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\nkind: zeitquelle\nlink: https://example.org\ndied: 1900\n---\n';
 const mention = (year: number, more = '') =>
     `## Nennung ${year}\n\n- source: test\n- page: 1\n${more}\nEr wird ${year} genannt.\n`;
 const kin = (id: string, relation: string, ground = 'genannt') =>
@@ -39,6 +40,11 @@ beforeEach(() => {
     for (const folder of ['sources', 'people', 'families', 'places', 'lords'])
         mkdirSync(join(root, folder), { recursive: true });
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
+    mkdirSync(join(root, 'methods'));
+    writeFileSync(
+        join(root, 'methods/wald.md'),
+        '---\ntitle: Wald\nsummary: Test\nsources: []\nadrs: []\n---\n\n# Wald\n'
+    );
     for (const id of ['bork-1998', 'test']) writeFileSync(join(root, `sources/${id}.md`), SOURCE);
     writeFileSync(join(root, 'families/von-test.md'), FAMILY);
     writeFileSync(join(root, 'places/burg.md'), PLACE);

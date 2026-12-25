@@ -1,19 +1,20 @@
-import { Certainty } from './Certainty.tsx';
+import { Certainty, SourceLink } from './Certainty.tsx';
 import { LandUseNote } from './LandUseNote.tsx';
 import { ORIGINS } from './origins.ts';
 import { PeopleNote } from './PeopleNote.tsx';
 
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Source } from '@urbarium/data';
+import type { Correction, Method, Source } from '@urbarium/data';
 
 export interface NotesProps {
     landUse: LandShares;
     corrections: readonly Correction[];
     sources: Record<string, Source>;
+    methods: readonly Pick<Method, 'id' | 'title'>[];
 }
 
 /** What the map rests on and where it guesses. */
-export function Notes({ landUse, corrections, sources }: NotesProps) {
+export function Notes({ landUse, corrections, sources, methods }: NotesProps) {
     return (
         <>
             <PeopleNote people={landUse.residents} />
@@ -57,6 +58,14 @@ export function Notes({ landUse, corrections, sources }: NotesProps) {
                     nach der Uraufnahme. Gelände: Geobasis NRW.
                 </small>
             </p>
+            <h2>So gehe ich vor</h2>
+            <ul>
+                {methods.map(({ id, title }) => (
+                    <li key={id}>
+                        <SourceLink href={`/vorgehen/${id}`}>{title}</SourceLink>
+                    </li>
+                ))}
+            </ul>
             <h2>Anders als heute</h2>
             {corrections.map(({ id, name, reason, statement }) => (
                 <p key={id}>

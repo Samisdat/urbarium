@@ -8,6 +8,7 @@ import type { ReadAll } from './society.ts';
 
 /** Only these licences may enter the repository (ADR 0011). */
 const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
+type Licence = (typeof LICENCES)[number];
 
 /** What kind of work a source is. Its weight is in statement.ts (ADR 0031). */
 const SOURCE_KINDS = [
@@ -36,7 +37,8 @@ const sourceSchema = z
         via: id.optional(),
         /** Year the last contributor with a copyright died, required for "gemeinfrei". */
         died: z.number().int().optional(),
-        link: z.url().optional(),
+        /** To the text, or to a library catalogue if it is not online (ADR 0031). */
+        link: z.url(),
         note: text.optional(),
     })
     .refine(
@@ -46,15 +48,16 @@ const sourceSchema = z
 
 export interface Source {
     title: string;
-    link: string | undefined;
+    link: string;
     kind: SourceKind;
+    licence: Licence;
 }
 
 /** Reads every source and hands their kinds to the statements, which weigh by them. */
 export function readSources(readAll: ReadAll, errors: string[]): Record<string, Source> {
     const read = readAll('sources', '.md', (id, text) => ({ id, ...sourceSchema.parse(matter(text).data) }));
     const sources = Object.fromEntries(
-        read.map(({ id, title, link, kind }): [string, Source] => [id, { title, link, kind }])
+        read.map(({ id, title, link, kind, licence }): [string, Source] => [id, { title, link, kind, licence }])
     );
     for (const { id, via } of read) {
         if (via !== undefined && !Object.hasOwn(sources, via)) errors.push(`sources/${id}.md: „${via}“ gibt es nicht`);
@@ -66,4 +69,16 @@ export function readSources(readAll: ReadAll, errors: string[]): Record<string, 
         )
     );
     return sources;
+}
+
+/** Words of protected research stay out of the repository, only facts and a link go in (ADR 0011). */
+export function quotesOutOfBounds(
+    entries: readonly { id: string; mentions: readonly { source: string; quote: string | undefined }[] }[],
+    sources: Readonly<Record<string, Source>>
+): string[] {
+    return entries.flatMap(({ id, mentions }) =>
+        mentions
+            .filter(({ source, quote }) => quote !== undefined && sources[source]?.licence === 'nur-fakten')
+            .map(({ source }) => `${id}: aus „${source}“ ist kein wörtliches Zitat erlaubt, nur Fakten`)
+    );
 }

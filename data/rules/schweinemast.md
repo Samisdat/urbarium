@@ -4,6 +4,7 @@ usage: hutewald
 hectares: 20
 radius: 2000
 sources: []
+method: taetigkeiten
 ---
 
 # Schweinemast

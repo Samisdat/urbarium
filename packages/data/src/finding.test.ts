@@ -14,7 +14,7 @@ const SPOT = '- east: 364000\n- north: 5680000\n- level: belegt\n- reason: Test\
 const ORCHARD = `---\nname: Obstwiese\nusage: obst\neffect: ist\nprecision:\n  '1300': { resolution: ort }\n---\n\n## Lage\n\n${SPOT}- radius: 60\n\n${MENTION}`;
 const HORSES = `---\nname: Pferde am Hof\nactivity: pferdezucht\nprecision:\n  '1300': { resolution: ort }\n---\n\n## Lage\n\n- place: hof\n\n${MENTION}`;
 const RULE =
-    '---\nname: Pferdezucht\nusage: weide\nhectares: 20\nradius: 1000\nsources: []\n---\n\n## Begründung\n\nEine Annahme.\n';
+    '---\nname: Pferdezucht\nusage: weide\nhectares: 20\nradius: 1000\nsources: []\nmethod: wald\n---\n\n## Begründung\n\nEine Annahme.\n';
 
 let root = '';
 const write = (path: string, content: string) => writeFileSync(join(root, path), content);
@@ -23,8 +23,16 @@ beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
     for (const folder of ['sources', 'places', 'findings', 'rules']) mkdirSync(join(root, folder));
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
+    mkdirSync(join(root, 'methods'));
+    writeFileSync(
+        join(root, 'methods/wald.md'),
+        '---\ntitle: Wald\nsummary: Test\nsources: []\nadrs: []\n---\n\n# Wald\n'
+    );
     cpSync(new URL('../../../data/sources/bork-1998.md', import.meta.url), join(root, 'sources/bork-1998.md'));
-    write('sources/test.md', '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\nkind: forschung\n---\n');
+    write(
+        'sources/test.md',
+        '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\nkind: forschung\nlink: https://example.org\n---\n'
+    );
     write(
         'places/hof.md',
         `---\nname: Hof\nkind: hof\nstatements:\n  position:\n    ground: bau\n    sources: [test]\nprecision:\n  '1300': { resolution: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`

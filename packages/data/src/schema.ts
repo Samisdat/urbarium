@@ -39,6 +39,8 @@ export const periodSchema = z
             woodShare: z.number().min(0).max(1),
             arablePerFarm: z.number().positive(),
             sources: z.array(id).min(1),
+            /** The article that explains what of it is assumed (ADR 0031). */
+            method: id,
         }),
     })
     .refine(
@@ -57,11 +59,16 @@ const statementsSchema = z.strictObject({
         .strictObject({
             ground: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
             sources: z.array(id),
+            method: id.optional(),
             valid: validitySchema.optional(),
         })
         .refine(
             ({ ground, sources }) => (ground === 'angenommen') === (sources.length === 0),
             'ohne Quelle ist der Grund „angenommen“, sonst nicht'
+        )
+        .refine(
+            ({ ground, method }) => ground !== 'angenommen' || method !== undefined,
+            'eine Annahme braucht „method“, den Artikel, der sie erklärt'
         )
         .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
@@ -182,14 +189,20 @@ export const findingPositionSchema = z.union([
     positionSchema.extend({ radius: radius.optional() }),
 ]);
 
-export const ruleSchema = z.strictObject({
-    name: text,
-    usage: usageSchema,
-    hectares: z.number().positive().max(500),
-    radius: radius,
-    /** Empty means that the numbers are our own assumption. */
-    sources: z.array(id),
-});
+export const ruleSchema = z
+    .strictObject({
+        name: text,
+        usage: usageSchema,
+        hectares: z.number().positive().max(500),
+        radius: radius,
+        /** Empty means that the numbers are an own assumption, explained in the article `method`. */
+        sources: z.array(id),
+        method: id.optional(),
+    })
+    .refine(
+        ({ sources, method }) => sources.length > 0 || method !== undefined,
+        'ohne Quelle braucht die Regel „method“, den Artikel, der die Annahme erklärt'
+    );
 
 /** "4" or "3 bis 5" */
 const range = z
@@ -219,6 +232,8 @@ export const mentionSchema = z.strictObject({
     /** Who held the place for the lord. */
     holder: text.optional(),
     dues: text.optional(),
+    /** Word for word, only from openly licensed sources (ADR 0031). */
+    quote: text.optional(),
     stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 
