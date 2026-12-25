@@ -23,10 +23,14 @@
 ## Das ganze Quadrat
 
 ```sh
+pnpm --filter @urbarium/tiles download hoehen
 pnpm --filter @urbarium/tiles download probe
 pnpm --filter @urbarium/tiles download
 ```
 
+- `hoehen` holt nur die Höhen und fügt sie zu `download/hoehen-quadrat.png`
+  zusammen: 1500 × 1500 Zellen zu je 40 m, 16 Bit, Höhe in Dezimetern, 0 heißt
+  unbekannt. Das reicht für die Übersicht (Stufen 3 und 4).
 - `probe` holt nur die beiden Blöcke bei Düssel. Erst ansehen, dann alles laden.
 - Danach liegen Höhen (Raster 10 m) und Uraufnahme (2,5 m je Pixel) in
   `packages/tiles/download`, nicht in Git. Prüfsummen stehen in `SHA256SUMS`.

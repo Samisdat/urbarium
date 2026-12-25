@@ -61,8 +61,11 @@ export function mapLayer(capabilities: string): string {
     return name;
 }
 
+export const heightBlocks = (): { bounds: Bounds; job: Job }[] =>
+    blocksOf(EXTENT, HEIGHT_BLOCK).map(bounds => ({ bounds, job: heightJob(bounds) }));
+
 export const allJobs = (layer: string): { heights: Job[]; maps: Job[] } => ({
-    heights: blocksOf(EXTENT, HEIGHT_BLOCK).map(heightJob),
+    heights: heightBlocks().map(({ job }) => job),
     maps: blocksOf(EXTENT, MAP_BLOCK).map(block => mapJob(block, layer)),
 });
 
