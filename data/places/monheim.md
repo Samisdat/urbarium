@@ -1,7 +1,6 @@
 ---
 name: Monheim
 kind: dorf
-kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
 rights:
   - kind: gericht
     mention: '1257'
@@ -11,6 +10,7 @@ statements:
     sources: [graf-2024-monheim, topplus-open]
 precision:
   '1257': { resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1313': { resolution: kirchspiel }
 ---
 
@@ -30,6 +30,14 @@ precision:
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Schöffen in Monheim werden zum ersten Mal genannt. Das Gericht entstand wohl aus dem Vogtgericht des Gereonshofs.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 45
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Manheim“ im Dekanat Neuss. Die Einkünfte sind mit 8 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung 1313
 

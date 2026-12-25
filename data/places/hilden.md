@@ -1,7 +1,7 @@
 ---
 name: Hilden
 kind: dorf
-kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
+kindAssumed: Die Zahl der Höfe ist nicht belegt, die Kirche galt um 1300 nur als Kapelle.
 rights:
   - kind: gericht
     mention: '1386'
@@ -11,6 +11,7 @@ statements:
     sources: [kuladig-hilden]
 precision:
   '1169': { resolution: anlage }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1312': { resolution: kirchspiel }
   '1386': { resolution: kirchspiel }
 ---
@@ -33,6 +34,14 @@ precision:
 - lord: erzbischof-koeln
 
 Das Kölner Dienstmannenrecht nennt den Hof Hilden als Tafelgut des Erzbischofs.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 43
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Heilden“ im Dekanat Neuss als Kapelle. Die Einkünfte sind mit 8 Mark im Jahr angesetzt. Eine Liste von 1312 nennt Hilden dagegen als Kirchspiel.
 
 ## Nennung 1312
 

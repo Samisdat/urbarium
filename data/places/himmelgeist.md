@@ -1,13 +1,13 @@
 ---
 name: Himmelgeist
 kind: dorf
-kindAssumed: Die Zahl der Höfe ist nicht belegt.
 statements:
   position:
     ground: ortskern
     sources: [wikipedia-himmelgeist]
 precision:
   um 1225: { from: 1218, to: 1231, resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   um 1325: { from: 1301, to: 1350, resolution: kirchspiel }
 ---
 
@@ -31,6 +31,14 @@ precision:
 „Wilhelmus de humelgis unum.“ Auf Deutsch: Wilhelm von Himmelgeist ein Malter Malz.
 
 Der Malz geht zu Nikolaus an das Stift Gerresheim.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 46
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Homelgeis“ im Dekanat Neuss. Die Einkünfte sind im maschinell erkannten Text nicht sicher zu lesen. Das „p.“ steht wohl für den Pfarrer.
 
 ## Nennung um 1325
 

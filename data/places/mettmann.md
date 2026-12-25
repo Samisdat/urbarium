@@ -1,7 +1,6 @@
 ---
 name: Mettmann
 kind: dorf
-kindAssumed: Weder die Zahl der Höfe noch eine Pfarrkirche ist hier schon eingetragen.
 rights:
   - kind: gericht
     mention: um 1281
@@ -12,6 +11,7 @@ statements:
 precision:
   '904': { resolution: anlage }
   um 1281: { from: 1271, to: 1291, resolution: ort }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
   '1309': { resolution: ort }
   '1312': { resolution: kirchspiel }
   '1314': { resolution: ort }
@@ -43,6 +43,14 @@ Eine Urkunde nennt den fränkischen Königshof Medamana.
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Das „weltliche Gericht“ in Mettmann zwingt den Pächter des Hofs Goldberg, den Lammzehnt zu zahlen. Das berichten Zeugen 18 Jahre später.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 41
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Medeme“ im Dekanat Neuss. Die Einkünfte sind im maschinell erkannten Text nicht sicher zu lesen.
 
 ## Nennung 1309
 

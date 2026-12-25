@@ -8,6 +8,7 @@ statements:
 precision:
   '1206': { resolution: bau }
   '1288': { resolution: bau }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # St. Lambertus in Düsseldorf
@@ -35,3 +36,11 @@ Die Kirche wird zur Pfarrkirche erhoben.
 - link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261866
 
 An der Kirche wird ein Kollegiatstift gegründet.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 206, Dekanat Neuss Nr. 27
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Duseldorp“ im Dekanat Neuss. Die Einkünfte sind mit 17 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.

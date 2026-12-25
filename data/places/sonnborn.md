@@ -7,6 +7,7 @@ statements:
     sources: [wikipedia-sonnborn]
 precision:
   um 1225: { from: 1218, to: 1231, resolution: anlage }
+  um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
 # Fronhof Sonnborn
@@ -29,3 +30,11 @@ precision:
 „Curia sunneburne dabit unum porcum qui uocatur houetsuin“ Auf Deutsch: Der Hof Sonnborn soll ein Schwein geben, das „houetsuin“ heißt.
 
 Der Hof schuldet auch Malz. Fünf Hufen pflügen an drei Vormittagen und bekommen dafür Brot und Heringe. Mit zwei weiteren ernten sie sechs Tage im Jahr, dafür gibt es Brot und Käse. Dem Hof steht der Zehnt von 37 und einem halben Haus zu. Dass der Abschnitt auf S. 126 und 127 Sonnborn meint, sagt Harleß in der Einleitung.
+
+## Nennung um 1300
+
+- source: binterim-mooren-1828
+- page: S. 207, Dekanat Neuss Nr. 38
+- link: https://archive.org/details/bub_gb_6wfsa48E8scC
+
+Der Liber valoris führt „Sonneburne“ im Dekanat Neuss. Die Einkünfte sind mit 3 Mark im Jahr angesetzt. Das „p.“ steht wohl für den Pfarrer.
