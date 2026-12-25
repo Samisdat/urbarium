@@ -16,6 +16,7 @@ statements:
     indirect: ['1265']
 precision:
   '1182': { resolution: ort }
+  um 1225: { from: 1218, to: 1231, resolution: ort }
   '1265': { resolution: anlage }
   um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
@@ -41,6 +42,17 @@ precision:
 - link: https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf
 
 Hermann von Schöller erhält den Hof zu Düssel. Er nennt sich nach dem Ort Schöller. Dass es den Ort gab, ist daraus erschlossen.
+
+## Nennung um 1225
+
+- source: harless-1868-heberegister
+- page: S. 126
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+- holder: Lubret und Heinrich, zinspflichtig an das Stift Gerresheim
+
+„Lubret sconlere tres solidos. Henricus sconlere decem et nouem denarios et obulum.“ Auf Deutsch: Lubret von Schöller zahlt drei Schilling, Heinrich von Schöller 19 Pfennige und einen halben.
+
+Beide stehen im Abschnitt zum Fronhof Sonnborn des Stifts Gerresheim. Dass „sconlere“ Schöller meint, ist eine Deutung von Claude nach den Nachbarorten.
 
 ## Nennung 1265
 

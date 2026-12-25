@@ -13,6 +13,7 @@ precision:
   '904': { resolution: anlage }
   um 1281: { from: 1271, to: 1291, resolution: ort }
   '1309': { resolution: ort }
+  '1312': { resolution: kirchspiel }
   '1314': { resolution: ort }
   '1363': { resolution: ort }
 ---
@@ -50,6 +51,16 @@ Das „weltliche Gericht“ in Mettmann zwingt den Pächter des Hofs Goldberg, d
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Erwin ist Vogt von Mettmann, also Amtsträger der Grafen von Berg.
+
+## Nennung 1312
+
+- source: harless-1868-heberegister
+- page: S. 143
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„In parrochia Medeme“ Auf Deutsch: Im Kirchspiel Mettmann.
+
+Hier wohnen Wachszinsige des Stifts Gerresheim: Johann von Laubach, Heinrich auf dem Kleff, Heinrich von Diepensiepen, Daniel von Schmalt und Ludwig von Metzkausen. Der Ort hatte also eine Pfarrkirche. Das Jahr ist ergänzt, erhalten ist nur das Ende der Zahl.
 
 ## Nennung 1314
 

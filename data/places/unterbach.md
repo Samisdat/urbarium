@@ -11,6 +11,7 @@ statements:
     indirect: ['um 1270']
 precision:
   '1169': { resolution: ort }
+  um 1225: { from: 1218, to: 1231, resolution: anlage }
   um 1270: { from: 1258, to: 1288, resolution: ort }
   '1312': { resolution: anlage }
 ---
@@ -32,6 +33,18 @@ precision:
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-65491-20130517-2
 
 Herimannus de Onterbeke ist Bürge und Zeuge in einer Urkunde des Kölner Erzbischofs. Genannt ist die Person, nicht der Hof.
+
+## Nennung um 1225
+
+- source: harless-1868-heberegister
+- page: S. 121
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+- lord: stift-gerresheim
+- holder: Harlef von Unterbach
+
+„In festo Martini soluet harlerf de vterenbeke quinque solidos“ Auf Deutsch: Zu Martini zahlt Harlef von Unterbach fünf Schilling.
+
+Er gehört zu einer Gruppe, die zusammen vier Wagen stellt, um den Wein des Stifts zu holen.
 
 ## Nennung um 1270
 

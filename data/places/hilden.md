@@ -11,6 +11,7 @@ statements:
     sources: [kuladig-hilden]
 precision:
   '1169': { resolution: anlage }
+  '1312': { resolution: kirchspiel }
   '1386': { resolution: kirchspiel }
 ---
 
@@ -32,6 +33,16 @@ precision:
 - lord: erzbischof-koeln
 
 Das Kölner Dienstmannenrecht nennt den Hof Hilden als Tafelgut des Erzbischofs.
+
+## Nennung 1312
+
+- source: harless-1868-heberegister
+- page: S. 144
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„In parochia Helden“ Auf Deutsch: Im Kirchspiel Hilden.
+
+Hier wohnen Wachszinsige des Stifts Gerresheim: Heinrich, Sohn des Dytlig, und die Frau des Kelreman. Der Ort hatte also eine Pfarrkirche. Das Jahr ist ergänzt, erhalten ist nur das Ende der Zahl.
 
 ## Nennung 1386
 

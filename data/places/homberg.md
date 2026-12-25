@@ -13,6 +13,7 @@ precision:
   '1065': { resolution: ort }
   '1067': { resolution: bau }
   '1317': { resolution: ort }
+  um 1325: { from: 1301, to: 1350, resolution: kirchspiel }
 ---
 
 # Homberg
@@ -56,3 +57,13 @@ Der Kölner Erzbischof überträgt dem Stift St. Georg die Hälfte des Patronats
 - link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
 
 Vor dem Gericht in Homberg wird der Hof Hetterscheidt an die Abtei Werden verkauft. Unter den Schöffen ist einer aus Flandersbach (S. 89).
+
+## Nennung um 1325
+
+- source: harless-1868-heberegister
+- page: S. 140
+- link: https://archive.org/details/bub_gb_AvhJAAAAcAAJ
+
+„Item parrochia Hovmberg. … Item nella et Johannes de herbeic. V. sol.“ Auf Deutsch: Ebenso das Kirchspiel Homberg. Ebenso Nella und Johannes von Herbeck, fünf Schilling.
+
+Die Zinsrolle des Derner Hofs nennt hier neun Posten. Homberg war also ein Kirchspiel.

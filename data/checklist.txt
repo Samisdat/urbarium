@@ -100,3 +100,10 @@ data/places/bergwerk-silberberg.md
 data/places/bergwerk-silberkaule.md
 data/places/bergwerk-bliesenbach.md
 data/places/bergwerk-luederich.md
+data/places/hubbelrath.md
+data/places/erkrath.md
+data/places/sonnborn.md
+data/places/mintard.md
+data/places/luentenbeck.md
+data/places/metzkausen.md
+data/places/diepensiepen.md
