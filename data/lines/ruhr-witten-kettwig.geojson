@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Ruhr von Witten bis Werden",
+        "name": "Ruhr von Witten bis Kettwig",
         "kind": "fluss",
         "ground": "tal",
         "sources": ["uraufnahme"],
-        "reason": "Lauf nach der Uraufnahme, also noch ohne Kemnader See und Baldeneysee. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Vor der Schiffbarmachung um 1780 war sie vermutlich flacher und breiter, mit mehr Nebenarmen und Kiesbänken. Das Stück bei Kettwig fehlt noch."
+        "reason": "Lauf nach der Uraufnahme, also noch ohne Kemnader See, Baldeneysee und Kettwiger See. Um 1300 floss sie im selben Tal, ihr genaues Bett ist unbekannt. Vor der Schiffbarmachung um 1780 war sie vermutlich flacher und breiter, mit mehr Nebenarmen und Kiesbänken."
     },
     "geometry": {
         "type": "LineString",
@@ -144,7 +144,24 @@
             [359246, 5693735],
             [358729, 5693631],
             [358211, 5693399],
-            [358004, 5693192]
+            [358004, 5693192],
+            [358053, 5692961],
+            [358013, 5692697],
+            [357855, 5692461],
+            [357645, 5692229],
+            [357382, 5692013],
+            [357171, 5691829],
+            [356961, 5691637],
+            [356789, 5691624],
+            [356579, 5691763],
+            [356408, 5691939],
+            [356303, 5692045],
+            [356184, 5692150],
+            [356039, 5692347],
+            [355882, 5692518],
+            [355724, 5692716],
+            [355518, 5692939],
+            [355450, 5693050]
         ]
     }
 }
