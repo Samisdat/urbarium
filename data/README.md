@@ -70,11 +70,11 @@ precision:
 - place: hof-duessel
 ```
 
-Die Fläche steht in `rules/pferdezucht.md`. Regeln gibt es auch für `eisenverhuettung`, `schweinemast` und `schafhaltung`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
+Die Fläche steht in `rules/pferdezucht.md`. Regeln gibt es auch für `eisenverhuettung`, `bergbausiedlung`, `schweinemast` und `schafhaltung`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
 
 ## Art und Recht eines Orts
 
-- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, muehle, rheinzoll, landzoll, gericht oder richtstaette. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
+- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, muehle, rheinzoll, landzoll, bergwerk, gericht oder richtstaette. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
 - `kindAssumed`, freiwillig: ein Satz, warum die Art nur vermutet ist.
 - `rights` sagt, was es durfte: stadt, oberhof oder gericht. Ein eigener Ort ist ein Gericht nur, wenn seine Stelle bekannt ist oder gesucht wird, sonst ist es ein Recht des Dorfs. Dazu gehört die Nennung, die es belegt. Eine Stadt ist vorher ein Dorf und braucht beides, Art und Recht.
 
@@ -99,7 +99,7 @@ name: Beispielstraße
 stretches:
   - name: Oberdorf bis zur Furt
     courses:
-      - line: beispielstrasse-tal
+      - lines: [beispielstrasse-tal]
       - name: Über den Berg
         sources: [id-der-quelle]
         reason: Wer diesen Verlauf vertritt und warum er noch nicht gezeichnet ist.
@@ -116,7 +116,8 @@ Was die Quelle sagt.
 ```
 
 - `stretches`: Stücke der Straße, von einem Ende zum anderen.
-- `courses`: Verläufe, die für dieses Stück infrage kommen. `line` nennt eine Datei in `lines`. Ein noch nicht gezeichneter Verlauf braucht `name`, `sources` und `reason`.
+- `courses`: Verläufe, die für dieses Stück infrage kommen. `lines` nennt eine oder mehrere Dateien in `lines`. Ein noch nicht gezeichneter Verlauf braucht `name`, `sources` und `reason`.
+- `indirect`, freiwillig: Nennungen, die es nur indirekt sagen, etwa weil sie die Straße an anderer Stelle meinen.
 - Eine Linie mit `kind: strasse` braucht so eine Datei. Ein Weg ohne Nennung ist ein `weg`.
 - Geprüft wird mit `solarsteinn data/roads --chunk heading:2`.
 
@@ -237,7 +238,7 @@ statements:
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
-- Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf oder annahme (nach dem heutigen Gelände)
+- Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)
 - Bei großen Flüssen dazu `width`: Breite von Ufer zu Ufer in Metern.
 
 ## Wie genau eine Nennung ist

@@ -192,6 +192,7 @@ const GROUNDS = {
     tal: { probability: 80, reason: 'Das Tal ist alt, das genaue Bett ist unbekannt.' },
     rekonstruktion: { probability: 60, reason: 'Verlauf nach einer Rekonstruktion der Forschung.' },
     verlauf: { probability: 40, reason: 'Verlauf nur nach der Karte von 1846.' },
+    stationen: { probability: 20, reason: 'Nur Orte am Weg sind überliefert, dazwischen ist er grob verbunden.' },
     annahme: { probability: 30, reason: 'Verlauf angenommen, nach dem heutigen Gelände.' },
 } satisfies Record<string, Estimate>;
 

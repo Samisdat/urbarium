@@ -68,6 +68,7 @@ const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     landzoll: farm,
     gericht: farm,
     richtstaette: farm,
+    bergwerk: farm,
 };
 
 export function motifOf({

@@ -35,7 +35,7 @@ name: Teststraße
 stretches:
   - name: Hof bis Bach
     courses:
-      - line: teststrasse
+      - lines: [teststrasse]
 precision:
   '1065': { resolution: gebiet }
 ---
@@ -74,6 +74,12 @@ Eine Grenze folgt der Straße.
         expect(lines[0]?.course.reason).toContain('2 Verläufe');
     });
 
+    it('counts a mention that only hints at the road by half', () => {
+        const { roads, errors } = loadRoad(ROAD.replace('precision:', "indirect: ['1065']\nprecision:"));
+        expect(errors).toEqual([]);
+        expect(roads[0]?.existence.whenChecked).toBe(35);
+    });
+
     it('leaves a path without a road alone', () => {
         writeFileSync(join(root, 'lines/testweg.geojson'), RIVER.replace('"bach"', '"weg"'));
         const { lines, errors } = loadDataset(root);
@@ -87,11 +93,12 @@ Eine Grenze folgt der Straße.
     });
 
     it.each([
-        ['a line that does not exist', ROAD.replace('line: teststrasse', 'line: fehlt'), ROAD_LINE],
+        ['a line that does not exist', ROAD.replace('[teststrasse]', '[fehlt]'), ROAD_LINE],
         ['a river as a course', ROAD, RIVER],
-        ['a line that is used twice', ROAD.replace('precision:', '      - line: teststrasse\nprecision:'), ROAD_LINE],
+        ['a line that is used twice', ROAD.replace('[teststrasse]', '[teststrasse, teststrasse]'), ROAD_LINE],
         ['an unknown source of a mention', ROAD.replace('source: test', 'source: fehlt'), ROAD_LINE],
         ['an unknown source of a course', disputed.replace('[test]', '[fehlt]'), ROAD_LINE],
+        ['a hint that is no mention', ROAD.replace('precision:', "indirect: ['1066']\nprecision:"), ROAD_LINE],
         ['a road without a mention', ROAD.slice(0, ROAD.indexOf('## Nennung')), ROAD_LINE],
         ['a mention without its precision', ROAD.replace("'1065'", "'1066'"), ROAD_LINE],
         ['a lord', ROAD.replace('- page: 133', '- page: 133\n- lord: stift'), ROAD_LINE],

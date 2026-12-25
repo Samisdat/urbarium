@@ -96,3 +96,7 @@ data/places/hilden.md
 data/places/bilk.md
 data/places/hitdorf.md
 data/places/deutz.md
+data/places/bergwerk-silberberg.md
+data/places/bergwerk-silberkaule.md
+data/places/bergwerk-bliesenbach.md
+data/places/bergwerk-luederich.md
