@@ -31,3 +31,4 @@
 | [0027](0027-strassen.md) | Straßen mit Nennungen und mehreren Verläufen | Vorgeschlagen |
 | [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
 | [0029](0029-landschaft-aus-handel-und-abgaben.md) | Aus Handel und Abgaben auf die Landschaft schließen | Vorgeschlagen |
+| [0030](0030-personen-und-adelsfamilien.md) | Personen und Adelsfamilien mit eigenen Dateien | Vorgeschlagen |
