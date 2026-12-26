@@ -5,13 +5,34 @@
 | [0001](0001-eigenes-repo-pnpm-monorepo.md) | Eigenes Repo als pnpm-Monorepo | Akzeptiert |
 | [0002](0002-grundstack.md) | Grundstack wie samisdat.org | Akzeptiert |
 | [0003](0003-farbschema.md) | Eigenes Farbschema, nur Light | Akzeptiert |
-| 0004 | Komponentenbibliothek | offen |
+| [0004](0004-komponentenbibliothek.md) | Eigene Komponentenbibliothek | Vorgeschlagen |
 | [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Vorgeschlagen |
 | [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
-| 0007 | Koordinaten und Kachelschema | offen |
+| [0007](0007-viewer-und-kachelschema.md) | Eigener Viewer in UTM 32 mit Stop-Gate | Akzeptiert, vorbehaltlich Stop-Gate |
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
-| 0009 | Datenhaltung | offen |
-| 0010 | Datenimport | offen |
-| 0011 | Lizenzen von Code und Daten | offen |
+| [0009](0009-datenhaltung.md) | Nennungen als Dateien in Git | Akzeptiert |
+| [0010](0010-datenimport-und-pruefung.md) | Import mit Prüfung in solarsteinn | Akzeptiert |
+| [0011](0011-lizenzen.md) | Code unter MIT, Daten unter CC BY 4.0 | Akzeptiert |
 | [0012](0012-vercel-hosting.md) | Hosting auf Vercel | Akzeptiert |
-| 0013 | Barrierefreiheit | offen |
+| [0013](0013-barrierefreiheit.md) | WCAG AA mit Aufwands-Gate | Akzeptiert |
+| [0014](0014-deterministische-gates.md) | Harte, deterministische Gates | Akzeptiert |
+| [0015](0015-landnutzung.md) | Wald und Feld schätzen | Akzeptiert |
+| [0016](0016-befunde-und-regeln.md) | Befunde und Regeln steuern die Landnutzung | Akzeptiert |
+| [0017](0017-menschen-und-grundherren.md) | Menschen und Grundherren an jedem Ort | Akzeptiert |
+| [0018](0018-systematik-der-eintraege.md) | Systematik der Einträge | Akzeptiert |
+| [0019](0019-quellen-und-wahrscheinlichkeit.md) | Quellen und Wahrscheinlichkeit für jede Angabe | Vorgeschlagen |
+| [0020](0020-hochgerechnetes.md) | Hochrechnen, was es gegeben haben muss | Vorgeschlagen |
+| [0021](0021-gelaende-von-1300.md) | Vom heutigen Gelände abweichen | Vorgeschlagen |
+| [0022](0022-belegt-oder-rekonstruiert.md) | Belegt oder rekonstruiert | Akzeptiert |
+| [0023](0023-zeitschnitte.md) | Tatsachen mit Datum, Karten als Zeitschnitt | Akzeptiert |
+| [0024](0024-staedte.md) | Städte mit Straßen, Häusern und Gewerbe | Optik akzeptiert, Rest vorgeschlagen |
+| [0025](0025-genauigkeit.md) | Wie genau ein Beleg in Zeit und Raum ist | Akzeptiert |
+| [0026](0026-arten-von-eintraegen.md) | Welche Arten von Einträgen es gibt | Akzeptiert |
+| [0027](0027-strassen.md) | Straßen mit Nennungen und mehreren Verläufen | Vorgeschlagen |
+| [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
+| [0029](0029-landschaft-aus-handel-und-abgaben.md) | Aus Handel und Abgaben auf die Landschaft schließen | Vorgeschlagen |
+| [0030](0030-personen-und-adelsfamilien.md) | Personen und Adelsfamilien mit eigenen Dateien | Akzeptiert |
+| [0031](0031-quellen-zitate-und-vorgehen.md) | Arten von Quellen, Links und Artikel zum Vorgehen | Akzeptiert |
+| [0032](0032-flurnamen.md) | Flurnamen als Hinweis auf die Nutzung | Akzeptiert |
+| [0033](0033-haeuser-eines-viertels.md) | Häuser eines Viertels in einer Datei | Akzeptiert |
+| [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |

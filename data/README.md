@@ -1,0 +1,367 @@
+# Daten
+
+Alles hier ist von Hand lesbar und wird bei jedem Push geprüft. Eine neue Datei genügt, die Karte rechnet sich daraus neu.
+
+Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte deutsch.
+
+| Ordner | Inhalt |
+| --- | --- |
+| `sources` | Woher etwas stammt, mit Lizenz |
+| `lords` | Grundherren mit Farbe und Zeichen (ADR 0017) |
+| `people` | Personen mit ihren Nennungen und Verwandten (ADR 0030) |
+| `families` | Adelsfamilien mit Wappen und Sitz (ADR 0030) |
+| `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
+| `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
+| `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
+| `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
+| `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
+| `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
+| `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
+| `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
+| `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
+| `estimates` | Ergebnis des Modells, nicht von Hand ändern |
+
+## Eine Nutzung eintragen
+
+Datei `findings/obstwiese-beispiel.md`:
+
+```md
+---
+name: Obstwiese am Beispielhof
+usage: obst
+effect: ist
+precision:
+  '1312': { resolution: anlage }
+---
+
+## Lage
+
+- east: 364000
+- north: 5680000
+- radius: 80
+- level: erschlossen
+- reason: Warum die Stelle hier liegt.
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+
+Was die Quelle sagt.
+```
+
+- `usage`: wald, niederwald, hutewald, acker, wiese, weide oder obst. Niederwald und Hutewald sind Arten von Wald (ADR 0029).
+- `precision`: wie bei Orten, siehe unten
+- `effect`: ist oder ist-nicht
+- Statt Koordinaten geht auch `- place: hof-duessel`.
+
+## Eine Tätigkeit eintragen
+
+Datei `findings/pferde-beispiel.md`, der Rest wie oben:
+
+```md
+---
+name: Pferdezucht am Beispielhof
+activity: pferdezucht
+precision:
+  '1312': { resolution: anlage }
+---
+
+## Lage
+
+- place: hof-duessel
+```
+
+Die Fläche steht in `rules/pferdezucht.md`. Regeln gibt es auch für `eisenverhuettung`, `bergbausiedlung`, `schweinemast` und `schafhaltung`. Für eine neue Tätigkeit kommt dort eine Datei dazu. Ohne `sources` gelten die Zahlen als eigene Annahme.
+
+## Art und Recht eines Orts
+
+- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, ruine, muehle, rheinzoll, landzoll, bergwerk, gericht oder richtstaette. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
+- `kindAssumed`, freiwillig: ein Satz, warum die Art nur vermutet ist.
+- `rights` sagt, was es durfte: stadt, oberhof oder gericht. Ein eigener Ort ist ein Gericht nur, wenn seine Stelle bekannt ist oder gesucht wird, sonst ist es ein Recht des Dorfs. Dazu gehört die Nennung, die es belegt. Eine Stadt ist vorher ein Dorf und braucht beides, Art und Recht.
+
+```yaml
+kind:
+  - value: dorf
+    valid: { until: 1276, reason: Noch ohne Stadtrecht. }
+  - value: stadt
+    valid: { from: 1276, reason: Ab hier als Stadt genannt. }
+rights:
+  - kind: stadt
+    mention: '1276'
+```
+
+## Einen Kirchhof eintragen
+
+Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
+
+```md
+## Kirchhof
+
+- reason: Was über Lage, Form und Mauer bekannt ist.
+- link: https://example.org/seite-der-quelle
+```
+
+- `link` ist freiwillig und führt zur ersten Quelle.
+- Bei einer Kapelle nur eintragen, wenn eine Quelle das Begräbnis dort nennt.
+
+## Eine Straße eintragen
+
+Nennt eine Quelle die Straße, bekommt sie eine Datei in `roads`. Der Verlauf bleibt als GeoJSON in `lines`. Hier ein erfundenes Beispiel:
+
+```md
+---
+name: Beispielstraße
+stretches:
+  - name: Oberdorf bis zur Furt
+    courses:
+      - lines: [beispielstrasse-tal]
+      - name: Über den Berg
+        sources: [id-der-quelle]
+        reason: Wer diesen Verlauf vertritt und warum er noch nicht gezeichnet ist.
+precision:
+  '1312': { resolution: gebiet }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+
+Was die Quelle sagt.
+```
+
+- `stretches`: Stücke der Straße, von einem Ende zum anderen.
+- `courses`: Verläufe, die für dieses Stück infrage kommen. `lines` nennt eine oder mehrere Dateien in `lines`. Ein noch nicht gezeichneter Verlauf braucht `name`, `sources` und `reason`.
+- `indirect`, freiwillig: Nennungen, die es nur indirekt sagen, etwa weil sie die Straße an anderer Stelle meinen.
+- Eine Linie mit `kind: strasse` braucht so eine Datei. Ein Weg ohne Nennung ist ein `weg`.
+- Geprüft wird mit `solarsteinn data/roads --chunk heading:2`.
+
+## Handel eintragen
+
+Datei `trade/beispiel.md`, hier erfunden:
+
+```md
+---
+name: Beispielwolle in London
+kind: geschaeft
+merchants: [Beispielstadt]
+goods: [Wolle]
+seenAt: London
+direction: ausfuhr
+precision:
+  '1312': { resolution: ort }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+
+Was die Quelle sagt.
+```
+
+- `kind`: geschaeft (Ware oder Kaufleute waren wirklich dort) oder recht (Zolltarif, Privileg, Stapel)
+- `merchants`: Heimatorte der Kaufleute. Bei `recht` darf die Liste leer sein.
+- `goods`: darf leer sein, wenn die Quelle keine Ware nennt.
+- `seenAt`, freiwillig: wo die Quelle Ware oder Kaufleute sieht oder wo das Recht gilt.
+- `direction`, freiwillig: einfuhr oder ausfuhr, von `seenAt` aus gesehen.
+- `places`, freiwillig: Orte aus `data/places`, in deren Overlay der Beleg erscheint.
+- Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
+- Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
+
+## Häuser in der Stadt eintragen
+
+Datei `houses/viertel.md`, hier erfunden:
+
+```md
+---
+name: Beispielviertel
+place: koeln
+landmarks:
+  marktbrunnen: Brunnen am Markt
+houses:
+  zum-hecht: { name: Zum Hecht, kind: wohnhaus }
+---
+
+## Zum Hecht, Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+- owner: Arnold und Berta
+- beside: marktbrunnen
+
+Was die Quelle sagt.
+```
+
+- `kind`: wohnhaus, hofstatt, backhaus oder gemeindehaus
+- `beside`, `opposite`, `behind`, `north`, `south` und `near` sind freiwillig und nennen Nachbarn mit ihrer Kennung, mehrere mit Komma. `behind: zum-hecht` heißt: Dieses Haus liegt hinter „Zum Hecht“.
+- Nachbarn ohne eigene Nennung stehen unter `landmarks`.
+- `owner`, freiwillig: wem das Haus nach der Nennung gehört, bei einem Anteil mit dem Zusatz.
+- Koordinaten gibt es noch nicht, deshalb erscheinen die Häuser noch nicht auf der Karte.
+- Geprüft wird mit `solarsteinn data/houses --chunk heading:2`.
+
+## Personen, Familien und Verwandtschaft eintragen
+
+Datei `people/beispiel.md`, hier erfunden:
+
+```md
+---
+name: Arnold von Beispiel
+sex: mann
+aliases: [Arnold der Lange]
+statements:
+  family:
+    id: von-beispiel
+    ground: genannt
+    sources: [id-der-quelle]
+precision:
+  '1312': { resolution: anlage }
+---
+
+## Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+- place: beispielburg
+- relation: sitz
+- rank: ritter
+- office: Drost
+- namedAs: Arnoldus miles
+
+Was die Quelle sagt.
+
+## Verwandt mit Berta von Muster
+
+- person: berta-von-muster
+- relation: schwiegerelternteil
+- ground: genannt
+- source: id-der-quelle
+- page: 12
+
+Arnold ist Bertas Schwiegersohn.
+```
+
+- `relation` bei `place`: sitz, besitz, amt oder herkunft. Belegt nur der Name den Ort, ist es `herkunft`. `place` und `relation` stehen immer zusammen.
+- `rank`, freiwillig: ritter, knappe, edelherr, graf oder buerger. Sagt die Quelle nichts, bleibt es leer.
+- `office` und `namedAs` sind freiwillig: das Amt und die Schreibweise der Quelle.
+- Hält erst die Forschung zwei Namen für dieselbe Person, steht die Nennung unter `statements: identity: indirect`.
+- `relation` bei „Verwandt mit“ sagt, wer der andere ist: elternteil, geschwister, ehe, schwiegerelternteil oder onkel-tante.
+- Eine Verwandtschaft steht nur bei einer der beiden Personen. Die Gegenseite, Schwager, Großeltern und Ähnliches rechnet der Build aus.
+- Der Satz darunter erscheint auf beiden Karten, also Namen statt „er“ und „sie“.
+- `ground`: genannt (die Quelle sagt es) oder erschlossen (Forschung schließt darauf)
+- Familien stehen in `families`, mit Nennungen wie oben, aber ohne `rank`, `office` und `amt`. `branchOf` nennt die Familie, von der ein Zweig abstammt.
+
+Ein Wappen steht im Kopf der Familie, sonst beim Grundherrn:
+
+```yaml
+arms:
+  text: Roter Löwe in Silber.
+  charge: loewe
+  colours: [silber, rot]
+  sources: [id-der-quelle]
+```
+
+- `charge`, freiwillig: loewe, kreuz, schachbalken oder wechselzinnenbalken. Ohne `charge` zeigt die Karte nur den Text.
+- `colours`, freiwillig: Grund, Figur und bei Bedarf eine zweite Farbe der Figur.
+- Geprüft wird mit `solarsteinn data/people --chunk heading:2`, ebenso `data/families`.
+
+## Quellen und Wahrscheinlichkeit
+
+Jede Angabe braucht eine Quelle und bekommt daraus eine Wahrscheinlichkeit (ADR 0019). Die Zahl rechnet der Build aus, eingetragen wird nur der Grund:
+
+```yaml
+statements:
+  position:
+    ground: nachfolger
+    sources: [kuladig-haus-duessel]
+  residents:
+    ground: geschaetzt
+    sources: [uraufnahme-1846]
+  existence:
+    indirect: ['1298']
+```
+
+- `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
+- `churchyard`, wenn es den Abschnitt „Kirchhof“ gibt: kirchhof (eine Quelle beschreibt ihn) oder pfarrkirche (nur aus dem Rang der Kirche erschlossen)
+- `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
+- `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
+- Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)
+- Bei großen Flüssen dazu `width`: Breite von Ufer zu Ufer in Metern.
+
+## Wie genau eine Nennung ist
+
+Zu jeder Nennung gehört im Kopf der Datei ein Eintrag unter `precision` (ADR 0025):
+
+```yaml
+precision:
+  '1182': { resolution: anlage }
+  um 1290: { from: 1276, to: 1300, resolution: ort }
+```
+
+- `resolution`: Was nennt die Quelle? bau (rund 25 m), anlage (Hof, Burg oder Stift, 100 m), ort (500 m), kirchspiel (3 km) oder gebiet (10 km oder mehr)
+- `from` und `to` sind bei „um“ Pflicht, sonst verboten. Beide Jahre zählen mit.
+- Übersetzung: „13. Jahrhundert“ ist 1201 bis 1300, „Anfang“ das erste Viertel, „Mitte“ die mittlere Hälfte, „Ende“ das letzte Viertel. Schreibt die Quelle selbst nur „um“, gelten zehn Jahre nach beiden Seiten.
+
+## Was nur eine Zeit lang galt
+
+Nennungen haben ihr Jahr schon im Titel. Alles andere bekommt mit `valid` einen Zeitraum (ADR 0023), hier ein erfundenes Beispiel:
+
+```yaml
+kind:
+  - value: hof
+    valid: { until: um 1400, reason: Warum er hier endet. }
+  - value: burg
+    valid: { from: um 1400, reason: Warum sie hier beginnt. }
+```
+
+- Möglich bei `kind`, bei `position`, `residents` und `churchyard` unter `statements` und in `properties` von Linien und Gelände.
+- `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
+- Ohne `valid` gilt die Angabe nur für die Karte von 1300.
+- Endet ein Ort, bekommt seine letzte `kind` ein `until`.
+- Eine Burg, die zerstört wurde und deren Reste zu sehen blieben, wird ab diesem Jahr zur `ruine`.
+
+## Grundherr und Einwohner
+
+In der Datei des Orts unter `data/places`:
+
+```md
+## Einwohner
+
+- households: 3 bis 5
+- reason: Woher die Zahl stammt.
+
+## Nennung um 1290
+
+- source: id-der-quelle
+- page: 12
+- lord: st-gereon
+- holder: Familie von Düssel
+
+Was die Quelle sagt.
+```
+
+- Wohnte dort niemand, etwa in einer Kirche, steht statt `households` `- countedAt: duessel`.
+- `link` ist freiwillig und führt direkt zur Seite der Quelle. Beim Prüfen spart er das Suchen.
+- `householdSize` (Personen je Haushalt) ist freiwillig, sonst gelten 5 bis 7.
+- Für einen neuen Grundherrn kommt eine Datei in `lords` dazu. Ist er eine Adelsfamilie, verweist `family` auf ihre Datei.
+- `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
+
+## Prüfen in solarsteinn
+
+```sh
+solarsteinn data/places --inbox data/checklist.txt --chunk heading:2
+```
+
+- `checklist.txt` nennt die Orte, bei denen sich das Prüfen lohnt, wichtige zuerst. Die Weiler fehlen, sie sind erst für 1846 belegt.
+
+- Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
+- Zu prüfen sind `Lage`, `Kirchhof` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
+- `hold` heißt geprüft. `turn` und `sight` lassen den Abschnitt ungeprüft, die Notiz sagt warum.
+- Danach `.solarsteinn/triage.jsonl` committen. `pnpm check:data` zeigt, wie viel geprüft ist.
+- Jede Änderung am Text hebt das Urteil über diesen Abschnitt auf.
+
+## Danach
+
+1. `pnpm check:data` prüft die Dateien.
+2. `pnpm --filter @urbarium/tiles render` rechnet und stickt neu.

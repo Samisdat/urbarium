@@ -19,7 +19,8 @@ Einstufung (ADR 0008) wird live gezeichnet.
 
 | Ebene | Technik | Schaltbar |
 | --- | --- | --- |
-| Leinen, Geländeform | Bildkacheln | nein |
+| Leinen | CSS-Muster, wandert mit und zoomt nicht | nein |
+| Geländeform | durchsichtige Bildkacheln | nein |
 | Wald und Felder | eigene, durchsichtige Kacheln | als Ganzes |
 | Flüsse, Straßen, Grenzen | live gezeichnet | einzeln |
 | Städte, Dörfer, Höfe, Mühlen | HTML und SVG | einzeln |
@@ -43,3 +44,25 @@ Einstufung (ADR 0008) wird live gezeichnet.
 Ein Prototyp zeigt den Ausschnitt um Düssel mit Bodenkacheln, der
 Kölnischen Landstraße als Live-Ebene und einem Ebenenschalter. Läuft er auf
 einem echten Handy flüssig, wird dieses ADR akzeptiert.
+
+### Stand 2026-12-23
+
+Der Prototyp zeigt 5,4 × 6,1 km um Düssel, Schöller und Gruiten in der Optik
+der gestickten Buchseite. Gemessen in Chrome mit vierfach gedrosselter CPU:
+Schieben und Pinch-Zoom mit 60 Bildern pro Sekunde, beim Zoomen einzelne
+Bilder mit halber Rate. Das ersetzt den Test auf dem echten Handy nicht, er
+steht noch aus.
+
+- Gebacken sind Höhenlinien, Wiesen, Wälder, Bäume, Äcker und Hügel. Live sind
+  Gewässer, Straßen, Orte und Figuren.
+- Beide benutzen dieselben Motive aus `packages/tiles/src/embroidery`.
+- Kacheln sind für zwei Bildpunkte je CSS-Pixel gezeichnet. Bäume und Häuser
+  bleiben damit auf jedem Bildschirm gleich groß.
+- Verlustfreies WebP mit kleiner Farbpalette ist bei Stichen viel kleiner als
+  verlustbehaftetes. 51 Kacheln wiegen rund 10 MB. Gezeichnet wird mit resvg
+  in einem Durchgang.
+- Ändert sich ein Ort, eine Linie oder eine Fläche, müssen die Kacheln neu
+  gerendert werden, weil Bäume und Äcker ihnen ausweichen.
+- Liegen Orte zu dicht, rücken ihre Motive bis zu 90 Pixel auseinander.
+- Steinbrüche und Bahndämme müssen aus den Höhen entfernt werden, bisher von
+  Hand.

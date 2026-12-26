@@ -1,0 +1,28 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Wipperfürth bis Anschlag",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Über Wasserfuhr und Kreuzberg nach Anschlag, zwischen den Stationen nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [387878, 5664203],
+            [388080, 5664354],
+            [388838, 5664556],
+            [388990, 5664960],
+            [389898, 5665465],
+            [390606, 5665314],
+            [391212, 5665667],
+            [391918, 5666273],
+            [392222, 5666980],
+            [393030, 5667990],
+            [393636, 5669101],
+            [393838, 5669253],
+            [394898, 5669121]
+        ]
+    }
+}

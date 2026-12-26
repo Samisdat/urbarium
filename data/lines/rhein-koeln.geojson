@@ -1,0 +1,51 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Rhein von Köln bis zur Wupper",
+        "kind": "fluss",
+        "ground": "verlauf",
+        "width": 400,
+        "sources": ["uraufnahme"],
+        "reason": "Mitte des Flusses nach der Uraufnahme, eine Karte des Laufs um 1300 fehlt noch. Vor Köln passt das recht gut, denn dort lagen die Stadtmauer und gegenüber Deutz am Ufer. In den Bögen bei Mülheim, Niehl und Merkenich kann der Rhein anders geflossen sein. Die Breite von etwa 400 Metern ist an mehreren Stellen der Uraufnahme gemessen, um 1300 kann sie anders gewesen sein."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [357397, 5643003],
+            [357357, 5643010],
+            [357254, 5643424],
+            [357192, 5644201],
+            [357124, 5644718],
+            [357098, 5645236],
+            [357176, 5645754],
+            [357409, 5646271],
+            [357849, 5646711],
+            [358366, 5647048],
+            [358936, 5647410],
+            [359350, 5647772],
+            [359479, 5648186],
+            [359479, 5648704],
+            [359402, 5649118],
+            [359091, 5649480],
+            [358625, 5649791],
+            [358108, 5650050],
+            [357642, 5650412],
+            [357280, 5650826],
+            [357072, 5651240],
+            [357047, 5651706],
+            [357098, 5652224],
+            [357280, 5652689],
+            [357505, 5653116],
+            [357738, 5653478],
+            [357867, 5653789],
+            [357867, 5654151],
+            [357764, 5654617],
+            [357505, 5654979],
+            [357143, 5655393],
+            [356729, 5655859],
+            [356315, 5656325],
+            [355849, 5656739],
+            [355450, 5657032]
+        ]
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Zufluss bei Hahnenfurth",
+        "kind": "bach",
+        "ground": "tal",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362587, 5679919],
+            [362631, 5679773],
+            [362646, 5679597],
+            [362675, 5679421],
+            [362719, 5679275],
+            [362763, 5679164]
+        ]
+    }
+}

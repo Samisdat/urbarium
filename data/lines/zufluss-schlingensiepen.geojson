@@ -1,0 +1,27 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Zufluss bei Schlingensiepen",
+        "kind": "bach",
+        "ground": "tal",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [363758, 5681758],
+            [363641, 5681632],
+            [363518, 5681500],
+            [363480, 5681325],
+            [363489, 5681164],
+            [363413, 5681032],
+            [363392, 5680856],
+            [363431, 5680666],
+            [363518, 5680534],
+            [363618, 5680417],
+            [363659, 5680300],
+            [363647, 5680212]
+        ]
+    }
+}

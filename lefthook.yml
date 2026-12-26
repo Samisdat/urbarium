@@ -1,0 +1,23 @@
+# ADR 0014. Changes to this file need approval.
+pre-commit:
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,mjs,json,yml,yaml}'
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          - name: lint
+            glob: '*.{ts,tsx,mjs}'
+            run: pnpm exec oxlint --deny-warnings {staged_files}
+          - name: suppressions
+            run: pnpm lint:suppressions
+          - name: secrets
+            run: pnpm lint:secrets --staged
+
+pre-push:
+  jobs:
+    - name: gate
+      run: pnpm gate:push

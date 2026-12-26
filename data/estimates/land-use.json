@@ -1,0 +1,8 @@
+{
+  "wood": 20,
+  "arable": 33,
+  "meadow": 7,
+  "pasture": 40,
+  "farms": 110,
+  "residents": [680, 1090]
+}
