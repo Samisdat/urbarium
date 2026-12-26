@@ -5,7 +5,7 @@ kindAssumed: Der Liber valoris nennt die Kirche nicht Kapelle. Ausdrücklich als
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-flittard]
+    sources: [wikipedia-kirche-flittard, clemen-1901-muelheim]
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
@@ -21,7 +21,7 @@ precision:
 
 - east: 358034
 - north: 5651851
-- level: erschlossen
+- level: belegt
 - reason: Der romanische Turm steht noch. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Hubertus_(Flittard)
 
@@ -40,11 +40,11 @@ Erzbischof Everger überträgt die Kirche dem Kölner Kloster St. Martin. Vorher
 
 ## Nennung um 1150
 
-- source: wikipedia-kirche-flittard
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Hubertus_(Flittard)
+- source: clemen-1901-muelheim
+- page: S. 220 f.
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band5KreisMuehlheim
 
-Wikipedia setzt den Turm ins 12. Jahrhundert.
+Clemen setzt den Westturm ins 12. Jahrhundert.
 
 ## Nennung um 1300
 

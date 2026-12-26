@@ -4,10 +4,10 @@ kind: pfarrkirche
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-nievenheim]
+    sources: [wikipedia-kirche-nievenheim, clemen-1895-neuss]
   churchyard:
-    ground: pfarrkirche
-    sources: [hartzheim-1760, binterim-mooren-1828, wikipedia-kirche-nievenheim]
+    ground: kirchhof
+    sources: [clemen-1895-neuss]
 precision:
   um 1150: { from: 1101, to: 1200, resolution: bau }
   '1262': { resolution: bau }
@@ -20,14 +20,14 @@ precision:
 
 - east: 344088
 - north: 5664829
-- level: erschlossen
+- level: belegt
 - reason: Der romanische Westturm steht noch, das Kirchenschiff ist von 1743. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Pankratius_(Nievenheim)
 
 ## Kirchhof
 
-- reason: Erschlossen, keine Quelle nennt ihn selbst. 1262 heißt die Kirche Pfarrkirche, und der Liber valoris führt sie um 1300. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein.
-- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
+- reason: Clemen beschreibt den Kirchhof, mit einer Kapelle aus dem 18. Jahrhundert in der Südostecke. Dass er um 1300 schon dort lag, ist erschlossen.
+- link: https://archive.org/details/diekunstdenkmale00clem_6
 
 ## Nennung um 1150
 
@@ -39,11 +39,11 @@ Wikipedia setzt den Westturm ins 12. Jahrhundert.
 
 ## Nennung 1262
 
-- source: wikipedia-kirche-nievenheim
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Pankratius_(Nievenheim)
+- source: clemen-1895-neuss
+- page: S. 104 f.
+- link: https://archive.org/details/diekunstdenkmale00clem_6
 
-Die Kirche wird zum ersten Mal als Pfarrkirche genannt.
+Die Kirche heißt Pfarrkirche. Clemen nennt dafür Lacomblets Urkundenbuch II, Nr. 525.
 
 ## Nennung um 1300
 

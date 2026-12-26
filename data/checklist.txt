@@ -218,3 +218,11 @@ data/places/kirche-pulheim.md
 data/places/kirche-ratingen.md
 data/places/kirche-rheinkassel.md
 data/places/kirche-wipperfuerth.md
+data/places/kirche-dormagen.md
+data/places/kirche-buchheim.md
+data/places/kirche-worringen.md
+data/places/kirche-refrath.md
+data/places/kirche-holzheim.md
+data/places/kirche-norf.md
+data/places/kirche-kuerten.md
+data/places/kirche-bechen.md

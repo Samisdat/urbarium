@@ -4,7 +4,7 @@ kind: pfarrkirche
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-rheinkassel]
+    sources: [wikipedia-kirche-rheinkassel, clemen-1897-landkreis-koeln]
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828, wikipedia-kirche-rheinkassel]
@@ -20,7 +20,7 @@ precision:
 
 - east: 355312
 - north: 5656400
-- level: erschlossen
+- level: belegt
 - reason: Der Westturm von etwa 1200 steht noch. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Amandus_(K%C3%B6ln-Rheinkassel)
 
@@ -31,19 +31,19 @@ precision:
 
 ## Nennung 1156
 
-- source: wikipedia-kirche-rheinkassel
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Amandus_(K%C3%B6ln-Rheinkassel)
+- source: clemen-1897-landkreis-koeln
+- page: S. 168–172
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band4LandkreisKoeln
 
-Das Kloster Knechtsteden und das Kölner Stift St. Gereon einigen sich, wem die Pfarrkirche gehört.
+Eine Einigung zwischen dem Kölner Stift St. Gereon und dem Kloster Knechtsteden nennt die Kirche. Clemen nennt dafür Lacomblets Urkundenbuch I, Nr. 386. Laut Wikipedia heißt sie dort Pfarrkirche.
 
 ## Nennung um 1220
 
-- source: wikipedia-kirche-rheinkassel
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Amandus_(K%C3%B6ln-Rheinkassel)
+- source: clemen-1897-landkreis-koeln
+- page: S. 168–172
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band4LandkreisKoeln
 
-Das Stift St. Gereon baut die Kirche aus, mit zwei Seitenschiffen und einem Chor mit zwei Türmen.
+Clemen setzt Langhaus und Chor in die ersten Jahrzehnte des 13. Jahrhunderts.
 
 ## Nennung um 1300
 
