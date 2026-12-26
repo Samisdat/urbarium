@@ -222,3 +222,7 @@ data/places/kirche-dormagen.md
 data/places/kirche-buchheim.md
 data/places/kirche-worringen.md
 data/places/kirche-refrath.md
+data/places/kirche-holzheim.md
+data/places/kirche-norf.md
+data/places/kirche-kuerten.md
+data/places/kirche-bechen.md

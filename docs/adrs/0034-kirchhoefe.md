@@ -67,6 +67,9 @@ wie `Lage` in solarsteinn geprüft. Fehlt eins von beiden, bricht der Build ab.
   umgezogen: Nach Clemen 1901 stand dort die Kirche, die der Liber valoris unter
   Bensberg führt. Der Bergische Geschichtsverein nimmt dagegen an, dass Refrath
   seine Pfarre um 1200 verlor. Deshalb steht bei Refrath `kindAssumed`.
+- **Nachtrag zu Renard (2026-12-26):** Auch Wipperfürth, Kürten, Bechen und Norf
+  haben jetzt den Grund `kirchhof`. In Wipperfürth und Kürten nennen die Quellen
+  eine Mauer um den Kirchhof.
 
 ## Offen
 
