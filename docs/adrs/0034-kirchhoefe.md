@@ -2,8 +2,6 @@
 
 Datum: 2026-12-26 · Status: Akzeptiert
 
-Die Nummer 0033 ist durch einen offenen Pull Request vergeben.
-
 ## Kontext
 
 Um 1300 begrub man die Toten rund um die Kirche. ADR 0026 kennt dafür die Art
@@ -59,7 +57,8 @@ wie `Lage` in solarsteinn geprüft. Fehlt eins von beiden, bricht der Build ab.
 - Die Karte bekommt keine zusätzlichen Punkte für Kirchhöfe.
 - 69 Orte mit einer Nennung im Liber valoris haben den Grund `pfarrkirche`
   (Nachtrag vom 2026-12-26). Ohne bleiben die 10 Kapellen, das Stift Rellinghausen
-  nach Regel 4 und das Dorf Düssel, dessen Kirche eine eigene Datei hat.
+  nach Regel 4 und das Dorf Düssel, dessen Kirche eine eigene Datei hat. Auch in
+  Wittlaer steht der Kirchhof in der Datei der Kirche.
 - 57 der 81 Lagen sind nur vermutet. Solange die Stelle der Kirche fehlt, sagt das
   Overlay etwas über den Kirchhof, die Karte zeigt aber keinen Umriss.
 

@@ -1,4 +1,4 @@
-export { church, cottage, hall, tower } from './buildings.ts';
+export { church, cottage, hall, ruin, tower } from './buildings.ts';
 export { FRIEZE, frieze, rider, tenant } from './creatures.ts';
 export { hill, tree } from './land.ts';
 export { drawArms, emptyShield, shield } from './shield.ts';
