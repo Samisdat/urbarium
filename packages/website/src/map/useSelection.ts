@@ -7,13 +7,13 @@ import { isAttested } from './origins.ts';
 import type { Selection } from './InfoCard.tsx';
 import type { LayerId } from './LayerSwitches.tsx';
 import type { MapTarget } from './MapView.tsx';
-import type { Line, Place } from '@urbarium/data';
+import type { Line, Person, Place } from '@urbarium/data';
 
 /** The point halfway along a line, always on the line itself. */
 const middleOf = ({ points }: Line) => points[Math.floor(points.length / 2)];
 
 /** What is open, where the map goes and which layers are hidden. */
-export function useSelection(places: readonly Place[], lines: readonly Line[]) {
+export function useSelection(places: readonly Place[], lines: readonly Line[], people: readonly Person[]) {
     const [selected, setSelected] = useState<Selection>();
     const [target, setTarget] = useState<MapTarget>();
     const [hidden, setHidden] = useState<ReadonlySet<LayerId>>(new Set());
@@ -53,6 +53,19 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
         const layer = layerOf(line.kind);
         if (layer !== undefined && hidden.has(layer)) toggleLayer(layer);
     };
+    /** The map goes along to the place of the person, if it is on the map. */
+    const showPerson = (id: string) => {
+        open({ kind: 'person', id });
+        const home = people.find(person => person.id === id)?.home;
+        const place = places.find(candidate => candidate.id === home?.place);
+        if (place !== undefined) setTarget({ east: place.east, north: place.north });
+    };
+    const show = ({ kind, id }: Selection) => {
+        if (kind === 'place') showPlace(id);
+        else if (kind === 'line') showLine(id);
+        else if (kind === 'person') showPerson(id);
+        else open({ kind, id });
+    };
     const toggleLayer = (id: LayerId) =>
         setHidden(ids => {
             const next = new Set(ids);
@@ -81,8 +94,7 @@ export function useSelection(places: readonly Place[], lines: readonly Line[]) {
         shownPlaces,
         open,
         close,
-        showPlace,
-        showLine,
+        show,
         toggleLayer,
         toggleAttested,
     };

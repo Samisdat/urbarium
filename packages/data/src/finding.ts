@@ -2,6 +2,7 @@ import matter from 'gray-matter';
 
 import { checkedLevel, levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
+import { withPrecision } from './precision.ts';
 import { findingHeadSchema, findingPositionSchema, ruleSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement } from './statement.ts';
@@ -23,6 +24,7 @@ export interface Rule {
     hectares: number;
     radius: number;
     sources: string[];
+    method: string | undefined;
 }
 
 interface Spot {
@@ -64,12 +66,13 @@ const DEFAULT_RADIUS = 80;
 export function parseFinding(id: string, markdown: string, isVerified: (section: string) => boolean): RawFinding {
     const { data, content } = matter(markdown);
     const { position, positionVerified, mentions } = readEvidence(splitSections(content), isVerified);
+    const head = findingHeadSchema.parse(data);
     return {
         id,
-        head: findingHeadSchema.parse(data),
+        head,
         position: findingPositionSchema.parse(position.fields),
         positionVerified,
-        mentions,
+        mentions: withPrecision(mentions, head.precision),
     };
 }
 
@@ -84,6 +87,7 @@ export function parseRule(id: string, markdown: string): Rule {
         hectares: rule.hectares,
         radius: rule.radius,
         sources: rule.sources,
+        method: rule.method,
     };
 }
 
@@ -91,9 +95,11 @@ interface Context {
     places: readonly Place[];
     rules: readonly Rule[];
     period: Period;
+    /** True for every place with a file, also if it is not part of this period (ADR 0023). */
+    placeExists: (id: string) => boolean;
 }
 
-function spotOf(raw: RawFinding, { places, period }: Context): Spot {
+function spotOf(raw: RawFinding, { places, period, placeExists }: Context): Spot | undefined {
     const { id, head, position, positionVerified, mentions } = raw;
     const existence = checkedLevel(levelOf(existenceStatement(mentions, [], period).probability), positionVerified);
     if (!('place' in position)) {
@@ -101,14 +107,18 @@ function spotOf(raw: RawFinding, { places, period }: Context): Spot {
         return { id, name: head.name, east, north, level: weakerLevel(existence, level) };
     }
     const place = places.find(candidate => candidate.id === position.place);
-    if (place === undefined) throw new Error(`Ort „${position.place}“ gibt es nicht`);
+    if (place === undefined) {
+        if (!placeExists(position.place)) throw new Error(`Ort „${position.place}“ gibt es nicht`);
+        return undefined;
+    }
     const level = weakerLevel(existence, levelOf(place.position.probability));
     return { id, name: head.name, east: place.east, north: place.north, level };
 }
 
-/** Connects a finding with its place and its rule. */
+/** Connects a finding with its place and its rule. Leaves it out if its place is missing in this period. */
 export function addFinding(findings: Findings, raw: RawFinding, context: Context): void {
     const spot = spotOf(raw, context);
+    if (spot === undefined) return;
     const { head, position } = raw;
     if ('usage' in head) {
         const radius = position.radius ?? DEFAULT_RADIUS;
@@ -121,9 +131,15 @@ export function addFinding(findings: Findings, raw: RawFinding, context: Context
     findings.activities.push({ ...spot, rule });
 }
 
+/** Whether land of the second use is always land of the first: every coppice is a wood, not the other way round. */
+const includes = (wide: Usage, narrow: Usage) =>
+    wide === narrow || (wide === 'wald' && (narrow === 'niederwald' || narrow === 'hutewald'));
+
 function contradict(a: UsageFinding, b: UsageFinding): boolean {
     if (a.excluded && b.excluded) return false;
-    return a.excluded === b.excluded ? a.usage !== b.usage : a.usage === b.usage;
+    if (a.excluded) return includes(a.usage, b.usage);
+    if (b.excluded) return includes(b.usage, a.usage);
+    return !includes(a.usage, b.usage) && !includes(b.usage, a.usage);
 }
 
 /** Pairs of settled findings that cannot both be true at the same spot. */

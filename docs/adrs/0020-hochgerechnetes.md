@@ -88,5 +88,20 @@ als Ganzes, nicht jede Stelle.
 - Wie Hochgerechnetes auf der Karte aussieht. Der Schalter „Nur Belegtes
   zeigen“ (ADR 0022) blendet es in jedem Fall aus.
 - Quellen für die Dichte. Ohne sie ist Glied 2 nur angenommen.
+- **Bausteine für die Köhlerei** (ADR 0029): KuLaDig nennt bei Radevormwald und
+  Hückeswagen einen Verhüttungsbezirk mit Waldschmieden des 13. Jahrhunderts in den
+  Quellmulden der Bäche und Meilerplätzen in den Wäldern daneben
+  ([Objekt](https://www.kuladig.de/Objektansicht/A-EK-20080730-0131)). Auch
+  Gechter (2012, S. 418) setzt die Öfen an die Oberläufe der Bäche. Das belegt
+  Vorkommen und Platzierung, aber keine Dichte.
+- **Bausteine für die Eisenverhüttung** nach Rech (1994, S. 24):
+  - Vorkommen: im Oberbergischen ist mit einer hohen Dichte zu rechnen. Eine Zahl
+    nennt er nicht. Gründlich untersucht ist auch die Große Dhünntalsperre.
+  - Platzierung: einzeln oder in Gruppen, in Quellmulden oder an schnell fließenden
+    Bächen in der Talaue.
+  - Erz: an der Dhünn Brauneisenstein, der in Knollen dicht unter der Oberfläche im
+    Lehm lag. Gruben muss man dort also nicht zeichnen.
+  - Aussehen: Schachtofen mit Steinmantel, innen rund 0,4 m weit und etwa 1 m hoch,
+    mit Schlackengrube und Schmiede daneben.
 - Kohlenmeiler standen nur kurz an einer Stelle. Gezeigt wird ein Platz, kein
   dauerhafter Betrieb.

@@ -3,37 +3,14 @@ import { z } from 'zod';
 
 import { LEVELS } from './level.ts';
 
-/** Only these licences may enter the repository (ADR 0011). */
-const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
-
-const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
-const text = z.string().trim().min(1);
-
-/** German copyright lasts until the end of the 70th year after the last contributor died. */
-function isPublicDomain(died: number): boolean {
-    return died + 70 < new Date().getFullYear();
-}
-
-export const sourceSchema = z
-    .strictObject({
-        title: text,
-        year: z.number().int(),
-        licence: z.enum(LICENCES),
-        /** Year the last contributor with a copyright died, required for "gemeinfrei". */
-        died: z.number().int().optional(),
-        link: z.url().optional(),
-        note: text.optional(),
-    })
-    .refine(
-        ({ licence, died }) => licence !== 'gemeinfrei' || (died !== undefined && isPublicDomain(died)),
-        'gemeinfrei braucht „died“, und das muss mehr als 70 Jahre her sein'
-    );
+export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
+export const text = z.string().trim().min(1);
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
-export const rightSchema = z.enum(['stadt', 'oberhof']);
+export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
 
 /** A year as in the title of a mention. */
-const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
+export const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
 const hints = z.strictObject({ indirect: z.array(mentionTitle).min(1) });
 
 /** "1400" or "um 1400" */
@@ -62,6 +39,8 @@ export const periodSchema = z
             woodShare: z.number().min(0).max(1),
             arablePerFarm: z.number().positive(),
             sources: z.array(id).min(1),
+            /** The article that explains what of it is assumed (ADR 0031). */
+            method: id,
         }),
     })
     .refine(
@@ -80,12 +59,25 @@ const statementsSchema = z.strictObject({
         .strictObject({
             ground: z.enum(['gezaehlt', 'abgeleitet', 'geschaetzt', 'angenommen']),
             sources: z.array(id),
+            method: id.optional(),
             valid: validitySchema.optional(),
         })
         .refine(
             ({ ground, sources }) => (ground === 'angenommen') === (sources.length === 0),
             'ohne Quelle ist der Grund „angenommen“, sonst nicht'
         )
+        .refine(
+            ({ ground, method }) => ground !== 'angenommen' || method !== undefined,
+            'eine Annahme braucht „method“, den Artikel, der sie erklärt'
+        )
+        .optional(),
+    /** That people were buried around the church (ADR 0034). */
+    churchyard: z
+        .strictObject({
+            ground: z.enum(['kirchhof', 'pfarrkirche']),
+            sources: z.array(id).min(1),
+            valid: validitySchema.optional(),
+        })
         .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
     existence: hints.optional(),
@@ -102,9 +94,13 @@ const kindSchema = z.enum([
     'kloster',
     'stift',
     'burg',
+    'ruine',
     'muehle',
     'rheinzoll',
     'landzoll',
+    'gericht',
+    'richtstaette',
+    'bergwerk',
 ]);
 export type PlaceKind = z.infer<typeof kindSchema>;
 
@@ -134,7 +130,7 @@ const kindsSchema = z.union([
 export const RESOLUTIONS = ['bau', 'anlage', 'ort', 'kirchspiel', 'gebiet'] as const;
 export type Resolution = (typeof RESOLUTIONS)[number];
 
-const precisionSchema = z.record(
+export const precisionSchema = z.record(
     mentionTitle,
     z.strictObject({
         resolution: z.enum(RESOLUTIONS),
@@ -180,16 +176,21 @@ export const positionSchema = z.strictObject({
     link: z.url().optional(),
 });
 
-/** What land can be used for. "obst" stands for orchards and gardens. */
-export const usageSchema = z.enum(['wald', 'acker', 'wiese', 'weide', 'obst']);
+/** What land can be used for. "obst" stands for orchards and gardens. The last two are kinds of "wald" (ADR 0029). */
+export const usageSchema = z.enum(['wald', 'acker', 'wiese', 'weide', 'obst', 'niederwald', 'hutewald']);
 
 const RADIUS = { min: 20, max: 2000 } as const;
 const radius = z.coerce.number().min(RADIUS.min).max(RADIUS.max);
 
 /** Either a use of the land itself or an activity that a rule translates into one (ADR 0016). */
 export const findingHeadSchema = z.union([
-    z.strictObject({ name: text, usage: usageSchema, effect: z.enum(['ist', 'ist-nicht']) }),
-    z.strictObject({ name: text, activity: id }),
+    z.strictObject({
+        name: text,
+        usage: usageSchema,
+        effect: z.enum(['ist', 'ist-nicht']),
+        precision: precisionSchema,
+    }),
+    z.strictObject({ name: text, activity: id, precision: precisionSchema }),
 ]);
 
 export const findingPositionSchema = z.union([
@@ -197,14 +198,20 @@ export const findingPositionSchema = z.union([
     positionSchema.extend({ radius: radius.optional() }),
 ]);
 
-export const ruleSchema = z.strictObject({
-    name: text,
-    usage: usageSchema,
-    hectares: z.number().positive().max(500),
-    radius: radius,
-    /** Empty means that the numbers are our own assumption. */
-    sources: z.array(id),
-});
+export const ruleSchema = z
+    .strictObject({
+        name: text,
+        usage: usageSchema,
+        hectares: z.number().positive().max(500),
+        radius: radius,
+        /** Empty means that the numbers are an own assumption, explained in the article `method`. */
+        sources: z.array(id),
+        method: id.optional(),
+    })
+    .refine(
+        ({ sources, method }) => sources.length > 0 || method !== undefined,
+        'ohne Quelle braucht die Regel „method“, den Artikel, der die Annahme erklärt'
+    );
 
 /** "4" or "3 bis 5" */
 const range = z
@@ -225,14 +232,6 @@ export const residentsSchema = z.strictObject({
     reason: text,
 });
 
-export const lordSchema = z.strictObject({
-    name: text,
-    kind: z.enum(['stift', 'kloster', 'adel', 'landesherr']),
-    dye: z.enum(['madder', 'vermilion', 'woad', 'lapis', 'verdigris']),
-    /** One letter on the shield, so nobody has to tell lords apart by colour. */
-    sign: z.string().length(1),
-});
-
 export const mentionSchema = z.strictObject({
     source: id,
     page: text,
@@ -242,6 +241,8 @@ export const mentionSchema = z.strictObject({
     /** Who held the place for the lord. */
     holder: text.optional(),
     dues: text.optional(),
+    /** Word for word, only from openly licensed sources (ADR 0031). */
+    quote: text.optional(),
     stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 
@@ -266,20 +267,8 @@ export const lineSchema = z.strictObject({
     geometry: z.strictObject({ type: z.literal('LineString'), coordinates: z.array(coordinate).min(2) }),
 });
 
-/** A course that is drawn, as one or more files in data/lines, or one that is only known from research (ADR 0027). */
-const courseSchema = z.union([
-    z.strictObject({ lines: z.array(id).min(1) }),
-    z.strictObject({ name: text, sources: z.array(id).min(1), reason: text }),
-]);
-
-export const roadHeadSchema = z.strictObject({
-    name: text,
-    /** From one end to the other. The courses of a stretch exclude each other. */
-    stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
-    /** Mentions that only hint at it, for example because they mean the road elsewhere or leave out its name. */
-    indirect: z.array(mentionTitle).min(1).optional(),
-    precision: precisionSchema,
-});
+/** What a mention of a road or of trade can say. It has no lord and no building. */
+export const roadMentionSchema = z.strictObject({ source: id, page: text, link: z.url().optional() });
 
 const ring = z.array(coordinate).min(4);
 

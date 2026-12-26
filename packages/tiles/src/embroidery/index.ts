@@ -1,6 +1,6 @@
-export { church, cottage, hall, tower } from './buildings.ts';
+export { church, cottage, hall, ruin, tower } from './buildings.ts';
 export { FRIEZE, frieze, rider, tenant } from './creatures.ts';
 export { hill, tree } from './land.ts';
-export { emptyShield, shield } from './shield.ts';
+export { drawArms, emptyShield, shield } from './shield.ts';
 export { DEFS, INK, place, satin } from './stitch.ts';
 export type { Dye, Outline } from './stitch.ts';

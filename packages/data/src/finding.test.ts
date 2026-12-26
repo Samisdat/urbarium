@@ -11,10 +11,10 @@ import type { UsageFinding } from './finding.ts';
 
 const MENTION = '## Nennung 1300\n\n- source: test\n- page: 1\n\nEine Aussage.\n';
 const SPOT = '- east: 364000\n- north: 5680000\n- level: belegt\n- reason: Test\n';
-const ORCHARD = `---\nname: Obstwiese\nusage: obst\neffect: ist\n---\n\n## Lage\n\n${SPOT}- radius: 60\n\n${MENTION}`;
-const HORSES = `---\nname: Pferde am Hof\nactivity: pferdezucht\n---\n\n## Lage\n\n- place: hof\n\n${MENTION}`;
+const ORCHARD = `---\nname: Obstwiese\nusage: obst\neffect: ist\nprecision:\n  '1300': { resolution: ort }\n---\n\n## Lage\n\n${SPOT}- radius: 60\n\n${MENTION}`;
+const HORSES = `---\nname: Pferde am Hof\nactivity: pferdezucht\nprecision:\n  '1300': { resolution: ort }\n---\n\n## Lage\n\n- place: hof\n\n${MENTION}`;
 const RULE =
-    '---\nname: Pferdezucht\nusage: weide\nhectares: 20\nradius: 1000\nsources: []\n---\n\n## Begründung\n\nEine Annahme.\n';
+    '---\nname: Pferdezucht\nusage: weide\nhectares: 20\nradius: 1000\nsources: []\nmethod: wald\n---\n\n## Begründung\n\nEine Annahme.\n';
 
 let root = '';
 const write = (path: string, content: string) => writeFileSync(join(root, path), content);
@@ -23,8 +23,16 @@ beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'urbarium-'));
     for (const folder of ['sources', 'places', 'findings', 'rules']) mkdirSync(join(root, folder));
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
+    mkdirSync(join(root, 'methods'));
+    writeFileSync(
+        join(root, 'methods/wald.md'),
+        '---\ntitle: Wald\nsummary: Test\nsources: []\nadrs: []\n---\n\n# Wald\n'
+    );
     cpSync(new URL('../../../data/sources/bork-1998.md', import.meta.url), join(root, 'sources/bork-1998.md'));
-    write('sources/test.md', '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\n---\n');
+    write(
+        'sources/test.md',
+        '---\ntitle: Test\nyear: 1300\nlicence: nur-fakten\nkind: forschung\nlink: https://example.org\n---\n'
+    );
     write(
         'places/hof.md',
         `---\nname: Hof\nkind: hof\nstatements:\n  position:\n    ground: bau\n    sources: [test]\nprecision:\n  '1300': { resolution: anlage }\n---\n\n## Lage\n\n${SPOT}\n${MENTION}`
@@ -53,6 +61,7 @@ describe('findings', () => {
         ['an activity without a rule', HORSES.replace('pferdezucht', 'imkerei')],
         ['an unknown use', ORCHARD.replace('usage: obst', 'usage: weinberg')],
         ['an unknown source', ORCHARD.replace('source: test', 'source: fehlt')],
+        ['a mention without its precision', ORCHARD.replace("'1300'", "'1301'")],
         ['a finding without a mention', ORCHARD.replace(MENTION, '')],
     ])('rejects %s', (_, finding) => {
         write('findings/kaputt.md', finding);
@@ -81,6 +90,14 @@ describe('contradictions', () => {
     it('names both findings that claim the same spot', () => {
         expect(contradictions([wood, orchard])).toEqual([expect.stringMatching(/wald.*obst/)]);
         expect(contradictions([wood, { ...wood, id: 'kein-wald', excluded: true }])).toHaveLength(1);
+    });
+
+    it('knows that a coppice is a wood, but not every wood a coppice', () => {
+        const coppice: UsageFinding = { ...wood, id: 'niederwald', usage: 'niederwald' };
+        expect(contradictions([wood, coppice])).toEqual([]);
+        expect(contradictions([wood, { ...coppice, excluded: true }])).toEqual([]);
+        expect(contradictions([{ ...wood, excluded: true }, coppice])).toHaveLength(1);
+        expect(contradictions([coppice, { ...wood, id: 'hutewald', usage: 'hutewald' }])).toHaveLength(1);
     });
 
     it('accepts neighbours, hints and an exclusion that fits', () => {

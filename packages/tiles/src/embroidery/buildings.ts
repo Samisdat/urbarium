@@ -50,6 +50,14 @@ export const church = (outline?: Outline) =>
     solid(arch(-36, -56, 10, 4) + arch(-26, -56, 10, 4) + arch(-31, 0, 14, 7), INK) +
     strand('M-31 -118V-142M-41 -133H-21', 'ochre', 4.4, 1.8);
 
+/** What is left of a tower: broken walls, no flag, stones around it. */
+export const ruin = (outline?: Outline) =>
+    patch('M-24 0V-58L-16 -66L-10 -50L-2 -56L4 -36L12 -40L17 -22H24V0Z', 'buff', 2.6, outline) +
+    detail('M-24 -30H5', 2) +
+    solid(arch(-10, -30, 9, 4), INK) +
+    patch('M-46 0L-42 -10H-33L-29 0Z', 'buff', 2.2, outline) +
+    patch('M30 0L33 -13L44 -11L48 0Z', 'buff', 2.2, outline);
+
 export const tower = (outline?: Outline) =>
     patch('M-24 0V-78H-30V-98H-18V-90H-7V-98H7V-90H18V-98H30V-78H24V0Z', 'buff', 2.6, outline) +
     detail('M-24 -30H24M-24 -58H24', 2) +

@@ -1,18 +1,30 @@
 import matter from 'gray-matter';
+import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { mentionSchema, roadHeadSchema } from './schema.ts';
+import { id as idSchema, mentionTitle, precisionSchema, roadMentionSchema, text } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement } from './statement.ts';
 
 import type { Mention } from './mention.ts';
 import type { Period } from './period.ts';
 import type { Statement } from './statement.ts';
-import type { z } from 'zod';
 
-/** What a mention of a road can say. It has no lord and no building. */
-const roadMentionSchema = mentionSchema.pick({ source: true, page: true, link: true });
+/** A course that is drawn, as one or more files in data/lines, or one that is only known from research (ADR 0027). */
+const courseSchema = z.union([
+    z.strictObject({ lines: z.array(idSchema).min(1) }),
+    z.strictObject({ name: text, sources: z.array(idSchema).min(1), reason: text }),
+]);
+
+const roadHeadSchema = z.strictObject({
+    name: text,
+    /** From one end to the other. The courses of a stretch exclude each other. */
+    stretches: z.array(z.strictObject({ name: text, courses: z.array(courseSchema).min(1) })).min(1),
+    /** Mentions that only hint at it, for example because they mean the road elsewhere or leave out its name. */
+    indirect: z.array(mentionTitle).min(1).optional(),
+    precision: precisionSchema,
+});
 
 type Stretch = z.infer<typeof roadHeadSchema>['stretches'][number];
 

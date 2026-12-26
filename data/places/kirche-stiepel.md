@@ -19,7 +19,7 @@ precision:
 
 - east: 377286
 - north: 5697608
-- level: belegt
+- level: erschlossen
 - reason: Die Kirche steht noch, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Stiepeler_Dorfkirche
 

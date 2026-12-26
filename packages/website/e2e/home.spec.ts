@@ -152,3 +152,65 @@ test('a layer can be switched off and on', async ({ page }) => {
     await road.check();
     expect(await paths.count()).toBe(before);
 });
+
+const search = (page: Page) => page.getByRole('searchbox', { name: 'Ort, Person oder Familie suchen' });
+
+test('the search finds people and families, also by another spelling', async ({ page }) => {
+    await search(page).fill('duessel');
+    await expect(farm(page)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Herren von Düssel' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Hahnenfurth/ })).toBeHidden();
+
+    await search(page).fill('zobbo');
+    await expect(page.getByText('1 Treffer')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('button', { name: /^Albert Sobbe/ }).click();
+    await expect(card(page, 'Albert Sobbe von Heltorf')).toContainText('in der Quelle „Zobbo“');
+    expect(await violations(page)).toEqual([]);
+
+    await page.keyboard.press('Escape');
+    await search(page).fill('gibtesnicht');
+    await expect(page.getByText('Keine Treffer')).toBeVisible();
+});
+
+test('a son-in-law links to his father-in-law, whose card names the seat', async ({ page }) => {
+    await search(page).fill('gottschalk bottlenberg');
+    await page.getByRole('button', { name: /^Gottschalk von dem/ }).click();
+    const son = card(page, 'Gottschalk von dem Bottlenberg');
+    await expect(son).toContainText('Schwiegersohn von Ludwig von Eller. Stammsitz: Eller');
+    await expect(son).toContainText('Steht so in keiner Quelle, folgt aber über Katharina von Eller.');
+
+    await son.getByRole('button', { name: 'Ludwig von Eller' }).click();
+    const father = card(page, 'Ludwig von Eller');
+    await expect(father.getByRole('heading')).toBeFocused();
+    await expect(father).toContainText('Schwiegervater von Gottschalk von dem Bottlenberg');
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: /^Gottschalk von dem/ })).toBeFocused();
+});
+
+test('the seat of a relative leads to the place on the map, outside the fine coverage too', async ({ page }) => {
+    await search(page).fill('gottschalk bott');
+    await page.getByRole('button', { name: /^Gottschalk von dem/ }).click();
+    const son = card(page, 'Gottschalk von dem Bottlenberg');
+    for (const relative of ['Ludwig von Eller', 'Heinrich von Eller', 'Katharina von Eller']) {
+        await expect(son.getByRole('button', { name: relative })).toBeVisible();
+    }
+
+    await son
+        .getByRole('listitem')
+        .filter({ hasText: 'Schwiegersohn von Ludwig von Eller' })
+        .getByRole('button', { name: 'Eller', exact: true })
+        .click();
+    await expect(card(page, 'Eller').getByRole('heading')).toBeFocused();
+    await expect.poll(() => position(page)).toEqual([349731, 5673724, 2]);
+});
+
+test('a family links to its seat on the map, and the place links back', async ({ page }) => {
+    await farm(page).click();
+    await card(page, 'Hof zu Düssel').getByRole('button', { name: 'Herren von Düssel' }).click();
+    const family = card(page, 'Herren von Düssel');
+    await expect(family).toContainText('Noch niemand mit Namen gefunden');
+    await family.getByRole('button', { name: 'Hof zu Düssel' }).click();
+    await expect(card(page, 'Hof zu Düssel').getByRole('heading')).toBeFocused();
+});

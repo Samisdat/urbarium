@@ -36,7 +36,7 @@ describe('camera', () => {
 
     it('pulls a far away link back onto the map', () => {
         const camera = fromHash('#0,0,1000', phone);
-        expect(camera?.scale).toBe(0.04);
+        expect(camera?.scale).toBe(1 / 160);
     });
 
     it('finds no shared area for separate bounds', () => {

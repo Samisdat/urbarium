@@ -60,6 +60,22 @@ describe('towns (ADR 0026)', () => {
     });
 });
 
+describe('ruins (ADR 0026)', () => {
+    it.each([
+        [1288, 'ruine'],
+        [1300, 'ruine'],
+        [1301, 'burg'],
+    ])('a castle destroyed in %i is a %s on the map of 1300', (year, kind) => {
+        const kinds = `kind:
+  - value: burg
+    valid: { until: ${year}, reason: Test }
+  - value: ruine
+    valid: { from: ${year}, reason: Test }`;
+        const castle = place('1276', mention('1276')).replace('kind: hof', kinds);
+        expect(parsePlace('testhof', castle, () => false, PERIOD)?.kind).toBe(kind);
+    });
+});
+
 describe('rights (ADR 0018)', () => {
     it('take the year from the mention', () => {
         const [right] = rightsOf(place('1300', mention('1300')));
@@ -74,6 +90,46 @@ describe('rights (ADR 0018)', () => {
 
     it('leave out a right that came later', () => {
         expect(rightsOf(place('1400', mention('1400')))).toEqual([]);
+    });
+});
+
+describe('churchyards (ADR 0034)', () => {
+    const head = '  churchyard:\n    ground: kirchhof\n    sources: [test]\n';
+    const section = '## Kirchhof\n\n- reason: Rund und ummauert.\n- link: https://example.org/kirchhof\n';
+    const church = (statement: string, ...sections: string[]) =>
+        placeWith("  '1300': { resolution: anlage }", '1300', [mention('1300'), ...sections]).replace(
+            'precision:',
+            `${statement}precision:`
+        );
+    const parse = (markdown: string, isVerified = () => false) =>
+        parsePlace('testhof', markdown, isVerified, PERIOD)?.churchyard;
+
+    it('belong to a place and count half until somebody checked them', () => {
+        expect(parse(church(head, section))).toMatchObject({
+            reason: 'Rund und ummauert.',
+            statement: {
+                probability: 40,
+                whenChecked: 80,
+                references: [{ source: 'test', link: 'https://example.org/kirchhof' }],
+            },
+        });
+        expect(parse(church(head, section), () => true)?.statement.probability).toBe(80);
+    });
+
+    it('are missing where nobody described one', () => {
+        expect(parse(church(''))).toBeUndefined();
+    });
+
+    it('can start after the time of the map', () => {
+        const later = `${head}    valid: { from: 1400, reason: Test }\n`;
+        expect(parse(church(later, section))).toBeUndefined();
+    });
+
+    it('need the section and the statement, each once', () => {
+        expect(() => parse(church(head))).toThrow('zu „Kirchhof“ gehört');
+        expect(() => parse(church('', section))).toThrow('zu „Kirchhof“ gehört');
+        const other = section.replace('Rund', 'Eckig');
+        expect(() => parse(church(head, section, other))).toThrow('höchstens ein Abschnitt „Kirchhof“');
     });
 });
 

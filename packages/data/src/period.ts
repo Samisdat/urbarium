@@ -21,6 +21,8 @@ export interface Period {
     /** Hectares of arable land per farm. */
     arablePerFarm: number;
     sources: string[];
+    /** The article that explains the assumed part (ADR 0031). */
+    method: string;
 }
 
 /** The first map. Everything without a time was written down for it and says nothing about others. */
@@ -44,6 +46,7 @@ export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
         woodShare: landUse.woodShare,
         arablePerFarm: landUse.arablePerFarm,
         sources: landUse.sources,
+        method: landUse.method,
     };
 }
 

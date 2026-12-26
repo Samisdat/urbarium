@@ -1,5 +1,6 @@
 import matter from 'gray-matter';
 
+import { readChurchyard } from './churchyard.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { originOfPlace } from './origin.ts';
@@ -9,11 +10,13 @@ import { placeHeadSchema, positionSchema, residentsElsewhereSchema, residentsSch
 import { splitSections } from './sections.ts';
 import { existenceStatement, groundStatement, lordStatement, yearStatement } from './statement.ts';
 
+import type { Churchyard } from './churchyard.ts';
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { PlaceKind, Resolution, rightSchema } from './schema.ts';
+import type { Section } from './sections.ts';
 import type { Statement } from './statement.ts';
 import type { z } from 'zod';
 
@@ -55,6 +58,8 @@ export interface Place {
     residents: { range: [from: number, to: number]; statement: Statement } | undefined;
     /** Id of the place that counts the people of this one, for example the village of a church. */
     residentsAt: string | undefined;
+    /** Where people were buried, part of the church and no place of its own (ADR 0034). */
+    churchyard: Churchyard | undefined;
     /** Id of the lord. Undefined means unknown, never "nobody". */
     lord: Holding | undefined;
     holder: Holding | undefined;
@@ -119,8 +124,15 @@ function readResidents(
     if (!holds(basis?.valid, period)) return { residents: undefined, residentsAt: undefined };
     if (!counted || basis === undefined) return { residents: undefined, residentsAt: elsewhere };
     // An estimate has nothing to compare with a source, so it needs no verdict (ADR 0010).
-    const statement = groundStatement(basis.ground, basis.sources, true);
+    const statement = groundStatement(basis.ground, basis.sources, true, basis.method);
     return { residents: { range: countResidents(fields), statement }, residentsAt: undefined };
+}
+
+/** Sections that describe the place itself and are no mentions. Each may stand there once. */
+function takeOnce(sections: readonly Section[], title: string): Section | undefined {
+    const [section, ...others] = sections.filter(candidate => candidate.title === title);
+    if (others.length > 0) throw new Error(`höchstens ein Abschnitt „${title}“ ist erlaubt`);
+    return section;
 }
 
 /** Undefined means that the place did not exist at the time of the map, or that nobody said anything about it. */
@@ -133,10 +145,10 @@ export function parsePlace(
     const { data, content } = matter(markdown);
     const { name, kind: kinds, kindAssumed, symbol, rights, statements, precision } = placeHeadSchema.parse(data);
     const sections = splitSections(content);
-    const [residents, ...others] = sections.filter(({ title }) => title === 'Einwohner');
-    if (others.length > 0) throw new Error('höchstens ein Abschnitt „Einwohner“ ist erlaubt');
+    const residents = takeOnce(sections, 'Einwohner');
+    const churchyard = takeOnce(sections, 'Kirchhof');
     const evidence = readEvidence(
-        sections.filter(({ title }) => title !== 'Einwohner'),
+        sections.filter(section => section !== residents && section !== churchyard),
         isVerified
     );
     const mentions = withPrecision(evidence.mentions, precision);
@@ -150,7 +162,9 @@ export function parsePlace(
         evidence.positionVerified
     );
     if (levelOf(position.whenChecked) !== noted) {
-        throw new Error(`Lage: Grund „${statements.position.ground}“ passt nicht zur Stufe „${noted}“`);
+        throw new Error(
+            `Lage: Grund „${statements.position.ground}“ und Art der Quelle ergeben „${levelOf(position.whenChecked)}“, nicht „${noted}“`
+        );
     }
     const kind = kinds.find(({ valid }) => holds(valid, period))?.value;
     if (kind === undefined || !holds(statements.position.valid, period)) return undefined;
@@ -174,6 +188,7 @@ export function parsePlace(
         mentions,
         resolution: bestResolution(mentions, period),
         ...readResidents(residents?.fields, statements.residents, period),
+        churchyard: readChurchyard(churchyard, statements.churchyard, isVerified, period),
         lord: readLord(mentions, hints.lord, period),
         holder: readHolder(mentions, period),
     };

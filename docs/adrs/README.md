@@ -29,3 +29,10 @@
 | [0025](0025-genauigkeit.md) | Wie genau ein Beleg in Zeit und Raum ist | Akzeptiert |
 | [0026](0026-arten-von-eintraegen.md) | Welche Arten von Einträgen es gibt | Akzeptiert |
 | [0027](0027-strassen.md) | Straßen mit Nennungen und mehreren Verläufen | Vorgeschlagen |
+| [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
+| [0029](0029-landschaft-aus-handel-und-abgaben.md) | Aus Handel und Abgaben auf die Landschaft schließen | Vorgeschlagen |
+| [0030](0030-personen-und-adelsfamilien.md) | Personen und Adelsfamilien mit eigenen Dateien | Akzeptiert |
+| [0031](0031-quellen-zitate-und-vorgehen.md) | Arten von Quellen, Links und Artikel zum Vorgehen | Akzeptiert |
+| [0032](0032-flurnamen.md) | Flurnamen als Hinweis auf die Nutzung | Akzeptiert |
+| [0033](0033-haeuser-eines-viertels.md) | Häuser eines Viertels in einer Datei | Akzeptiert |
+| [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |

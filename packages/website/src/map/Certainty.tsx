@@ -26,7 +26,7 @@ const percentOf = ({ probability, whenChecked }: Statement) =>
 
 /** How likely a statement is, why, and where it comes from (ADR 0019). */
 export function Certainty({ statement, sources }: CertaintyProps) {
-    const { references, reason } = statement;
+    const { references, reason, method } = statement;
     return (
         <small>
             Wahrscheinlichkeit {percentOf(statement)}. {reason}
@@ -42,6 +42,12 @@ export function Certainty({ statement, sources }: CertaintyProps) {
                     </span>
                 );
             })}
+            {method !== undefined && (
+                <>
+                    {' '}
+                    <SourceLink href={`/vorgehen/${method}`}>So gehe ich vor</SourceLink>
+                </>
+            )}
         </small>
     );
 }

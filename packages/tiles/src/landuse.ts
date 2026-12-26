@@ -1,7 +1,7 @@
 import { COVERAGE } from '@urbarium/grid';
 import { blur2 } from 'd3-array';
 
-import { applyActivities, readFindings } from './evidence.ts';
+import { applyActivities, readFindings, resistanceOf } from './evidence.ts';
 import { inside, isNear, toLines, toPoints } from './geometry.ts';
 
 import type { Use } from './evidence.ts';
@@ -129,7 +129,7 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
     blur2({ data: wooded, width: columns, height: rows }, 1.6);
     const reserved = applyActivities(cells, data.findings.activities, CELL, (index, use) =>
         evidence.settled(index) === undefined && wet[index] !== true && evidence.allows(index, use)
-            ? (wooded[index] ?? 0)
+            ? resistanceOf(use, wooded[index] ?? 0)
             : undefined
     );
     const isFree = (index: number, use: Use) =>

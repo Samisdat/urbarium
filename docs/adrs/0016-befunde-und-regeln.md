@@ -44,4 +44,4 @@ Anleitung und Vorlagen stehen in `data/README.md`.
 
 - Der Grund je Zelle ist auf der Karte noch nicht zu sehen.
 - Flächen sind Kreise. Umrisse als GeoJSON kommen, wenn ein Befund sie braucht.
-- Weitere Nutzungen: Niederwald, Hudewald, Heide, Teich, Steinbruch, Bergbau.
+- Niederwald und Hutewald gibt es seit ADR 0029. Es fehlen noch Heide, Teich, Steinbruch, Bergbau.

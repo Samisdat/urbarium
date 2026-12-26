@@ -17,7 +17,7 @@ precision:
 
 - east: 383402
 - north: 5698840
-- level: belegt
+- level: erschlossen
 - reason: Der untere Teil des Rundturms ist mittelalterlich, Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Schloss_Steinhausen
 

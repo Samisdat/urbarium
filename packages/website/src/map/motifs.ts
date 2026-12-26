@@ -1,4 +1,15 @@
-import { church, cottage, emptyShield, hall, place, shield, tenant, tower } from '@urbarium/tiles/embroidery';
+import {
+    drawArms,
+    church,
+    cottage,
+    emptyShield,
+    hall,
+    place,
+    ruin,
+    shield,
+    tenant,
+    tower,
+} from '@urbarium/tiles/embroidery';
 
 import type { Level, Lord, Place } from '@urbarium/data';
 import type { Outline } from '@urbarium/tiles/embroidery';
@@ -43,6 +54,8 @@ const castle = (outline: Outline): MapMotif => ({
     height: 138,
 });
 
+const remains = (outline: Outline): MapMotif => ({ markup: ruin(outline), width: 104, height: 76 });
+
 const parish = (outline: Outline): MapMotif => ({
     markup: place(church(outline), -6, 0),
     width: 122,
@@ -56,6 +69,7 @@ const farm = (outline: Outline): MapMotif => ({
 
 const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     burg: castle,
+    ruine: remains,
     stadt: castle,
     kloster: parish,
     stift: parish,
@@ -66,6 +80,9 @@ const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     muehle: farm,
     rheinzoll: farm,
     landzoll: farm,
+    gericht: farm,
+    richtstaette: farm,
+    bergwerk: farm,
 };
 
 export function motifOf({
@@ -81,10 +98,11 @@ export function motifOf({
 /** Motifs and lines shrink when the map is zoomed out, but much slower than the map. */
 export const drawingScale = (scale: number) => Math.min(1.15, Math.max(0.5, Math.sqrt(scale / 0.26)));
 
-/** The shield of the lord, empty while nobody has found out who it was. */
+/** The real arms of the lord where they are known, else an invented shield. Empty while nobody knows the lord. */
 export function shieldOf({ lord }: Place, lords: Record<string, Lord>): string {
     const owner = lord && lords[lord.name];
-    return owner === undefined ? emptyShield : shield(owner.dye, owner.sign);
+    if (owner === undefined) return emptyShield;
+    return (owner.arms && drawArms(owner.arms)) ?? shield(owner.dye, owner.sign);
 }
 
 /** Steps of five, because the estimate is no better than that. Only a handful is counted one by one. */
