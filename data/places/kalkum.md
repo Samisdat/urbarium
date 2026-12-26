@@ -8,9 +8,6 @@ statements:
     sources: [kuladig-schloss-kalkum]
   existence:
     indirect: ['1176', '1265', '1300', '1317']
-  churchyard:
-    ground: pfarrkirche
-    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1176': { resolution: ort }
   '1265': { resolution: ort }
@@ -28,11 +25,6 @@ precision:
 - level: erschlossen
 - reason: Koordinate von Schloss Kalkum nach KuLaDig. Es ging aus dem alten Oberhof hervor.
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-103345-20140916-2
-
-## Kirchhof
-
-- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
-- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1176
 
