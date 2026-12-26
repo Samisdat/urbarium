@@ -114,9 +114,8 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
   zwei Straßen teilen, zählen dabei doppelt.
 - Am besten belegt ist, dass es Mauspfad (1289) und Heerweg Köln–Dortmund (1339)
   gab. Beide Nennungen stammen aus zweiter Hand.
-- Fast alle neuen Linien liegen außerhalb des bisher gestickten Ausschnitts. Zu
-  sehen sind sie erst, wenn die Übersicht eingeschaltet ist. Bis dahin fehlen sie
-  wie die Orte auch in der Liste.
+- Seit die Übersicht eingeschaltet ist, sind alle Linien auf der Karte zu sehen.
+  Jedes Stück ist dabei ein eigener Eintrag, eine Straße also mehrere.
 - Beide Zahlen liegen im Datensatz. Das Overlay zeigt bisher nur den Verlauf,
   nennt dort aber schon, dass mehrere infrage kommen.
 - Ein neuer Verlauf senkt unter Umständen die Zahl der anderen. Das ist gewollt.
