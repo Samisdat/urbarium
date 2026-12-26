@@ -8,6 +8,9 @@ statements:
   position:
     ground: ortskern
     sources: [kuladig-solingen]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   um 1300: { from: 1290, to: 1310, resolution: ort }
   '1302': { resolution: ort }
@@ -24,6 +27,11 @@ precision:
 - level: erschlossen
 - reason: Punkt der Stadtkirche am Fronhof nach KuLaDig. Auf dem Fronhof tagte später auch das Landgericht (Brendler, S. 109).
 - link: https://www.kuladig.de/Objektansicht/Drucken/KLD-262022
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Der eingetragene Punkt des Orts liegt an der Kirche.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung um 1300
 

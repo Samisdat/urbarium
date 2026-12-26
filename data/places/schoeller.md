@@ -13,6 +13,9 @@ statements:
     indirect: ['1182']
   lord:
     indirect: ['1265']
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1182': { resolution: ort }
   um 1225: { from: 1218, to: 1231, resolution: ort }
@@ -28,6 +31,11 @@ precision:
 - north: 5678897
 - level: erschlossen
 - reason: Ortskern der Uraufnahme. Wie weit das Dorf um 1300 reichte, ist unbekannt.
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Einwohner
 

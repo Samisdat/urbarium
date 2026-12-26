@@ -5,6 +5,9 @@ statements:
   position:
     ground: bau
     sources: [kuladig-lambertus-duesseldorf]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1206': { resolution: bau }
   '1288': { resolution: bau }
@@ -20,6 +23,11 @@ precision:
 - level: belegt
 - reason: Die Kirche steht noch, Koordinate nach KuLaDig.
 - link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261866
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1206
 

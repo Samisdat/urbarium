@@ -9,6 +9,9 @@ statements:
   position:
     ground: ortskern
     sources: [kuladig-abtei-deutz]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1289': { resolution: kirchspiel }
   um 1300: { from: 1290, to: 1310, resolution: ort }
@@ -23,6 +26,11 @@ precision:
 - level: erschlossen
 - reason: Punkt der Abtei nach KuLaDig, der Ort lag bei ihr. Wo das Gericht tagte, ist nicht bekannt.
 - link: https://www.kuladig.de/Objektansicht/Drucken/O-13309-20110714-12
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1289
 

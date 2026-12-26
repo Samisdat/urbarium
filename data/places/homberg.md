@@ -8,6 +8,9 @@ statements:
   position:
     ground: ortskern
     sources: [kuladig-homberg]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1057': { resolution: ort }
   '1065': { resolution: ort }
@@ -26,6 +29,11 @@ precision:
 - level: erschlossen
 - reason: Punkt des Denkmalbereichs Alt-Homberg nach KuLaDig, er umfasst den alten Dorfkern.
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-29025-13062019-293809
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1057
 
