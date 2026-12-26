@@ -22,13 +22,13 @@ Orte lassen sich nicht sinnvoll einzeln per Tab erreichen.
 ## Aufwands-Gate
 
 Wird der Aufwand an einer Stelle unverhältnismäßig, wird dort nicht still
-weitergebaut und nicht still weggelassen. Bastian wird informiert, mit:
+weitergebaut und nicht still weggelassen. Ich werde informiert, mit:
 
 - betroffenes WCAG-Kriterium und wer davon betroffen ist
 - geschätzter Aufwand
 - einfachere Alternative und was dabei verloren geht
 
-Bastian entscheidet. Bewusste Lücken stehen danach in diesem ADR.
+Ich entscheide. Bewusste Lücken stehen danach in diesem ADR.
 
 ## Konsequenzen
 

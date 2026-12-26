@@ -33,7 +33,7 @@ nächste:
 ### Schutz der Gates
 
 - Welche Dateien Gates sind, steht in `scripts/gates/config.mjs`.
-- Will ein Agent sie ändern, fragt ein Hook Bastian. In der CI ist ein PR rot,
+- Will ein Agent sie ändern, fragt mich ein Hook. In der CI ist ein PR rot,
   der sie ändert und nicht das Label `gate-freigabe` trägt.
 - `oxlint-disable`, `@ts-ignore`, `it.skip` und Ähnliches brechen das Gate.
 - Ein Hook lehnt `--no-verify` und das Abschalten von lefthook ab.
@@ -44,7 +44,7 @@ nächste:
   `brew install gitleaks`.
 - Die Claude-Hooks erschweren das Umgehen, sie verhindern es nicht. Ein
   Shell-Befehl kann eine geschützte Datei weiterhin schreiben, das fällt erst
-  in der CI auf. Das Label setzt nur Bastian.
+  in der CI auf. Das Label setze nur ich.
 - Eine Branch-Regel für `main` verlangt einen Pull Request und grüne CI. Sie
   wird auf GitHub eingestellt, sobald das Repo öffentlich ist (ADR 0001).
 

@@ -1,6 +1,6 @@
 # ADR 0005: Gebackener Boden, live gezeichnete Ebenen
 
-Datum: 2026-12-23 · Status: Vorgeschlagen (bis zum Prototyp)
+Datum: 2026-12-23 · Status: Akzeptiert
 
 ## Kontext
 

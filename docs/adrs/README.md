@@ -5,8 +5,8 @@
 | [0001](0001-eigenes-repo-pnpm-monorepo.md) | Eigenes Repo als pnpm-Monorepo | Akzeptiert |
 | [0002](0002-grundstack.md) | Grundstack wie samisdat.org | Akzeptiert |
 | [0003](0003-farbschema.md) | Eigenes Farbschema, nur Light | Akzeptiert |
-| [0004](0004-komponentenbibliothek.md) | Eigene Komponentenbibliothek | Vorgeschlagen |
-| [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Vorgeschlagen |
+| [0004](0004-komponentenbibliothek.md) | Eigene Komponentenbibliothek | Akzeptiert |
+| [0005](0005-karten-engine.md) | Gebackener Boden, live gezeichnete Ebenen | Akzeptiert |
 | [0006](0006-3d-ansicht.md) | 3D als zweite Ansicht derselben Daten | Akzeptiert |
 | [0007](0007-viewer-und-kachelschema.md) | Eigener Viewer in UTM 32 mit Stop-Gate | Akzeptiert, vorbehaltlich Stop-Gate |
 | [0008](0008-sicherheitsstufen.md) | Belegt, erschlossen, vermutet | Akzeptiert |
