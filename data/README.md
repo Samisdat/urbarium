@@ -76,7 +76,7 @@ Die Fläche steht in `rules/pferdezucht.md`. Regeln gibt es auch für `eisenverh
 
 ## Art und Recht eines Orts
 
-- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, muehle, rheinzoll, landzoll, bergwerk, gericht oder richtstaette. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
+- `kind` sagt, was es ist: stadt, dorf, weiler, hof, pfarrkirche, kloster, stift, burg, ruine, muehle, rheinzoll, landzoll, bergwerk, gericht oder richtstaette. Was die Wörter bedeuten, steht in ADR 0026. Dort stehen auch Arten, die noch kein Eintrag braucht.
 - `kindAssumed`, freiwillig: ein Satz, warum die Art nur vermutet ist.
 - `rights` sagt, was es durfte: stadt, oberhof oder gericht. Ein eigener Ort ist ein Gericht nur, wenn seine Stelle bekannt ist oder gesucht wird, sonst ist es ein Recht des Dorfs. Dazu gehört die Nennung, die es belegt. Eine Stadt ist vorher ein Dorf und braucht beides, Art und Recht.
 
@@ -319,6 +319,7 @@ kind:
 - `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
 - Ohne `valid` gilt die Angabe nur für die Karte von 1300.
 - Endet ein Ort, bekommt seine letzte `kind` ein `until`.
+- Eine Burg, die zerstört wurde und deren Reste zu sehen blieben, wird ab diesem Jahr zur `ruine`.
 
 ## Grundherr und Einwohner
 

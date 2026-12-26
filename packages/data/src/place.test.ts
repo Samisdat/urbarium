@@ -60,6 +60,22 @@ describe('towns (ADR 0026)', () => {
     });
 });
 
+describe('ruins (ADR 0026)', () => {
+    it.each([
+        [1288, 'ruine'],
+        [1300, 'ruine'],
+        [1301, 'burg'],
+    ])('a castle destroyed in %i is a %s on the map of 1300', (year, kind) => {
+        const kinds = `kind:
+  - value: burg
+    valid: { until: ${year}, reason: Test }
+  - value: ruine
+    valid: { from: ${year}, reason: Test }`;
+        const castle = place('1276', mention('1276')).replace('kind: hof', kinds);
+        expect(parsePlace('testhof', castle, () => false, PERIOD)?.kind).toBe(kind);
+    });
+});
+
 describe('rights (ADR 0018)', () => {
     it('take the year from the mention', () => {
         const [right] = rightsOf(place('1300', mention('1300')));

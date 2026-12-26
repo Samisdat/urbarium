@@ -6,6 +6,7 @@ statements:
     ground: ungefaehr
     sources: [wikipedia-wittlaer]
 precision:
+  '1144': { resolution: ort }
   um 1300: { from: 1290, to: 1310, resolution: ort }
 ---
 
@@ -16,8 +17,17 @@ precision:
 - east: 342746
 - north: 5687675
 - level: vermutet
-- reason: Punkt des heutigen Orts nach Wikipedia. Wo die alte Kirche stand, ist noch zu prüfen.
+- reason: Punkt des heutigen Orts nach Wikipedia. Die Kirche hat einen eigenen Eintrag und liegt etwa 500 m nordwestlich.
 - link: https://de.wikipedia.org/wiki/Wittlaer
+
+## Nennung 1144
+
+- source: kuladig-wittlaer
+- page: Webseite
+- link: https://www.kuladig.de/Objektansicht/Drucken/KLD-261907
+- holder: Stift Vilich
+
+König Konrad III. bestätigt dem Stift Vilich in Wittlaer zwei Fronhöfe und vierzehn Hofstellen.
 
 ## Nennung um 1300
 
