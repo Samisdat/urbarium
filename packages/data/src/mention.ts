@@ -21,6 +21,7 @@ export interface Mention {
     holder: string | undefined;
     stillStanding: boolean;
     statement: string;
+    quote: string | undefined;
     /** A human accepted this section in solarsteinn (ADR 0010). */
     verified: boolean;
 }
@@ -44,6 +45,7 @@ function toMention(section: Section, verified: boolean): Mention {
         link: fields.link,
         lord: fields.lord,
         holder: fields.holder,
+        quote: fields.quote,
         stillStanding: fields.stillStanding === 'ja',
         statement: section.prose,
         verified,

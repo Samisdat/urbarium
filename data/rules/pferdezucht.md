@@ -4,6 +4,7 @@ usage: weide
 hectares: 20
 radius: 1000
 sources: []
+method: taetigkeiten
 ---
 
 # Pferdezucht

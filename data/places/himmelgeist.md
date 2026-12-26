@@ -17,7 +17,7 @@ precision:
 
 - east: 346463
 - north: 5670596
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Pfarrkirche St. Nikolaus nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Nikolaus_(D%C3%BCsseldorf)
 

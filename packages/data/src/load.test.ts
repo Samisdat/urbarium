@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadDataset } from './load.ts';
 import { chunkId } from './review.ts';
 
-const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\ndied: 1900\n---\n';
+const SOURCE =
+    '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\nkind: zeitquelle\nlink: https://example.org\ndied: 1900\n---\n';
+const METHOD = '---\ntitle: Wald\nsummary: Test\nsources: []\nadrs: []\n---\n\n# Wald\n';
 const PLACE = `---
 name: Testhof
 kind: hof
@@ -39,12 +41,9 @@ beforeEach(() => {
     root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'data');
     mkdirSync(root);
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
-    mkdirSync(join(root, 'places'));
-    mkdirSync(join(root, 'sources'));
+    for (const folder of ['methods', 'places', 'sources', 'lines', 'areas', 'farms']) mkdirSync(join(root, folder));
+    writeFileSync(join(root, 'methods/wald.md'), METHOD);
     writeFileSync(join(root, 'sources/bork-1998.md'), SOURCE);
-    mkdirSync(join(root, 'lines'));
-    mkdirSync(join(root, 'areas'));
-    mkdirSync(join(root, 'farms'));
 });
 afterEach(() => rmSync(dirname(root), { recursive: true }));
 

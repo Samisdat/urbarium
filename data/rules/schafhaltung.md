@@ -4,6 +4,7 @@ usage: weide
 hectares: 15
 radius: 1500
 sources: []
+method: taetigkeiten
 ---
 
 # Schafhaltung

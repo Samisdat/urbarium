@@ -22,7 +22,7 @@ precision:
 
 - east: 376915
 - north: 5696573
-- level: belegt
+- level: erschlossen
 - reason: Torturm und Reste der Ringmauer stehen noch, Punkt abgelesen aus der Karte.
 - link: https://de.wikipedia.org/wiki/Burg_Blankenstein_(Hattingen)
 

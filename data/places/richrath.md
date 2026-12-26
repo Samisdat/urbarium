@@ -15,7 +15,7 @@ precision:
 
 - east: 356171
 - north: 5666260
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Kirche im Ortskern nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Martinus_(Richrath)
 
