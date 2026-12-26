@@ -202,3 +202,12 @@ data/places/burg-angermund.md
 data/places/hohensyburg.md
 data/places/kirche-wittlaer.md
 data/places/duisburg.md
+data/places/burg-linn.md
+data/places/burg-huelchrath.md
+data/places/haus-horst-essen.md
+data/places/haus-heisingen.md
+data/places/haus-laer.md
+data/places/haus-weitmar.md
+data/places/burg-gimborn.md
+data/places/stenshofturm.md
+data/places/puppenburg.md
