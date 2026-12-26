@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { parseMethod, unknownMethods } from './method.ts';
 import { originOfLine } from './origin.ts';
@@ -16,6 +17,7 @@ import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { Findings, Rule } from './finding.ts';
+import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
 import type { Lord } from './lord.ts';
@@ -74,6 +76,8 @@ export interface Dataset {
     roads: Road[];
     /** What sources say about trade, shown on the cards of the places it names (ADR 0028). */
     trade: Trade[];
+    /** Houses in towns, not on the map yet because nobody knows their coordinates (ADR 0033). */
+    quarters: Quarter[];
     /** Everybody named in the time of the map, with their ties (ADR 0030). */
     people: Person[];
     families: Family[];
@@ -132,6 +136,11 @@ function parseCorrection(id: string, json: string, period: Period): Correction[]
     if (!holds(properties.valid, period)) return [];
     const statement = groundStatement(properties.ground, properties.sources, true);
     return [{ id, name: properties.name, reason: properties.reason, statement }];
+}
+
+function parseFarms(id: string, json: string) {
+    const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
+    return { id, sources: properties.sources, points: geometry.coordinates };
 }
 
 /** Places that point to a lord or to other people's homes that do not exist. */
@@ -203,14 +212,14 @@ export function loadDataset(root: string, year?: number): Dataset {
     const trade = readAll('trade', '.md', (id, text) => parseTrade(id, text, verifiedIn(`trade/${id}.md`)));
     errors.push(...unknownPlaces(trade, placeExists));
 
+    const quarters = readAll('houses', '.md', (id, text) => parseQuarter(id, text, verifiedIn(`houses/${id}.md`)));
+    errors.push(...misplacedQuarters(quarters, placeExists));
+
     const areas = readAll('areas', '.geojson', parseArea);
 
     const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
 
-    const farmLists = readAll('farms', '.geojson', (id, json) => {
-        const { properties, geometry } = farmsSchema.parse(JSON.parse(json));
-        return { id, sources: properties.sources, points: geometry.coordinates };
-    });
+    const farmLists = readAll('farms', '.geojson', parseFarms);
 
     const rules = readAll('rules', '.md', parseRule);
     const rawFindings = readAll('findings', '.md', (id, text) =>
@@ -228,11 +237,11 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const methods = readAll('methods', '.md', parseMethod);
     errors.push(...assumptionErrors(period, places, rules, methods));
-    errors.push(...quotesOutOfBounds([...places, ...rawFindings, ...trade], sources));
+    errors.push(...quotesOutOfBounds([...places, ...rawFindings, ...trade, ...housesOf(quarters)], sources));
 
     const references = [
         ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
-        ...[...places, ...rawFindings, ...trade].flatMap(({ id, mentions }) =>
+        ...[...places, ...rawFindings, ...trade, ...housesOf(quarters)].flatMap(({ id, mentions }) =>
             mentions.map(({ source }) => ({ id, source }))
         ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
@@ -260,6 +269,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         lines,
         roads,
         trade,
+        quarters,
         people,
         families,
         areas,
