@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,7 @@ import { EXTENT } from '@urbarium/grid';
 
 import { allJobs, CAPABILITIES, checksums, fetchJob, heightBlocks, mapLayer, request } from '../src/download.ts';
 import { joinHeights } from '../src/mosaic.ts';
+import { cutSoil, SOIL_URL } from '../src/soil.ts';
 
 import type { Job, Net } from '../src/download.ts';
 
@@ -31,11 +32,52 @@ async function fetchAll(name: string, jobs: readonly Job[]): Promise<void> {
     say('\n');
 }
 
+/** The soil map is one file of 641 MB. curl shows its progress and goes on where a broken download stopped. */
+async function fetchSoil(): Promise<void> {
+    const folder = join(FOLDER, 'boden');
+    const original = join(folder, 'original');
+    const archive = join(folder, 'bk50.zip');
+    mkdirSync(folder, { recursive: true });
+    if (!existsSync(archive)) {
+        const part = `${archive}.teil`;
+        const options = ['--fail', '--location', '--retry', '5', '--continue-at', '-', '--output', part];
+        execFileSync('curl', [...options, SOIL_URL], { stdio: 'inherit' });
+        // Broken archives would only show after the name says they are finished.
+        try {
+            execFileSync('unzip', ['-tq', part], { stdio: 'inherit' });
+        } catch (error) {
+            rmSync(part);
+            throw new Error('Das Archiv ist beschädigt und wurde gelöscht. Bitte noch einmal starten.', {
+                cause: error,
+            });
+        }
+        renameSync(part, archive);
+    }
+    rmSync(original, { recursive: true, force: true });
+    execFileSync('unzip', ['-q', archive, '-d', original], { stdio: 'inherit' });
+    const files = readdirSync(original, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.gpkg'));
+    const [file] = files;
+    if (file === undefined || files.length > 1) throw new Error(`${files.length} GeoPackages im Archiv statt einem`);
+
+    say('Schneide das Quadrat aus …\n');
+    const result = join(folder, 'quadrat');
+    rmSync(result, { recursive: true, force: true });
+    say(`${await cutSoil(join(original, file), result, EXTENT)}\n`);
+    rmSync(original, { recursive: true });
+    execFileSync('tar', ['-czf', 'boden-quadrat.tar.gz', 'quadrat'], { cwd: folder });
+    const target = join(folder, 'boden-quadrat.tar.gz');
+    say(`Fertig: ${target} (${(statSync(target).size / 1e6).toFixed(1)} MB)\n`);
+}
+
 const mode = process.argv[2] ?? 'alles';
-if (!['alles', 'hoehen', 'probe'].includes(mode)) throw new Error(`Unbekannt: ${mode}. Möglich sind probe und hoehen.`);
+if (!['alles', 'boden', 'hoehen', 'probe'].includes(mode)) {
+    throw new Error(`Unbekannt: ${mode}. Möglich sind probe, hoehen und boden.`);
+}
 mkdirSync(FOLDER, { recursive: true });
 
-if (mode === 'hoehen') {
+if (mode === 'boden') {
+    await fetchSoil();
+} else if (mode === 'hoehen') {
     const blocks = heightBlocks();
     const [first, ...rest] = blocks;
     if (first === undefined) throw new Error('Das Quadrat ist leer');

@@ -54,3 +54,21 @@ pnpm --filter @urbarium/tiles download
 - Nicht bearbeitet: Tagebaue, Halden und Stauseen sind nicht herausgerechnet
   (ADR 0021).
 - Gerendert: 334 Kacheln, 41,2 MB, knapp 2 Minuten, 1,2 GB Speicher.
+
+## Bodenkarte
+
+```sh
+pnpm --filter @urbarium/tiles download boden
+```
+
+- Quelle: Geologischer Dienst NRW, Bodenkarte 1:50 000 (IS BK 50) als
+  GeoPackage, Lizenz dl-de/by-2-0
+- Lädt 641 MB und schneidet das ganze Quadrat aus. Bricht der Download ab,
+  macht der nächste Aufruf dort weiter.
+- Ergebnis in `download/boden/boden-quadrat.tar.gz`, nicht in Git:
+  - `bericht.txt`: alle Tabellen und Spalten mit Beispielen
+  - ein Bild je Tabelle mit Flächen: 2400 × 2400 Zellen zu je 25 m, 16 Bit. Der
+    Wert ist die Nummer der Fläche, 0 heißt keine Fläche.
+  - `.json.gz` dazu: alle Angaben je Fläche, Nummer 1 steht zuerst
+- Noch nicht in die Schätzung eingebaut (ADR 0015). Vorher muss ADR 0011 die
+  Lizenz dl-de/by-2-0 aufnehmen.

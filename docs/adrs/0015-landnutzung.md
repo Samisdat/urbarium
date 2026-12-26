@@ -56,8 +56,9 @@ Zellen zu 50 m. Höfe und alte Wälder sind außerhalb von Düssel nicht erfasst
 
 ## Offen
 
-- **Boden:** Die Bodenkarte 1:50 000 (dl-de/by-2-0) fehlt noch, der Dienst war
-  am 2026-12-23 nicht erreichbar. Sie ist der wichtigste fehlende Hinweis, vor
+- **Boden:** Die Bodenkarte 1:50 000 (dl-de/by-2-0) fehlt noch. Seit
+  2026-12-27 lädt `download boden` sie als Datei (`packages/tiles/input`),
+  eingebaut ist sie nicht. Sie ist der wichtigste fehlende Hinweis, vor
   allem für Löss und Staunässe. ADR 0011 muss dafür dl-de/by-2-0 aufnehmen.
 - **Wald für das ganze Quadrat:** Das Land bietet die Waldflächen der Uraufnahme
   als Datensatz an. Die Lizenz ist zu prüfen.
