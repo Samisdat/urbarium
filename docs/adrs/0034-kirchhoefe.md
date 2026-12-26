@@ -61,9 +61,17 @@ wie `Lage` in solarsteinn geprüft. Fehlt eins von beiden, bricht der Build ab.
   Wittlaer steht der Kirchhof in der Datei der Kirche.
 - 57 der 81 Lagen sind nur vermutet. Solange die Stelle der Kirche fehlt, sagt das
   Overlay etwas über den Kirchhof, die Karte zeigt aber keinen Umriss.
+- **Nachtrag zu Clemen (2026-12-26):** Dormagen, Buchheim und Nievenheim haben
+  jetzt den Grund `kirchhof`, weil Clemen den Kirchhof dort beschreibt oder die
+  Kirche als Kirchhofkapelle führt. Der Kirchhof von Bensberg ist nach Refrath
+  umgezogen: Nach Clemen 1901 stand dort die Kirche, die der Liber valoris unter
+  Bensberg führt. Der Bergische Geschichtsverein nimmt dagegen an, dass Refrath
+  seine Pfarre um 1200 verlor. Deshalb steht bei Refrath `kindAssumed`.
 
 ## Offen
 
+- **Bensberg oder Refrath:** Wo die Pfarrkirche um 1300 stand, ist noch an den
+  Urkunden zu prüfen.
 - **Zeichnung.** Vorschlag: eine kleine ummauerte Fläche um die Kirche, nur bei
   belegter Lage. Umrisse aus der Uraufnahme wären „zurückgeschrieben“ (ADR 0022).
 - **Die Regel hinter `pfarrkirche`** stützt sich seit dem 2026-12-26 auf die

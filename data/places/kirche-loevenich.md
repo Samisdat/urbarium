@@ -4,7 +4,7 @@ kind: pfarrkirche
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-loevenich]
+    sources: [wikipedia-kirche-loevenich, clemen-1897-landkreis-koeln]
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
@@ -20,7 +20,7 @@ precision:
 
 - east: 347532
 - north: 5645974
-- level: erschlossen
+- level: belegt
 - reason: Die Kirche ist im Kern romanisch, wurde ab 1858 aber stark umgebaut. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Severin_(L%C3%B6venich)
 
@@ -47,8 +47,8 @@ Der Liber valoris führt „Louenich“ im Dekanat Bergheim. Die Einkünfte sind
 
 ## Nennung 1361
 
-- source: wikipedia-kirche-loevenich
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Severin_(L%C3%B6venich)
+- source: clemen-1897-landkreis-koeln
+- page: S. 159 f.
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band4LandkreisKoeln
 
 Erzbischof Wilhelm von Gennep gibt das Patronat an die Kölner Johanniter.
