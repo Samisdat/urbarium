@@ -5,6 +5,9 @@ statements:
   position:
     ground: bau
     sources: [kuladig-maximinus]
+  churchyard:
+    ground: kirchhof
+    sources: [kuladig-maximinus]
 precision:
   '1246': { resolution: bau }
   '1283': { resolution: bau }
@@ -18,6 +21,11 @@ precision:
 - north: 5680759
 - level: belegt
 - reason: Die Kirche steht noch an derselben Stelle, Koordinate nach KuLaDig.
+- link: https://www.kuladig.de/Objektansicht/KLD-245872
+
+## Kirchhof
+
+- reason: Er lag um die Kirche auf einem Hügel und war ursprünglich befestigt, mit einer wehrhaften Mauer. An der Nordseite steht davon noch ein Rest. Wie alt die Mauer ist, sagt die Quelle nicht.
 - link: https://www.kuladig.de/Objektansicht/KLD-245872
 
 ## Einwohner

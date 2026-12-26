@@ -91,6 +91,20 @@ rights:
     mention: '1276'
 ```
 
+## Einen Kirchhof eintragen
+
+Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
+
+```md
+## Kirchhof
+
+- reason: Was über Lage, Form und Mauer bekannt ist.
+- link: https://example.org/seite-der-quelle
+```
+
+- `link` ist freiwillig und führt zur ersten Quelle.
+- Bei einer Kapelle nur eintragen, wenn eine Quelle das Begräbnis dort nennt.
+
 ## Eine Straße eintragen
 
 Nennt eine Quelle die Straße, bekommt sie eine Datei in `roads`. Der Verlauf bleibt als GeoJSON in `lines`. Hier ein erfundenes Beispiel:
@@ -269,6 +283,7 @@ statements:
 ```
 
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
+- `churchyard`, wenn es den Abschnitt „Kirchhof“ gibt: kirchhof (eine Quelle beschreibt ihn) oder pfarrkirche (nur aus dem Rang der Kirche erschlossen)
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)
@@ -300,7 +315,7 @@ kind:
     valid: { from: um 1400, reason: Warum sie hier beginnt. }
 ```
 
-- Möglich bei `kind`, bei `position` und `residents` unter `statements` und in `properties` von Linien und Gelände.
+- Möglich bei `kind`, bei `position`, `residents` und `churchyard` unter `statements` und in `properties` von Linien und Gelände.
 - `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
 - Ohne `valid` gilt die Angabe nur für die Karte von 1300.
 - Endet ein Ort, bekommt seine letzte `kind` ein `until`.
@@ -340,7 +355,7 @@ solarsteinn data/places --inbox data/checklist.txt --chunk heading:2
 - `checklist.txt` nennt die Orte, bei denen sich das Prüfen lohnt, wichtige zuerst. Die Weiler fehlen, sie sind erst für 1846 belegt.
 
 - Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
-- Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
+- Zu prüfen sind `Lage`, `Kirchhof` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
 - `hold` heißt geprüft. `turn` und `sight` lassen den Abschnitt ungeprüft, die Notiz sagt warum.
 - Danach `.solarsteinn/triage.jsonl` committen. `pnpm check:data` zeigt, wie viel geprüft ist.
 - Jede Änderung am Text hebt das Urteil über diesen Abschnitt auf.

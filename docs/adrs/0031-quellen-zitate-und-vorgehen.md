@@ -1,6 +1,6 @@
 # ADR 0031: Arten von Quellen, Links und Artikel zum Vorgehen
 
-Datum: 2026-12-25 · Status: Vorgeschlagen
+Datum: 2026-12-25 · Status: Akzeptiert
 
 ## Kontext
 

@@ -13,23 +13,8 @@ Arbeitsliste: Wer hier steht, hat noch keine Datei in `data/people`, meist weil 
 | Person | Stand | Jahre | Sitz oder Bezug | Funktion | Beleg |
 | --- | --- | --- | --- | --- | --- |
 | Ludolf von Winkelhausen | Ritter | 1289, 1300 | Winkelhausen, Angermund | Schlichter für den Grafen | B 46, 409 |
-| Adolf von Urbach | Ritter | 1289–1304 | Urbach, außerhalb der Karte | Amtmann in Ratingen 1289 | B 409–410 |
-| Dietrich von Eller | nicht genannt | 1299 | Familie von Haus Eller | Schiedsrichter für den Grafen | B 387, Anm. 2447 |
 | Jakob von Ophoven, auch von Opladen | Ritter | 1265–1290 | Ophoven bei Opladen | Drost 1271 und 1279 | B 371–374 |
-| Johann Quad, auch von Blegge | Ritter | 1282–1330 | wohl zeitweise Hof Saal bei Bensberg | Vogt von Windeck 1313 | B 374–376 |
-| Adolf Kase | nicht genannt | 1299–1313 | Familie mit Hof Kappel bei Urdenbach, 1299 verkauft | Schultheiß von Bensberg 1313 | B 326–327 |
-| Hermann von Vorst | Ritter | 1299 | Haus Vorst bei Leichlingen | – | B 327 |
 | Roland Bogen | Ritter | 1311–1325 | Radevormwald | Kellner in Radevormwald ab 1316 | B 250–252 |
-| Dietrich von Wipperfürth | nicht genannt | 1302 | Wipperfürth | Drost 1302 | B 429 |
-
-## Zwischen Köln, Berg und Werden
-
-| Person | Stand | Jahre | Sitz oder Bezug | Was bekannt ist | Beleg |
-| --- | --- | --- | --- | --- | --- |
-| Konrad von Elverfeldt | 1303 ein Ritter dieses Namens | 1277–1303 | Elberfeld | 1277 Burgmann des Grafen von Berg, zugleich Marschall des Erzbischofs in Westfalen. Ob 1303 dieselbe Person gemeint ist, ist offen. | B 11, 319, 327 |
-| Arnold von Elverfeldt | Ritter | 1295 | Elberfeld | Kauft sich mit dem Hof Elb bei Hilden aus bergischer Gefangenschaft frei. | B 115 |
-| Dietrich Flecke von Holstein | Ritter | 1274–1307 | Höfe bei Richrath und Monheim | Kämpft bei Worringen für den Erzbischof, wird vom Grafen von Jülich gefangen. | B 313–316, L A27 |
-| Heinrich Flecke von Holstein | nicht genannt | 1270–1303 | Burg an der Wupper | Verliert 1290 seine Burglehen dort. Nicht zu verwechseln mit Heinrich Flecke von Heltorf. | B 316 |
 
 ## Bei Worringen 1288, mit Bezug zum Kartenausschnitt
 

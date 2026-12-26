@@ -1,6 +1,6 @@
 # ADR 0033: Häuser eines Viertels in einer Datei
 
-Datum: 2026-12-26 · Status: Vorgeschlagen
+Datum: 2026-12-26 · Status: Akzeptiert
 
 ## Kontext
 

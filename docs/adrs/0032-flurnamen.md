@@ -1,6 +1,6 @@
 # ADR 0032: Flurnamen als Hinweis auf die Nutzung
 
-Datum: 2026-12-25 · Status: Vorgeschlagen
+Datum: 2026-12-25 · Status: Akzeptiert
 
 ## Kontext
 

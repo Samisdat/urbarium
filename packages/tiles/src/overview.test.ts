@@ -1,7 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import { loadDataset } from '@urbarium/data';
 import { COVERAGE, EXTENT, TILE_SIZE } from '@urbarium/grid';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import { DATA_DIR, HEIGHTS_FILE } from './fingerprint.ts';
 import { drawLevel } from './ground.ts';
@@ -11,15 +11,24 @@ import { estimateOverview } from './overview.ts';
 import { resolveTokens } from './palette.ts';
 
 import type { Ground } from './ground.ts';
+import type { Terrain } from './heights.ts';
+import type { Dataset } from '@urbarium/data';
+
+/** The real square. Its land use takes seconds, so both tests share one estimate. */
+let real: { terrain: Terrain; data: Dataset; land: ReturnType<typeof estimateLandUse> };
+
+beforeAll(async () => {
+    const terrain = await loadTerrain(HEIGHTS_FILE);
+    const data = loadDataset(DATA_DIR);
+    real = { terrain, data, land: estimateLandUse(terrain, data) };
+});
 
 const pixelsOf = ({ svg }: Ground) =>
     new Resvg(resolveTokens(svg), { font: { loadSystemFonts: false } }).render().pixels;
 
 describe('drawLevel', () => {
-    it('leaves no seam between two blocks', async () => {
-        const terrain = await loadTerrain(HEIGHTS_FILE);
-        const data = loadDataset(DATA_DIR);
-        const land = estimateLandUse(terrain, data);
+    it('leaves no seam between two blocks', () => {
+        const { terrain, data, land } = real;
         const { block } = drawLevel(4, { ...COVERAGE }, terrain, data, land);
         const both = pixelsOf(block([0, 1], [0, 0]));
         const right = pixelsOf(block([1, 1], [0, 0]));
@@ -54,9 +63,8 @@ describe('estimateOverview', () => {
         ],
     };
 
-    it('puts woods on slopes and meadows next to rivers, and invents no fields', async () => {
-        const data = loadDataset(DATA_DIR);
-        const detail = estimateLandUse(await loadTerrain(HEIGHTS_FILE), data);
+    it('puts woods on slopes and meadows next to rivers, and invents no fields', () => {
+        const { data, land: detail } = real;
         const { uses, columns, cell: metres } = estimateOverview(terrain as never, data, detail);
         const useAt = (east: number, north: number) =>
             uses[Math.floor((EXTENT.north - north) / metres) * columns + Math.floor((east - EXTENT.west) / metres)];

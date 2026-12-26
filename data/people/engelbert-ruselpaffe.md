@@ -4,6 +4,7 @@ sex: mann
 aliases: [Ruselpaffe]
 precision:
   '1292': { resolution: anlage }
+  '1299': { resolution: gebiet }
   '1300': { resolution: gebiet }
 ---
 
@@ -20,6 +21,14 @@ precision:
 - office: Kastellan der Burg an der Wupper
 
 Der Graf und die Gräfin verpfänden ihm ihre Mühle in Burg. Er ist in diesen Jahren Kastellan der Burg.
+
+## Nennung 1299
+
+- source: brendler-2015
+- page: S. 387, Fußnote 2447
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Er ist Schiedsrichter des Grafen, als der Vertrag mit Köln erneuert wird.
 
 ## Nennung 1300
 
