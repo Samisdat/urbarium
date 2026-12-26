@@ -8,6 +8,7 @@ statements:
     sources: [brendler-2015]
 precision:
   '1297': { resolution: gebiet }
+  '1302': { resolution: gebiet }
   '1310': { resolution: gebiet }
 ---
 
@@ -22,6 +23,14 @@ precision:
 - office: Amtmann des Grafen von Berg
 
 Eine Urkunde nennt ihn Ritter und Amtmann des Grafen von Berg.
+
+## Nennung 1302
+
+- source: brendler-2015
+- page: S. 257, Fußnote 1508
+- link: https://bonndoc.ulb.uni-bonn.de/xmlui/bitstream/handle/20.500.11811/6368/4241.pdf
+
+Er verkauft den Johannitern in Burg Renten aus seinem Hof Steeg bei Dürscheid.
 
 ## Nennung 1310
 
