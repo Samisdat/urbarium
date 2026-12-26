@@ -1,5 +1,6 @@
 data/places/hof-duessel.md
 data/places/kirche-duessel.md
+data/places/kirche-sand.md
 data/places/duessel.md
 data/places/schoeller.md
 data/places/gruiten.md

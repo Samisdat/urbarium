@@ -209,6 +209,9 @@ const GROUNDS = {
     abgeleitet: { probability: 60, reason: 'Aus Angaben einer Quelle der Zeit berechnet.' },
     geschaetzt: { probability: 40, reason: 'Aus einer viel jüngeren Quelle zurückgeschätzt.' },
     angenommen: { probability: 20, reason: 'Eigene Annahme ohne Quelle.' },
+    /** Of a churchyard: people were buried here around the time of the map (ADR 0034). */
+    kirchhof: { probability: 80, reason: 'An der alten Kirche ist ein Kirchhof überliefert.' },
+    pfarrkirche: { probability: 70, reason: 'Zu einer Pfarrkirche gehörte in der Regel ein Kirchhof.' },
     /** Of ground that people changed later: the height is right to about ten metres. */
     altkarte: { probability: 80, reason: 'Höhen nach einer Karte von vor dem Eingriff.' },
     umgebung: { probability: 50, reason: 'Höhen aus dem unveränderten Gelände ringsum geschätzt.' },

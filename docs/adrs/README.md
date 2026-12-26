@@ -34,3 +34,4 @@
 | [0030](0030-personen-und-adelsfamilien.md) | Personen und Adelsfamilien mit eigenen Dateien | Akzeptiert |
 | [0031](0031-quellen-zitate-und-vorgehen.md) | Arten von Quellen, Links und Artikel zum Vorgehen | Akzeptiert |
 | [0032](0032-flurnamen.md) | Flurnamen als Hinweis auf die Nutzung | Akzeptiert |
+| [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |
