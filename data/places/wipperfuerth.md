@@ -12,6 +12,9 @@ statements:
   position:
     ground: ortskern
     sources: [kuladig-wipperfuerth]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1131': { resolution: ort }
   um 1220: { from: 1217, to: 1222, resolution: ort }
@@ -30,6 +33,11 @@ precision:
 - level: erschlossen
 - reason: Punkt des Denkmalbereichs Ortskern nach KuLaDig, umgerechnet aus Gauß-Krüger. Er umfasst die einst ummauerte Stadt.
 - link: https://www.kuladig.de/Objektansicht/BODEON-59367-14042017-266688
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1131
 

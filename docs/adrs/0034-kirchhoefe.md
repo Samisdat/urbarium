@@ -2,8 +2,6 @@
 
 Datum: 2026-12-26 · Status: Akzeptiert
 
-Die Nummer 0033 ist durch einen offenen Pull Request vergeben.
-
 ## Kontext
 
 Um 1300 begrub man die Toten rund um die Kirche. ADR 0026 kennt dafür die Art
@@ -57,8 +55,10 @@ wie `Lage` in solarsteinn geprüft. Fehlt eins von beiden, bricht der Build ab.
 ## Konsequenzen
 
 - Die Karte bekommt keine zusätzlichen Punkte für Kirchhöfe.
-- Die übrigen Pfarrkirchen können den Grund `pfarrkirche` bekommen, sobald
-  Kapellen aussortiert sind. Der Liber valoris unterscheidet beides.
+- 69 Orte mit einer Nennung im Liber valoris haben den Grund `pfarrkirche`
+  (Nachtrag vom 2026-12-26). Ohne bleiben die 10 Kapellen, das Stift Rellinghausen
+  nach Regel 4 und das Dorf Düssel, dessen Kirche eine eigene Datei hat. Auch in
+  Wittlaer steht der Kirchhof in der Datei der Kirche.
 - 57 der 81 Lagen sind nur vermutet. Solange die Stelle der Kirche fehlt, sagt das
   Overlay etwas über den Kirchhof, die Karte zeigt aber keinen Umriss.
 
@@ -66,8 +66,10 @@ wie `Lage` in solarsteinn geprüft. Fehlt eins von beiden, bricht der Build ab.
 
 - **Zeichnung.** Vorschlag: eine kleine ummauerte Fläche um die Kirche, nur bei
   belegter Lage. Umrisse aus der Uraufnahme wären „zurückgeschrieben“ (ADR 0022).
-- **Eine Quelle für die Regel** hinter `pfarrkirche`, am besten zum Rheinland. Bis
-  dahin sollte kein Eintrag diesen Grund benutzen.
+- **Die Regel hinter `pfarrkirche`** stützt sich seit dem 2026-12-26 auf die
+  Kölner Statuten von 1281 (`hartzheim-1760`). Sie setzen Kirchhöfe voraus, sagen
+  aber nicht, dass jede Pfarrkirche einen hatte. Den Schluss erklärt der Artikel
+  `data/methods/kirchhoefe.md`. Noch zu lesen ist Janssen 2007.
 - **Judenbüchel:** Der mittelalterliche jüdische Friedhof von Köln liegt nach
   [KuLaDig](https://www.kuladig.de/Objektansicht/O-46402-20120416-2) bei
   356653 / 5642277 und damit rund 720 m südlich des Kartenrands. Vorschlag: ein

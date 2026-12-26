@@ -5,6 +5,9 @@ statements:
   position:
     ground: bau
     sources: [wikipedia-denkmaeler-wittlaer]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   um 1125: { from: 1101, to: 1150, resolution: bau }
   '1144': { resolution: bau }
@@ -21,6 +24,11 @@ precision:
 - level: erschlossen
 - reason: Die Kirche steht noch an derselben Stelle. Koordinate nach der Denkmalliste in Wikipedia.
 - link: https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Wittlaer
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt in Wittlaer eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung um 1125
 

@@ -5,6 +5,9 @@ statements:
   position:
     ground: bau
     sources: [kuladig-schloss-burg]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1133': { resolution: anlage }
   '1247': { resolution: anlage }
@@ -21,6 +24,11 @@ precision:
 - level: belegt
 - reason: Koordinate von Schloss Burg nach KuLaDig. Der Grundriss der mittelalterlichen Burg blieb nach KuLaDig weitgehend erhalten.
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-51911-14042017-266675
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1133
 

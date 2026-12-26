@@ -5,6 +5,9 @@ statements:
   position:
     ground: nachfolger
     sources: [wikipedia-kirche-wengern]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1246': { resolution: bau }
   '1264': { resolution: bau }
@@ -21,6 +24,11 @@ precision:
 - level: vermutet
 - reason: Die heutige Kirche ist mehrfach umgebaut und steht wohl an derselben Stelle, Koordinate nach Wikipedia. Ludorff (S. 64) hält den Turm für romanisch, nennt auf S. 62 aber 1678 als Baujahr des unteren Teils.
 - link: https://de.wikipedia.org/wiki/Dorfkirche_Wengern
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1246
 

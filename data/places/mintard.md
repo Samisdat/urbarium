@@ -5,6 +5,9 @@ statements:
   position:
     ground: ungefaehr
     sources: [wikipedia-mintard]
+  churchyard:
+    ground: pfarrkirche
+    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   um 1225: { from: 1218, to: 1231, resolution: anlage }
   um 1300: { from: 1290, to: 1310, resolution: ort }
@@ -19,6 +22,11 @@ precision:
 - level: vermutet
 - reason: Punkt der Kirche St. Laurentius nach Wikipedia. Wo der Fronhof lag, ist noch zu prüfen.
 - link: https://de.wikipedia.org/wiki/St._Laurentius_(Mintard)
+
+## Kirchhof
+
+- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Der eingetragene Punkt des Orts liegt an der Kirche.
+- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung um 1225
 
