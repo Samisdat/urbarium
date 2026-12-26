@@ -1,4 +1,15 @@
-import { drawArms, church, cottage, emptyShield, hall, place, shield, tenant, tower } from '@urbarium/tiles/embroidery';
+import {
+    drawArms,
+    church,
+    cottage,
+    emptyShield,
+    hall,
+    place,
+    ruin,
+    shield,
+    tenant,
+    tower,
+} from '@urbarium/tiles/embroidery';
 
 import type { Level, Lord, Place } from '@urbarium/data';
 import type { Outline } from '@urbarium/tiles/embroidery';
@@ -43,6 +54,8 @@ const castle = (outline: Outline): MapMotif => ({
     height: 138,
 });
 
+const remains = (outline: Outline): MapMotif => ({ markup: ruin(outline), width: 104, height: 76 });
+
 const parish = (outline: Outline): MapMotif => ({
     markup: place(church(outline), -6, 0),
     width: 122,
@@ -56,6 +69,7 @@ const farm = (outline: Outline): MapMotif => ({
 
 const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     burg: castle,
+    ruine: remains,
     stadt: castle,
     kloster: parish,
     stift: parish,

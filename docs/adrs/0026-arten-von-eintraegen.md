@@ -45,6 +45,7 @@ unbekannt, gilt die Art als vermutet.
 | Art | Bedeutung |
 | --- | --- |
 | `burg` | befestigter Wohnsitz eines Herrn |
+| `ruine` | zerstörte oder verlassene Burg, deren Reste noch zu sehen sind |
 | `stadthof` | größeres Anwesen eines Klosters oder Adligen in der Stadt |
 | `pfarrkirche` | Kirche mit Taufe, Begräbnis und eigenem Sprengel |
 | `kapelle` | Gotteshaus ohne Pfarrrechte |
@@ -246,6 +247,9 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
   `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`.
 - Seit dem 2026-12-25 gibt es auch die Arten `bergwerk`, `gericht` und `richtstaette`
   und das Recht `gericht`. Bei Gericht und Richtstätte steht im Feld `lord` der Gerichtsherr.
+- Seit dem 2026-12-26 gibt es auch die Art `ruine`. Bastian möchte zerstörte Burgen auf
+  der Karte sehen, etwa die Neue Isenburg, die 1288 fiel. Eine teilweise zerstörte Burg,
+  die weiter genutzt wurde, bleibt eine `burg`.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.

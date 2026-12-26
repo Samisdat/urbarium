@@ -86,6 +86,7 @@ const kindSchema = z.enum([
     'kloster',
     'stift',
     'burg',
+    'ruine',
     'muehle',
     'rheinzoll',
     'landzoll',
