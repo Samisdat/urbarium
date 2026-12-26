@@ -1,23 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Mauspfad, Ratingen bis Wedau",
+        "name": "Mauspfad, Rahm bis Wedau",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["wikipedia-mauspfad", "topplus-open"],
-        "reason": "Über Lintorf, Angermund, Rahm und Großenbaum. Dazwischen grob nach heutigen Straßen verbunden."
+        "reason": "Über Großenbaum. Grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [350064, 5685079],
-            [349534, 5685950],
-            [349030, 5687162],
-            [348878, 5688980],
-            [347616, 5689485],
-            [346050, 5689334],
-            [346050, 5690596],
-            [345696, 5691606],
+            [345380, 5691980],
             [346394, 5693163],
             [345737, 5694627],
             [345888, 5695536],

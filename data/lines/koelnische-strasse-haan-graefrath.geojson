@@ -1,20 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Kölnische Straße über Haan, Hilden bis Gräfrath",
+        "name": "Kölnische Straße über Haan, Haan bis Gräfrath",
         "kind": "weg",
         "ground": "stationen",
         "sources": ["kuladig-jaberg", "wikipedia-koelnische-landstrasse", "topplus-open"],
-        "reason": "Bei Krumme Trasse 5, über die Hohlwege am Jaberg. Dazwischen grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+        "reason": "Bei Krumme Trasse 5. Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [355707, 5670839],
-            [356768, 5671172],
-            [357848, 5671533],
-            [358282, 5671818],
-            [359798, 5672606],
+            [359975, 5672815],
             [361162, 5673233],
             [361464, 5674142],
             [362878, 5675051],

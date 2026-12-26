@@ -1,0 +1,17 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Haus Bürgel bis Hellerhof",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Dazwischen liegt der alte Rheinlauf. Wo der Weg ihn querte, ist offen, deshalb nur eine gerade Verbindung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [351350, 5666460],
+            [353250, 5666795]
+        ]
+    }
+}

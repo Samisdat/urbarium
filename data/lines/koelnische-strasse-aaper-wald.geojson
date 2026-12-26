@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Gerresheim bis Aaper Wald",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 1. Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350515, 5678985],
+            [350354, 5679283],
+            [350152, 5680495],
+            [349910, 5682015]
+        ]
+    }
+}

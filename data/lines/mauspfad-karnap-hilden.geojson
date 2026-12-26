@@ -1,0 +1,27 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Karnap bis Hilden",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "uraufnahme"],
+        "reason": "Gezeichnet nach Wegen der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [355945, 5669025],
+            [355960, 5669060],
+            [355953, 5669140],
+            [355912, 5669330],
+            [355888, 5669535],
+            [355847, 5669680],
+            [355806, 5669930],
+            [355700, 5670095],
+            [355660, 5670200],
+            [355605, 5670275],
+            [355570, 5670448],
+            [355460, 5670595]
+        ]
+    }
+}

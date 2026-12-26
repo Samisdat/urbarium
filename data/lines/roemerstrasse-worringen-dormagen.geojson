@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alte Römerstraße, Worringen bis vor Dormagen",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350665, 5659085],
+            [350596, 5659334],
+            [349990, 5659788],
+            [349820, 5660025]
+        ]
+    }
+}

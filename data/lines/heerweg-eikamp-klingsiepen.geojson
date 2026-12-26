@@ -1,32 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Heerweg Köln–Soest, Wichheim bis Klingsiepen",
+        "name": "Heerweg Köln–Soest, Eikamp bis Klingsiepen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["wikipedia-heerweg-soest", "topplus-open"],
-        "reason": "Über Dellbrück, Romaney, Eikamp, Bechen, Neuensaal, Laudenberg und Lamsfuß, etwa wie die heutige B 506."
+        "reason": "Über Bechen, Neuensaal, Laudenberg und Lamsfuß, etwa wie die heutige B 506."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [361970, 5648060],
-            [363030, 5648465],
-            [364342, 5649071],
-            [365000, 5649627],
-            [365758, 5650233],
-            [366868, 5650637],
-            [367474, 5650990],
-            [367980, 5651394],
-            [368282, 5651950],
-            [368788, 5652000],
-            [369394, 5651950],
-            [370302, 5652081],
-            [371010, 5652505],
-            [371414, 5652960],
-            [372020, 5653163],
-            [372777, 5653516],
-            [373332, 5653819],
+            [373460, 5653900],
             [373888, 5654072],
             [374292, 5654577],
             [374544, 5655233],

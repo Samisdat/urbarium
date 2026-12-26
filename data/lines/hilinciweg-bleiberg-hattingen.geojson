@@ -1,21 +1,16 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Hilinciweg, Velbert bis Hattingen",
+        "name": "Hilinciweg, Bleiberg bis Hattingen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-hoelenderweg", "wikipedia-hilinciweg", "topplus-open"],
-        "reason": "Über Nierenhof und das Balkhauser Tal. Dazwischen grob nach heutigen Straßen verbunden."
+        "reason": "Über Nierenhof und das Balkhauser Tal. Grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [361985, 5688550],
-            [362414, 5688748],
-            [363524, 5688495],
-            [364030, 5689101],
-            [365000, 5689425],
-            [365960, 5690233],
+            [366425, 5690305],
             [366970, 5690940],
             [367576, 5691546],
             [368282, 5692102],

@@ -91,7 +91,9 @@ Straße. Danach ist jedes Stück auf dem Blatt angesehen worden.
   jedes Stück seinen eigenen Grund.
 - Manche Stücke waren um 1846 schon ausgebaute Chaussee und können jünger sein
   als der alte Weg. Das steht dann im `reason`, die Zahl bleibt gleich.
-- War kein passender Weg zu erkennen, bleibt das Stück bei `stationen`.
+- War kein passender Weg zu erkennen, bleibt das Stück bei `stationen`. Das gilt
+  auch, wenn nur eine neue Chaussee zu sehen ist, wie von Ratingen bis
+  Krummenweg.
 
 ### Nennungen
 
@@ -107,8 +109,9 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 - Acht Straßen haben eine Datei: Kölnische Landstraße, Mauspfad, Hilinciweg,
   Hellweg, Brüderstraße, Kalkstraße und die Heerwege von Köln nach Dortmund und
   Soest. Sechs weitere Verläufe ohne datierte Nennung sind ein `weg`.
-- Rund 148 km sind nach der Uraufnahme gezeichnet und stehen bei 40 %. Rund
-  339 km stehen weiter bei 20 %. Alle erscheinen als vermutet.
+- Rund 330 km sind nach der Uraufnahme gezeichnet und stehen bei 40 %. Rund
+  178 km stehen weiter bei 20 %. Alle erscheinen als vermutet. Stücke, die sich
+  zwei Straßen teilen, zählen dabei doppelt.
 - Am besten belegt ist, dass es Mauspfad (1289) und Heerweg Köln–Dortmund (1339)
   gab. Beide Nennungen stammen aus zweiter Hand.
 - Fast alle neuen Linien liegen außerhalb des bisher gestickten Ausschnitts. Zu
@@ -121,8 +124,10 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 ## Offen
 
 - **Overlay:** Existenz, Nennungen und die anderen Verläufe anzeigen.
-- **Fehlende Blätter:** Für die übrigen Linien mit `stationen` fehlen Blätter der
-  Uraufnahme, vor allem zwischen Ratingen, Hilden und Mettmann.
+- **Fehlende Blätter:** Für rund 92 der 178 km mit `stationen` fehlen Blätter der
+  Uraufnahme, vor allem bei Wermelskirchen, Wipperfürth, Haan, Schwelm und Neuss.
+  Für die übrigen 86 km liegen Blätter vor, dort ist noch kein Weg eindeutig
+  zugeordnet.
 - **Chaussee:** Ob ausgebaute Stücke weniger als 40 % bekommen sollen.
 - **Haus Bürgel:** Der Rhein floss um 1300 anders als heute. Wo die Straßen ihn
   dort querten, ist offen.

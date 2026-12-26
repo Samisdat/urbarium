@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Erkrath, Niepenberg bis Hofermühle",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 2, eher Reitweg als Fahrweg. Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [356765, 5678990],
+            [356818, 5680192],
+            [357424, 5681404],
+            [357060, 5681880],
+            [357970, 5682940],
+            [358778, 5684051],
+            [357970, 5685162],
+            [356909, 5685970],
+            [357190, 5687000]
+        ]
+    }
+}

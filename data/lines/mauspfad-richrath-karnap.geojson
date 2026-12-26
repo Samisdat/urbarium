@@ -1,11 +1,11 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Mauspfad, Richrath bis Hilden",
+        "name": "Mauspfad, Richrath bis Karnap",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "topplus-open"],
-        "reason": "Dazwischen grob nach heutigen Straßen verbunden."
+        "reason": "Grob nach heutigen Straßen verbunden."
     },
     "geometry": {
         "type": "LineString",
@@ -14,9 +14,7 @@
             [356464, 5666445],
             [356111, 5666950],
             [356010, 5668162],
-            [355909, 5669273],
-            [355909, 5670384],
-            [355707, 5670839]
+            [355945, 5669025]
         ]
     }
 }

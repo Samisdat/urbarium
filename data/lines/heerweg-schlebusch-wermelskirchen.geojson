@@ -1,7 +1,7 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Heerweg Köln–Dortmund, Dünnwald bis Wermelskirchen",
+        "name": "Heerweg Köln–Dortmund, Schlebusch bis Wermelskirchen",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "topplus-open"],
@@ -10,12 +10,7 @@
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [361970, 5651140],
-            [362222, 5651293],
-            [362656, 5651798],
-            [362828, 5653314],
-            [362878, 5653920],
-            [362979, 5654627],
+            [362970, 5654995],
             [363080, 5655536],
             [363181, 5655789],
             [363736, 5655991],

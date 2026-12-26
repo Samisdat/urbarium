@@ -3,7 +3,7 @@ name: Heerweg Köln–Dortmund
 stretches:
   - name: Köln bis Wermelskirchen
     courses:
-      - lines: [heerweg-koeln-duennwald, heerweg-duennwald-wermelskirchen]
+      - lines: [heerweg-koeln-duennwald, heerweg-duennwald-heide, heerweg-schlebusch-wermelskirchen]
   - name: Wermelskirchen bis Beyenburg
     courses:
       - lines: [heerweg-wermelskirchen-beyenburg]

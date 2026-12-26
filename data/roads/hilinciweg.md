@@ -3,13 +3,13 @@ name: Hilinciweg
 stretches:
   - name: Rhein bis Ratingen
     courses:
-      - lines: [hilinciweg-kaiserswerth-kalkum, hilinciweg-kalkum-ratingen]
+      - lines: [hilinciweg-kaiserswerth-kalkum, hilinciweg-kalkum-forstbusch, hilinciweg-forstbusch-ratingen]
       - name: Von Urdenbach
         sources: [wikipedia-hilinciweg]
         reason: Der Artikel lässt den Weg in Urdenbach beginnen statt in Kaiserswerth. Noch nicht gezeichnet.
   - name: Ratingen bis Hattingen
     courses:
-      - lines: [hilinciweg-ratingen-eggerscheidt, hilinciweg-eggerscheidt-velbert, hilinciweg-velbert-hattingen]
+      - lines: [hilinciweg-ratingen-eggerscheidt, hilinciweg-eggerscheidt-velbert, hilinciweg-velbert-bleiberg, hilinciweg-bleiberg-hattingen]
   - name: Hattingen bis Bochum
     courses:
       - name: Über Blankenstein
