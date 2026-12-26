@@ -1,0 +1,32 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Schlebuscher Heide bis Schlebuschrath",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "uraufnahme"],
+        "reason": "Durch die Schlebuscher Heide, nach Wegen der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361940, 5654025],
+            [361908, 5654065],
+            [361882, 5654200],
+            [361828, 5654275],
+            [361746, 5654510],
+            [361663, 5654690],
+            [361596, 5654920],
+            [361503, 5655155],
+            [361453, 5655245],
+            [361443, 5655315],
+            [361389, 5655484],
+            [361429, 5655681],
+            [361428, 5655735],
+            [361397, 5655835],
+            [361395, 5655927],
+            [361377, 5656000],
+            [361325, 5656065]
+        ]
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Weiden bis Morteln",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Etwa wie die heutige B 506."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [376990, 5658765],
+            [377172, 5658849],
+            [378010, 5659095]
+        ]
+    }
+}

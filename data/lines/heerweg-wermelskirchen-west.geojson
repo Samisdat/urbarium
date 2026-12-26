@@ -1,0 +1,30 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Dortmund, vor Wermelskirchen bis Wermelskirchen",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "uraufnahme"],
+        "reason": "Von Westen in die Stadt, nach Wegen der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [374010, 5665820],
+            [374060, 5665855],
+            [374115, 5665930],
+            [374150, 5666101],
+            [374359, 5666300],
+            [374435, 5666445],
+            [374530, 5666514],
+            [374600, 5666533],
+            [374690, 5666602],
+            [374941, 5666859],
+            [375034, 5666936],
+            [375048, 5666970],
+            [375062, 5667125],
+            [375110, 5667210],
+            [375110, 5667203]
+        ]
+    }
+}

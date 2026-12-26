@@ -1,0 +1,17 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, bei Klingsiepen",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Etwa wie die heutige B 506."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [385585, 5662990],
+            [386010, 5663300]
+        ]
+    }
+}

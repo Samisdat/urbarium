@@ -3,18 +3,33 @@
     "properties": {
         "name": "Kölnische Landstraße, durch Mettmann",
         "kind": "strasse",
-        "ground": "stationen",
-        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "topplus-open"],
-        "reason": "Grob nach heutigen Straßen verbunden. Krumme und Eggerath sind noch nicht selbst gelesen."
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "uraufnahme"],
+        "reason": "Am Westrand der Stadt entlang, nach Wegen der Uraufnahme. Welcher der Wege durch Mettmann der alte war, ist offen. Krumme und Eggerath sind noch nicht selbst gelesen."
     },
     "geometry": {
         "type": "LineString",
         "coordinates": [
-            [357990, 5678990],
-            [358332, 5678980],
-            [358794, 5679727],
-            [359040, 5680495],
-            [359525, 5681240]
+            [357990, 5678995],
+            [358065, 5678998],
+            [358203, 5679135],
+            [358258, 5679241],
+            [358350, 5679353],
+            [358357, 5679450],
+            [358376, 5679481],
+            [358512, 5679562],
+            [358609, 5679604],
+            [358626, 5679702],
+            [358680, 5679775],
+            [358805, 5679885],
+            [358839, 5680005],
+            [358853, 5680186],
+            [359070, 5680400],
+            [359195, 5680469],
+            [359262, 5680540],
+            [359425, 5680818],
+            [359590, 5681183],
+            [359648, 5681280]
         ]
     }
 }

@@ -1,0 +1,38 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heidenstraße, Lindlar bis Eichholz",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["kuladig-bruederstrasse", "uraufnahme"],
+        "reason": "Durch Lindlar nach Osten, nach Wegen der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [385270, 5653070],
+            [385380, 5653080],
+            [385750, 5653188],
+            [385935, 5653196],
+            [386006, 5653212],
+            [386085, 5653200],
+            [386200, 5653206],
+            [386245, 5653223],
+            [386314, 5653228],
+            [386405, 5653271],
+            [386465, 5653284],
+            [386765, 5653306],
+            [386880, 5653378],
+            [387052, 5653522],
+            [387149, 5653491],
+            [387411, 5653349],
+            [387557, 5653302],
+            [387523, 5653230],
+            [387435, 5653136],
+            [387455, 5653106],
+            [387685, 5653076],
+            [387985, 5653075],
+            [388182, 5653162]
+        ]
+    }
+}

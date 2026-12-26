@@ -1,7 +1,7 @@
 {
     "type": "Feature",
     "properties": {
-        "name": "Mauspfad, Dünnwald bis Schlebuschrath",
+        "name": "Mauspfad, bei Dünnwald",
         "kind": "strasse",
         "ground": "stationen",
         "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "topplus-open"],
@@ -12,8 +12,7 @@
         "coordinates": [
             [362515, 5651845],
             [362222, 5653617],
-            [361514, 5655233],
-            [361330, 5656065]
+            [361940, 5654025]
         ]
     }
 }
