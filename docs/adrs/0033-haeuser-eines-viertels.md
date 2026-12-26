@@ -33,7 +33,11 @@ unter CC BY 4.0 bereit, jedes mit eigener Adresse.
 
 ## Konsequenzen
 
-- 20 Häuser mit 33 Nennungen von 1270 bis 1325 sind eingetragen, alle ungeprüft.
+- 26 Häuser mit 39 Nennungen von etwa 1248 bis 1325 sind eingetragen, alle ungeprüft.
+- Hospital, Frauensynagoge, Haus des Synagogendieners, Judenbad und Judenpütz stehen
+  als `gemeindehaus` in der Datei des Viertels. Kober nennt ihre Nachbarn, aber keine
+  Koordinaten. Die Synagoge selbst hat eine belegte Stelle und ist ein eigener Ort
+  (`places/synagoge-koeln.md`).
 - Die Enge Gasse ist damit als erste Straße auf beiden Seiten erfasst, Kobers
   Nr. 15 bis 20 und 26 bis 31. Sie folgt Kober 1920, der jedes Haus nummeriert.
   Seine Nummern stehen im Namen, wo ein Haus keinen eigenen hat.
@@ -61,5 +65,6 @@ unter CC BY 4.0 bereit, jedes mit eigener Adresse.
 - Wie Zählungen wie „fünf Häuser neben“ ins Modell kommen. Bisher stehen sie nur
   im Text, das Feld sagt `near`.
 - Ob Besitzer Personen nach ADR 0030 werden. `owner` ist vorerst freier Text.
-- Synagoge, Mikwe, Hospital und Friedhof. Sie brauchen als Orte eine belegte
-  Stelle. Der Friedhof liegt vermutlich knapp südlich des Ausschnitts.
+- Die Mikwe. Sie ist ausgegraben, aber ob der Judenpütz von 1270 sie meint, ist noch
+  nachzulesen.
+- Der Friedhof liegt südlich des Ausschnitts, siehe Judenbüchel in ADR 0034.

@@ -250,6 +250,10 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 - Seit dem 2026-12-26 gibt es auch die Art `ruine`. Bastian möchte zerstörte Burgen auf
   der Karte sehen, etwa die Neue Isenburg, die 1288 fiel. Eine teilweise zerstörte Burg,
   die weiter genutzt wurde, bleibt eine `burg`.
+- Ebenfalls seit dem 2026-12-26 gibt es die Art `synagoge`, zuerst für Köln. Ihr
+  Zeichen ist ein Saalbau aus Stein mit angebauter Frauensynagoge. Es zeigt den Typ,
+  nicht den Kölner Bau. Ein Davidstern fehlt mit Absicht, denn er wurde erst viel später
+  zum allgemeinen Zeichen des Judentums.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.
@@ -271,4 +275,4 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
   Handwerke nennen. Auch Band 1 von Loesch fehlt noch.
 - Kran, Waage, Wechsler und Weinschenken sind für Köln um 1300 noch nicht belegt.
 - Pfeiffer, „Rheinische Transitzölle im Mittelalter“, für weitere Zollstellen.
-- Eigene Zeichen für die neuen Arten.
+- Eigene Zeichen für die übrigen neuen Arten.

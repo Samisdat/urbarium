@@ -50,6 +50,23 @@ export const church = (outline?: Outline) =>
     solid(arch(-36, -56, 10, 4) + arch(-26, -56, 10, 4) + arch(-31, 0, 14, 7), INK) +
     strand('M-31 -118V-142M-41 -133H-21', 'ochre', 4.4, 1.8);
 
+/**
+ * A stone hall with its gable to the front and the lower synagogue of the women beside it.
+ * It shows the type, not the building in Cologne. No tower, and no star: that became a sign of Judaism much later.
+ */
+export const synagogue = (outline?: Outline) =>
+    patch('M42 0V-24H66V0Z', 'cream', 2.6, outline) +
+    patch('M38 -22L42 -40H58L71 -22Z', 'madder', 2.6, outline) +
+    solid(arch(55, -6, 7, 4), satin('woad'), 2) +
+    patch('M-10 0V-46H44V0Z', 'cream', 2.6, outline) +
+    solid(arch(22, -14, 14, 5) + arch(36, -14, 14, 5), satin('woad'), 2) +
+    solid(arch(4, 0, 16, 7), INK) +
+    patch('M-34 -84H26L49 -43H-10Z', 'madder', 2.6, outline) +
+    shingles(-10, 28, -80, -46) +
+    patch('M-58 0V-46L-34 -86L-10 -46V0Z', 'buff', 2.6, outline) +
+    solid(arch(-44, -12, 18, 5) + arch(-24, -12, 18, 5), satin('woad'), 2) +
+    dot(-34, -54, 6, satin('woad'), 2);
+
 /** What is left of a tower: broken walls, no flag, stones around it. */
 export const ruin = (outline?: Outline) =>
     patch('M-24 0V-58L-16 -66L-10 -50L-2 -56L4 -36L12 -40L17 -22H24V0Z', 'buff', 2.6, outline) +
