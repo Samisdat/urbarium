@@ -71,6 +71,14 @@ const statementsSchema = z.strictObject({
             'eine Annahme braucht „method“, den Artikel, der sie erklärt'
         )
         .optional(),
+    /** That people were buried around the church (ADR 0034). */
+    churchyard: z
+        .strictObject({
+            ground: z.enum(['kirchhof', 'pfarrkirche']),
+            sources: z.array(id).min(1),
+            valid: validitySchema.optional(),
+        })
+        .optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
     existence: hints.optional(),
     lord: hints.optional(),

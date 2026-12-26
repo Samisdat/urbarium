@@ -1,6 +1,10 @@
 ---
 name: Herren von der Horst
 aliases: [von Horst, de Hurst]
+arms:
+  text: Gekrönter Löwe, der heraldisch nach rechts schreitet. Farben nennt die Quelle nicht.
+  charge: loewe
+  sources: [brendler-2015]
 precision:
   '1277': { resolution: ort }
 ---

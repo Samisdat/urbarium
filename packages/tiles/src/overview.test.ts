@@ -11,24 +11,24 @@ import { estimateOverview } from './overview.ts';
 import { resolveTokens } from './palette.ts';
 
 import type { Ground } from './ground.ts';
+import type { Terrain } from './heights.ts';
+import type { Dataset } from '@urbarium/data';
+
+/** The real square. Its land use takes seconds, so both tests share one estimate. */
+let real: { terrain: Terrain; data: Dataset; land: ReturnType<typeof estimateLandUse> };
+
+beforeAll(async () => {
+    const terrain = await loadTerrain(HEIGHTS_FILE);
+    const data = loadDataset(DATA_DIR);
+    real = { terrain, data, land: estimateLandUse(terrain, data) };
+});
 
 const pixelsOf = ({ svg }: Ground) =>
     new Resvg(resolveTokens(svg), { font: { loadSystemFonts: false } }).render().pixels;
 
-/** Both tests need the real map, and reading it takes seconds. */
-const loadMap = async () => {
-    const terrain = await loadTerrain(HEIGHTS_FILE);
-    const data = loadDataset(DATA_DIR);
-    return { terrain, data, land: estimateLandUse(terrain, data) };
-};
-let map: Awaited<ReturnType<typeof loadMap>>;
-beforeAll(async () => {
-    map = await loadMap();
-});
-
 describe('drawLevel', () => {
     it('leaves no seam between two blocks', () => {
-        const { terrain, data, land } = map;
+        const { terrain, data, land } = real;
         const { block } = drawLevel(4, { ...COVERAGE }, terrain, data, land);
         const both = pixelsOf(block([0, 1], [0, 0]));
         const right = pixelsOf(block([1, 1], [0, 0]));
@@ -64,7 +64,7 @@ describe('estimateOverview', () => {
     };
 
     it('puts woods on slopes and meadows next to rivers, and invents no fields', () => {
-        const { data, land: detail } = map;
+        const { data, land: detail } = real;
         const { uses, columns, cell: metres } = estimateOverview(terrain as never, data, detail);
         const useAt = (east: number, north: number) =>
             uses[Math.floor((EXTENT.north - north) / metres) * columns + Math.floor((east - EXTENT.west) / metres)];

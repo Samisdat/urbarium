@@ -12,6 +12,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `families` | Adelsfamilien mit Wappen und Sitz (ADR 0030) |
 | `roads` | Straßen, die eine Quelle nennt, mit ihren Verläufen (ADR 0027) |
 | `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
+| `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
@@ -90,6 +91,20 @@ rights:
     mention: '1276'
 ```
 
+## Einen Kirchhof eintragen
+
+Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
+
+```md
+## Kirchhof
+
+- reason: Was über Lage, Form und Mauer bekannt ist.
+- link: https://example.org/seite-der-quelle
+```
+
+- `link` ist freiwillig und führt zur ersten Quelle.
+- Bei einer Kapelle nur eintragen, wenn eine Quelle das Begräbnis dort nennt.
+
 ## Eine Straße eintragen
 
 Nennt eine Quelle die Straße, bekommt sie eine Datei in `roads`. Der Verlauf bleibt als GeoJSON in `lines`. Hier ein erfundenes Beispiel:
@@ -154,6 +169,37 @@ Was die Quelle sagt.
 - `places`, freiwillig: Orte aus `data/places`, in deren Overlay der Beleg erscheint.
 - Eine Route gibt es nicht. Nennt eine Quelle eine, gehört sie in den Text.
 - Geprüft wird mit `solarsteinn data/trade --chunk heading:2`.
+
+## Häuser in der Stadt eintragen
+
+Datei `houses/viertel.md`, hier erfunden:
+
+```md
+---
+name: Beispielviertel
+place: koeln
+landmarks:
+  marktbrunnen: Brunnen am Markt
+houses:
+  zum-hecht: { name: Zum Hecht, kind: wohnhaus }
+---
+
+## Zum Hecht, Nennung 1312
+
+- source: id-der-quelle
+- page: 12
+- owner: Arnold und Berta
+- beside: marktbrunnen
+
+Was die Quelle sagt.
+```
+
+- `kind`: wohnhaus, hofstatt, backhaus oder gemeindehaus
+- `beside`, `opposite`, `behind`, `north`, `south` und `near` sind freiwillig und nennen Nachbarn mit ihrer Kennung, mehrere mit Komma. `behind: zum-hecht` heißt: Dieses Haus liegt hinter „Zum Hecht“.
+- Nachbarn ohne eigene Nennung stehen unter `landmarks`.
+- `owner`, freiwillig: wem das Haus nach der Nennung gehört, bei einem Anteil mit dem Zusatz.
+- Koordinaten gibt es noch nicht, deshalb erscheinen die Häuser noch nicht auf der Karte.
+- Geprüft wird mit `solarsteinn data/houses --chunk heading:2`.
 
 ## Personen, Familien und Verwandtschaft eintragen
 
@@ -237,6 +283,7 @@ statements:
 ```
 
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
+- `churchyard`, wenn es den Abschnitt „Kirchhof“ gibt: kirchhof (eine Quelle beschreibt ihn) oder pfarrkirche (nur aus dem Rang der Kirche erschlossen)
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)
@@ -268,7 +315,7 @@ kind:
     valid: { from: um 1400, reason: Warum sie hier beginnt. }
 ```
 
-- Möglich bei `kind`, bei `position` und `residents` unter `statements` und in `properties` von Linien und Gelände.
+- Möglich bei `kind`, bei `position`, `residents` und `churchyard` unter `statements` und in `properties` von Linien und Gelände.
 - `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
 - Ohne `valid` gilt die Angabe nur für die Karte von 1300.
 - Endet ein Ort, bekommt seine letzte `kind` ein `until`.
@@ -309,7 +356,7 @@ solarsteinn data/places --inbox data/checklist.txt --chunk heading:2
 - `checklist.txt` nennt die Orte, bei denen sich das Prüfen lohnt, wichtige zuerst. Die Weiler fehlen, sie sind erst für 1846 belegt.
 
 - Immer mit `--chunk heading:2` und aus dem Repo heraus, sonst passen die Kennungen nicht.
-- Zu prüfen sind `Lage` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
+- Zu prüfen sind `Lage`, `Kirchhof` und jede `Nennung`: Steht das so in der Quelle? Den Link nennt die Datei in `sources`.
 - `hold` heißt geprüft. `turn` und `sight` lassen den Abschnitt ungeprüft, die Notiz sagt warum.
 - Danach `.solarsteinn/triage.jsonl` committen. `pnpm check:data` zeigt, wie viel geprüft ist.
 - Jede Änderung am Text hebt das Urteil über diesen Abschnitt auf.

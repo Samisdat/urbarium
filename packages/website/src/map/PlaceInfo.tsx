@@ -133,6 +133,9 @@ export function PlaceInfo({ place, places, lords, directory, trade }: PlaceInfoP
             statement,
         })),
         { term: 'Lage', text: positionText(place), statement: place.position },
+        ...(place.churchyard
+            ? [{ term: 'Kirchhof', text: place.churchyard.reason, statement: place.churchyard.statement }]
+            : []),
         ...(place.holder
             ? [
                   {

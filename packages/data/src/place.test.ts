@@ -93,6 +93,46 @@ describe('rights (ADR 0018)', () => {
     });
 });
 
+describe('churchyards (ADR 0034)', () => {
+    const head = '  churchyard:\n    ground: kirchhof\n    sources: [test]\n';
+    const section = '## Kirchhof\n\n- reason: Rund und ummauert.\n- link: https://example.org/kirchhof\n';
+    const church = (statement: string, ...sections: string[]) =>
+        placeWith("  '1300': { resolution: anlage }", '1300', [mention('1300'), ...sections]).replace(
+            'precision:',
+            `${statement}precision:`
+        );
+    const parse = (markdown: string, isVerified = () => false) =>
+        parsePlace('testhof', markdown, isVerified, PERIOD)?.churchyard;
+
+    it('belong to a place and count half until somebody checked them', () => {
+        expect(parse(church(head, section))).toMatchObject({
+            reason: 'Rund und ummauert.',
+            statement: {
+                probability: 40,
+                whenChecked: 80,
+                references: [{ source: 'test', link: 'https://example.org/kirchhof' }],
+            },
+        });
+        expect(parse(church(head, section), () => true)?.statement.probability).toBe(80);
+    });
+
+    it('are missing where nobody described one', () => {
+        expect(parse(church(''))).toBeUndefined();
+    });
+
+    it('can start after the time of the map', () => {
+        const later = `${head}    valid: { from: 1400, reason: Test }\n`;
+        expect(parse(church(later, section))).toBeUndefined();
+    });
+
+    it('need the section and the statement, each once', () => {
+        expect(() => parse(church(head))).toThrow('zu „Kirchhof“ gehört');
+        expect(() => parse(church('', section))).toThrow('zu „Kirchhof“ gehört');
+        const other = section.replace('Rund', 'Eckig');
+        expect(() => parse(church(head, section, other))).toThrow('höchstens ein Abschnitt „Kirchhof“');
+    });
+});
+
 describe('precision (ADR 0025)', () => {
     const parse = (precision: string, title: string) =>
         parsePlace('testhof', placeWith(`  ${precision}`, title, [mention(title)]), () => false, PERIOD);
