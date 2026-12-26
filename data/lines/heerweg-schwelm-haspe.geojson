@@ -1,0 +1,30 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Dortmund, Schwelm bis Haspe",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "topplus-open"],
+        "reason": "Über Gevelsberg. Dazwischen grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [381810, 5683970],
+            [382484, 5684385],
+            [383394, 5684183],
+            [384202, 5684233],
+            [384555, 5684637],
+            [384706, 5685142],
+            [384454, 5685748],
+            [384454, 5686354],
+            [384606, 5686859],
+            [385212, 5687263],
+            [386020, 5687566],
+            [386726, 5688021],
+            [387434, 5688475],
+            [387980, 5688789],
+            [388825, 5689005]
+        ]
+    }
+}

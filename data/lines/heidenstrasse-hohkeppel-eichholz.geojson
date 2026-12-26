@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heidenstraße, Hohkeppel bis Eichholz",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["kuladig-bruederstrasse", "topplus-open"],
+        "reason": "Über Lindlar. Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [381975, 5649770],
+            [382120, 5650081],
+            [383030, 5650788],
+            [384242, 5651697],
+            [385000, 5652708],
+            [385707, 5653011],
+            [386111, 5653162],
+            [387374, 5653465],
+            [388182, 5653162]
+        ]
+    }
+}

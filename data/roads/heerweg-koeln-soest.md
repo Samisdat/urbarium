@@ -3,10 +3,10 @@ name: Heerweg Köln–Wipperfürth–Soest
 stretches:
   - name: Köln bis Wipperfürth
     courses:
-      - lines: [heerweg-koeln-wipperfuerth]
+      - lines: [heerweg-muelheim-wichheim, heerweg-wichheim-hand, heerweg-hand-romaney, heerweg-romaney-eikamp, heerweg-eikamp-klingsiepen, heerweg-klingsiepen-wipperfuerth]
   - name: Wipperfürth bis Anschlag
     courses:
-      - lines: [heerweg-wipperfuerth-anschlag]
+      - lines: [heerweg-wipperfuerth-wasserfuhr, heerweg-wasserfuhr-anschlag]
 indirect: ['1495']
 precision:
   '1495': { resolution: ort }

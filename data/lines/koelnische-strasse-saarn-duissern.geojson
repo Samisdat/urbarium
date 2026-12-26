@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Saarn bis Duissern",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["kuladig-landsberger-busch", "wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 1, durch den Duisburger Wald. Dazwischen grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [352425, 5696900],
+            [351818, 5697405],
+            [350534, 5697556],
+            [349020, 5697708],
+            [348212, 5698768],
+            [347706, 5699778],
+            [347151, 5700738],
+            [346848, 5701041]
+        ]
+    }
+}

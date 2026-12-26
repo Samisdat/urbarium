@@ -79,8 +79,21 @@ heutigen Straßen verbunden. Das ist schwächer als `annahme` (30), denn dort
 folgt die Linie dem Gelände. Die Zahl hat Claude gesetzt.
 
 Die Stationen sind in TopPlusOpen abgelesen, auf etwa 50 m genau. Diese
-Genauigkeit gilt nur für den Punkt, nicht für den Weg um 1300. Die Uraufnahme
-war beim Zeichnen nicht erreichbar.
+Genauigkeit gilt nur für den Punkt, nicht für den Weg um 1300.
+
+### Nachgezeichnet nach der Uraufnahme: `verlauf`, 40 %
+
+Wo Blätter der Uraufnahme vorliegen, folgt die Linie einer dort gezeichneten
+Straße. Stützpunkte sind von Hand gesetzt, dazwischen folgt ein Pfadsucher der
+Straße. Danach ist jedes Stück auf dem Blatt angesehen worden.
+
+- Eine Straße wird dafür an den Blatträndern in mehrere Linien geteilt. So trägt
+  jedes Stück seinen eigenen Grund.
+- Manche Stücke waren um 1846 schon ausgebaute Chaussee und können jünger sein
+  als der alte Weg. Das steht dann im `reason`, die Zahl bleibt gleich.
+- War kein passender Weg zu erkennen, bleibt das Stück bei `stationen`. Das gilt
+  auch, wenn nur eine neue Chaussee zu sehen ist, wie von Ratingen bis
+  Krummenweg.
 
 ### Nennungen
 
@@ -96,13 +109,13 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 - Acht Straßen haben eine Datei: Kölnische Landstraße, Mauspfad, Hilinciweg,
   Hellweg, Brüderstraße, Kalkstraße und die Heerwege von Köln nach Dortmund und
   Soest. Sechs weitere Verläufe ohne datierte Nennung sind ein `weg`.
-- Alle neuen Linien stehen bei 20 % und erscheinen als vermutet. Nur das Stück
-  der Kölnischen Landstraße nach der Uraufnahme bleibt bei 40 %.
+- Rund 330 km sind nach der Uraufnahme gezeichnet und stehen bei 40 %. Rund
+  178 km stehen weiter bei 20 %. Alle erscheinen als vermutet. Stücke, die sich
+  zwei Straßen teilen, zählen dabei doppelt.
 - Am besten belegt ist, dass es Mauspfad (1289) und Heerweg Köln–Dortmund (1339)
   gab. Beide Nennungen stammen aus zweiter Hand.
-- Fast alle neuen Linien liegen außerhalb des bisher gestickten Ausschnitts. Zu
-  sehen sind sie erst, wenn die Übersicht eingeschaltet ist. Bis dahin fehlen sie
-  wie die Orte auch in der Liste.
+- Seit die Übersicht eingeschaltet ist, sind alle Linien auf der Karte zu sehen.
+  Jedes Stück ist dabei ein eigener Eintrag, eine Straße also mehrere.
 - Beide Zahlen liegen im Datensatz. Das Overlay zeigt bisher nur den Verlauf,
   nennt dort aber schon, dass mehrere infrage kommen.
 - Ein neuer Verlauf senkt unter Umständen die Zahl der anderen. Das ist gewollt.
@@ -110,8 +123,11 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 ## Offen
 
 - **Overlay:** Existenz, Nennungen und die anderen Verläufe anzeigen.
-- **Verläufe verbessern:** Alle Linien mit `stationen` an der Uraufnahme
-  nachzeichnen. Dann gilt für sie `verlauf`.
+- **Fehlende Blätter:** Für rund 92 der 178 km mit `stationen` fehlen Blätter der
+  Uraufnahme, vor allem bei Wermelskirchen, Wipperfürth, Haan, Schwelm und Neuss.
+  Für die übrigen 86 km liegen Blätter vor, dort ist noch kein Weg eindeutig
+  zugeordnet.
+- **Chaussee:** Ob ausgebaute Stücke weniger als 40 % bekommen sollen.
 - **Haus Bürgel:** Der Rhein floss um 1300 anders als heute. Wo die Straßen ihn
   dort querten, ist offen.
 - **Gemeinsame Stücke:** Zwei Straßen können sich ein Stück teilen, etwa in

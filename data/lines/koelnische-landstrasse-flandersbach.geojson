@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Bibelskirch bis Schlagbaum",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "topplus-open"],
+        "reason": "Über Flandersbach und Siepen. Grob nach heutigen Straßen verbunden. Auf der Uraufnahme ist hier kein eindeutiger Weg zu erkennen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360515, 5684895],
+            [361302, 5685465],
+            [361404, 5686677],
+            [361656, 5687788],
+            [361855, 5688625]
+        ]
+    }
+}

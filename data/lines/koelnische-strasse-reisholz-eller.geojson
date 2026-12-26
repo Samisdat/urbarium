@@ -1,0 +1,17 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Reisholz bis Eller",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 1. Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350010, 5673830],
+            [350005, 5674635]
+        ]
+    }
+}

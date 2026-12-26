@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alte Römerstraße, Stüttgen bis Neuss",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [344395, 5669990],
+            [343918, 5670455],
+            [343010, 5671263],
+            [342000, 5672021],
+            [341192, 5672627],
+            [340282, 5673081],
+            [339676, 5673536],
+            [339121, 5674243],
+            [338566, 5675101]
+        ]
+    }
+}

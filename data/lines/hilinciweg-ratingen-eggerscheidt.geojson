@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Hilinciweg, Ratingen bis Eggerscheidt",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-hoelenderweg", "wikipedia-hilinciweg", "topplus-open"],
+        "reason": "Über den Hölenderweg, wo Hohlwege erhalten sind. Dazwischen grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350064, 5685079],
+            [350556, 5685546],
+            [351262, 5686051],
+            [351945, 5686403],
+            [352323, 5686607],
+            [352685, 5687135]
+        ]
+    }
+}

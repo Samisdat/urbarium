@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Brüderstraße, Untereschbach bis Overath",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-bruederstrasse", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [374865, 5645330],
+            [375404, 5644930],
+            [376262, 5644425],
+            [377474, 5644577],
+            [378888, 5644122],
+            [379444, 5643769]
+        ]
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Rahm bis Wedau",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-mauspfad", "topplus-open"],
+        "reason": "Über Großenbaum. Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [345380, 5691980],
+            [346394, 5693163],
+            [345737, 5694627],
+            [345888, 5695536],
+            [346696, 5696142],
+            [347714, 5696675]
+        ]
+    }
+}

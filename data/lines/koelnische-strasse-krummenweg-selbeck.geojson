@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Krummenweg bis Selbeck",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["kuladig-landsberger-busch", "wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 1. Dazwischen grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [351596, 5689586],
+            [351464, 5690394],
+            [351262, 5691404],
+            [351225, 5693000]
+        ]
+    }
+}

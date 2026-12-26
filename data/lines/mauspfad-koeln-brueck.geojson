@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Köln bis Brück",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [366141, 5643163],
+            [365909, 5643769],
+            [365858, 5644122],
+            [365606, 5644728],
+            [365470, 5645030]
+        ]
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Mettmann bis Bibelskirch",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "uraufnahme"],
+        "reason": "Über den Bibelskircher Weg, nach Wegen der Uraufnahme. Krumme und Eggerath sind noch nicht selbst gelesen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [359525, 5681240],
+            [359625, 5681264],
+            [359648, 5681280],
+            [359775, 5681464],
+            [359942, 5681650],
+            [359995, 5681738],
+            [360076, 5681960],
+            [360167, 5682067],
+            [360233, 5682285],
+            [360414, 5682725],
+            [360497, 5683002],
+            [360535, 5683220],
+            [360516, 5683335],
+            [360509, 5683496],
+            [360492, 5683615],
+            [360457, 5683720],
+            [360455, 5683805],
+            [360527, 5683910],
+            [360552, 5683985],
+            [360554, 5684070],
+            [360529, 5684131],
+            [360455, 5684210],
+            [360425, 5684228],
+            [360387, 5684225],
+            [360385, 5684380],
+            [360431, 5684610],
+            [360498, 5684730],
+            [360515, 5684895]
+        ]
+    }
+}

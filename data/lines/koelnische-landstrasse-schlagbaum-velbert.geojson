@@ -1,0 +1,36 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Schlagbaum bis Velbert",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "uraufnahme"],
+        "reason": "Westlich an Velbert vorbei, nach Wegen der Uraufnahme. Krumme und Eggerath sind noch nicht selbst gelesen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361855, 5688625],
+            [361873, 5688698],
+            [361920, 5688710],
+            [362075, 5688706],
+            [362104, 5688735],
+            [362104, 5688850],
+            [362075, 5689006],
+            [362074, 5689130],
+            [361977, 5689538],
+            [361976, 5689635],
+            [361994, 5689735],
+            [362005, 5689996],
+            [362077, 5690056],
+            [362104, 5690165],
+            [362167, 5690230],
+            [362192, 5690300],
+            [362267, 5690390],
+            [362295, 5690455],
+            [362376, 5690538],
+            [362250, 5690715],
+            [362161, 5690678]
+        ]
+    }
+}

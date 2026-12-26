@@ -1,0 +1,36 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Millrath bis Trills",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-hohlwege-thunis", "wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Durch Millrath nach Trills, nach Wegen der Uraufnahme. Welcher der Wege der alte war, ist offen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [359295, 5675495],
+            [359168, 5675434],
+            [359095, 5675450],
+            [358905, 5675519],
+            [358800, 5675626],
+            [358615, 5675712],
+            [358445, 5675763],
+            [358355, 5675744],
+            [358140, 5675553],
+            [358053, 5675528],
+            [357635, 5675298],
+            [357520, 5675282],
+            [357350, 5675370],
+            [357196, 5675396],
+            [357158, 5675355],
+            [357109, 5675125],
+            [357025, 5675032],
+            [356973, 5675016],
+            [356830, 5675042],
+            [356775, 5675065],
+            [356818, 5675142]
+        ]
+    }
+}

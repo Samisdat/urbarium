@@ -1,0 +1,22 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Wasserfuhr bis Anschlag",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Über Kreuzberg. Dazwischen grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [391400, 5665900],
+            [391918, 5666273],
+            [392222, 5666980],
+            [393030, 5667990],
+            [393636, 5669101],
+            [393838, 5669253],
+            [394898, 5669121]
+        ]
+    }
+}

@@ -3,13 +3,13 @@ name: Mauspfad
 stretches:
   - name: Köln bis Hilden
     courses:
-      - lines: [mauspfad-koeln-hilden]
+      - lines: [mauspfad-koeln-brueck, mauspfad-brueck-duennwald, mauspfad-duennwald-schlebuschrath, mauspfad-schlebuschrath-richrath, mauspfad-richrath-karnap, mauspfad-karnap-hilden]
   - name: Hilden bis Ratingen
     courses:
-      - lines: [mauspfad-hilden-ratingen]
+      - lines: [mauspfad-hilden-gerresheim, mauspfad-gerresheim-blutkuhle, mauspfad-blutkuhle-ratingen]
   - name: Ratingen bis Duisburg
     courses:
-      - lines: [mauspfad-ratingen-duisburg]
+      - lines: [mauspfad-ratingen-lintorf, mauspfad-lintorf-rahm, mauspfad-rahm-wedau, mauspfad-wedau-duissern]
 precision:
   '1289': { resolution: kirchspiel }
 ---

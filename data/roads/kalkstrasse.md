@@ -3,7 +3,7 @@ name: Kalkstraße
 stretches:
   - name: Eggerscheidt bis Wittlaer
     courses:
-      - lines: [kalkstrasse]
+      - lines: [kalkstrasse-eggerscheidt-krummenweg, kalkstrasse-krummenweg-heltorf, kalkstrasse-heltorf-wittlaer]
 precision:
   '1525': { resolution: ort }
 ---

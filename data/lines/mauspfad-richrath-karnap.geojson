@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Richrath bis Karnap",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [356500, 5665985],
+            [356464, 5666445],
+            [356111, 5666950],
+            [356010, 5668162],
+            [355945, 5669025]
+        ]
+    }
+}

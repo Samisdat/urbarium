@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Gerresheimer Höhen",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-mauspfad-erkrath", "kuladig-strasse-morp", "wikipedia-mauspfad", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [351375, 5678985],
+            [351262, 5679182],
+            [351566, 5680192],
+            [351818, 5681101],
+            [351868, 5681960],
+            [351390, 5682090]
+        ]
+    }
+}
