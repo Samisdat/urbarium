@@ -14,9 +14,6 @@ statements:
   position:
     ground: ortskern
     sources: [kuladig-ratingen]
-  churchyard:
-    ground: pfarrkirche
-    sources: [hartzheim-1760, binterim-mooren-1828]
 precision:
   '1276': { resolution: ort }
   '1289': { resolution: ort }
@@ -33,11 +30,6 @@ precision:
 - level: erschlossen
 - reason: Punkt des Denkmalbereichs Ortskern nach KuLaDig. Er umfasst die einst befestigte Altstadt.
 - link: https://www.kuladig.de/Objektansicht/Drucken/BODEON-67301-12042017-266654
-
-## Kirchhof
-
-- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
-- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
 
 ## Nennung 1276
 
