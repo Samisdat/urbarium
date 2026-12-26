@@ -7,6 +7,7 @@ import {
     place,
     ruin,
     shield,
+    synagogue,
     tenant,
     tower,
 } from '@urbarium/tiles/embroidery';
@@ -61,6 +62,11 @@ const parish = (outline: Outline): MapMotif => ({
     width: 122,
     height: 146,
 });
+const prayerHall = (outline: Outline): MapMotif => ({
+    markup: place(synagogue(outline), -6, 0),
+    width: 134,
+    height: 90,
+});
 const farm = (outline: Outline): MapMotif => ({
     markup: cottage('cream', outline),
     width: 64,
@@ -74,8 +80,7 @@ const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     kloster: parish,
     stift: parish,
     pfarrkirche: parish,
-    // Not the church, that one carries a cross.
-    synagoge: farm,
+    synagoge: prayerHall,
     dorf: village,
     weiler: hamlet,
     hof: farm,
