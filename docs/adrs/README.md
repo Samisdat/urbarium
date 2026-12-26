@@ -32,4 +32,6 @@
 | [0028](0028-handel.md) | Handel als Belege ohne Route | Vorgeschlagen |
 | [0029](0029-landschaft-aus-handel-und-abgaben.md) | Aus Handel und Abgaben auf die Landschaft schließen | Vorgeschlagen |
 | [0030](0030-personen-und-adelsfamilien.md) | Personen und Adelsfamilien mit eigenen Dateien | Akzeptiert |
-| [0033](0033-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Vorgeschlagen |
+| [0031](0031-quellen-zitate-und-vorgehen.md) | Arten von Quellen, Links und Artikel zum Vorgehen | Vorgeschlagen |
+| [0032](0032-flurnamen.md) | Flurnamen als Hinweis auf die Nutzung | Vorgeschlagen |
+| [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Vorgeschlagen |

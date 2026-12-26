@@ -15,7 +15,7 @@ precision:
 
 - east: 366268
 - north: 5679479
-- level: erschlossen
+- level: vermutet
 - reason: Koordinate von Schloss Lüntenbeck nach Wikipedia. Dass der alte Hof an derselben Stelle lag, ist anzunehmen.
 - link: https://de.wikipedia.org/wiki/Schloss_L%C3%BCntenbeck
 

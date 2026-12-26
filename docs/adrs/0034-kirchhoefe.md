@@ -1,8 +1,8 @@
-# ADR 0033: Kirchhöfe als Teil der Kirche
+# ADR 0034: Kirchhöfe als Teil der Kirche
 
 Datum: 2026-12-26 · Status: Vorgeschlagen
 
-Die Nummern 0031 und 0032 sind durch offene Pull Requests vergeben.
+Die Nummer 0033 ist durch einen offenen Pull Request vergeben.
 
 ## Kontext
 

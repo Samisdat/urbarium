@@ -20,7 +20,7 @@ precision:
 
 - east: 343897
 - north: 5675261
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der alten Pfarrkirche St. Martin nach Wikipedia, umgerechnet nach UTM.
 - link: https://de.wikipedia.org/wiki/Alt_St._Martin_(D%C3%BCsseldorf)
 

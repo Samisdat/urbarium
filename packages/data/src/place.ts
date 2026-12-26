@@ -58,7 +58,7 @@ export interface Place {
     residents: { range: [from: number, to: number]; statement: Statement } | undefined;
     /** Id of the place that counts the people of this one, for example the village of a church. */
     residentsAt: string | undefined;
-    /** Where people were buried, part of the church and no place of its own (ADR 0033). */
+    /** Where people were buried, part of the church and no place of its own (ADR 0034). */
     churchyard: Churchyard | undefined;
     /** Id of the lord. Undefined means unknown, never "nobody". */
     lord: Holding | undefined;
@@ -124,7 +124,7 @@ function readResidents(
     if (!holds(basis?.valid, period)) return { residents: undefined, residentsAt: undefined };
     if (!counted || basis === undefined) return { residents: undefined, residentsAt: elsewhere };
     // An estimate has nothing to compare with a source, so it needs no verdict (ADR 0010).
-    const statement = groundStatement(basis.ground, basis.sources, true);
+    const statement = groundStatement(basis.ground, basis.sources, true, basis.method);
     return { residents: { range: countResidents(fields), statement }, residentsAt: undefined };
 }
 
@@ -162,7 +162,9 @@ export function parsePlace(
         evidence.positionVerified
     );
     if (levelOf(position.whenChecked) !== noted) {
-        throw new Error(`Lage: Grund „${statements.position.ground}“ passt nicht zur Stufe „${noted}“`);
+        throw new Error(
+            `Lage: Grund „${statements.position.ground}“ und Art der Quelle ergeben „${levelOf(position.whenChecked)}“, nicht „${noted}“`
+        );
     }
     const kind = kinds.find(({ valid }) => holds(valid, period))?.value;
     if (kind === undefined || !holds(statements.position.valid, period)) return undefined;

@@ -15,7 +15,7 @@ precision:
 
 - east: 373740
 - north: 5695655
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Kirche im Ortskern nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Georg_(Hattingen)
 

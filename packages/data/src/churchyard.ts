@@ -9,7 +9,7 @@ import type { placeHeadSchema } from './schema.ts';
 import type { Section } from './sections.ts';
 import type { Statement } from './statement.ts';
 
-/** Where people were buried. It is part of a church and no place of its own (ADR 0033). */
+/** Where people were buried. It is part of a church and no place of its own (ADR 0034). */
 export interface Churchyard {
     /** What is known about its shape and its wall. */
     reason: string;

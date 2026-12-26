@@ -1,5 +1,6 @@
 import type { Mention } from './mention.ts';
 import type { Period } from './period.ts';
+import type { SourceKind } from './source.ts';
 
 /** Where a statement comes from. A mention brings its year and page, everything else only the source. */
 interface Reference {
@@ -17,6 +18,8 @@ export interface Statement {
     whenChecked: number;
     reason: string;
     references: Reference[];
+    /** The article that explains an own assumption (ADR 0031). */
+    method?: string | undefined;
 }
 
 interface Estimate {
@@ -25,6 +28,29 @@ interface Estimate {
 }
 
 const inSteps = (value: number) => Math.floor(value / 5) * 5;
+
+/** How much a kind of source counts. Set, not measured (ADR 0031). */
+const WEIGHTS = {
+    zeitquelle: 1,
+    forschung: 1,
+    inventar: 0.9,
+    geodaten: 1,
+    heimatkunde: 0.7,
+    nachschlagewerk: 0.6,
+    presse: 0.5,
+} as const satisfies Record<SourceKind, number>;
+
+// shortcut: module state set once by loadDataset, pass the weights down if datasets ever load side by side.
+let weightOf: (source: string) => number = () => 1;
+
+/** Unknown sources count fully, so tests without sources keep the values of ADR 0019. */
+export function useSourceKinds(kinds: Readonly<Record<string, SourceKind>>): void {
+    weightOf = source => WEIGHTS[kinds[source] ?? 'forschung'];
+}
+
+/** The strongest source decides. An assumption without sources keeps its value. */
+const weighed = (value: number, sources: readonly string[]) =>
+    sources.length === 0 ? value : inSteps(value * Math.max(...sources.map(source => weightOf(source))));
 
 /** Reading and typing mistakes are likely, so nothing unchecked counts more than half (ADR 0010). */
 const unchecked = (value: number) => inSteps(value / 2);
@@ -122,12 +148,14 @@ const toReference = ({ source, title, link }: Mention): Reference => ({ source, 
 
 /** Counts what is checked in full and everything together by half, whichever is more. */
 function fromMentions(mentions: readonly Mention[], estimate: (mentions: readonly Mention[]) => Estimate): Statement {
+    const sourcesOf = (some: readonly Mention[]) => some.map(({ source }) => source);
     const all = estimate(mentions);
+    const whole = weighed(all.probability, sourcesOf(mentions));
     const checked = mentions.filter(({ verified }) => verified);
-    const proven = checked.length === 0 ? 0 : estimate(checked).probability;
+    const proven = checked.length === 0 ? 0 : weighed(estimate(checked).probability, sourcesOf(checked));
     return {
-        probability: Math.max(proven, unchecked(all.probability)),
-        whenChecked: all.probability,
+        probability: Math.max(proven, unchecked(whole)),
+        whenChecked: whole,
         reason: all.reason,
         references: mentions.map(toReference),
     };
@@ -181,7 +209,7 @@ const GROUNDS = {
     abgeleitet: { probability: 60, reason: 'Aus Angaben einer Quelle der Zeit berechnet.' },
     geschaetzt: { probability: 40, reason: 'Aus einer viel jüngeren Quelle zurückgeschätzt.' },
     angenommen: { probability: 20, reason: 'Eigene Annahme ohne Quelle.' },
-    /** Of a churchyard: people were buried here around the time of the map (ADR 0033). */
+    /** Of a churchyard: people were buried here around the time of the map (ADR 0034). */
     kirchhof: { probability: 80, reason: 'An der alten Kirche ist ein Kirchhof überliefert.' },
     pfarrkirche: { probability: 70, reason: 'Zu einer Pfarrkirche gehörte in der Regel ein Kirchhof.' },
     /** Of ground that people changed later: the height is right to about ten metres. */
@@ -213,12 +241,19 @@ export function disputedStatement(statement: Statement, courses: number): Statem
     };
 }
 
-export function groundStatement(ground: Ground, sources: readonly string[], verified: boolean): Statement {
-    const { probability, reason } = GROUNDS[ground];
+export function groundStatement(
+    ground: Ground,
+    sources: readonly string[],
+    verified: boolean,
+    method?: string
+): Statement {
+    const probability = weighed(GROUNDS[ground].probability, sources);
+    const { reason } = GROUNDS[ground];
     return {
         probability: verified ? probability : unchecked(probability),
         whenChecked: probability,
         reason,
         references: sources.map(source => ({ source, mention: undefined, link: undefined })),
+        method,
     };
 }

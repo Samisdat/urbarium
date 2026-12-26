@@ -19,7 +19,7 @@ precision:
 
 - east: 384405
 - north: 5700081
-- level: erschlossen
+- level: vermutet
 - reason: Punkt der Johanniskirche nach Wikipedia, das Dorf lag darum herum.
 - link: https://de.wikipedia.org/wiki/Johanniskirche_(Witten)
 

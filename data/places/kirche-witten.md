@@ -18,7 +18,7 @@ precision:
 
 - east: 384405
 - north: 5700081
-- level: erschlossen
+- level: vermutet
 - reason: Die heutige Johanniskirche ist von 1752. Das Untergeschoss des Turms ist vielleicht romanisch (Ludorff, S. 16, mit Fragezeichen). Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Johanniskirche_(Witten)
 

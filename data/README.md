@@ -17,6 +17,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
+| `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
 
 ## Eine Nutzung eintragen
@@ -91,7 +92,7 @@ rights:
 
 ## Einen Kirchhof eintragen
 
-Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0033). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
+Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
 
 ```md
 ## Kirchhof

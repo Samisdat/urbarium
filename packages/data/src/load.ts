@@ -1,24 +1,25 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-import matter from 'gray-matter';
-
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { levelOf, weakerLevel } from './level.ts';
+import { parseMethod, unknownMethods } from './method.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
-import { areaSchema, farmsSchema, lineSchema, sourceSchema, terrainSchema } from './schema.ts';
+import { areaSchema, farmsSchema, lineSchema, terrainSchema } from './schema.ts';
 import { readSociety } from './society.ts';
+import { quotesOutOfBounds, readSources } from './source.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
-import type { Findings } from './finding.ts';
+import type { Findings, Rule } from './finding.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
 import type { Lord } from './lord.ts';
+import type { Method } from './method.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Family } from './person.ts';
@@ -26,6 +27,7 @@ import type { Place } from './place.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { ReadAll } from './society.ts';
+import type { Source } from './source.ts';
 import type { Statement } from './statement.ts';
 import type { Trade } from './trade.ts';
 
@@ -46,11 +48,6 @@ export interface Line {
     width?: number | undefined;
     /** East and north in metres. */
     points: [number, number][];
-}
-
-export interface Source {
-    title: string;
-    link: string | undefined;
 }
 
 /** Ground that is baked into the tiles, for now only woods. */
@@ -88,6 +85,8 @@ export interface Dataset {
     findings: Findings;
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
+    /** Articles on how the map is made (ADR 0031). */
+    methods: Method[];
     errors: string[];
 }
 
@@ -149,6 +148,22 @@ const misfitsOf = (places: readonly Place[], lords: Record<string, Lord>): strin
         ];
     });
 
+/** Every assumption names an article that explains it (ADR 0031). */
+const assumptionErrors = (
+    period: Period,
+    places: readonly Place[],
+    rules: readonly Rule[],
+    methods: readonly Method[]
+) =>
+    unknownMethods(
+        [
+            { id: `periods/${period.year}`, method: period.method },
+            ...places.map(({ id, residents }) => ({ id: `places/${id}`, method: residents?.statement.method })),
+            ...rules.map(({ id, method }) => ({ id: `rules/${id}`, method })),
+        ],
+        methods
+    );
+
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string, year?: number): Dataset {
     const period = readPeriod(root, year);
@@ -171,12 +186,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             }
         });
 
-    const sources = Object.fromEntries(
-        readAll('sources', '.md', (id, text): [string, Source] => {
-            const { title, link } = sourceSchema.parse(matter(text).data);
-            return [id, { title, link }];
-        })
-    );
+    const sources = readSources(readAll, errors);
     const places = readAll('places', '.md', (id, text) =>
         parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
     ).filter(place => place !== undefined);
@@ -216,6 +226,10 @@ export function loadDataset(root: string, year?: number): Dataset {
     }
     errors.push(...contradictions(findings.usages));
 
+    const methods = readAll('methods', '.md', parseMethod);
+    errors.push(...assumptionErrors(period, places, rules, methods));
+    errors.push(...quotesOutOfBounds([...places, ...rawFindings, ...trade], sources));
+
     const references = [
         ...period.sources.map(source => ({ id: `periods/${period.year}`, source })),
         ...[...places, ...rawFindings, ...trade].flatMap(({ id, mentions }) =>
@@ -232,7 +246,9 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
-        ...[...areas, ...farmLists, ...rules].flatMap(entry => entry.sources.map(source => ({ id: entry.id, source }))),
+        ...[...areas, ...farmLists, ...rules, ...methods].flatMap(entry =>
+            entry.sources.map(source => ({ id: entry.id, source }))
+        ),
     ];
     for (const { id, source } of references) {
         if (!Object.hasOwn(sources, source)) errors.push(`${id}: Quelle „${source}“ gibt es nicht`);
@@ -252,6 +268,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         findings,
         lords,
         sources,
+        methods,
         errors,
     };
 }

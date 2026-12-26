@@ -8,6 +8,7 @@ statements:
   residents:
     ground: angenommen
     sources: []
+    method: einwohner
 precision:
   um 1350: { from: 1301, to: 1400, resolution: anlage }
 ---

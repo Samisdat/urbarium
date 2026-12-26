@@ -15,7 +15,7 @@ import { useSelection } from './useSelection.ts';
 
 import type { Directory, Spot } from './directory.ts';
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Family, Line, Lord, Person, Place, Source, Trade } from '@urbarium/data';
+import type { Correction, Family, Line, Lord, Method, Person, Place, Source, Trade } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -85,10 +85,11 @@ interface MapAppProps {
     families: readonly Family[];
     /** Names and points of all places, also beyond the edge of the map. */
     spots: Record<string, Spot>;
+    methods: readonly Pick<Method, 'id' | 'title'>[];
 }
 
 export function MapApp(props: MapAppProps) {
-    const { landUse, places, lines, corrections, sources, people, families, spots } = props;
+    const { landUse, places, lines, corrections, sources, people, families, spots, methods } = props;
     const map = useSelection(places, lines, people);
     const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
     const directory: Directory = { people, families, spots, shown, sources, open: map.show };
@@ -129,6 +130,7 @@ export function MapApp(props: MapAppProps) {
                     </Entries>
                     <Notes
                         corrections={corrections}
+                        methods={methods}
                         landUse={landUse}
                         sources={sources}
                     />

@@ -77,7 +77,7 @@ describe('rights (ADR 0018)', () => {
     });
 });
 
-describe('churchyards (ADR 0033)', () => {
+describe('churchyards (ADR 0034)', () => {
     const head = '  churchyard:\n    ground: kirchhof\n    sources: [test]\n';
     const section = '## Kirchhof\n\n- reason: Rund und ummauert.\n- link: https://example.org/kirchhof\n';
     const church = (statement: string, ...sections: string[]) =>

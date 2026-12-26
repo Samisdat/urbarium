@@ -6,7 +6,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadDataset } from './load.ts';
 
-const SOURCE = '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\ndied: 1900\n---\n';
+const SOURCE =
+    '---\ntitle: Test\nyear: 1893\nlicence: gemeinfrei\nkind: zeitquelle\nlink: https://example.org\ndied: 1900\n---\n';
 const RIVER = JSON.stringify({
     type: 'Feature',
     properties: { name: 'Test', kind: 'bach', ground: 'tal', sources: ['test'], reason: 'Test' },
@@ -24,6 +25,11 @@ beforeEach(() => {
     root = join(mkdtempSync(join(tmpdir(), 'urbarium-')), 'data');
     for (const folder of ['sources', 'lines', 'roads']) mkdirSync(join(root, folder), { recursive: true });
     cpSync(new URL('../../../data/periods', import.meta.url), join(root, 'periods'), { recursive: true });
+    mkdirSync(join(root, 'methods'));
+    writeFileSync(
+        join(root, 'methods/wald.md'),
+        '---\ntitle: Wald\nsummary: Test\nsources: []\nadrs: []\n---\n\n# Wald\n'
+    );
     for (const id of ['bork-1998', 'test']) writeFileSync(join(root, `sources/${id}.md`), SOURCE);
 });
 afterEach(() => rmSync(dirname(root), { recursive: true }));
