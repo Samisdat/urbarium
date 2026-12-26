@@ -74,6 +74,8 @@ const MOTIFS: Record<Place['kind'], (outline: Outline) => MapMotif> = {
     kloster: parish,
     stift: parish,
     pfarrkirche: parish,
+    // Not the church, that one carries a cross.
+    synagoge: farm,
     dorf: village,
     weiler: hamlet,
     hof: farm,

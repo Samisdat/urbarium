@@ -7,6 +7,7 @@ landmarks:
   stesse: Kreuzung „Zur Stesse“
   haus-aachen: Haus „Aachen“
   haus-constantin: Eckhaus des Münzmeisters Constantin
+  haus-nicol: Haus des Nicol (Kober 25a)
   haus-birkelin: Haus „Birkelin“
   haus-kusin: Haus „Kusin“
   haus-morart: Haus „Philipp Morart“
@@ -39,6 +40,12 @@ houses:
   enggasse-kober-28: { name: Enggasse Kober 28, kind: wohnhaus }
   enggasse-kober-29-30: { name: Enggasse Kober 29 und 30, kind: hofstatt }
   enggasse-kober-31: { name: Enggasse Kober 31, kind: hofstatt }
+  hospital: { name: Hospital, kind: gemeindehaus }
+  synagogendiener: { name: Haus des Synagogendieners, kind: gemeindehaus }
+  frauensynagoge: { name: Frauensynagoge, kind: gemeindehaus }
+  judenbad: { name: Judenbad, kind: gemeindehaus }
+  judenpuetz: { name: Judenpütz, kind: gemeindehaus }
+  backhaus-kober-25b: { name: Backhaus Kober 25b, kind: backhaus }
 ---
 
 # Judenviertel in Köln
@@ -370,3 +377,57 @@ Der kleinere Teil derselben wüsten Stätte geht an den Nachbarn Mannus auf der 
 - owner: Salomo der Kleine und Sara, ein Anteil
 
 Joel von Kempen und Bela verkaufen einen Anteil an dem Haus, das hier jetzt steht.
+
+## Hospital, Nennung um 1248
+
+- source: kober-1920
+- page: S. 87, Nr. 8 bis 12 und 13 (Judenschreinsbuch Nr. 35)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904897
+- beside: zur-treppe
+
+Das Hospital der Juden steht vorn an der Judengasse. Dass das Haus daneben „Zur Treppe“ ist, vermutet Kober nur. Ob es das Hospital um 1300 noch gab, sagt er nicht.
+
+## Haus des Synagogendieners, Nennung 1308
+
+- source: kober-1920
+- page: S. 87, Nr. 8 bis 12 und 13 (Judenschreinsbuch Nr. 281 bis 283)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904897
+- beside: zur-treppe
+
+Auch dieses Haus steht vorn an der Judengasse.
+
+## Frauensynagoge, Nennung 1281
+
+- source: kober-1920
+- page: S. 87, Nr. 8 bis 12 (Judenschreinsbuch Nr. 149)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904897
+- south: enggasse-kober-16
+
+Die Synagoge der Frauen schließt das Gelände der Gemeinde zur Engen Gasse hin ab.
+
+## Judenbad, Nennung 1270
+
+- source: kober-1920
+- page: S. 117, Nr. 7 VIII (Judenschreinsbuch Nr. 107)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904927
+- near: judenpuetz
+
+Liberman von Düren darf auf der alten Römermauer bauen, von der Tür am Judenbad bis zum Durchgang zum Judenpütz. Die Quelle nennt einen Waschstein. Kober setzt ihn mit der Badestube gleich, die 1344 genannt wird (S. 87).
+
+## Judenpütz, Nennung 1270
+
+- source: kober-1920
+- page: S. 117, Nr. 7 VIII (Judenschreinsbuch Nr. 107)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904927
+- near: judenbad
+
+Ein Durchgang führt zum Brunnen der Juden, lateinisch puteus. Er lag auf dem Schulhof oder am Jerusalemsgässchen (S. 87). Ob damit die Mikwe gemeint ist, sagt Kober an diesen Stellen nicht.
+
+## Backhaus Kober 25b, Nennung um 1299
+
+- source: kober-1920
+- page: S. 89, Nr. 25b
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904899
+- behind: haus-nicol
+
+Das Backhaus der Juden liegt in der hinteren Hälfte des Grundstücks an der Straße Unter Goldschmied, zwischen Jerusalemsgässchen und Oben Marspforten.

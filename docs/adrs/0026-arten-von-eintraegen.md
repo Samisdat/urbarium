@@ -250,6 +250,8 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
 - Seit dem 2026-12-26 gibt es auch die Art `ruine`. Bastian möchte zerstörte Burgen auf
   der Karte sehen, etwa die Neue Isenburg, die 1288 fiel. Eine teilweise zerstörte Burg,
   die weiter genutzt wurde, bleibt eine `burg`.
+- Ebenfalls seit dem 2026-12-26 gibt es die Art `synagoge`, zuerst für Köln. Sie bekommt
+  vorerst das Zeichen eines Hauses, nicht das der Kirche.
 - Der Build verlangt zu jeder Stadt das Recht mit seiner Nennung.
 - Ist eine Art nur vermutet, steht der Grund in `kindAssumed` und im Overlay. Das
   gilt für Eller, Gruiten, Mettmann, Schöller und die Kirche in Stiepel.
