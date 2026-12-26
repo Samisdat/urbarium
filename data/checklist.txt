@@ -202,3 +202,6 @@ data/places/burg-angermund.md
 data/places/hohensyburg.md
 data/places/kirche-wittlaer.md
 data/places/duisburg.md
+data/places/neuss.md
+data/places/uerdingen.md
+data/places/essen.md
