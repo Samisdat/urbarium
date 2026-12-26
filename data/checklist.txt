@@ -189,3 +189,14 @@ data/places/heisingen.md
 data/places/ruetzkausen.md
 data/places/flandersbach.md
 data/places/katernberg.md
+data/places/burg-altendorf.md
+data/places/neue-isenburg.md
+data/places/burg-isenberg.md
+data/places/haus-scheppen.md
+data/places/haus-baldeney.md
+data/places/burg-luttelnau.md
+data/places/burg-leysiefen.md
+data/places/haus-werdringen.md
+data/places/burg-angermund.md
+data/places/hohensyburg.md
+data/places/kirche-wittlaer.md
