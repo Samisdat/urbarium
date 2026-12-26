@@ -200,3 +200,4 @@ data/places/haus-werdringen.md
 data/places/burg-angermund.md
 data/places/hohensyburg.md
 data/places/kirche-wittlaer.md
+data/places/duisburg.md
