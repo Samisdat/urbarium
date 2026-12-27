@@ -26,7 +26,7 @@ async function openAt(page: Page, path: string) {
 test.beforeEach(async ({ page }) => {
     // Without animations every movement is finished at once.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await openAt(page, '/#363700,5680000,6');
+    await openAt(page, '/karte#363700,5680000,6');
 });
 
 test('has no detectable WCAG A or AA violations, closed and open', async ({ page }) => {
@@ -53,7 +53,7 @@ test('the keyboard opens a place from the list, the map moves, and closing retur
 });
 
 test('a tap hits the right place, also after zooming', async ({ page }) => {
-    await openAt(page, '/#362500,5679000,6');
+    await openAt(page, '/karte#362500,5679000,6');
     await page.getByRole('button', { name: 'Vergrößern' }).click();
     await marker(page, 'Schöller').click();
     await expect(card(page, 'Schöller').getByRole('heading')).toBeFocused();
@@ -107,7 +107,7 @@ test('nobody lives in the church', async ({ page }) => {
 
 test('a brook opens with a tap and from the list', async ({ page }) => {
     // The middle of the map lies on a bend of the Düssel, away from every place.
-    await openAt(page, '/#363331,5679594,3');
+    await openAt(page, '/karte#363331,5679594,3');
     const box = await map(page).boundingBox();
     if (box === null) throw new Error('the map has no size');
     await page.mouse.click(box.x + box.width / 2 + 6, box.y + box.height / 2);

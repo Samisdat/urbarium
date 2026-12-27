@@ -17,6 +17,8 @@ export const Page = styled.main`
 
 interface ArticleProps {
     title: string;
+    /** What kind of post this is, shown above the title. */
+    kind: string;
     body: string;
     sources: Record<string, Source>;
     children?: ReactNode;
@@ -42,13 +44,14 @@ function Inline({ text, sources }: { text: string; sources: Record<string, Sourc
     });
 }
 
-/** One article from data/methods. */
-export function Article({ title, body, sources, children }: ArticleProps) {
+/** One post from data/methods or data/blog. */
+export function Article({ title, kind, body, sources, children }: ArticleProps) {
     return (
         <Page>
             <p>
-                <SourceLink href="/">Zur Karte</SourceLink> · <SourceLink href="/vorgehen">So gehe ich vor</SourceLink>
+                <SourceLink href="/karte">Zur Karte</SourceLink> · <SourceLink href="/posts">Beiträge</SourceLink>
             </p>
+            <p>{kind}</p>
             <h1>{title}</h1>
             {parseBlocks(body).map(block => {
                 const key = block.kind === 'list' ? block.items.join() : block.text;
