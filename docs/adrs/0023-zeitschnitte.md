@@ -10,7 +10,7 @@ dazukommen. Bisher standen 1300, das Fenster von 1250 bis 1350 und das Jahr
 
 ## Entscheidung
 
-Bastian hat am 2026-12-24 zugestimmt. Vier Dinge sind getrennt:
+Ich habe am 2026-12-24 zugestimmt. Vier Dinge sind getrennt:
 
 | Teil | Was es ist | Wo es steht |
 | --- | --- | --- |

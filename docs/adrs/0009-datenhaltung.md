@@ -25,7 +25,7 @@ Tabelle, Dateien in Git und eine Datenbank oder ein CMS.
   Pflichtiges, bricht der Build ab.
 
 Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte
-deutsch (Bastian, 2026-12-24).
+deutsch (meine Vorgabe, 2026-12-24).
 
 ```markdown
 ---

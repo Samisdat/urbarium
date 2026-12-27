@@ -11,7 +11,7 @@ und was Rekonstruktion ist.
 
 ## Entscheidung
 
-Bastian am 2026-12-24: Intern unterscheiden wir genau, für Nutzer brechen wir
+Meine Vorgabe am 2026-12-24: Intern unterscheide ich genau, für Nutzer breche ich
 es herunter.
 
 ### Intern: sechs Arten

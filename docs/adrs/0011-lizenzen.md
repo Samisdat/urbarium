@@ -38,7 +38,7 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
 ## Konsequenzen
 
 - Der Vermerk für dl-de/by-2-0 muss auf der Seite zu sehen sein, bevor eine
-  Karte mit solchen Daten veröffentlicht wird. Wer unsere Daten weiterverwendet,
+  Karte mit solchen Daten veröffentlicht wird. Wer meine Daten weiterverwendet,
   muss ihn für diesen Anteil übernehmen.
 - Koordinaten kommen aus den Daten des Landes, nicht aus OpenStreetMap.
 - Gemeinfrei ist ein Druck 70 Jahre nach dem Tod des letzten Beteiligten mit
