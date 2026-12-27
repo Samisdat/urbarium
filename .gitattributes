@@ -1,3 +1,4 @@
 packages/color-scheme/generated/** linguist-generated=true
 pnpm-lock.yaml linguist-generated=true
 .solarsteinn/triage.jsonl merge=union linguist-generated=true
+data/checklist.txt merge=union
