@@ -226,6 +226,15 @@ data/places/kirche-holzheim.md
 data/places/kirche-norf.md
 data/places/kirche-kuerten.md
 data/places/kirche-bechen.md
+data/places/burg-linn.md
+data/places/burg-huelchrath.md
+data/places/haus-horst-essen.md
+data/places/haus-heisingen.md
+data/places/haus-laer.md
+data/places/haus-weitmar.md
+data/places/burg-gimborn.md
+data/places/stenshofturm.md
+data/places/puppenburg.md
 data/places/neuss.md
 data/places/uerdingen.md
 data/places/essen.md
