@@ -25,6 +25,7 @@ precision:
 - source: kuladig-gimborn
 - page: Webseite
 - link: https://www.kuladig.de/Objektansicht/BODEON-70033-13062019-293803
+- lord: grafen-von-berg
 - holder: Eberhard von der Mark, als Pfand der Grafen von Berg
 
 Adolf V. von Berg verpfändet die Burg an Eberhard von der Mark. Andere Darstellungen sprechen nur von Besitz bei Gummersbach, zu dem Gimborn gehörte. Der Wortlaut der Urkunde ist noch zu prüfen.
