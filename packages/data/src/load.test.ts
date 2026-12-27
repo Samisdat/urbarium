@@ -248,6 +248,7 @@ describe('loadDataset', () => {
 
     it.each([
         ['a forbidden licence', PLACE, SOURCE.replace('gemeinfrei', 'CC-BY-SA-4.0')],
+        ['dl-de/by-2-0 without a credit', PLACE, SOURCE.replace('gemeinfrei', 'dl-de/by-2-0')],
         ['a public domain claim without a year of death', PLACE, SOURCE.replace('died: 1900\n', '')],
         ['a public domain claim that is too early', PLACE, SOURCE.replace('1900', '1990')],
         ['a position outside the square', PLACE.replace('364429', '334999'), SOURCE],

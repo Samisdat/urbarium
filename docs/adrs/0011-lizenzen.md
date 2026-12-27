@@ -16,6 +16,7 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
 | Quelle | Lizenz | Erlaubt |
 | --- | --- | --- |
 | Geobasis NRW | dl-de/zero-2-0 | ja |
+| Geologischer Dienst NRW | dl-de/by-2-0 | ja, mit Quellenvermerk |
 | Viabundus ab 2.1 | CC BY 4.0 | ja, mit Namensnennung |
 | Viabundus vor 2.1 | CC BY-SA | nein |
 | OpenStreetMap | ODbL | nein |
@@ -26,10 +27,19 @@ herauslösen. Andere sollen auf den Daten aufbauen können.
   auch nicht vorübergehend. Erlaubt sind Fakten und ein Link.
 - Jede Quelldatei hat ein Pflichtfeld für die Lizenz. Eine nicht erlaubte
   Lizenz bricht den Build ab.
+- **dl-de/by-2-0** ist seit 2026-12-27 erlaubt. Sie lässt jede Nutzung zu, auch
+  bearbeitet und gemischt, und hat keine Share-Alike-Pflicht. Der
+  Quellenvermerk nennt den Bereitsteller nach dessen Vorgabe, die Lizenz mit
+  Link auf ihren Text, einen Link zum Datensatz und bei bearbeiteten Daten den
+  Hinweis auf die Änderung. Bereitsteller und Änderungshinweis stehen als
+  `credit` in der Quelldatei. Fehlt das Feld, bricht der Build ab.
 - Die Seite mit den Quellenangaben entsteht aus diesen Feldern.
 
 ## Konsequenzen
 
+- Der Vermerk für dl-de/by-2-0 muss auf der Seite zu sehen sein, bevor eine
+  Karte mit solchen Daten veröffentlicht wird. Wer unsere Daten weiterverwendet,
+  muss ihn für diesen Anteil übernehmen.
 - Koordinaten kommen aus den Daten des Landes, nicht aus OpenStreetMap.
 - Gemeinfrei ist ein Druck 70 Jahre nach dem Tod des letzten Beteiligten mit
   Urheberrecht. Das Todesjahr wird vor dem Eintragen geprüft und steht als

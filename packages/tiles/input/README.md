@@ -70,5 +70,5 @@ pnpm --filter @urbarium/tiles download boden
   - ein Bild je Tabelle mit Flächen: 2400 × 2400 Zellen zu je 25 m, 16 Bit. Der
     Wert ist die Nummer der Fläche, 0 heißt keine Fläche.
   - `.json.gz` dazu: alle Angaben je Fläche, Nummer 1 steht zuerst
-- Noch nicht in die Schätzung eingebaut (ADR 0015). Vorher muss ADR 0011 die
-  Lizenz dl-de/by-2-0 aufnehmen.
+- Noch nicht in die Schätzung eingebaut (ADR 0015). Die Lizenz verlangt einen
+  Quellenvermerk (ADR 0011).
