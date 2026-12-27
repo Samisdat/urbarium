@@ -7,7 +7,7 @@ adrs: ['0017', '0019']
 
 # Wie ich Einwohner schätze
 
-Wie viele Menschen um 1300 an einem Ort lebten, schreibt fast nie jemand auf.
+Wie viele Menschen um 1300 an einem Ort lebten, schrieb fast nie jemand auf.
 Trotzdem zeigt die Karte zu vielen Orten eine Zahl. Sie ist immer eine Spanne,
 nie eine genaue Zahl.
 
