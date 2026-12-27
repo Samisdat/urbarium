@@ -4,7 +4,7 @@ Datum: 2026-12-25 · Status: Akzeptiert
 
 ## Kontext
 
-Bastian am 2026-12-25: Lassen sich Flurnamen als Quelle erschließen?
+Meine Frage am 2026-12-25: Lassen sich Flurnamen als Quelle erschließen?
 
 Ein Flurname hält oft fest, was eine Stelle einmal war: Rott und Rath für eine
 Rodung, Heide, Bruch für nassen Boden, Hardt und Busch für Wald, Kamp für ein

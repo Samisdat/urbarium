@@ -247,7 +247,7 @@ König Albrecht I. ließ 1301 viele Zollstellen am Rhein schließen. Der Zeitsch
   `stadt`, `pfarrkirche`, `stift`, `rheinzoll` und `landzoll`.
 - Seit dem 2026-12-25 gibt es auch die Arten `bergwerk`, `gericht` und `richtstaette`
   und das Recht `gericht`. Bei Gericht und Richtstätte steht im Feld `lord` der Gerichtsherr.
-- Seit dem 2026-12-26 gibt es auch die Art `ruine`. Bastian möchte zerstörte Burgen auf
+- Seit dem 2026-12-26 gibt es auch die Art `ruine`. Ich möchte zerstörte Burgen auf
   der Karte sehen, etwa die Neue Isenburg, die 1288 fiel. Eine teilweise zerstörte Burg,
   die weiter genutzt wurde, bleibt eine `burg`.
 - Ebenfalls seit dem 2026-12-26 gibt es die Art `synagoge`, zuerst für Köln. Ihr
