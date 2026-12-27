@@ -70,5 +70,10 @@ pnpm --filter @urbarium/tiles download boden
   - ein Bild je Tabelle mit Flächen: 2400 × 2400 Zellen zu je 25 m, 16 Bit. Der
     Wert ist die Nummer der Fläche, 0 heißt keine Fläche.
   - `.json.gz` dazu: alle Angaben je Fläche, Nummer 1 steht zuerst
-- Noch nicht in die Schätzung eingebaut (ADR 0015). Die Lizenz verlangt einen
-  Quellenvermerk (ADR 0011).
+- Daneben entsteht `download/boden/soil.png`. Als `input/soil.png` abgelegt, ist
+  es die Grundlage für die Landnutzung (ADR 0015): Wertzahl der
+  Bodenschätzung, Stufe des Grundwassers und Stufe der Staunässe als Rot, Grün
+  und Blau. Wertzahl 0 heißt, dass der Boden vom Menschen verändert ist.
+- Abruf der abgelegten Datei: 2026-12-27, vom Mac aus
+- Die Lizenz verlangt einen Quellenvermerk (ADR 0011). Er steht in
+  `data/sources/bodenkarte-bk50.md` und auf der Seite.

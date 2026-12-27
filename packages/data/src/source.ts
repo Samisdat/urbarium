@@ -57,13 +57,18 @@ export interface Source {
     link: string;
     kind: SourceKind;
     licence: Licence;
+    /** How the provider wants to be named, for data under dl-de/by-2-0 (ADR 0011). */
+    credit?: string;
 }
 
 /** Reads every source and hands their kinds to the statements, which weigh by them. */
 export function readSources(readAll: ReadAll, errors: string[]): Record<string, Source> {
     const read = readAll('sources', '.md', (id, text) => ({ id, ...sourceSchema.parse(matter(text).data) }));
     const sources = Object.fromEntries(
-        read.map(({ id, title, link, kind, licence }): [string, Source] => [id, { title, link, kind, licence }])
+        read.map(({ id, title, link, kind, licence, credit }): [string, Source] => [
+            id,
+            { title, link, kind, licence, ...(credit !== undefined && { credit }) },
+        ])
     );
     for (const { id, via } of read) {
         if (via !== undefined && !Object.hasOwn(sources, via)) errors.push(`sources/${id}.md: „${via}“ gibt es nicht`);

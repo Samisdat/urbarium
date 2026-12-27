@@ -19,9 +19,9 @@ export function LandUseNote({ shares }: { shares: LandShares }) {
             </p>
             <p>
                 <small>
-                    Die Lage folgt den Wäldern von 1846, dem Gefälle, den Bächen und der Nähe zu {shares.farms}{' '}
-                    Hofstellen. Die Menge folgt Forschungswerten für Mitteleuropa. Wo genau um 1300 ein Feld lag, ist
-                    nicht bekannt. Form und Farbe der Äcker sind Zierde.
+                    Die Lage folgt den Wäldern von 1846, dem Boden, dem Gefälle, den Bächen und der Nähe zu{' '}
+                    {shares.farms} Hofstellen. Die Menge folgt Forschungswerten für Mitteleuropa. Wo genau um 1300 ein
+                    Feld lag, ist nicht bekannt. Form und Farbe der Äcker sind Zierde.
                 </small>
             </p>
         </section>

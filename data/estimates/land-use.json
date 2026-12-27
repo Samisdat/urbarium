@@ -1,8 +1,8 @@
 {
   "wood": 20,
   "arable": 33,
-  "meadow": 7,
-  "pasture": 40,
+  "meadow": 11,
+  "pasture": 36,
   "farms": 110,
   "residents": [680, 1090]
 }

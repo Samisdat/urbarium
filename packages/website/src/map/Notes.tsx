@@ -1,4 +1,5 @@
 import { Certainty, SourceLink } from './Certainty.tsx';
+import { Credits } from './Credits.tsx';
 import { LandUseNote } from './LandUseNote.tsx';
 import { ORIGINS } from './origins.ts';
 import { PeopleNote } from './PeopleNote.tsx';
@@ -58,6 +59,7 @@ export function Notes({ landUse, corrections, sources, methods }: NotesProps) {
                     nach der Uraufnahme. Gelände: Geobasis NRW.
                 </small>
             </p>
+            <Credits sources={Object.values(sources)} />
             <h2>So gehe ich vor</h2>
             <ul>
                 {methods.map(({ id, title }) => (

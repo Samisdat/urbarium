@@ -15,8 +15,8 @@ Ein Modell in `packages/tiles/src/landuse.ts` teilt den Ausschnitt in Zellen zu
 
 | Nutzung | Menge | Lage |
 | --- | --- | --- |
-| Wiese | ergibt sich | bis 3 m über dem nächsten Bach, höchstens 170 m entfernt |
-| Wald | 20 % der Fläche | Wald von 1846, Hang, Ferne zum nächsten Hof |
+| Wiese | ergibt sich | bis 3 m über dem nächsten Bach, höchstens 170 m entfernt, oder hohes Grundwasser |
+| Wald | 20 % der Fläche | Wald von 1846, Hang, Ferne zum nächsten Hof, magerer Boden |
 | Acker | 10 ha je Hofstelle | flach und nah am Hof |
 | Weide und Heide | Rest | |
 
@@ -40,12 +40,25 @@ Ein Modell in `packages/tiles/src/landuse.ts` teilt den Ausschnitt in Zellen zu
 Für die Stufen 3 und 4 rechnet `packages/tiles/src/overview.ts` gröber, mit
 Zellen zu 50 m. Höfe und alte Wälder sind außerhalb von Düssel nicht erfasst.
 
-- **Wald:** ebenfalls 20 % der Fläche, aber nur nach dem Hang verteilt. In der
-  flachen Rheinebene fehlt er deshalb, obwohl es auch dort Wald gab.
+- **Wald:** ebenfalls 20 % der Fläche, verteilt nach Boden (Gewicht 2), Hang (1)
+  und starker Staunässe (1). Die Rheinebene bekommt 10 %, das Hügelland den
+  Rest. Ohne eigenen Anteil bliebe die Ebene leer.
+- **Ebene:** unter 70 m und weniger als 15 m Höhenunterschied im Umkreis von
+  rund 400 m.
 - **Wiese:** neben Flüssen und Bächen, dieselbe Regel wie oben, gerechnet vom
-  Ufer.
+  Ufer, dazu Böden mit hohem Grundwasser (Stufe 1 und 2).
 - **Felder:** keine. Leere Fläche heißt hier „nicht erfasst“, nicht „unbewohnt“.
 - Um Düssel gilt weiter die feine Schätzung.
+
+### Boden (2026-12-27)
+
+Die Bodenkarte 1:50 000 liegt auf drei Werte verkürzt in
+`packages/tiles/input/soil.png`. Um Düssel erklärt sie den Wald von 1846 besser
+als der Hang: 67 gegen 55 % richtige Paare aus einer Stelle mit und einer ohne
+Wald. Ein Modell aus Boden, Hang und Staunässe, auf einer Hälfte des Ausschnitts
+gelernt, trifft in der anderen 62 bis 67 %. Nur das Gewicht des Bodens war dabei
+in jeder Hälfte ähnlich. Die Gewichte sind deshalb gerundet und nicht genauer
+gemeint. Einzelheiten stehen in `data/methods/wald.md`.
 
 ## Konsequenzen
 
@@ -56,10 +69,14 @@ Zellen zu 50 m. Höfe und alte Wälder sind außerhalb von Düssel nicht erfasst
 
 ## Offen
 
-- **Boden:** Die Bodenkarte 1:50 000 (dl-de/by-2-0) fehlt noch. Seit
-  2026-12-27 lädt `download boden` sie als Datei (`packages/tiles/input`),
-  eingebaut ist sie nicht. Sie ist der wichtigste fehlende Hinweis, vor
-  allem für Löss und Staunässe.
+- **Wiesen ohne Bach:** Die Schätzung kennt sie, gezeichnet werden Wiesen nur als
+  Band an eingetragenen Gewässern. Sichtbar würden sie mit den Bächen selbst.
+- **Bäche aus der Bodenkarte:** Talböden (Gley, Vega, Auenböden) folgen den
+  Bächen eng. Um Düssel liegen je nach Bach 82 bis 100 % des Laufs höchstens 50 m
+  von einem Talboden, zufällige Stellen nur zu 23 %. Zusammen mit den Höhen ließe
+  sich das Bachnetz des Quadrats vorzeichnen.
+- **Waldanteil der Ebene:** Die 10 % sind eine Annahme ohne Quelle.
+- **Boden und Acker:** Die Wertzahl fließt noch nicht in die Lage der Äcker ein.
 - **Wald für das ganze Quadrat:** Das Land bietet die Waldflächen der Uraufnahme
   als Datensatz an. Die Lizenz ist zu prüfen.
 - **Ortsnamen** auf -scheid, -rath und -heide sind noch nicht ausgewertet.

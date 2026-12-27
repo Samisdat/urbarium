@@ -8,7 +8,7 @@ import { EXTENT } from '@urbarium/grid';
 
 import { allJobs, CAPABILITIES, checksums, fetchJob, heightBlocks, mapLayer, request } from '../src/download.ts';
 import { joinHeights } from '../src/mosaic.ts';
-import { cutSoil, SOIL_URL } from '../src/soil.ts';
+import { cutSoil, packSoil, SOIL_URL } from '../src/soil.ts';
 
 import type { Job, Net } from '../src/download.ts';
 
@@ -72,6 +72,7 @@ async function fetchSoil(): Promise<void> {
     rmSync(result, { recursive: true, force: true });
     say(`${await cutSoil(original, result, EXTENT)}\n`);
     rmSync(original);
+    writeFileSync(join(folder, 'soil.png'), await packSoil(result));
     // Without this, macOS adds a second file to every file.
     const env = { ...process.env, COPYFILE_DISABLE: '1' };
     execFileSync('tar', ['-czf', 'boden-quadrat.tar.gz', 'quadrat'], { cwd: folder, env });

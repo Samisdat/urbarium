@@ -1,11 +1,12 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 import sharp from 'sharp';
 
 import { ringsOf } from './geopackage.ts';
+import { SOIL_CELL } from './soil-cell.ts';
 
 import type { Ring } from './geopackage.ts';
 import type { Bounds } from '@urbarium/grid';
@@ -14,8 +15,6 @@ import type { SQLOutputValue } from 'node:sqlite';
 export const SOIL_URL =
     'https://www.opengeodata.nrw.de/produkte/geologie/boden/BK/ISBK50/ISBK50_EPSG25832_GeoPackage.zip';
 
-/** Metres per cell. On a map of 1:50 000 that is half a millimetre, about as exact as its lines are drawn. */
-const SOIL_CELL = 25;
 const ETRS89_UTM32 = 25_832;
 /** The picture has 16 bit per cell and 0 is kept for cells without soil. */
 const MOST_AREAS = 65_535;
@@ -144,4 +143,27 @@ export async function cutSoil(file: string, folder: string, area: Bounds): Promi
     } finally {
         database.close();
     }
+}
+
+const byte = (value: unknown): number => (typeof value === 'number' && value > 0 && value < 256 ? value : 0);
+
+/**
+ * Turns the cut-out soil map into the small picture the land use reads: rating, step of the groundwater and step of
+ * the waterlogging as red, green and blue.
+ */
+export async function packSoil(folder: string): Promise<Buffer> {
+    const areas = JSON.parse(gunzipSync(readFileSync(join(folder, 'BK50.json.gz'))).toString('utf8')) as Row[];
+    const { data, info } = await sharp(join(folder, 'BK50.png'))
+        .toColourspace('grey16')
+        .raw({ depth: 'ushort' })
+        .toBuffer({ resolveWithObject: true });
+    const numbers = new Uint16Array(data.buffer, data.byteOffset, data.byteLength / 2);
+    const cells = new Uint8Array(numbers.length * 3);
+    for (const [cell, number] of numbers.entries()) {
+        const area = areas[number - 1];
+        cells.set([byte(area?.['BWZ_M']), byte(area?.['GW_STUFE']), byte(area?.['SW_STUFE'])], cell * 3);
+    }
+    return sharp(cells, { raw: { width: info.width, height: info.height, channels: 3 } })
+        .png({ compressionLevel: 9, palette: false })
+        .toBuffer();
 }
