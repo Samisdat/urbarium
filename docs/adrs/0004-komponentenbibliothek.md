@@ -1,6 +1,6 @@
 # ADR 0004: Eigene Komponentenbibliothek
 
-Datum: 2026-12-23 · Status: Vorgeschlagen
+Datum: 2026-12-23 · Status: Akzeptiert
 
 ## Kontext
 
