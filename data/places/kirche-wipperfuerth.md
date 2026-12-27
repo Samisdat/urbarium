@@ -1,17 +1,17 @@
 ---
 name: St. Nikolaus in Wipperfürth
 kind: pfarrkirche
-kindAssumed: Der Liber valoris nennt die Kirche nicht Kapelle. Ausdrücklich als Pfarrkirche ist sie hier noch nicht belegt.
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-wipperfuerth]
+    sources: [wikipedia-kirche-wipperfuerth, renard-1900-wipperfuerth]
   churchyard:
-    ground: pfarrkirche
-    sources: [hartzheim-1760, binterim-mooren-1828]
+    ground: kirchhof
+    sources: [renard-1900-wipperfuerth]
 precision:
   um 1143: { from: 1138, to: 1148, resolution: bau }
   um 1228: { from: 1225, to: 1230, resolution: bau }
+  '1254': { resolution: bau }
   um 1300: { from: 1290, to: 1310, resolution: bau }
 ---
 
@@ -21,14 +21,14 @@ precision:
 
 - east: 387892
 - north: 5664183
-- level: erschlossen
+- level: belegt
 - reason: Die Kirche steht noch, zum großen Teil aus dem 12. Jahrhundert. Sie liegt am nördlichen Rand der alten Stadt. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Nikolaus_(Wipperf%C3%BCrth)
 
 ## Kirchhof
 
-- reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein.
-- link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
+- reason: Renard sah 1900 noch Spuren der Mauer, die an der Nordostecke der Stadt Kirche und Kirchhof umschloss. Wie alt sie war, ist noch zu prüfen.
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band5KreisGummersbachWaldbroel
 
 ## Nennung um 1143
 
@@ -45,6 +45,14 @@ Die Kirche wird wahrscheinlich in diesem Jahr gebaut, von Stiftsherren von St. A
 - link: https://de.wikipedia.org/wiki/St._Nikolaus_(Wipperf%C3%BCrth)
 
 Das Mittelschiff bekommt Gewölbe, die Nebenchöre werden ausgebaut.
+
+## Nennung 1254
+
+- source: renard-1900-wipperfuerth
+- page: S. 121–129
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band5KreisGummersbachWaldbroel
+
+Erzbischof Konrad von Hochstaden verleibt die Kirche dem Kölner Stift St. Aposteln ein. Sie heißt dabei ausdrücklich Pfarrkirche. Renard nennt dafür Lacomblets Urkundenbuch II, Nr. 402.
 
 ## Nennung um 1300
 

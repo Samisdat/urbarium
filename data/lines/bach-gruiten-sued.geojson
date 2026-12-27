@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach bei Gruiten, von Süden",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360863, 5676388],
+            [360880, 5676563],
+            [360811, 5676860]
+        ]
+    }
+}

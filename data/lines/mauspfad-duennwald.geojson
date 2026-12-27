@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, bei Dünnwald",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362515, 5651845],
+            [362222, 5653617],
+            [361940, 5654025]
+        ]
+    }
+}

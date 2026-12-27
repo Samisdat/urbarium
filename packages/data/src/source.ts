@@ -7,7 +7,7 @@ import { useSourceKinds } from './statement.ts';
 import type { ReadAll } from './society.ts';
 
 /** Only these licences may enter the repository (ADR 0011). */
-const LICENCES = ['dl-de/zero-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
+const LICENCES = ['dl-de/zero-2-0', 'dl-de/by-2-0', 'CC-BY-4.0', 'gemeinfrei', 'nur-fakten'] as const;
 type Licence = (typeof LICENCES)[number];
 
 /** What kind of work a source is. Its weight is in statement.ts (ADR 0031). */
@@ -39,11 +39,17 @@ const sourceSchema = z
         died: z.number().int().optional(),
         /** To the text, or to a library catalogue if it is not online (ADR 0031). */
         link: z.url(),
+        /** Name of the provider as it wants to be called, and whether the data were changed. */
+        credit: text.optional(),
         note: text.optional(),
     })
     .refine(
         ({ licence, died }) => licence !== 'gemeinfrei' || (died !== undefined && isPublicDomain(died)),
         'gemeinfrei braucht „died“, und das muss mehr als 70 Jahre her sein'
+    )
+    .refine(
+        ({ licence, credit }) => licence !== 'dl-de/by-2-0' || credit !== undefined,
+        'dl-de/by-2-0 braucht „credit“ mit Bereitsteller und Hinweis auf Änderungen'
     );
 
 export interface Source {
@@ -51,13 +57,18 @@ export interface Source {
     link: string;
     kind: SourceKind;
     licence: Licence;
+    /** How the provider wants to be named, for data under dl-de/by-2-0 (ADR 0011). */
+    credit?: string;
 }
 
 /** Reads every source and hands their kinds to the statements, which weigh by them. */
 export function readSources(readAll: ReadAll, errors: string[]): Record<string, Source> {
     const read = readAll('sources', '.md', (id, text) => ({ id, ...sourceSchema.parse(matter(text).data) }));
     const sources = Object.fromEntries(
-        read.map(({ id, title, link, kind, licence }): [string, Source] => [id, { title, link, kind, licence }])
+        read.map(({ id, title, link, kind, licence, credit }): [string, Source] => [
+            id,
+            { title, link, kind, licence, ...(credit !== undefined && { credit }) },
+        ])
     );
     for (const { id, via } of read) {
         if (via !== undefined && !Object.hasOwn(sources, via)) errors.push(`sources/${id}.md: „${via}“ gibt es nicht`);

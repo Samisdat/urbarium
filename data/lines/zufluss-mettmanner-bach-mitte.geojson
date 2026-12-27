@@ -1,0 +1,22 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mittlerer Zufluss des Mettmanner Bachs",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361738, 5681313],
+            [361509, 5681038],
+            [361420, 5680838],
+            [361438, 5680638],
+            [361409, 5680463],
+            [361463, 5680280]
+        ]
+    }
+}

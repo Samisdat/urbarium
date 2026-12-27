@@ -1,0 +1,41 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Eller bis Gerresheim",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Bei Krumme Trasse 1. Gezeichnet nach Wegen der Uraufnahme. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350005, 5674635],
+            [350319, 5674945],
+            [350426, 5675175],
+            [350642, 5675438],
+            [350680, 5675525],
+            [350863, 5675810],
+            [350988, 5675931],
+            [351000, 5675956],
+            [350999, 5676080],
+            [350965, 5676160],
+            [350969, 5676370],
+            [350912, 5676455],
+            [350876, 5676760],
+            [350619, 5677330],
+            [350566, 5677410],
+            [350564, 5677495],
+            [350531, 5677680],
+            [350550, 5677775],
+            [350624, 5677945],
+            [350621, 5678085],
+            [350655, 5678240],
+            [350650, 5678535],
+            [350613, 5678646],
+            [350597, 5678765],
+            [350503, 5678930],
+            [350515, 5678985]
+        ]
+    }
+}

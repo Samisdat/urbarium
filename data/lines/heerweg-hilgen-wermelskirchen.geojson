@@ -1,0 +1,31 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Dortmund, hinter Hilgen bis vor Wermelskirchen",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "uraufnahme"],
+        "reason": "Nach einem durchgehenden Weg der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [372990, 5664520],
+            [372990, 5664535],
+            [373087, 5664635],
+            [373099, 5664699],
+            [373147, 5664780],
+            [373344, 5664960],
+            [373372, 5665050],
+            [373511, 5665184],
+            [373558, 5665284],
+            [373665, 5665370],
+            [373693, 5665420],
+            [373732, 5665450],
+            [373903, 5665655],
+            [373996, 5665780],
+            [374005, 5665825],
+            [374010, 5665820]
+        ]
+    }
+}

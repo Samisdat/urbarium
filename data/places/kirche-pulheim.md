@@ -4,7 +4,7 @@ kind: pfarrkirche
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-pulheim]
+    sources: [wikipedia-kirche-pulheim, clemen-1897-landkreis-koeln]
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
@@ -20,7 +20,7 @@ precision:
 
 - east: 345570
 - north: 5652153
-- level: erschlossen
+- level: belegt
 - reason: Langhaus und Westturm stehen noch. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/St._Kosmas_und_Damian_(Pulheim)
 
@@ -39,11 +39,11 @@ Bauuntersuchungen haben für diese Zeit eine Saalkirche nachgewiesen.
 
 ## Nennung um 1150
 
-- source: wikipedia-kirche-pulheim
-- page: Webseite
-- link: https://de.wikipedia.org/wiki/St._Kosmas_und_Damian_(Pulheim)
+- source: clemen-1897-landkreis-koeln
+- page: S. 165–167
+- link: https://archive.org/details/DieKunstdenkmaelerDerRheinprovinz.Band4LandkreisKoeln
 
-Wikipedia setzt den Westturm und die Erhöhung der Kirche ins 12. Jahrhundert.
+Clemen setzt den Turm und das Mittelschiff ins 12. Jahrhundert.
 
 ## Nennung um 1300
 

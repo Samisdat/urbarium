@@ -1,0 +1,30 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Dortmund, Dünnwalder Heide",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "uraufnahme"],
+        "reason": "Durch die Dünnwalder Heide nach Norden, nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361965, 5651140],
+            [362015, 5651166],
+            [362172, 5651324],
+            [362197, 5651465],
+            [362218, 5651504],
+            [362394, 5651675],
+            [362503, 5651805],
+            [362518, 5651844],
+            [362594, 5651885],
+            [362691, 5652052],
+            [362709, 5652105],
+            [362892, 5654065],
+            [362914, 5654145],
+            [362911, 5654345],
+            [362970, 5654995]
+        ]
+    }
+}

@@ -54,3 +54,29 @@ pnpm --filter @urbarium/tiles download
 - Nicht bearbeitet: Tagebaue, Halden und Stauseen sind nicht herausgerechnet
   (ADR 0021).
 - Gerendert: 334 Kacheln, 41,2 MB, knapp 2 Minuten, 1,2 GB Speicher.
+
+## Bodenkarte
+
+```sh
+pnpm --filter @urbarium/tiles download boden
+```
+
+- Quelle: Geologischer Dienst NRW, Bodenkarte 1:50 000 (IS BK 50) als
+  GeoPackage, Lizenz dl-de/by-2-0
+- Lädt 641 MB und schneidet das ganze Quadrat aus. Bricht der Download ab,
+  macht der nächste Aufruf dort weiter.
+- Ergebnis in `download/boden/boden-quadrat.tar.gz`, nicht in Git:
+  - `bericht.txt`: alle Tabellen und Spalten mit Beispielen
+  - ein Bild je Tabelle mit Flächen: 2400 × 2400 Zellen zu je 25 m, 16 Bit. Der
+    Wert ist die Nummer der Fläche, 0 heißt keine Fläche.
+  - `.json.gz` dazu: alle Angaben je Fläche, Nummer 1 steht zuerst
+- Daneben entsteht `download/boden/soil.png`. Als `input/soil.png` abgelegt, ist
+  es die Grundlage für die Landnutzung (ADR 0015): Wertzahl der
+  Bodenschätzung, Stufe des Grundwassers und Stufe der Staunässe als Rot, Grün
+  und Blau. Wertzahl 0 heißt, dass der Boden vom Menschen verändert ist.
+- `valleys.png` entsteht genauso: Weiß sind Talböden (Gley, Vega, Auenboden,
+  Niedermoor). Daraus und aus den Höhen berechnet `streams` die kleinen Bäche
+  (ADR 0035).
+- Abruf der abgelegten Dateien: 2026-12-27, vom Mac aus
+- Die Lizenz verlangt einen Quellenvermerk (ADR 0011). Er steht in
+  `data/sources/bodenkarte-bk50.md` und auf der Seite.

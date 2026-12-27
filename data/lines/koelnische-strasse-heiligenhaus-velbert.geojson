@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Erkrath, Heiligenhaus bis Velbert",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 2. Dazwischen grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360000, 5688380],
+            [360192, 5688445],
+            [361202, 5689404],
+            [361606, 5690223],
+            [362161, 5690678]
+        ]
+    }
+}

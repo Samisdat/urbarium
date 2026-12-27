@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Hand bis Romaney",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [368000, 5651345],
+            [368282, 5651950],
+            [368788, 5652000],
+            [369394, 5651950],
+            [370000, 5652040]
+        ]
+    }
+}

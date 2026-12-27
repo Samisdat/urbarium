@@ -10,6 +10,7 @@ import {
     FINGERPRINT_FILE,
     HEIGHTS_FILE,
     LAND_USE_FILE,
+    SOIL_FILE,
     SQUARE_FILE,
     TILES_DIR,
 } from '../src/fingerprint.ts';
@@ -19,13 +20,15 @@ import { estimateLandUse } from '../src/landuse.ts';
 import { estimateOverview } from '../src/overview.ts';
 import { countPeople } from '../src/population.ts';
 import { renderTiles } from '../src/render.ts';
+import { loadSoil } from '../src/soil-hints.ts';
 
 import type { Ground } from '../src/ground.ts';
 
 const data = loadDataset(DATA_DIR);
 if (data.errors.length > 0) throw new Error(data.errors.join('\n'));
 const terrain = await loadTerrain(HEIGHTS_FILE);
-const land = estimateLandUse(terrain, data);
+const soil = await loadSoil(SOIL_FILE);
+const land = estimateLandUse(terrain, soil, data);
 const percent = (share: number) => Math.round(share * 100);
 const { wood, arable, meadow, pasture } = land.shares;
 const summary = {
@@ -58,7 +61,7 @@ const BLOCK = 4;
 const hasOverview = SHOWN !== COVERAGE;
 if (hasOverview) {
     const square = await loadTerrain(SQUARE_FILE, SQUARE);
-    const overview = estimateOverview(square, data, land);
+    const overview = estimateOverview(square, soil, data, land);
     for (let level: number = TILE_LEVELS.min; level <= OVERVIEW_LEVEL; level++) {
         const { block, columns, rows } = drawLevel(level, SHOWN, square, data, overview);
         for (let row = 0; row < rows; row += BLOCK) {

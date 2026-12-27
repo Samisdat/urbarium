@@ -77,7 +77,8 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
 - Kölner Bachviertel (ADR 0024).
 - Wüstungen (Issue #2).
 - Feine Stufen 5 und 6 für Wetter, Herdecke und Witten.
-- Bodenkarte und Waldflächen der Uraufnahme als bessere Hinweise (ADR 0015).
+- Waldflächen der Uraufnahme als besserer Hinweis (ADR 0015).
+- Die 20 berechneten Bäche um Düssel mit der Uraufnahme vergleichen (ADR 0035).
 
 ### Technik
 

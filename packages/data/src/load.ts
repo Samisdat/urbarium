@@ -104,7 +104,7 @@ function parseLine(id: string, json: string, period: Period, member: RoadOfLine 
     }
     if (!holds(properties.valid, period)) return [];
     const course = disputedStatement(
-        groundStatement(properties.ground, properties.sources, true),
+        groundStatement(properties.ground, properties.sources, true, properties.method),
         member?.courses ?? 1
     );
     const existence = member?.road.existence;
@@ -162,6 +162,7 @@ const assumptionErrors = (
     period: Period,
     places: readonly Place[],
     rules: readonly Rule[],
+    lines: readonly Line[],
     methods: readonly Method[]
 ) =>
     unknownMethods(
@@ -169,6 +170,7 @@ const assumptionErrors = (
             { id: `periods/${period.year}`, method: period.method },
             ...places.map(({ id, residents }) => ({ id: `places/${id}`, method: residents?.statement.method })),
             ...rules.map(({ id, method }) => ({ id: `rules/${id}`, method })),
+            ...lines.map(({ id, course }) => ({ id: `lines/${id}`, method: course.method })),
         ],
         methods
     );
@@ -236,7 +238,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     errors.push(...contradictions(findings.usages));
 
     const methods = readAll('methods', '.md', parseMethod);
-    errors.push(...assumptionErrors(period, places, rules, methods));
+    errors.push(...assumptionErrors(period, places, rules, lines, methods));
     errors.push(...quotesOutOfBounds([...places, ...rawFindings, ...trade, ...housesOf(quarters)], sources));
 
     const references = [

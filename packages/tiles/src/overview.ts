@@ -3,17 +3,26 @@ import { blur2 } from 'd3-array';
 
 import { applyActivities, resistanceOf } from './evidence.ts';
 import { ASSUMPTIONS, best, dense, sampler, STEEP } from './landuse.ts';
+import { plainCells } from './plain.ts';
 
 import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
 import type { LandUse } from './landuse.ts';
+import type { Soil } from './soil-hints.ts';
 import type { Dataset } from '@urbarium/data';
 
 const CELL = 50;
 /** Flat land gets no hills: below this slope the overview stays empty instead of showing pasture. */
 const GENTLE = 0.04;
-/** Cells over which steep ground is smoothed, so woods get an outline. */
-const SMOOTH = 4;
+/** Cells over which the hints are smoothed, so woods get an outline. */
+const SMOOTH = 2;
+/**
+ * How much each hint speaks for woods. Around Düssel the woods of 1846 follow poor soil far more than slope, but that
+ * is the only place where it could be checked (ADR 0015).
+ */
+const WEIGHTS = { poorSoil: 2, slope: 1, waterlogged: 1 } as const;
+/** Cells around a cell that decide whether it lies in the plain, about 400 m. */
+const PLAIN_REACH = 8;
 
 type OverviewData = Pick<Dataset, 'period' | 'lines' | 'findings'>;
 
@@ -33,7 +42,7 @@ function around(x: number, y: number, reach: number, columns: number, rows: numb
 }
 
 /** Low cells next to water. */
-function wetCells(
+function lowCells(
     data: OverviewData,
     columns: number,
     rows: number,
@@ -61,9 +70,11 @@ function wetCells(
 
 /**
  * Land use of the whole square, coarser than around Düssel: farms and old woods are only known there. Woods stand
- * on the steepest ground, meadows along the rivers, and activities get the land they need. Fields are left out, because nothing says where they were.
+ * on poor, steep and waterlogged ground, meadows along the rivers and where the groundwater is high, and activities get
+ * the land they need. The plain has its own share of woods, otherwise the hills would take them all. Fields are left
+ * out, because nothing says where they were.
  */
-export function estimateOverview(terrain: Terrain, data: OverviewData, detail: LandUse): LandUse {
+export function estimateOverview(terrain: Terrain, soil: Soil, data: OverviewData, detail: LandUse): LandUse {
     const columns = (EXTENT.east - EXTENT.west) / CELL;
     const rows = (EXTENT.north - EXTENT.south) / CELL;
     const { at, gradient } = sampler(terrain);
@@ -73,17 +84,38 @@ export function estimateOverview(terrain: Terrain, data: OverviewData, detail: L
     }));
     const slopes = cells.map(gradient);
     const slopeOf = (index: number) => Math.hypot(slopes[index]?.x ?? 0, slopes[index]?.y ?? 0);
-    const wet = wetCells(data, columns, rows, at);
-    const steep = { data: cells.map((_, index) => Math.min(1, slopeOf(index) / STEEP)), width: columns, height: rows };
-    blur2(steep, SMOOTH);
+    const wet = lowCells(data, columns, rows, at);
+    const most = WEIGHTS.poorSoil + WEIGHTS.slope + WEIGHTS.waterlogged;
+    const score = (x: number, y: number, index: number) => {
+        const hints = soil(x, y, CELL);
+        if (hints.wet > 0.5) wet.add(index);
+        const steep = Math.min(1, slopeOf(index) / STEEP);
+        return (WEIGHTS.poorSoil * hints.poor + WEIGHTS.slope * steep + WEIGHTS.waterlogged * hints.waterlogged) / most;
+    };
+    const wooded = { data: cells.map(({ x, y }, index) => score(x, y, index)), width: columns, height: rows };
+    blur2(wooded, SMOOTH);
     const reserved = applyActivities(cells, data.findings.activities, CELL, (index, use) =>
-        wet.has(index) ? undefined : resistanceOf(use, steep.data[index] ?? 0)
+        wet.has(index) ? undefined : resistanceOf(use, wooded.data[index] ?? 0)
     );
-    const given = [...reserved.values()].filter(({ use }) => use === 'wood').length;
-    const woods = best(
-        steep.data.map((score, index) => (wet.has(index) || reserved.has(index) ? -Infinity : score)),
-        Math.max(0, Math.round(cells.length * data.period.woodShare) - given)
+
+    const plain = plainCells(
+        cells.map(({ x, y }) => at(x, y)),
+        columns,
+        PLAIN_REACH
     );
+    const inPlain = Math.round(plain.filter(Boolean).length * data.period.plainWoodShare);
+    /** The best places for woods in the plain or in the hills. What activities already hold counts towards them. */
+    const woodsOf = (isPlain: boolean, count: number) => {
+        const given = [...reserved].filter(([index, { use }]) => use === 'wood' && plain[index] === isPlain).length;
+        const scores = wooded.data.map((score, index) =>
+            plain[index] !== isPlain || wet.has(index) || reserved.has(index) ? -Infinity : score
+        );
+        return best(scores, Math.max(0, count - given));
+    };
+    const woods = new Set([
+        ...woodsOf(true, inPlain),
+        ...woodsOf(false, Math.round(cells.length * data.period.woodShare) - inPlain),
+    ]);
 
     const inDetail = ({ x, y }: { x: number; y: number }): number | undefined => {
         if (x < COVERAGE.west || x >= COVERAGE.east || y <= COVERAGE.south || y > COVERAGE.north) return undefined;

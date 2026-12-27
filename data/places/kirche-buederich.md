@@ -4,7 +4,7 @@ kind: pfarrkirche
 statements:
   position:
     ground: bau
-    sources: [wikipedia-kirche-buederich]
+    sources: [wikipedia-kirche-buederich, clemen-1895-neuss]
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
@@ -19,8 +19,8 @@ precision:
 
 - east: 339365
 - north: 5680597
-- level: erschlossen
-- reason: Der Turm von etwa 1300 steht noch. Koordinate nach Wikipedia.
+- level: belegt
+- reason: Der Turm steht noch. Wikipedia setzt ihn um 1300, Clemen die Kirche schon kurz nach 1200. Koordinate nach Wikipedia.
 - link: https://de.wikipedia.org/wiki/Alter_Kirchturm_(B%C3%BCderich)
 
 ## Kirchhof

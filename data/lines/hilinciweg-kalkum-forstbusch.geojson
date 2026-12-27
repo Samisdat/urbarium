@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Hilinciweg, Kalkum bis Forstbusch",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-hoelenderweg", "topplus-open"],
+        "reason": "Zwischen Kaiserswerth und Ratingen ist keine Station bekannt. Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [343780, 5686395],
+            [344888, 5686354],
+            [345095, 5686270]
+        ]
+    }
+}

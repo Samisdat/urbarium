@@ -34,5 +34,8 @@ test('every article is listed, and its sources are links', async ({ page }) => {
         'href',
         /^https/
     );
+    // The licence of the soil map asks for this (ADR 0011).
+    await expect(page.getByRole('main')).toContainText('© Geologischer Dienst NRW, 2026, Daten bearbeitet');
+    await expect(page.getByRole('link', { name: /^Datenlizenz Deutschland/ })).toBeVisible();
     expect(await violations(page)).toEqual([]);
 });

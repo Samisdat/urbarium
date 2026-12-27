@@ -9,7 +9,8 @@
   },
   "scripts": {
     "download": "tsx scripts/download.ts",
-    "render": "tsx scripts/render.ts"
+    "render": "tsx scripts/render.ts",
+    "streams": "tsx scripts/streams.ts"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

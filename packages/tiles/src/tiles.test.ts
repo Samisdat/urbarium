@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import { loadDataset } from '@urbarium/data';
 import { describe, expect, it } from 'vitest';
 
-import { DATA_DIR, fingerprint, FINGERPRINT_FILE, HEIGHTS_FILE } from './fingerprint.ts';
+import { DATA_DIR, fingerprint, FINGERPRINT_FILE, HEIGHTS_FILE, SOIL_FILE } from './fingerprint.ts';
 import { inside, toLines, toPoints } from './geometry.ts';
 import { drawGround } from './ground.ts';
 import { loadTerrain } from './heights.ts';
 import { estimateLandUse } from './landuse.ts';
 import { resolveTokens } from './palette.ts';
+import { loadSoil } from './soil-hints.ts';
+
+const soil = await loadSoil(SOIL_FILE);
 
 describe('tiles', () => {
     it('are up to date (otherwise run: pnpm --filter @urbarium/tiles render)', () => {
@@ -20,7 +23,7 @@ describe('drawGround', () => {
     it('draws the same ground twice, on whole tiles and only with known colours', async () => {
         const terrain = await loadTerrain(HEIGHTS_FILE);
         const data = loadDataset(DATA_DIR);
-        const land = estimateLandUse(terrain, data);
+        const land = estimateLandUse(terrain, soil, data);
         const ground = drawGround(4, terrain, data, land);
         expect(drawGround(4, terrain, data, land).svg).toBe(ground.svg);
         expect(ground.size).toEqual({ width: 2048, height: 2048 });
@@ -35,7 +38,7 @@ describe('drawGround', () => {
 
 describe('estimateLandUse', async () => {
     const data = loadDataset(DATA_DIR);
-    const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), data);
+    const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), soil, data);
     const useAt = (east: number, north: number) =>
         land.uses[
             Math.floor((5_682_520 - north) / land.cell) * land.columns + Math.floor((east - 359_576) / land.cell)

@@ -1,0 +1,37 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Richrath bis Karnap",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "uraufnahme"],
+        "reason": "Durch Richrath, nach einem durchgehenden Weg der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [356506, 5665670],
+            [356450, 5665800],
+            [356423, 5665840],
+            [356373, 5666020],
+            [356348, 5666074],
+            [356292, 5666135],
+            [356282, 5666227],
+            [356205, 5666358],
+            [356228, 5666410],
+            [356239, 5666496],
+            [356224, 5666620],
+            [356167, 5666870],
+            [356132, 5666935],
+            [356106, 5667126],
+            [356099, 5667437],
+            [356113, 5667549],
+            [356070, 5667640],
+            [356041, 5667780],
+            [356009, 5668170],
+            [355951, 5668486],
+            [355981, 5668968],
+            [355940, 5669025]
+        ]
+    }
+}

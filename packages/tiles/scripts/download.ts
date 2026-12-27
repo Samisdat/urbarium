@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,7 @@ import { EXTENT } from '@urbarium/grid';
 
 import { allJobs, CAPABILITIES, checksums, fetchJob, heightBlocks, mapLayer, request } from '../src/download.ts';
 import { joinHeights } from '../src/mosaic.ts';
+import { cutSoil, packSoil, SOIL_URL } from '../src/soil.ts';
 
 import type { Job, Net } from '../src/download.ts';
 
@@ -31,11 +32,65 @@ async function fetchAll(name: string, jobs: readonly Job[]): Promise<void> {
     say('\n');
 }
 
+/** The soil map is one file of 641 MB. curl shows its progress and goes on where a broken download stopped. */
+async function fetchSoil(): Promise<void> {
+    const folder = join(FOLDER, 'boden');
+    const original = join(folder, 'bk50.gpkg');
+    const archive = join(folder, 'bk50.zip');
+    mkdirSync(folder, { recursive: true });
+    if (!existsSync(archive)) {
+        const part = `${archive}.teil`;
+        const options = ['--fail', '--location', '--retry', '5', '--continue-at', '-', '--output', part];
+        execFileSync('curl', [...options, SOIL_URL], { stdio: 'inherit' });
+        // Broken archives would only show after the name says they are finished.
+        try {
+            execFileSync('unzip', ['-tq', part], { stdio: 'inherit' });
+        } catch (error) {
+            rmSync(part);
+            throw new Error('Das Archiv ist beschädigt und wurde gelöscht. Bitte noch einmal starten.', {
+                cause: error,
+            });
+        }
+        renameSync(part, archive);
+    }
+    // Only the GeoPackage, under a name of our own: macOS refuses the umlauts in the other files' names.
+    const inside = execFileSync('unzip', ['-Z1', archive], { encoding: 'latin1' }).split(/\r?\n/);
+    const count = inside.filter(name => name.endsWith('.gpkg')).length;
+    if (count !== 1) throw new Error(`${count} GeoPackages im Archiv statt einem`);
+    say('Entpacke …\n');
+    // Left over from the first version of this script, which unpacked everything.
+    rmSync(join(folder, 'original'), { recursive: true, force: true });
+    const output = openSync(original, 'w');
+    try {
+        execFileSync('unzip', ['-p', archive, '*.gpkg'], { stdio: ['ignore', output, 'inherit'] });
+    } finally {
+        closeSync(output);
+    }
+
+    say('Schneide das Quadrat aus …\n');
+    const result = join(folder, 'quadrat');
+    rmSync(result, { recursive: true, force: true });
+    say(`${await cutSoil(original, result, EXTENT)}\n`);
+    rmSync(original);
+    const { soil, valleys } = await packSoil(result);
+    writeFileSync(join(folder, 'soil.png'), soil);
+    writeFileSync(join(folder, 'valleys.png'), valleys);
+    // Without this, macOS adds a second file to every file.
+    const env = { ...process.env, COPYFILE_DISABLE: '1' };
+    execFileSync('tar', ['-czf', 'boden-quadrat.tar.gz', 'quadrat'], { cwd: folder, env });
+    const target = join(folder, 'boden-quadrat.tar.gz');
+    say(`Fertig: ${target} (${(statSync(target).size / 1e6).toFixed(1)} MB)\n`);
+}
+
 const mode = process.argv[2] ?? 'alles';
-if (!['alles', 'hoehen', 'probe'].includes(mode)) throw new Error(`Unbekannt: ${mode}. Möglich sind probe und hoehen.`);
+if (!['alles', 'boden', 'hoehen', 'probe'].includes(mode)) {
+    throw new Error(`Unbekannt: ${mode}. Möglich sind probe, hoehen und boden.`);
+}
 mkdirSync(FOLDER, { recursive: true });
 
-if (mode === 'hoehen') {
+if (mode === 'boden') {
+    await fetchSoil();
+} else if (mode === 'hoehen') {
     const blocks = heightBlocks();
     const [first, ...rest] = blocks;
     if (first === undefined) throw new Error('Das Quadrat ist leer');

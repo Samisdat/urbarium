@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Ratingen bis Krummenweg",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 1. Grob nach heutigen Straßen verbunden. Die Uraufnahme zeigt hier nur die neue Chaussee mit ihren Einschnitten. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350040, 5685115],
+            [350354, 5685748],
+            [350606, 5686657],
+            [351364, 5687566],
+            [351566, 5688677],
+            [351596, 5689586]
+        ]
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kalkstraße, Heltorf bis Wittlaer",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-kalkstrasse", "uraufnahme"],
+        "reason": "Von Schloss Heltorf zum Rhein bei Wittlaer, nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [344980, 5689970],
+            [344804, 5689976],
+            [344545, 5689903],
+            [344482, 5689835],
+            [344453, 5689770],
+            [344385, 5689705],
+            [343885, 5689381],
+            [343663, 5689102],
+            [343594, 5688995],
+            [343289, 5688699],
+            [343153, 5688598],
+            [342954, 5688546],
+            [342800, 5688482],
+            [342769, 5688405],
+            [342688, 5688316],
+            [342657, 5688255],
+            [342580, 5688176],
+            [342533, 5688154],
+            [342522, 5688080],
+            [342465, 5688035]
+        ]
+    }
+}

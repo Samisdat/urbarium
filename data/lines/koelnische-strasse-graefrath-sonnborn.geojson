@@ -1,0 +1,49 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Haan, Gräfrath bis Sonnborn",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["kuladig-jaberg", "wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Bei Krumme Trasse 5, über Vohwinkel. Gezeichnet nach Wegen der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [365080, 5674750],
+            [365149, 5674820],
+            [365183, 5674910],
+            [365188, 5674983],
+            [365242, 5675065],
+            [365241, 5675305],
+            [365272, 5675530],
+            [365313, 5675635],
+            [365334, 5675840],
+            [365331, 5676056],
+            [365345, 5676180],
+            [365316, 5676305],
+            [365318, 5676365],
+            [365242, 5676470],
+            [365219, 5676575],
+            [365176, 5676655],
+            [365212, 5676760],
+            [365215, 5676810],
+            [365167, 5676910],
+            [365166, 5676990],
+            [365237, 5677245],
+            [365264, 5677300],
+            [365253, 5677454],
+            [365507, 5677425],
+            [365847, 5677670],
+            [365920, 5677650],
+            [366262, 5677647],
+            [366345, 5677732],
+            [366529, 5677860],
+            [366660, 5677868],
+            [366725, 5677900],
+            [366788, 5677956],
+            [366915, 5677998],
+            [367000, 5678000]
+        ]
+    }
+}

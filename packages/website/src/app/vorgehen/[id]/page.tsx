@@ -1,5 +1,6 @@
 import { Article } from '../../../article/Article.tsx';
 import { SourceLink } from '../../../map/Certainty.tsx';
+import { Credits } from '../../../map/Credits.tsx';
 import { readMethods } from '../data.ts';
 
 import type { Metadata } from 'next';
@@ -42,6 +43,7 @@ export default async function Method({ params }: MethodProps) {
                             </li>
                         ))}
                     </ul>
+                    <Credits sources={method.sources.flatMap(id => sources[id] ?? [])} />
                 </>
             )}
         </Article>

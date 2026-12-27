@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Ratingen bis Lintorf",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-mauspfad", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350064, 5685079],
+            [349534, 5685950],
+            [349030, 5687162],
+            [348820, 5689040]
+        ]
+    }
+}

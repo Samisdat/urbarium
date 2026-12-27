@@ -1,0 +1,28 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Köln bis Brück",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-mauspfad", "wikipedia-mauspfad", "uraufnahme"],
+        "reason": "Am Rand des Königsforsts nach Brück, nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [366140, 5643165],
+            [366149, 5643304],
+            [366097, 5643395],
+            [366088, 5643523],
+            [365862, 5643970],
+            [365855, 5644365],
+            [365771, 5644525],
+            [365740, 5644620],
+            [365697, 5644680],
+            [365680, 5644745],
+            [365512, 5644930],
+            [365465, 5645035],
+            [365470, 5645030]
+        ]
+    }
+}

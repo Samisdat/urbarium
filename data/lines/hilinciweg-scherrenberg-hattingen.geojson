@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Hilinciweg, Scherrenberg bis Hattingen",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-hoelenderweg", "wikipedia-hilinciweg", "topplus-open"],
+        "reason": "Über Nierenhof und das Balkhauser Tal. Grob nach heutigen Straßen verbunden. Auf der Uraufnahme ist im Balkhauser Tal kein durchgehender Weg zu erkennen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [369295, 5692225],
+            [369898, 5692758],
+            [370302, 5692960],
+            [370454, 5693263],
+            [371010, 5693768],
+            [371777, 5694374],
+            [372726, 5694576],
+            [373130, 5695182],
+            [373484, 5695586]
+        ]
+    }
+}

@@ -3,7 +3,7 @@ name: Hellweg
 stretches:
   - name: Duisburg bis Essen
     courses:
-      - lines: [hellweg-duisburg-essen]
+      - lines: [hellweg-duisburg-muelheim, hellweg-muelheim-essen]
   - name: Essen bis Wattenscheid
     courses:
       - lines: [hellweg-essen-wattenscheid]

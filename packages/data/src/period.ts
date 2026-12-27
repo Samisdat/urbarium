@@ -18,6 +18,8 @@ export interface Period {
     lateAfter: number;
     /** Share of woods, between 0 and 1. */
     woodShare: number;
+    /** The same for the plain at the Rhine alone. The hills get the rest. */
+    plainWoodShare: number;
     /** Hectares of arable land per farm. */
     arablePerFarm: number;
     sources: string[];
@@ -44,6 +46,7 @@ export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
         to: window[1],
         lateAfter: period.lateAfter,
         woodShare: landUse.woodShare,
+        plainWoodShare: landUse.plainWoodShare,
         arablePerFarm: landUse.arablePerFarm,
         sources: landUse.sources,
         method: landUse.method,
