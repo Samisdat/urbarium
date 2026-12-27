@@ -41,7 +41,7 @@ außerhalb von Düssel Stufe 4 stehen.
 ## Stop-Gate
 
 Der Prototyp aus ADR 0005 umfasst Schieben, Pinch-Zoom, Tastatur und eine
-schaltbare Ebene, mehr nicht. Bastian testet ihn auf seinem Handy. Der eigene
+schaltbare Ebene, mehr nicht. Ich teste ihn auf meinem Handy. Der eigene
 Viewer bleibt nur, wenn alle Punkte erfüllt sind:
 
 - Schieben und Pinch-Zoom laufen ohne sichtbares Ruckeln.

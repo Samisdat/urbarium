@@ -11,7 +11,7 @@ der Build rechnete damit wie mit einem genauen Jahr.
 
 ## Entscheidung
 
-Bastian am 2026-12-24: Zu jedem Beleg gehört seine zeitliche und räumliche
+Meine Vorgabe am 2026-12-24: Zu jedem Beleg gehört seine zeitliche und räumliche
 Auflösung.
 
 ### Zeit
