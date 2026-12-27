@@ -1,0 +1,25 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Unterer Zufluss des Mettmanner Bachs",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360988, 5680988],
+            [360963, 5680971],
+            [360813, 5680945],
+            [360738, 5680902],
+            [360641, 5680788],
+            [360505, 5680563],
+            [360502, 5680463],
+            [360520, 5680313],
+            [360614, 5680112]
+        ]
+    }
+}

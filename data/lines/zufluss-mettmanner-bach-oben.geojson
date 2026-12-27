@@ -1,0 +1,24 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Oberer Zufluss des Mettmanner Bachs",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362563, 5682113],
+            [362691, 5681938],
+            [362727, 5681863],
+            [362720, 5681788],
+            [362680, 5681713],
+            [362688, 5681616],
+            [362791, 5681488],
+            [362880, 5681327]
+        ]
+    }
+}

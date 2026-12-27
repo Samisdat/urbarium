@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach nordöstlich von Mettmann",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360938, 5681663],
+            [360763, 5681552],
+            [360563, 5681470],
+            [360363, 5681355],
+            [360245, 5681238],
+            [360134, 5681048],
+            [359891, 5680880],
+            [359738, 5680716],
+            [359638, 5680653],
+            [359588, 5680638]
+        ]
+    }
+}

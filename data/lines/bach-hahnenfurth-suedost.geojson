@@ -1,0 +1,27 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach südöstlich von Hahnenfurth",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [364413, 5678463],
+            [364388, 5678479],
+            [364063, 5678523],
+            [363938, 5678577],
+            [363848, 5678663],
+            [363763, 5678788],
+            [363652, 5679038],
+            [363584, 5679134],
+            [363513, 5679180],
+            [363323, 5679258],
+            [363213, 5679263]
+        ]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach südlich von Schöller",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Das letzte Stück führt durch einen heutigen Steinbruch und ist dort geraten. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362888, 5677538],
+            [362730, 5677763],
+            [362613, 5677855],
+            [362338, 5677934],
+            [362188, 5678016],
+            [361863, 5678013],
+            [361813, 5678023],
+            [361733, 5678073],
+            [361631, 5678186]
+        ]
+    }
+}

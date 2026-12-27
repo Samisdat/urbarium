@@ -72,7 +72,9 @@ async function fetchSoil(): Promise<void> {
     rmSync(result, { recursive: true, force: true });
     say(`${await cutSoil(original, result, EXTENT)}\n`);
     rmSync(original);
-    writeFileSync(join(folder, 'soil.png'), await packSoil(result));
+    const { soil, valleys } = await packSoil(result);
+    writeFileSync(join(folder, 'soil.png'), soil);
+    writeFileSync(join(folder, 'valleys.png'), valleys);
     // Without this, macOS adds a second file to every file.
     const env = { ...process.env, COPYFILE_DISABLE: '1' };
     execFileSync('tar', ['-czf', 'boden-quadrat.tar.gz', 'quadrat'], { cwd: folder, env });
