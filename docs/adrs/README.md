@@ -38,3 +38,4 @@
 | [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |
 | [0035](0035-baeche.md) | Kleine Bäche aus Höhen und Boden vorzeichnen | Vorgeschlagen |
 | [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |
+| [0037](0037-beitraege.md) | Beiträge mit Vorgehen und Blog | Vorgeschlagen |

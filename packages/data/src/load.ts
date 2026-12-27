@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
+import { readPosts } from './blog.ts';
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
-import { parseMethod, unknownMethods } from './method.ts';
+import { unknownMethods } from './method.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
@@ -16,6 +17,7 @@ import { quotesOutOfBounds, readSources } from './source.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
+import type { BlogPost } from './blog.ts';
 import type { Findings, Rule } from './finding.ts';
 import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
@@ -91,6 +93,8 @@ export interface Dataset {
     sources: Record<string, Source>;
     /** Articles on how the map is made (ADR 0031). */
     methods: Method[];
+    /** Posts on what happens on the map (ADR 0037). */
+    blog: BlogPost[];
     errors: string[];
 }
 
@@ -237,7 +241,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     }
     errors.push(...contradictions(findings.usages));
 
-    const methods = readAll('methods', '.md', parseMethod);
+    const { methods, blog } = readPosts(readAll);
     errors.push(...assumptionErrors(period, places, rules, lines, methods));
     errors.push(...quotesOutOfBounds([...places, ...rawFindings, ...trade, ...housesOf(quarters)], sources));
 
@@ -257,7 +261,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
-        ...[...areas, ...farmLists, ...rules, ...methods].flatMap(entry =>
+        ...[...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
             entry.sources.map(source => ({ id: entry.id, source }))
         ),
     ];
@@ -281,6 +285,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         lords,
         sources,
         methods,
+        blog,
         errors,
     };
 }
