@@ -6,6 +6,7 @@ landmarks:
   synagogenhof: Hof der Synagoge
   stesse: Kreuzung „Zur Stesse“
   haus-aachen: Haus „Aachen“
+  haus-constantin: Eckhaus des Münzmeisters Constantin
   haus-birkelin: Haus „Birkelin“
   haus-kusin: Haus „Kusin“
   haus-morart: Haus „Philipp Morart“
@@ -17,7 +18,6 @@ landmarks:
   haus-menachem-von-goch: Haus des Menachem von Goch
   lomere-alter-markt: Haus „Lomere“ am Alten Markt
   backhaus-alter-markt: Backhaus am Alten Markt
-  zum-mist: Haus „Zum Mist“
 houses:
   spielhaus: { name: Spielhaus, kind: gemeindehaus }
   enggasse: { name: Haus in der Enggasse, kind: wohnhaus }
@@ -30,6 +30,15 @@ houses:
   bei-neuss: { name: Haus nahe Haus Neuss, kind: wohnhaus }
   goch-bergheim: { name: Haus zwischen Goch und Bergheim, kind: wohnhaus }
   alter-markt: { name: Haus am Alten Markt, kind: wohnhaus }
+  zum-mist: { name: Zum Mist, kind: wohnhaus }
+  enggasse-kober-16: { name: Enggasse Kober 16, kind: wohnhaus }
+  enggasse-kober-17: { name: Enggasse Kober 17, kind: wohnhaus }
+  enggasse-kober-18: { name: Enggasse Kober 18, kind: wohnhaus }
+  enggasse-kober-19: { name: Enggasse Kober 19, kind: wohnhaus }
+  enggasse-kober-26-27: { name: Enggasse Kober 26 und 27, kind: wohnhaus }
+  enggasse-kober-28: { name: Enggasse Kober 28, kind: wohnhaus }
+  enggasse-kober-29-30: { name: Enggasse Kober 29 und 30, kind: hofstatt }
+  enggasse-kober-31: { name: Enggasse Kober 31, kind: hofstatt }
 ---
 
 # Judenviertel in Köln
@@ -188,3 +197,176 @@ Bella hat ihre Hälfte in vier gleichen Teilen an drei Kinder und einen Enkel ve
 - beside: backhaus-alter-markt, lomere-alter-markt
 
 Salomo von Basel und Hanna sowie Mannus und Pure übertragen das Haus. Salomo ist nach dem Corpus derselbe wie Salomo von Mainz, der 1301 „Zum Adler“ kauft. Der Eintrag steht im Schreinsbuch der Pfarrei St. Brigida, nicht im Judenschreinsbuch.
+
+## Zum Mist, Nennung 1286
+
+- source: kober-1920
+- page: S. 129, Nr. 20 XV (Judenschreinsbuch Nr. 172 und 173)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904939
+- owner: Josef und Rice, ein Drittel, Alexander und Pure, zwei Drittel
+- beside: enggasse-kober-19
+- opposite: haus-morart
+
+Rebecka und ihr zweiter Mann Gottschalk von Bonn verkaufen das Eckhaus an der Straße Unter Goldschmied. Weitere Besitzer vor 1349 kennt Kober nicht.
+
+## Enggasse Kober 16, Nennung 1291
+
+- source: kober-1920
+- page: S. 124, Nr. 16 X bis XII (Judenschreinsbuch Nr. 199 und 200)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904934
+- owner: Gottschalk, vier Sechstel, Samuel, Sohn des Gottschalk Lewe, ein Sechstel
+- beside: enggasse, enggasse-kober-17
+
+Das Haus zerfiel durch Erbe in Sechstel. Gottschalk kauft weitere Anteile, Samuel kauft ein Sechstel. Für den verpfändeten Anteil Josefs haften beide nicht. Es ist das vierte Haus vom Haus „Zum Mist“ aus.
+
+## Enggasse Kober 16, Nennung 1322
+
+- source: kober-1920
+- page: S. 124, Nr. 16 XIII bis XVI (Judenschreinsbuch Nr. 343 bis 347)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904934
+- owner: Gottschalk Lewe und Dulza, ein Viertel
+
+Samuel gibt sein Viertel seiner Frau Genta. Nach den Kindern geht es an Gottschalk Lewe und Dulza. Kober datiert nur den ersten Schritt.
+
+## Enggasse Kober 17, Nennung um 1280
+
+- source: kober-1920
+- page: S. 125, Nr. 17 XI (Judenschreinsbuch Nr. 139)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904935
+- owner: Jüdische Gemeinde Köln und Juda, Sohn des Mose
+- beside: enggasse-kober-16, enggasse-kober-18, synagogenhof
+
+Das dritte Haus vom Haus „Zum Mist“ aus reicht hinten an die Synagoge. Spätere Besitzer nennt Kober nicht.
+
+## Enggasse Kober 18, Nennung 1280
+
+- source: kober-1920
+- page: S. 126, Nr. 18 V (Judenschreinsbuch Nr. 140)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904936
+- owner: Suskind und Brune, zur Hälfte
+- beside: enggasse-kober-17, enggasse-kober-19
+
+Mose, genannt Bischof, gibt die Hälfte seinem Sohn Suskind und dessen Frau. Es ist das zweite Haus vom Haus „Zum Mist“ aus.
+
+## Enggasse Kober 18, Nennung um 1318
+
+- source: kober-1920
+- page: S. 126, Nr. 18 VIII (Judenschreinsbuch Nr. 331 und 332)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904936
+- owner: Brune und ihre Teilhaber
+
+Die Urkunden zum Nachbarhaus nennen Brune und ihre Teilhaber als Besitzer.
+
+## Enggasse Kober 19, Nennung 1287
+
+- source: kober-1920
+- page: S. 127, Nr. 19 IX und X (Judenschreinsbuch Nr. 176 und 178)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904937
+- owner: Josef und Rice, Alexander und Pure, zusammen sechs Siebtel
+- beside: zum-mist, enggasse-kober-18
+
+Das Haus war an sieben Kinder des Lazannus von Bonn vererbt. Für den Unterhalt der Waisen wurden 1286 fünf Siebtel verkauft, 1287 folgt ein weiteres.
+
+## Enggasse Kober 19, Nennung 1318
+
+- source: kober-1920
+- page: S. 127, Nr. 19 XI und XII (Judenschreinsbuch Nr. 331 und 332)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904937
+- owner: Simson der Kleine und Dilige, ein Anteil
+
+Isaak Schura und Bela verkaufen einen Anteil. Ein Teil gehört der Waise Uri, Sohn des Meir.
+
+## Enggasse Kober 26 und 27, Nennung 1270
+
+- source: kober-1920
+- page: S. 133, Nr. 26/27 V (Judenschreinsbuch Nr. 104)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- owner: Josef, Sohn des Jakob Morinaz, zur Hälfte
+- beside: haus-constantin, enggasse-kober-28
+
+Die Kinder Samuels verkaufen ihre Hälfte, der Vertrag wird in Sinzig geschlossen. Die zwei Häuser unter einem Dach stehen neben dem Eckhaus des Münzmeisters Constantin.
+
+## Enggasse Kober 26 und 27, Nennung 1306
+
+- source: kober-1920
+- page: S. 133, Nr. 26/27 VI (Judenschreinsbuch Nr. 273)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- beside: haus-constantin
+
+Das Wasser von den Häusern des Jakob von Bergheim soll 30 Fuß von der Kloake des Constantin-Hauses entfernt ablaufen. Kober ordnet die Stelle nur mit Fragezeichen diesem Grundstück zu.
+
+## Enggasse Kober 26 und 27, Nennung 1319
+
+- source: kober-1920
+- page: S. 133, Nr. 26/27 VII (Judenschreinsbuch Nr. 336)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- owner: Isaak von Lovenig und Bele
+
+Das ganze Haus gehört jetzt einem Paar. Wie es dazu kam, sagt Kober nicht.
+
+## Enggasse Kober 28, Nennung 1275
+
+- source: kober-1920
+- page: S. 133, Nr. 28 IV und V (Judenschreinsbuch Nr. 124 und 125)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- owner: Josef und Rice
+- beside: enggasse-kober-26-27, enggasse-kober-29-30
+
+Jakob und Gele bekommen das Haus und geben es im selben Monat ihrem Sohn Josef weiter.
+
+## Enggasse Kober 28, Nennung 1319
+
+- source: kober-1920
+- page: S. 133, Nr. 28 VI (Judenschreinsbuch Nr. 337 bis 339)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- owner: Simson, Sohn des Josef, und sein Teilhaber
+
+Das Haus ist beim Sohn Josefs. Für die Zeit um 1300 liegt damit nahe, dass es in der Familie blieb.
+
+## Enggasse Kober 29 und 30, Nennung um 1285
+
+- source: kober-1920
+- page: S. 133, Nr. 29/30 III (Judenschreinsbuch Nr. 168)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904943
+- owner: Josef und Rice
+- beside: enggasse-kober-28, enggasse-kober-31
+
+Rebecka, die Witwe des Lazannus von Bonn, verkauft den größeren Teil einer wüsten Stätte an den Nachbarn Josef.
+
+## Enggasse Kober 29 und 30, Nennung 1319
+
+- source: kober-1920
+- page: S. 134, Nr. 29 III bis V (Judenschreinsbuch Nr. 337 bis 339)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904944
+- owner: Josef von Ahrweiler und Genanna, westlicher Teil
+
+Im westlichen Teil ist nun von einem Haus die Rede, dem dritten von der Ecke. Michael, Sohn des Josef von Bergheim, verkauft es.
+
+## Enggasse Kober 29 und 30, Nennung 1324
+
+- source: kober-1920
+- page: S. 135, Nr. 30 II und III (Judenschreinsbuch Nr. 358 und 359)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904945
+- owner: Salomo der Kleine und Sara, ein Anteil am östlichen Teil
+
+Auch der östliche Teil heißt jetzt Haus, das vierte von der Ecke. Er teilt sich den Giebel mit dem fünften.
+
+## Enggasse Kober 31, Nennung um 1285
+
+- source: kober-1920
+- page: S. 134, Nr. 31 III (Judenschreinsbuch Nr. 166)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904944
+- owner: Mannus und Pure
+- beside: enggasse-kober-29-30
+- near: buergerhaus
+
+Der kleinere Teil derselben wüsten Stätte geht an den Nachbarn Mannus auf der anderen Seite.
+
+## Enggasse Kober 31, Nennung um 1325
+
+- source: kober-1920
+- page: S. 135, Nr. 31 II (Judenschreinsbuch Nr. 360)
+- link: https://sammlungen.ub.uni-frankfurt.de/freimann/content/pageview/1904945
+- owner: Salomo der Kleine und Sara, ein Anteil
+
+Joel von Kempen und Bela verkaufen einen Anteil an dem Haus, das hier jetzt steht.
