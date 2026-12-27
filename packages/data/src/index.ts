@@ -4,6 +4,7 @@ export type { Kin, Person, Role } from './kinship.ts';
 export type { Level } from './level.ts';
 export type { Area, Correction, Dataset, Line } from './load.ts';
 export type { Source } from './source.ts';
+export type { BlogPost } from './blog.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Origin } from './origin.ts';
 export type { Mention } from './mention.ts';

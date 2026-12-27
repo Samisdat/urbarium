@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('an own assumption links to the article that explains it', async ({ page }) => {
-    await page.goto('/#363700,5680000,6');
+    await page.goto('/karte#363700,5680000,6');
     await page.getByRole('button', { name: /^Hof zu Düssel/ }).click();
     const card = page.getByRole('dialog', { name: 'Hof zu Düssel' });
     await expect(card).toContainText('Eigene Annahme');
@@ -24,9 +24,10 @@ test('an own assumption links to the article that explains it', async ({ page })
     expect(await violations(page)).toEqual([]);
 });
 
-test('every article is listed, and its sources are links', async ({ page }) => {
-    await page.goto('/vorgehen');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('So gehe ich vor');
+test('every post is listed by kind, and its sources are links', async ({ page }) => {
+    await page.goto('/posts');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Beiträge');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['So gehe ich vor', 'Blog']);
     expect(await violations(page)).toEqual([]);
     await page.getByRole('link', { name: 'Wie ich den Wald von 1300 schätze' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wie ich den Wald von 1300 schätze');
@@ -38,4 +39,23 @@ test('every article is listed, and its sources are links', async ({ page }) => {
     await expect(page.getByRole('main')).toContainText('© Geologischer Dienst NRW, 2026, Daten bearbeitet');
     await expect(page.getByRole('link', { name: /^Datenlizenz Deutschland/ })).toBeVisible();
     expect(await violations(page)).toEqual([]);
+});
+
+test('the start page says the site is under construction and leads to the map', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('main')).toContainText('Proof of Concept');
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('link', { name: 'Zur Karte' }).click();
+    await expect(page).toHaveURL(/\/karte$/);
+    await expect(page.getByRole('application', { name: /^Karte/ })).toBeVisible();
+});
+
+test('a blog post says its kind and date and leads back to all posts', async ({ page }) => {
+    await page.goto('/posts');
+    await page.getByRole('link', { name: 'Eine Karte wie eine bestickte Buchseite' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Eine Karte wie eine bestickte Buchseite');
+    await expect(page.getByRole('main')).toContainText('Blog · 28. Dezember 2026');
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('link', { name: 'Beiträge' }).click();
+    await expect(page).toHaveURL(/\/posts$/);
 });

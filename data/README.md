@@ -19,6 +19,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
 | `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
+| `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
 
 ## Eine Nutzung eintragen

@@ -1,4 +1,4 @@
-/** The few blocks the articles in data/methods use. Anything else stays a paragraph. */
+/** The few blocks the posts in data/methods and data/blog use. Anything else stays a paragraph. */
 export type Block =
     | { kind: 'heading'; level: 2 | 3; text: string }
     | { kind: 'paragraph'; text: string }

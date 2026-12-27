@@ -45,7 +45,7 @@ export function Certainty({ statement, sources }: CertaintyProps) {
             {method !== undefined && (
                 <>
                     {' '}
-                    <SourceLink href={`/vorgehen/${method}`}>So gehe ich vor</SourceLink>
+                    <SourceLink href={`/posts/${method}`}>So gehe ich vor</SourceLink>
                 </>
             )}
         </small>

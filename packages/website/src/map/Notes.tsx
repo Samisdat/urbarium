@@ -64,7 +64,7 @@ export function Notes({ landUse, corrections, sources, methods }: NotesProps) {
             <ul>
                 {methods.map(({ id, title }) => (
                     <li key={id}>
-                        <SourceLink href={`/vorgehen/${id}`}>{title}</SourceLink>
+                        <SourceLink href={`/posts/${id}`}>{title}</SourceLink>
                     </li>
                 ))}
             </ul>
