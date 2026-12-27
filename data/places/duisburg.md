@@ -13,7 +13,9 @@ statements:
 precision:
   um 1120: { from: 1120, to: 1125, resolution: ort }
   '1129': { resolution: ort }
+  '1241': { resolution: ort }
   '1248': { resolution: ort }
+  um 1275: { from: 1251, to: 1300, resolution: ort }
   '1288': { resolution: ort }
   '1290': { resolution: ort }
 ---
@@ -44,6 +46,14 @@ Auf dem Wall um die Altstadt entsteht die erste Stadtmauer aus Stein.
 
 Eine Urkunde nennt die Einwohner cives, also Bürger. Krause hält die Entwicklung zur Stadt zu dieser Zeit für abgeschlossen.
 
+## Nennung 1241
+
+- source: reichssteuerliste-1241
+- page: MGH Constitutiones 3, S. 2 bis 5
+- link: http://www.koeblergerhard.de/Fontes/Reichssteuermatrikel1241.htm
+
+Duisburg zahlt dem König 50 Mark Steuer, die Juden im Ort zahlen dazu 15 Mark.
+
 ## Nennung 1248
 
 - source: lacomblet-1846
@@ -52,6 +62,14 @@ Eine Urkunde nennt die Einwohner cives, also Bürger. Krause hält die Entwicklu
 - holder: König Wilhelm von Holland
 
 Am 1. Mai bestätigt König Wilhelm im Lager vor Kaiserswerth den Bürgern von Duisburg ihre Freiheiten und Rechte. Das setzt voraus, dass sie diese Rechte schon hatten. Das Original liegt im Stadtarchiv Duisburg, der genaue Wortlaut ist noch nachzulesen.
+
+## Nennung um 1275
+
+- source: encyclopaedia-judaica-duisburg
+- page: Webseite
+- link: https://jewishvirtuallibrary.org/jsource/judaica/ejud_0002_0006_0_05454.html
+
+Seit der zweiten Hälfte des 13. Jahrhunderts gibt es eine kleine jüdische Siedlung. Sie endet 1350 mit der Ermordung ihrer Bewohner nach der Pest. Die Liste von 1241 nennt Juden in Duisburg schon früher.
 
 ## Nennung 1288
 
