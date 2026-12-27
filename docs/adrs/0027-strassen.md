@@ -109,8 +109,8 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 - Acht Straßen haben eine Datei: Kölnische Landstraße, Mauspfad, Hilinciweg,
   Hellweg, Brüderstraße, Kalkstraße und die Heerwege von Köln nach Dortmund und
   Soest. Sechs weitere Verläufe ohne datierte Nennung sind ein `weg`.
-- Rund 400 km sind nach der Uraufnahme gezeichnet und stehen bei 40 %. Rund
-  108 km stehen weiter bei 20 %. Alle erscheinen als vermutet. Stücke, die sich
+- Rund 445 km sind nach der Uraufnahme gezeichnet und stehen bei 40 %. Rund
+  65 km stehen weiter bei 20 %. Alle erscheinen als vermutet. Stücke, die sich
   zwei Straßen teilen, zählen dabei doppelt.
 - Am besten belegt ist, dass es Mauspfad (1289) und Heerweg Köln–Dortmund (1339)
   gab. Beide Nennungen stammen aus zweiter Hand.
@@ -123,10 +123,10 @@ unter `indirect` und zählt wie bei Orten halb (ADR 0019).
 ## Offen
 
 - **Overlay:** Existenz, Nennungen und die anderen Verläufe anzeigen.
-- **Fehlende Blätter:** Für rund 31 der 108 km mit `stationen` fehlen Blätter der
-  Uraufnahme, vor allem bei Düsseldorf-Gerresheim, Hohkeppel, Hattingen und
-  östlich von Wipperfürth. Für die übrigen 77 km liegen Blätter vor, dort ist
-  noch kein Weg eindeutig zugeordnet.
+- **Grobe Stücke:** Für die 65 km mit `stationen` liegen fast überall Blätter der
+  Uraufnahme vor. Dort ist aber noch kein Weg eindeutig zugeordnet, etwa im
+  Königsforst, im Duisburger Wald und im Balkhauser Tal. Dafür braucht es
+  Literatur zum Verlauf.
 - **Chaussee:** Ob ausgebaute Stücke weniger als 40 % bekommen sollen.
 - **Haus Bürgel:** Der Rhein floss um 1300 anders als heute. Wo die Straßen ihn
   dort querten, ist offen.

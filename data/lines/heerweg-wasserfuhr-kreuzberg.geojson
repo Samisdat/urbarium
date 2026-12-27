@@ -1,0 +1,17 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Wasserfuhr bis Kreuzberg",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-heerweg-soest", "topplus-open"],
+        "reason": "Nur Wasserfuhr und Kreuzberg sind als Stationen bekannt, dazwischen gerade verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [391400, 5665900],
+            [391575, 5668150]
+        ]
+    }
+}

@@ -9,7 +9,7 @@ stretches:
         reason: Der Artikel lässt den Weg in Urdenbach beginnen statt in Kaiserswerth. Noch nicht gezeichnet.
   - name: Ratingen bis Hattingen
     courses:
-      - lines: [hilinciweg-ratingen-eggerscheidt, hilinciweg-eggerscheidt-velbert, hilinciweg-velbert-bleiberg, hilinciweg-bleiberg-hattingen]
+      - lines: [hilinciweg-ratingen-eggerscheidt, hilinciweg-eggerscheidt-velbert, hilinciweg-velbert-bleiberg, hilinciweg-bleiberg-scherrenberg, hilinciweg-scherrenberg-hattingen]
   - name: Hattingen bis Bochum
     courses:
       - name: Über Blankenstein
