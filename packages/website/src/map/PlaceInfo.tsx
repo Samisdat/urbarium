@@ -39,6 +39,7 @@ const KINDS: Record<Place['kind'], string> = {
     pfarrkirche: 'Pfarrkirche',
     kloster: 'Kloster',
     stift: 'Stift',
+    synagoge: 'Synagoge',
     burg: 'Burg',
     ruine: 'Ruine',
     muehle: 'Mühle',
