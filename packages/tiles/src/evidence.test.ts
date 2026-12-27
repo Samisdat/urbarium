@@ -1,17 +1,19 @@
 import { loadDataset } from '@urbarium/data';
 import { describe, expect, it } from 'vitest';
 
-import { DATA_DIR, HEIGHTS_FILE } from './fingerprint.ts';
+import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from './fingerprint.ts';
 import { loadTerrain } from './heights.ts';
 import { estimateLandUse } from './landuse.ts';
+import { loadSoil } from './soil-hints.ts';
 
 import type { LandUse } from './landuse.ts';
 import type { ActivityFinding, Findings, UsageFinding } from '@urbarium/data';
 
 const terrain = await loadTerrain(HEIGHTS_FILE);
+const soil = await loadSoil(SOIL_FILE);
 const data = loadDataset(DATA_DIR);
 const estimate = (findings: Partial<Findings>) =>
-    estimateLandUse(terrain, { ...data, findings: { usages: [], activities: [], ...findings } });
+    estimateLandUse(terrain, soil, { ...data, findings: { usages: [], activities: [], ...findings } });
 const before = estimate({});
 
 /** Invented on purpose, in the middle of the Osterholz. Never copy this into data/. */

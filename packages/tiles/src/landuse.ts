@@ -6,6 +6,7 @@ import { inside, isNear, toLines, toPoints } from './geometry.ts';
 
 import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
+import type { Soil } from './soil-hints.ts';
 import type { Dataset } from '@urbarium/data';
 import type { Point } from '@urbarium/grid';
 
@@ -17,7 +18,7 @@ export const ASSUMPTIONS = {
 } as const;
 
 /** How much each hint speaks for woods. */
-const WEIGHTS = { oldWood: 1.6, slope: 1.1, remote: 0.9 } as const;
+const WEIGHTS = { oldWood: 1.6, slope: 1.1, remote: 0.9, poorSoil: 0.8 } as const;
 export const STEEP = 0.2;
 const REMOTE = 600;
 const CELL = 32;
@@ -46,9 +47,11 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** The indices of the `count` highest scores. */
 export function best(scores: readonly number[], count: number): Set<number> {
-    const ranked = scores.map((score, index) => ({ score, index })).filter(({ score }) => score > -Infinity);
-    ranked.sort((a, b) => b.score - a.score || a.index - b.index);
-    return new Set(ranked.slice(0, count).map(({ index }) => index));
+    const ranked: number[] = [];
+    for (const [index, score] of scores.entries()) if (score > -Infinity) ranked.push(index);
+    // Typed, because the whole square has more than a million cells.
+    const sorted = Uint32Array.from(ranked).sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0) || a - b);
+    return new Set(sorted.subarray(0, count));
 }
 
 export function sampler(terrain: Terrain) {
@@ -93,9 +96,9 @@ export function dense(points: readonly (readonly [number, number])[]): Point[] {
 
 /**
  * Estimates the use of the land at the time of the map. The amounts come from the literature, the places
- * from hints: old woods, slope, wet ground and the distance to farms.
+ * from hints: old woods, soil, slope, wet ground and the distance to farms.
  */
-export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
+export function estimateLandUse(terrain: Terrain, soil: Soil, data: LandData): LandUse {
     const columns = Math.round((COVERAGE.east - COVERAGE.west) / CELL);
     const rows = Math.round((COVERAGE.north - COVERAGE.south) / CELL);
     const cells: Point[] = Array.from({ length: columns * rows }, (_, index) => ({
@@ -115,7 +118,10 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
 
     const evidence = readFindings(cells, data.findings);
     const slopes = cells.map(gradient);
-    const wet = cells.map((cell, index) => evidence.allows(index, 'meadow') && isWet(cell, waters, at));
+    const soils = cells.map(({ x, y }) => soil(x, y, CELL));
+    const wet = cells.map(
+        (cell, index) => evidence.allows(index, 'meadow') && ((soils[index]?.wet ?? 0) > 0.5 || isWet(cell, waters, at))
+    );
     const remote = cells.map(cell => clamp(toPoints(cell, farms) / REMOTE));
     const steep = slopes.map(({ x, y }) => clamp(Math.hypot(x, y) / STEEP));
 
@@ -124,7 +130,8 @@ export function estimateLandUse(terrain: Terrain, data: LandData): LandUse {
         (cell, index) =>
             WEIGHTS.oldWood * Number(oldWoods.some(ring => inside(cell, ring))) +
             WEIGHTS.slope * (steep[index] ?? 0) +
-            WEIGHTS.remote * (remote[index] ?? 0)
+            WEIGHTS.remote * (remote[index] ?? 0) +
+            WEIGHTS.poorSoil * (soils[index]?.poor ?? 0)
     );
     blur2({ data: wooded, width: columns, height: rows }, 1.6);
     const reserved = applyActivities(cells, data.findings.activities, CELL, (index, use) =>

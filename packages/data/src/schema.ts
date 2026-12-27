@@ -37,6 +37,7 @@ export const periodSchema = z
         lateAfter: z.number().int(),
         landUse: z.strictObject({
             woodShare: z.number().min(0).max(1),
+            plainWoodShare: z.number().min(0).max(1),
             arablePerFarm: z.number().positive(),
             sources: z.array(id).min(1),
             /** The article that explains what of it is assumed (ADR 0031). */
