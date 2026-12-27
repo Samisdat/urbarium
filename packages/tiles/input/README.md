@@ -74,6 +74,9 @@ pnpm --filter @urbarium/tiles download boden
   es die Grundlage für die Landnutzung (ADR 0015): Wertzahl der
   Bodenschätzung, Stufe des Grundwassers und Stufe der Staunässe als Rot, Grün
   und Blau. Wertzahl 0 heißt, dass der Boden vom Menschen verändert ist.
-- Abruf der abgelegten Datei: 2026-12-27, vom Mac aus
+- `valleys.png` entsteht genauso: Weiß sind Talböden (Gley, Vega, Auenboden,
+  Niedermoor). Daraus und aus den Höhen berechnet `streams` die kleinen Bäche
+  (ADR 0035).
+- Abruf der abgelegten Dateien: 2026-12-27, vom Mac aus
 - Die Lizenz verlangt einen Quellenvermerk (ADR 0011). Er steht in
   `data/sources/bodenkarte-bk50.md` und auf der Seite.

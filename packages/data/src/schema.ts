@@ -263,6 +263,8 @@ export const lineSchema = z.strictObject({
         /** From bank to bank in metres, for large rivers. */
         width: z.number().positive().optional(),
         sources: z.array(id).min(1),
+        /** The article that explains an assumed course (ADR 0031). */
+        method: id.optional(),
         reason: text,
         valid: validitySchema.optional(),
     }),

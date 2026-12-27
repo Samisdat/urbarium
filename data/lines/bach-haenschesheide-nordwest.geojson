@@ -1,0 +1,21 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach nordwestlich von Hänschesheide",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [363088, 5682138],
+            [363005, 5682016],
+            [362963, 5681980],
+            [362768, 5681878],
+            [362738, 5681838]
+        ]
+    }
+}

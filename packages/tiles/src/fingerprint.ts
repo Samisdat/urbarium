@@ -14,6 +14,8 @@ export const HEIGHTS_FILE = local('../input/heights.png');
 export const SQUARE_FILE = local('../input/heights-square.png');
 /** Made by `download boden`. */
 export const SOIL_FILE = local('../input/soil.png');
+/** Made by `download boden`, for the brooks of `streams`. */
+export const VALLEY_FILE = local('../input/valleys.png');
 export const TILES_DIR = local('../../website/public/tiles');
 export const DATA_DIR = local('../../../data');
 export const LAND_USE_FILE = `${DATA_DIR}/estimates/land-use.json`;

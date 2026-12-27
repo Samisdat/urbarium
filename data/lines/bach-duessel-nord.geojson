@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach nördlich von Düssel",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [364513, 5682513],
+            [364508, 5682463],
+            [364370, 5682288],
+            [364348, 5682238],
+            [364359, 5682163],
+            [364402, 5682063],
+            [364398, 5681963],
+            [364363, 5681888],
+            [364292, 5681803],
+            [364227, 5681758]
+        ]
+    }
+}

@@ -147,11 +147,15 @@ export async function cutSoil(file: string, folder: string, area: Bounds): Promi
 
 const byte = (value: unknown): number => (typeof value === 'number' && value > 0 && value < 256 ? value : 0);
 
+/** Soils that brooks, floods and groundwater made. A Pseudogley is wet from rain and says nothing about brooks. */
+const isValleyFloor = (kind: string): boolean =>
+    ['gley', 'vega', 'aue', 'niedermoor'].some(word => kind.toLowerCase().replaceAll('pseudogley', '').includes(word));
+
 /**
- * Turns the cut-out soil map into the small picture the land use reads: rating, step of the groundwater and step of
- * the waterlogging as red, green and blue.
+ * Turns the cut-out soil map into two small pictures. The land use reads rating, step of the groundwater and step of
+ * the waterlogging as red, green and blue. The brooks read where valley floors are.
  */
-export async function packSoil(folder: string): Promise<Buffer> {
+export async function packSoil(folder: string): Promise<{ soil: Buffer; valleys: Buffer }> {
     const areas = JSON.parse(gunzipSync(readFileSync(join(folder, 'BK50.json.gz'))).toString('utf8')) as Row[];
     const { data, info } = await sharp(join(folder, 'BK50.png'))
         .toColourspace('grey16')
@@ -159,11 +163,21 @@ export async function packSoil(folder: string): Promise<Buffer> {
         .toBuffer({ resolveWithObject: true });
     const numbers = new Uint16Array(data.buffer, data.byteOffset, data.byteLength / 2);
     const cells = new Uint8Array(numbers.length * 3);
+    const floors = Uint8Array.from(numbers, number =>
+        isValleyFloor(textOf(areas[number - 1]?.['TYP_TEXT'])) ? 255 : 0
+    );
     for (const [cell, number] of numbers.entries()) {
         const area = areas[number - 1];
         cells.set([byte(area?.['BWZ_M']), byte(area?.['GW_STUFE']), byte(area?.['SW_STUFE'])], cell * 3);
     }
-    return sharp(cells, { raw: { width: info.width, height: info.height, channels: 3 } })
-        .png({ compressionLevel: 9, palette: false })
-        .toBuffer();
+    const { width, height } = info;
+    return {
+        soil: await sharp(cells, { raw: { width, height, channels: 3 } })
+            .png({ compressionLevel: 9, palette: false })
+            .toBuffer(),
+        valleys: await sharp(floors, { raw: { width, height, channels: 1 } })
+            .toColourspace('b-w')
+            .png({ compressionLevel: 9, palette: true, colours: 2 })
+            .toBuffer(),
+    };
 }

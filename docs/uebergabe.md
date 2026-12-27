@@ -78,7 +78,7 @@ Sonst gibt es Konflikte, vor allem bei den Kacheln.
 - Wüstungen (Issue #2).
 - Feine Stufen 5 und 6 für Wetter, Herdecke und Witten.
 - Waldflächen der Uraufnahme als besserer Hinweis (ADR 0015).
-- Bachnetz aus Talböden und Höhen vorzeichnen (ADR 0015).
+- Die 20 berechneten Bäche um Düssel mit der Uraufnahme vergleichen (ADR 0035).
 
 ### Technik
 

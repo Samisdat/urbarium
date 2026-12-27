@@ -1,0 +1,22 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach südlich von Krutscheid",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [364288, 5676388],
+            [364253, 5676423],
+            [364088, 5676480],
+            [364038, 5676495],
+            [363913, 5676488],
+            [363763, 5676563]
+        ]
+    }
+}

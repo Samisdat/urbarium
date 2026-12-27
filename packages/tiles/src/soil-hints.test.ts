@@ -19,9 +19,9 @@ afterEach(() => rmSync(folder, { recursive: true }));
 it('turns the areas of the soil map into hints', async () => {
     // Good soil, poor and waterlogged soil, wet ground, and a quarry without a rating.
     const areas = [
-        { BWZ_M: 75, GW_STUFE: 0, SW_STUFE: 0 },
-        { BWZ_M: 35, GW_STUFE: 0, SW_STUFE: 3 },
-        { BWZ_M: 55, GW_STUFE: 2, SW_STUFE: 2 },
+        { BWZ_M: 75, GW_STUFE: 0, SW_STUFE: 0, TYP_TEXT: 'Parabraunerde' },
+        { BWZ_M: 35, GW_STUFE: 0, SW_STUFE: 3, TYP_TEXT: 'Pseudogley' },
+        { BWZ_M: 55, GW_STUFE: 2, SW_STUFE: 2, TYP_TEXT: 'Pseudogley-Gley' },
         { BWZ_M: 0, GW_STUFE: 0, SW_STUFE: 0 },
     ];
     writeFileSync(join(folder, 'BK50.json.gz'), gzipSync(JSON.stringify(areas)));
@@ -30,7 +30,10 @@ it('turns the areas of the soil map into hints', async () => {
         .png()
         .toFile(join(folder, 'BK50.png'));
     const file = join(folder, 'soil.png');
-    writeFileSync(file, await packSoil(folder));
+    const { soil: picture, valleys } = await packSoil(folder);
+    writeFileSync(file, picture);
+    const floors = await sharp(valleys).toColourspace('b-w').raw().toBuffer();
+    expect([...floors]).toEqual([0, 0, 255, 0]);
 
     const soil = await loadSoil(file);
     const hintsAt = (column: number, row: number) =>

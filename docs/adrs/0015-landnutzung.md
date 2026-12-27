@@ -71,10 +71,8 @@ gemeint. Einzelheiten stehen in `data/methods/wald.md`.
 
 - **Wiesen ohne Bach:** Die Schätzung kennt sie, gezeichnet werden Wiesen nur als
   Band an eingetragenen Gewässern. Sichtbar würden sie mit den Bächen selbst.
-- **Bäche aus der Bodenkarte:** Talböden (Gley, Vega, Auenböden) folgen den
-  Bächen eng. Um Düssel liegen je nach Bach 82 bis 100 % des Laufs höchstens 50 m
-  von einem Talboden, zufällige Stellen nur zu 23 %. Zusammen mit den Höhen ließe
-  sich das Bachnetz des Quadrats vorzeichnen.
+- **Bäche:** Um Düssel sind kleine Bäche seit ADR 0035 vorgezeichnet, im übrigen
+  Quadrat fehlen sie.
 - **Waldanteil der Ebene:** Die 10 % sind eine Annahme ohne Quelle.
 - **Boden und Acker:** Die Wertzahl fließt noch nicht in die Lage der Äcker ein.
 - **Wald für das ganze Quadrat:** Das Land bietet die Waldflächen der Uraufnahme

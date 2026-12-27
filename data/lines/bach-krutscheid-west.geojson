@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Bach westlich von Krutscheid",
+        "kind": "bach",
+        "ground": "annahme",
+        "sources": ["geobasis-dgm", "bodenkarte-bk50"],
+        "method": "baeche",
+        "reason": "Lauf aus den heutigen Höhen und den Talböden der Bodenkarte berechnet, noch mit keiner alten Karte verglichen. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [364213, 5677363],
+            [364188, 5677363],
+            [364116, 5677309],
+            [364063, 5677213],
+            [364027, 5677038],
+            [364030, 5676938],
+            [364063, 5676838]
+        ]
+    }
+}
