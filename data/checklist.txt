@@ -211,3 +211,6 @@ data/places/haus-weitmar.md
 data/places/burg-gimborn.md
 data/places/stenshofturm.md
 data/places/puppenburg.md
+data/places/neuss.md
+data/places/uerdingen.md
+data/places/essen.md
