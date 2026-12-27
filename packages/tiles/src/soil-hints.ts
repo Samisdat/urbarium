@@ -8,7 +8,8 @@ import { SOIL_CELL } from './soil-cell.ts';
 const GOOD = 75;
 const POOR_SPAN = 40;
 /** Steps of the soil map: groundwater within about 60 cm of the surface, and strong waterlogging. */
-const HIGH_GROUNDWATER = [1, 2] as const;
+const HIGHEST_GROUNDWATER = 1;
+const HIGH_GROUNDWATER = 2;
 const STRONG_WATERLOGGING = 3;
 /** Cells over which built-up and dug-up ground takes the soil of its surroundings, about 1 km. */
 const SURROUNDINGS = 40;
@@ -23,42 +24,50 @@ interface SoilHints {
 
 export type Soil = (x: number, y: number, size: number) => SoilHints;
 
+/** The first cell whose centre lies at or behind `distance` metres from the edge of the map. */
+const firstCell = (distance: number) => Math.ceil(distance / SOIL_CELL - 0.5);
+
 /** Reads input/soil.png: rating, step of the groundwater and step of the waterlogging as red, green and blue. */
 export async function loadSoil(file: string): Promise<Soil> {
     const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const { width, height, channels } = info;
-    const at = (cell: number, channel: number) => data[cell * channels + channel] ?? 0;
-    const cells = Array.from({ length: width * height }, (_, cell) => cell);
 
-    // A rating of 0 means that people have changed the ground too much to rate it.
-    const known = cells.map(cell => Number(at(cell, 0) > 0));
-    const poor = cells.map(cell =>
-        known[cell] === 1 ? Math.min(1, Math.max(0, (GOOD - at(cell, 0)) / POOR_SPAN)) : 0
-    );
-    const weight = { data: [...known], width, height };
-    const nearby = { data: [...poor], width, height };
+    // A rating of 0 means that people have changed the ground too much to rate it. Typed arrays, because the map has
+    // almost six million cells.
+    const known = new Float32Array(width * height);
+    const poorness = new Float32Array(width * height);
+    for (let cell = 0; cell < known.length; cell++) {
+        const rating = data[cell * channels] ?? 0;
+        if (rating === 0) continue;
+        known[cell] = 1;
+        poorness[cell] = Math.min(1, Math.max(0, (GOOD - rating) / POOR_SPAN));
+    }
+    const weight = { data: known.slice(), width, height };
+    const nearby = { data: poorness.slice(), width, height };
     blur2(weight, SURROUNDINGS);
     blur2(nearby, SURROUNDINGS);
-    const poorness = Float32Array.from(cells, cell =>
-        known[cell] === 1 ? (poor[cell] ?? 0) : (nearby.data[cell] ?? 0) / Math.max(weight.data[cell] ?? 0, 1e-6)
-    );
+    for (let cell = 0; cell < known.length; cell++) {
+        if (known[cell] === 0) poorness[cell] = (nearby.data[cell] ?? 0) / Math.max(weight.data[cell] ?? 0, 1e-6);
+    }
 
     return (x, y, size) => {
-        const first = (from: number) => Math.max(0, Math.ceil((from - size / 2) / SOIL_CELL - 0.5));
-        const last = (from: number, count: number) => Math.min(count, Math.ceil((from + size / 2) / SOIL_CELL - 0.5));
-        const [left, top] = [x - EXTENT.west, EXTENT.north - y];
+        const left = x - EXTENT.west - size / 2;
+        const top = EXTENT.north - y - size / 2;
+        const lastColumn = Math.min(width, firstCell(left + size));
+        const lastRow = Math.min(height, firstCell(top + size));
         const sum: SoilHints = { poor: 0, wet: 0, waterlogged: 0 };
         let count = 0;
-        for (let row = first(top); row < last(top, height); row++) {
-            for (let column = first(left); column < last(left, width); column++) {
+        for (let row = Math.max(0, firstCell(top)); row < lastRow; row++) {
+            for (let column = Math.max(0, firstCell(left)); column < lastColumn; column++) {
                 const cell = row * width + column;
+                const groundwater = data[cell * channels + 1] ?? 0;
                 sum.poor += poorness[cell] ?? 0;
-                sum.wet += Number(HIGH_GROUNDWATER.some(step => step === at(cell, 1)));
-                sum.waterlogged += Number(at(cell, 2) >= STRONG_WATERLOGGING);
+                if (groundwater >= HIGHEST_GROUNDWATER && groundwater <= HIGH_GROUNDWATER) sum.wet++;
+                if ((data[cell * channels + 2] ?? 0) >= STRONG_WATERLOGGING) sum.waterlogged++;
                 count++;
             }
         }
-        const share = (value: number) => (count === 0 ? 0 : value / count);
-        return { poor: share(sum.poor), wet: share(sum.wet), waterlogged: share(sum.waterlogged) };
+        if (count === 0) return sum;
+        return { poor: sum.poor / count, wet: sum.wet / count, waterlogged: sum.waterlogged / count };
     };
 }

@@ -84,22 +84,15 @@ export function estimateOverview(terrain: Terrain, soil: Soil, data: OverviewDat
     }));
     const slopes = cells.map(gradient);
     const slopeOf = (index: number) => Math.hypot(slopes[index]?.x ?? 0, slopes[index]?.y ?? 0);
-    const soils = cells.map(({ x, y }) => soil(x, y, CELL));
     const wet = lowCells(data, columns, rows, at);
-    for (const [index, hints] of soils.entries()) if (hints.wet > 0.5) wet.add(index);
-
     const most = WEIGHTS.poorSoil + WEIGHTS.slope + WEIGHTS.waterlogged;
-    const wooded = {
-        data: soils.map(
-            ({ poor, waterlogged }, index) =>
-                (WEIGHTS.poorSoil * poor +
-                    WEIGHTS.slope * Math.min(1, slopeOf(index) / STEEP) +
-                    WEIGHTS.waterlogged * waterlogged) /
-                most
-        ),
-        width: columns,
-        height: rows,
+    const score = (x: number, y: number, index: number) => {
+        const hints = soil(x, y, CELL);
+        if (hints.wet > 0.5) wet.add(index);
+        const steep = Math.min(1, slopeOf(index) / STEEP);
+        return (WEIGHTS.poorSoil * hints.poor + WEIGHTS.slope * steep + WEIGHTS.waterlogged * hints.waterlogged) / most;
     };
+    const wooded = { data: cells.map(({ x, y }, index) => score(x, y, index)), width: columns, height: rows };
     blur2(wooded, SMOOTH);
     const reserved = applyActivities(cells, data.findings.activities, CELL, (index, use) =>
         wet.has(index) ? undefined : resistanceOf(use, wooded.data[index] ?? 0)

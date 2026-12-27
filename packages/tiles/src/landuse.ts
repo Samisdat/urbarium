@@ -47,9 +47,11 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** The indices of the `count` highest scores. */
 export function best(scores: readonly number[], count: number): Set<number> {
-    const ranked = scores.map((score, index) => ({ score, index })).filter(({ score }) => score > -Infinity);
-    ranked.sort((a, b) => b.score - a.score || a.index - b.index);
-    return new Set(ranked.slice(0, count).map(({ index }) => index));
+    const ranked: number[] = [];
+    for (const [index, score] of scores.entries()) if (score > -Infinity) ranked.push(index);
+    // Typed, because the whole square has more than a million cells.
+    const sorted = Uint32Array.from(ranked).sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0) || a - b);
+    return new Set(sorted.subarray(0, count));
 }
 
 export function sampler(terrain: Terrain) {
