@@ -36,3 +36,4 @@
 | [0032](0032-flurnamen.md) | Flurnamen als Hinweis auf die Nutzung | Akzeptiert |
 | [0033](0033-haeuser-eines-viertels.md) | Häuser eines Viertels in einer Datei | Akzeptiert |
 | [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |
+| [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |
