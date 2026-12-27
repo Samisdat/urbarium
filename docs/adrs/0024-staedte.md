@@ -4,7 +4,7 @@ Datum: 2026-12-24 · Status: Optik akzeptiert, Rest vorgeschlagen
 
 ## Kontext
 
-Eine Stadt ist heute ein einziger Punkt. Bastian möchte dort näher an Google
+Eine Stadt ist heute ein einziger Punkt. Ich möchte dort näher an Google
 Maps heran: Straßen, Gebäude und Einträge wie „Gerberei“.
 
 Köln eignet sich als Anfang. Die Schreinsbücher verzeichnen Hausbesitz schon um
@@ -22,7 +22,7 @@ Erst wenn sie überzeugt, folgen weitere Viertel, danach andere Städte.
 
 ### Optik: Land gestickt, Stadt gezeichnet
 
-Bastian am 2026-12-24: Stadt und Land unterscheiden sich in der Optik. Die Karte
+Meine Vorgabe am 2026-12-24: Stadt und Land unterscheiden sich in der Optik. Die Karte
 ist zunächst ganz in Farbe, ein Schalter hebt Belegtes hervor.
 
 - **Land:** Stickerei wie bisher, Vorbild Teppich von Bayeux.
