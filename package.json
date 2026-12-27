@@ -29,7 +29,7 @@
     "gate:push": "pnpm format:check && pnpm gate:fast && pnpm lint:dead && pnpm lint:tokens && pnpm test && pnpm test:hooks && pnpm check:data"
   },
   "devDependencies": {
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "lefthook": "^2.3.3",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
