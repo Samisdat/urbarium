@@ -82,14 +82,24 @@ async function writeAreas(database: DatabaseSync, table: Row, folder: string, ar
     const rows = Math.round((area.north - area.south) / SOIL_CELL);
     const raster: Raster = { columns, rows, cells: new Uint16Array(columns * rows) };
     const areas: Row[] = [];
+    /** Shapes that could not be read, counted by reason. They may lie outside the square. */
+    const unread = new Map<string, number>();
     for (const row of database.prepare(`SELECT * FROM ${quoted(name)}`).iterate()) {
         const blob = row[geometry];
         if (!(blob instanceof Uint8Array)) continue;
-        if (!fill(raster, ringsOf(blob), areas.length + 1, area, SOIL_CELL)) continue;
+        let rings: Ring[] = [];
+        try {
+            rings = ringsOf(blob);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            unread.set(reason, (unread.get(reason) ?? 0) + 1);
+        }
+        if (!fill(raster, rings, areas.length + 1, area, SOIL_CELL)) continue;
         areas.push(readable(row, geometry));
         if (areas.length > MOST_AREAS) return `Übersprungen: mehr als ${MOST_AREAS} Flächen im Quadrat`;
     }
-    if (areas.length === 0) return 'Keine Fläche im Quadrat';
+    const failures = [...unread].map(([reason, count]) => `\nNicht gelesen: ${count} × ${reason}`).join('');
+    if (areas.length === 0) return `Keine Fläche im Quadrat${failures}`;
 
     const picture = await sharp(raster.cells, { raw: { width: columns, height: rows, channels: 1 } })
         .toColourspace('grey16')
@@ -98,16 +108,7 @@ async function writeAreas(database: DatabaseSync, table: Row, folder: string, ar
     writeFileSync(join(folder, `${name}.png`), picture);
     writeFileSync(join(folder, `${name}.json.gz`), gzipSync(JSON.stringify(areas)));
     const empty = raster.cells.reduce((sum, value) => sum + (value === 0 ? 1 : 0), 0);
-    return `${areas.length} Flächen im Quadrat, ${((100 * empty) / raster.cells.length).toFixed(1)} % ohne Fläche`;
-}
-
-/** One table that cannot be read must not cost the others. The report says what went wrong. */
-async function tryAreas(...args: Parameters<typeof writeAreas>): Promise<string> {
-    try {
-        return await writeAreas(...args);
-    } catch (error) {
-        return `Fehler: ${error instanceof Error ? error.message : String(error)}`;
-    }
+    return `${areas.length} Flächen im Quadrat, ${((100 * empty) / raster.cells.length).toFixed(1)} % ohne Fläche${failures}`;
 }
 
 /**
@@ -118,9 +119,7 @@ export async function cutSoil(file: string, folder: string, area: Bounds): Promi
     mkdirSync(folder, { recursive: true });
     const database = new DatabaseSync(file, { readOnly: true });
     try {
-        const shapes = database
-            .prepare('SELECT table_name, column_name, geometry_type_name, srs_id FROM gpkg_geometry_columns')
-            .all();
+        const shapes = database.prepare('SELECT table_name, column_name, srs_id FROM gpkg_geometry_columns').all();
         const tables = database.prepare('SELECT table_name, data_type FROM gpkg_contents ORDER BY table_name').all();
         const report: string[] = [];
         for (const table of tables) {
@@ -135,12 +134,7 @@ export async function cutSoil(file: string, folder: string, area: Bounds): Promi
                 report.push(`Beispiel: ${JSON.stringify(readable(row, textOf(shape?.['column_name'])))}`);
             }
             if (shape !== undefined) {
-                const type = textOf(shape['geometry_type_name']).toUpperCase();
-                report.push(
-                    type.endsWith('POLYGON')
-                        ? await tryAreas(database, shape, folder, area)
-                        : `Übersprungen: Geometrie ${type}`
-                );
+                report.push(await writeAreas(database, shape, folder, area));
             }
             report.push('');
         }

@@ -63,7 +63,7 @@ function soilMap(srs = 25_832): string {
         CREATE TABLE BK50 (fid INTEGER, SHAPE BLOB, Bodentyp TEXT);
         CREATE TABLE Schluessel (Kürzel TEXT, Klartext TEXT);
         INSERT INTO gpkg_contents VALUES ('BK50', 'features'), ('Schluessel', 'attributes');
-        INSERT INTO gpkg_geometry_columns VALUES ('BK50', 'SHAPE', 'MULTIPOLYGON', ${srs});
+        INSERT INTO gpkg_geometry_columns VALUES ('BK50', 'SHAPE', 'GEOMETRY', ${srs});
         INSERT INTO Schluessel VALUES ('L', 'Parabraunerde');
     `);
     const insert = database.prepare('INSERT INTO BK50 VALUES (?, ?, ?)');
@@ -79,10 +79,30 @@ describe('ringsOf', () => {
         expect(ringsOf(geometry([[box(1, 2, 3, 4)]]))).toEqual([box(1, 2, 3, 4)]);
     });
 
+    it('reads a multisurface whose ring is a line and an arc', () => {
+        const part = (kind: number, count: number) => [Buffer.from([1]), uint(kind), uint(count)];
+        const shape = Buffer.concat([
+            Buffer.from([0x47, 0x50, 0, 1]),
+            uint(25_832),
+            ...[...part(12, 1), ...part(10, 1), ...part(9, 2)],
+            ...[...part(2, 2), numbers([0, 0, 4, 0])],
+            ...[...part(8, 3), numbers([4, 0, 2, 2, 0, 0])],
+        ]);
+        expect(ringsOf(shape)).toEqual([
+            [
+                [0, 0],
+                [4, 0],
+                [4, 0],
+                [2, 2],
+                [0, 0],
+            ],
+        ]);
+    });
+
     it('refuses shapes it cannot read', () => {
         const line = geometry([]);
-        line.writeUInt32LE(2, 41);
-        expect(() => ringsOf(line)).toThrow('Art 2');
+        line.writeUInt32LE(1, 41);
+        expect(() => ringsOf(line)).toThrow('Art 1');
         expect(() => ringsOf(Buffer.alloc(20))).toThrow('Keine Geometrie');
     });
 });
@@ -140,7 +160,7 @@ describe('cutSoil', () => {
         database.close();
 
         const report = await cutSoil(file, folder, AREA);
-        expect(report).toContain('Fehler: Keine Geometrie eines GeoPackage');
+        expect(report).toContain('Nicht gelesen: 1 × Keine Geometrie eines GeoPackage');
         expect(report).toContain('Übersprungen: mehr als 65535 Flächen im Quadrat');
         expect(report).toContain('2 Flächen im Quadrat');
         expect(existsSync(join(folder, 'B_zu_viele.png'))).toBe(false);
