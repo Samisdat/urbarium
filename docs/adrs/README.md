@@ -37,3 +37,4 @@
 | [0033](0033-haeuser-eines-viertels.md) | Häuser eines Viertels in einer Datei | Akzeptiert |
 | [0034](0034-kirchhoefe.md) | Kirchhöfe als Teil der Kirche | Akzeptiert |
 | [0035](0035-baeche.md) | Kleine Bäche aus Höhen und Boden vorzeichnen | Vorgeschlagen |
+| [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |

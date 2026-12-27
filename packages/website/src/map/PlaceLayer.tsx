@@ -15,6 +15,7 @@ const RANK: Record<PlaceKind, number> = {
     stift: 1,
     dorf: 2,
     pfarrkirche: 3,
+    synagoge: 3,
     burg: 4,
     ruine: 5,
     rheinzoll: 5,
