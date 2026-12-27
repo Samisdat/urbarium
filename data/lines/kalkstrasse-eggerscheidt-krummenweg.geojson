@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kalkstraße, Eggerscheidt bis Krummenweg",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-kalkstrasse", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden. Auf der Uraufnahme ist hier kein eindeutiger Weg zu erkennen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [352878, 5687213],
+            [351970, 5688677],
+            [351500, 5689615]
+        ]
+    }
+}

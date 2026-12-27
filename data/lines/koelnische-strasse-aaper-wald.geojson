@@ -1,0 +1,40 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Gerresheim bis Aaper Wald",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Bei Krumme Trasse 1. An Haus Roland vorbei, nach Wegen der Uraufnahme. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [350510, 5678985],
+            [350457, 5679045],
+            [350337, 5679309],
+            [350275, 5679346],
+            [350181, 5679440],
+            [350126, 5679520],
+            [350113, 5679564],
+            [350191, 5679740],
+            [350234, 5679805],
+            [350245, 5679870],
+            [350282, 5679954],
+            [350258, 5680090],
+            [350275, 5680112],
+            [350345, 5680150],
+            [350369, 5680198],
+            [350003, 5680605],
+            [349967, 5680670],
+            [349960, 5680780],
+            [349853, 5680917],
+            [349850, 5681136],
+            [349826, 5681291],
+            [349815, 5681484],
+            [349865, 5681646],
+            [349850, 5682005],
+            [349910, 5682015]
+        ]
+    }
+}

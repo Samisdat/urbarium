@@ -1,0 +1,35 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Brüderstraße, Merheim bis Brück",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["kuladig-bruederstrasse", "uraufnahme"],
+        "reason": "Bis zur Kreuzung mit dem Mauspfad in Brück, nach Wegen der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361965, 5645280],
+            [362020, 5645236],
+            [362125, 5645197],
+            [362275, 5645187],
+            [362333, 5645241],
+            [362385, 5645198],
+            [362440, 5645196],
+            [362695, 5645238],
+            [362875, 5645292],
+            [362946, 5645343],
+            [363035, 5645348],
+            [363476, 5645473],
+            [364205, 5645630],
+            [364350, 5645678],
+            [364440, 5645684],
+            [364600, 5645662],
+            [364801, 5645540],
+            [364875, 5645541],
+            [365070, 5645608],
+            [365105, 5645635]
+        ]
+    }
+}

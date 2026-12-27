@@ -1,0 +1,40 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Erkrath, Hofermühle bis Heiligenhaus",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Bei Krumme Trasse 2. Gezeichnet nach Wegen der Uraufnahme, ab Heiligenhaus gemeinsam mit dem Hilinciweg. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [357190, 5687000],
+            [357175, 5687035],
+            [357184, 5687070],
+            [357237, 5687130],
+            [357270, 5687215],
+            [357372, 5687314],
+            [357381, 5687505],
+            [357432, 5687700],
+            [357522, 5687820],
+            [357536, 5687885],
+            [357577, 5687932],
+            [357720, 5687955],
+            [357940, 5687954],
+            [358020, 5687930],
+            [358245, 5687946],
+            [358507, 5688076],
+            [358635, 5688084],
+            [358925, 5688202],
+            [359046, 5688283],
+            [359145, 5688287],
+            [359330, 5688322],
+            [359387, 5688362],
+            [359520, 5688390],
+            [359925, 5688395],
+            [360000, 5688380]
+        ]
+    }
+}

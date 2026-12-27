@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Brüderstraße, Brück bis Steinhaus",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-bruederstrasse", "topplus-open"],
+        "reason": "Durch den Königsforst südlich an Lustheide vorbei. Grob nach heutigen Straßen verbunden. Auf der Uraufnahme laufen dort mehrere Waldwege nebeneinander."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [365105, 5645635],
+            [366414, 5645789],
+            [367272, 5645688],
+            [368282, 5645789],
+            [368990, 5645839],
+            [370202, 5646041],
+            [371010, 5646445],
+            [371345, 5646850]
+        ]
+    }
+}

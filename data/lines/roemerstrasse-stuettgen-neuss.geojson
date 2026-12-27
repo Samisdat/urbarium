@@ -1,0 +1,50 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alte Römerstraße, Stüttgen bis Neuss",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Über Grimlinghausen und die Erft, nach einem durchgehenden Weg der Uraufnahme. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [344395, 5669995],
+            [344355, 5669964],
+            [344326, 5669976],
+            [344185, 5670124],
+            [343830, 5670450],
+            [343426, 5670854],
+            [343335, 5670925],
+            [342938, 5671324],
+            [342865, 5671375],
+            [342534, 5671713],
+            [342455, 5671770],
+            [342317, 5671910],
+            [342277, 5672011],
+            [342110, 5672017],
+            [341895, 5672130],
+            [341830, 5672190],
+            [341770, 5672197],
+            [341575, 5672305],
+            [341462, 5672414],
+            [341369, 5672418],
+            [341245, 5672486],
+            [341155, 5672516],
+            [341075, 5672585],
+            [340680, 5672802],
+            [340502, 5672920],
+            [340415, 5672953],
+            [339730, 5673340],
+            [339688, 5673378],
+            [339619, 5673490],
+            [339545, 5673540],
+            [339510, 5673630],
+            [339375, 5673795],
+            [339359, 5673838],
+            [339289, 5673895],
+            [339260, 5673955]
+        ]
+    }
+}

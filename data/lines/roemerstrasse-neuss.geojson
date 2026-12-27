@@ -1,0 +1,18 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alte Römerstraße, durch Neuss",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Grob nach heutigen Straßen verbunden. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [339260, 5673955],
+            [339121, 5674243],
+            [338566, 5675101]
+        ]
+    }
+}

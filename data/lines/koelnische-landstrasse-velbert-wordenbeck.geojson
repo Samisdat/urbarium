@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Velbert bis Wordenbeck",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Nach einem durchgehenden Weg der Uraufnahme. Die Stelle von Dalbecksbaum ist geschätzt. Teile davon sind 1846 schon ausgebaute Chaussee und können jünger sein als der alte Weg."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [362161, 5690678],
+            [362250, 5690715],
+            [362257, 5690780],
+            [362202, 5690876],
+            [362136, 5691196],
+            [362125, 5691325],
+            [362133, 5691635],
+            [362096, 5691780],
+            [362031, 5691896],
+            [362011, 5692006],
+            [361995, 5692235]
+        ]
+    }
+}

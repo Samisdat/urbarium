@@ -1,0 +1,35 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Kreuzberg bis Anschlag",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-heerweg-soest", "uraufnahme"],
+        "reason": "Auf dem Höhenrücken, nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [391575, 5668150],
+            [391609, 5668170],
+            [391884, 5668474],
+            [391965, 5668513],
+            [392073, 5668594],
+            [392210, 5668619],
+            [392311, 5668659],
+            [392450, 5668672],
+            [392535, 5668724],
+            [392727, 5668778],
+            [392915, 5668902],
+            [393085, 5668976],
+            [393395, 5669082],
+            [393629, 5669263],
+            [393749, 5669258],
+            [393840, 5669226],
+            [394150, 5669162],
+            [394425, 5669149],
+            [394541, 5669116],
+            [394895, 5669125]
+        ]
+    }
+}

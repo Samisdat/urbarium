@@ -3,17 +3,17 @@ name: Kölnische Landstraße
 stretches:
   - name: Rhein bis Trills
     courses:
-      - lines: [koelnische-landstrasse-hilden]
+      - lines: [koelnische-landstrasse-buergel-hellerhof, koelnische-landstrasse-hellerhof-trills]
       - name: Über Gerresheim zum Rhein bei Neuss
         sources: [herzog-strata-coloniensis]
         reason: Herzog berichtet, dass andere Forscher die Straße von Mettmann über Hubbelrath und Gerresheim führen. Noch nicht gezeichnet.
   - name: Trills bis Velbert
     courses:
-      - lines: [koelnische-landstrasse-thunis, koelnische-landstrasse, koelnische-landstrasse-toenisheide]
-      - lines: [koelnische-landstrasse-mettmann]
+      - lines: [koelnische-landstrasse-thunis, koelnische-landstrasse-millrath-trills, koelnische-landstrasse, koelnische-landstrasse-toenisheide]
+      - lines: [koelnische-landstrasse-trills-neandertal, koelnische-landstrasse-mettmann, koelnische-landstrasse-bibelskirch, koelnische-landstrasse-flandersbach, koelnische-landstrasse-schlagbaum-velbert]
   - name: Velbert bis Werden
     courses:
-      - lines: [koelnische-landstrasse-werden]
+      - lines: [koelnische-landstrasse-velbert-wordenbeck, koelnische-landstrasse-wordenbeck-werden]
 precision:
   '1065': { resolution: gebiet }
 ---

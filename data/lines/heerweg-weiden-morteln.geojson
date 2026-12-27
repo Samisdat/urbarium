@@ -1,0 +1,30 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, Weiden bis Morteln",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-heerweg-soest", "uraufnahme"],
+        "reason": "Nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [376990, 5658765],
+            [376997, 5658804],
+            [377017, 5658823],
+            [377130, 5658844],
+            [377206, 5658883],
+            [377330, 5658906],
+            [377386, 5658933],
+            [377485, 5658937],
+            [377542, 5658973],
+            [377695, 5659004],
+            [377770, 5659037],
+            [377845, 5659048],
+            [377920, 5659087],
+            [378010, 5659105],
+            [378010, 5659095]
+        ]
+    }
+}

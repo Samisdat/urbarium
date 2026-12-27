@@ -1,0 +1,43 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Ratingen, Selbeck bis Saarn",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["kuladig-landsberger-busch", "wikipedia-koelnische-landstrasse", "uraufnahme"],
+        "reason": "Bei Krumme Trasse 1. Gezeichnet nach einem Weg der Uraufnahme. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [351225, 5693000],
+            [351245, 5693155],
+            [351240, 5693625],
+            [351196, 5693885],
+            [351195, 5693975],
+            [351237, 5694235],
+            [351291, 5694310],
+            [351313, 5694395],
+            [351287, 5694595],
+            [351370, 5694705],
+            [351488, 5695105],
+            [351491, 5695195],
+            [351518, 5695330],
+            [351855, 5695660],
+            [351935, 5695712],
+            [351913, 5695755],
+            [351916, 5695785],
+            [351964, 5695870],
+            [352089, 5696003],
+            [352089, 5696140],
+            [352153, 5696225],
+            [352179, 5696320],
+            [352323, 5696460],
+            [352372, 5696545],
+            [352475, 5696660],
+            [352485, 5696720],
+            [352473, 5696805],
+            [352425, 5696900]
+        ]
+    }
+}

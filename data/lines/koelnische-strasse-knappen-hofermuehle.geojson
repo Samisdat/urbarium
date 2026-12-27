@@ -1,0 +1,19 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Straße über Erkrath, Knappen bis Hofermühle",
+        "kind": "weg",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Bei Krumme Trasse 2, eher Reitweg als Fahrweg. Grob nach heutigen Straßen verbunden. Auf der Uraufnahme ist hier kein eindeutiger Weg zu erkennen. Eine Nennung mit Jahr ist nicht bekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [357575, 5684480],
+            [357970, 5685162],
+            [356909, 5685970],
+            [357190, 5687000]
+        ]
+    }
+}

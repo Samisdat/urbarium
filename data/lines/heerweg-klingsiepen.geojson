@@ -1,0 +1,20 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Soest, bei Klingsiepen",
+        "kind": "strasse",
+        "ground": "verlauf",
+        "sources": ["wikipedia-heerweg-soest", "uraufnahme"],
+        "reason": "Nach einem durchgehenden Weg der Uraufnahme."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [385585, 5662990],
+            [385698, 5663012],
+            [385770, 5663048],
+            [386015, 5663245],
+            [386010, 5663300]
+        ]
+    }
+}
