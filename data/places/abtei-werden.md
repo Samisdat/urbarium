@@ -5,6 +5,9 @@ statements:
   position:
     ground: bau
     sources: [kuladig-werden]
+  residents:
+    ground: abgeleitet
+    sources: [stuewer-1980]
 precision:
   '1198': { resolution: anlage }
   '1288': { resolution: anlage }
@@ -19,6 +22,12 @@ precision:
 - level: belegt
 - reason: Die Abteikirche steht noch, Koordinate nach KuLaDig.
 - link: https://www.kuladig.de/Objektansicht/Drucken/A-KHB-20080423-0030
+
+## Einwohner
+
+- households: 7 bis 10
+- householdSize: 1 bis 1
+- reason: Gezählt sind Mönche, ein Haushalt je Mönch. Urkunden nennen 1263 nur 7 und 1348 nur 8 Mitglieder des Konvents, um 1209 sicher 9 (Stüwer, S. 123 f.). Gesinde ist nicht mitgezählt.
 
 ## Nennung 1198
 

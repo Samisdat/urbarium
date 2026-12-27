@@ -4,7 +4,7 @@ Datum: 2026-12-24 · Status: Vorgeschlagen
 
 ## Kontext
 
-Bastian möchte zu jeder dargestellten Angabe wissen, woher sie stammt und wie
+Ich möchte zu jeder dargestellten Angabe wissen, woher sie stammt und wie
 wahrscheinlich sie stimmt. Bisher gab es drei Stufen für den ganzen Ort. Lage
 und Einwohner nannten ihre Quelle nur im Fließtext, Grundherr und Inhaber
 hatten gar keine Einstufung.

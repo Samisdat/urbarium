@@ -4,7 +4,7 @@ Datum: 2026-12-25 · Status: Vorgeschlagen
 
 ## Kontext
 
-Bastians Idee: Höfe versorgten sich im Grundsatz selbst, Überschüsse wurden
+Meine Idee: Höfe versorgten sich im Grundsatz selbst, Überschüsse wurden
 gehandelt. Dann sagt, was geliefert oder gehandelt wurde, auch etwas über das Land.
 ADR 0016 kann das schon ausdrücken, kannte aber nur Wald ohne nähere Angabe und nur
 die Pferdezucht als Tätigkeit.
