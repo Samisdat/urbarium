@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,7 @@ async function fetchAll(name: string, jobs: readonly Job[]): Promise<void> {
 /** The soil map is one file of 641 MB. curl shows its progress and goes on where a broken download stopped. */
 async function fetchSoil(): Promise<void> {
     const folder = join(FOLDER, 'boden');
-    const original = join(folder, 'original');
+    const original = join(folder, 'bk50.gpkg');
     const archive = join(folder, 'bk50.zip');
     mkdirSync(folder, { recursive: true });
     if (!existsSync(archive)) {
@@ -53,17 +53,25 @@ async function fetchSoil(): Promise<void> {
         }
         renameSync(part, archive);
     }
-    rmSync(original, { recursive: true, force: true });
-    execFileSync('unzip', ['-q', archive, '-d', original], { stdio: 'inherit' });
-    const files = readdirSync(original, { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.gpkg'));
-    const [file] = files;
-    if (file === undefined || files.length > 1) throw new Error(`${files.length} GeoPackages im Archiv statt einem`);
+    // Only the GeoPackage, under a name of our own: macOS refuses the umlauts in the other files' names.
+    const inside = execFileSync('unzip', ['-Z1', archive], { encoding: 'latin1' }).split(/\r?\n/);
+    const count = inside.filter(name => name.endsWith('.gpkg')).length;
+    if (count !== 1) throw new Error(`${count} GeoPackages im Archiv statt einem`);
+    say('Entpacke …\n');
+    // Left over from the first version of this script, which unpacked everything.
+    rmSync(join(folder, 'original'), { recursive: true, force: true });
+    const output = openSync(original, 'w');
+    try {
+        execFileSync('unzip', ['-p', archive, '*.gpkg'], { stdio: ['ignore', output, 'inherit'] });
+    } finally {
+        closeSync(output);
+    }
 
     say('Schneide das Quadrat aus …\n');
     const result = join(folder, 'quadrat');
     rmSync(result, { recursive: true, force: true });
-    say(`${await cutSoil(join(original, file), result, EXTENT)}\n`);
-    rmSync(original, { recursive: true });
+    say(`${await cutSoil(original, result, EXTENT)}\n`);
+    rmSync(original);
     execFileSync('tar', ['-czf', 'boden-quadrat.tar.gz', 'quadrat'], { cwd: folder });
     const target = join(folder, 'boden-quadrat.tar.gz');
     say(`Fertig: ${target} (${(statSync(target).size / 1e6).toFixed(1)} MB)\n`);
