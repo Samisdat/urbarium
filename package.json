@@ -1,0 +1,44 @@
+{
+  "name": "urbarium-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "pnpm --filter @urbarium/website dev",
+    "build": "pnpm build:tokens && pnpm --filter @urbarium/website build",
+    "build:tokens": "pnpm --filter @urbarium/color-scheme build",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --type-aware --deny-warnings .",
+    "lint:css": "stylelint \"packages/website/src/**/*.tsx\" --max-warnings 0",
+    "typecheck": "pnpm -r --no-bail exec tsc --noEmit",
+    "lint:dead": "knip",
+    "lint:suppressions": "node scripts/gates/check-suppressions.mjs",
+    "lint:tokens": "pnpm build:tokens && git diff --exit-code -- packages/color-scheme/generated",
+    "lint:secrets": "node scripts/gates/check-secrets.mjs",
+    "test": "vitest run",
+    "test:hooks": "node --test \"scripts/**/*.test.mjs\"",
+    "e2e": "pnpm --filter @urbarium/website e2e",
+    "check:data": "pnpm --filter @urbarium/data check",
+    "gate:fast": "pnpm lint && pnpm lint:css && pnpm lint:suppressions && pnpm typecheck",
+    "gate:push": "pnpm format:check && pnpm gate:fast && pnpm lint:dead && pnpm lint:tokens && pnpm test && pnpm test:hooks && pnpm check:data"
+  },
+  "devDependencies": {
+    "knip": "^6.57.0",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "postcss-styled-syntax": "^0.7.4",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621"
+}

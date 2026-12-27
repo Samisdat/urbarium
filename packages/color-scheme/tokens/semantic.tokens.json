@@ -1,0 +1,87 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "surface": {
+    "$type": "color",
+    "map": {
+      "$value": "{dye.linen}"
+    },
+    "card": {
+      "$value": "{dye.vellum}"
+    }
+  },
+  "text": {
+    "$type": "color",
+    "default": {
+      "$value": "{dye.iron-gall.ink}"
+    },
+    "link": {
+      "$value": "{dye.woad.ink}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{dye.madder.yarn}"
+    }
+  },
+  "yarn": {
+    "$type": "color",
+    "madder": {
+      "$value": "{dye.madder.yarn}"
+    },
+    "vermilion": {
+      "$value": "{dye.vermilion.yarn}"
+    },
+    "woad": {
+      "$value": "{dye.woad.yarn}"
+    },
+    "lapis": {
+      "$value": "{dye.lapis.yarn}"
+    },
+    "verdigris": {
+      "$value": "{dye.verdigris.yarn}"
+    },
+    "weld": {
+      "$value": "{dye.weld.yarn}"
+    },
+    "ochre": {
+      "$value": "{dye.ochre.yarn}"
+    },
+    "gilt": {
+      "$value": "{dye.gilt.yarn}"
+    },
+    "iron-gall": {
+      "$value": "{dye.iron-gall.yarn}"
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "madder": {
+      "$value": "{dye.madder.ink}"
+    },
+    "vermilion": {
+      "$value": "{dye.vermilion.ink}"
+    },
+    "woad": {
+      "$value": "{dye.woad.ink}"
+    },
+    "lapis": {
+      "$value": "{dye.lapis.ink}"
+    },
+    "verdigris": {
+      "$value": "{dye.verdigris.ink}"
+    },
+    "weld": {
+      "$value": "{dye.weld.ink}"
+    },
+    "ochre": {
+      "$value": "{dye.ochre.ink}"
+    },
+    "gilt": {
+      "$value": "{dye.gilt.ink}"
+    },
+    "iron-gall": {
+      "$value": "{dye.iron-gall.ink}"
+    }
+  }
+}

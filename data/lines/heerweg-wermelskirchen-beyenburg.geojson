@@ -1,0 +1,37 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Heerweg Köln–Dortmund, Wermelskirchen bis Beyenburg",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-koeln-schwelm", "wikipedia-heerweg", "topplus-open"],
+        "reason": "Über Lennep zur Wupper bei Beyenburg, dazwischen etwa wie die heutigen Landstraßen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [375110, 5667203],
+            [375514, 5667354],
+            [376626, 5667556],
+            [377534, 5667708],
+            [378342, 5668011],
+            [378646, 5668566],
+            [378696, 5669677],
+            [378444, 5670182],
+            [377989, 5670687],
+            [377969, 5671445],
+            [378342, 5671899],
+            [378282, 5672314],
+            [378636, 5672668],
+            [379090, 5673425],
+            [379394, 5674132],
+            [379696, 5674839],
+            [379898, 5675546],
+            [380000, 5676556],
+            [380100, 5677667],
+            [379898, 5678273],
+            [380302, 5678677],
+            [380606, 5679000]
+        ]
+    }
+}

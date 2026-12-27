@@ -1,0 +1,25 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Südlicher Arm am Homberger Werth",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 130,
+        "sources": ["krause-ruhrort"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Vor der Mündung umfloss die Ruhr eine Insel, das Homberger Werth. Dort entstand später Ruhrort."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [343421, 5702543],
+            [343379, 5702339],
+            [343251, 5702131],
+            [343007, 5702005],
+            [342713, 5702051],
+            [342388, 5702240],
+            [342124, 5702458],
+            [341950, 5702635],
+            [341729, 5702805]
+        ]
+    }
+}

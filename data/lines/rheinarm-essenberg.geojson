@@ -1,0 +1,23 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Rheinarm bei Essenberg",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 180,
+        "sources": ["krause-ruhrort"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Der Rhein teilte sich hier um eine schmale Insel, das ist der östliche Arm."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [341352, 5700996],
+            [341621, 5701166],
+            [341859, 5701383],
+            [341995, 5701742],
+            [341998, 5702107],
+            [341896, 5702455],
+            [341726, 5702737]
+        ]
+    }
+}

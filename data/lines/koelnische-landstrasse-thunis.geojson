@@ -1,0 +1,22 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Thunis bis Trills",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-hohlwege-thunis", "wikipedia-koelnische-landstrasse", "topplus-open"],
+        "reason": "Schließt an den Weg der Uraufnahme an und führt über die Thunisbrücke und Millrath nach Trills, zwischen den Stationen nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [359577, 5676633],
+            [359400, 5676200],
+            [359258, 5675886],
+            [358736, 5675698],
+            [358030, 5675546],
+            [357322, 5675243],
+            [356818, 5675142]
+        ]
+    }
+}

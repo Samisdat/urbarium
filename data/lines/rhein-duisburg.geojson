@@ -1,0 +1,26 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Rhein bei Duisburg",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 400,
+        "sources": ["krause-ruhrort", "krause-2008"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Der Rhein war schon vor dem Jahr 1000 nach Westen durchgebrochen. Eine jüngere Skizze von Günter Krause zeichnet das neue Bett gut einen Kilometer weiter östlich, nennt dafür aber kein Jahr."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [341188, 5700410],
+            [341341, 5700745],
+            [341355, 5701041],
+            [341360, 5701361],
+            [341430, 5701677],
+            [341525, 5702038],
+            [341608, 5702354],
+            [341680, 5702625],
+            [341732, 5702850],
+            [341720, 5702997]
+        ]
+    }
+}

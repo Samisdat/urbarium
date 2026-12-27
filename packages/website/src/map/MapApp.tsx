@@ -1,0 +1,148 @@
+'use client';
+
+import { styled } from '@linaria/react';
+import { useMemo } from 'react';
+
+import { AttestedSwitch } from './AttestedSwitch.tsx';
+import { EmbroideryDefs } from './Embroidery.tsx';
+import { Entries } from './Entries.tsx';
+import { Frieze } from './Frieze.tsx';
+import { LayerSwitches } from './LayerSwitches.tsx';
+import { MapView } from './MapView.tsx';
+import { Notes } from './Notes.tsx';
+import { SelectedCard } from './SelectedCard.tsx';
+import { useSelection } from './useSelection.ts';
+
+import type { Directory, Spot } from './directory.ts';
+import type { LandShares } from './LandUseNote.tsx';
+import type { Correction, Family, Line, Lord, Method, Person, Place, Source, Trade } from '@urbarium/data';
+
+const Layout = styled.main`
+    display: grid;
+    grid-template-rows: auto minmax(0, 3fr) minmax(0, 2fr) auto;
+    height: 100dvh;
+
+    @media (width >= 800px) {
+        grid-template-columns: minmax(0, 1fr) 27rem;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+
+        > svg {
+            grid-column: 1 / -1;
+        }
+    }
+`;
+
+/** The place for the list and for the card that opens over it. */
+const Side = styled.div`
+    position: relative;
+    min-height: 0;
+    border: solid var(--yarn-gilt);
+    border-width: 7px 0 0;
+    outline: 2.5px solid var(--yarn-iron-gall);
+    background: var(--surface-card);
+    box-shadow: inset 0 2.5px 0 var(--yarn-iron-gall);
+
+    @media (width >= 800px) {
+        border-width: 0 0 0 7px;
+        box-shadow: inset 2.5px 0 0 var(--yarn-iron-gall);
+    }
+`;
+
+const Panel = styled.div`
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 1rem;
+
+    h1 {
+        margin: 0;
+        color: var(--ink-vermilion);
+        font:
+            400 2.1rem/1.2 'Uncial Antiqua',
+            Georgia,
+            serif;
+    }
+
+    h2 {
+        margin: 0 0 0.5rem;
+        color: var(--ink-madder);
+        font:
+            400 1.3rem/1.2 'Uncial Antiqua',
+            Georgia,
+            serif;
+    }
+`;
+
+interface MapAppProps {
+    landUse: LandShares;
+    places: Place[];
+    lines: Line[];
+    lords: Record<string, Lord>;
+    corrections: readonly Correction[];
+    sources: Record<string, Source>;
+    trade: readonly Trade[];
+    people: readonly Person[];
+    families: readonly Family[];
+    /** Names and points of all places, also beyond the edge of the map. */
+    spots: Record<string, Spot>;
+    methods: readonly Pick<Method, 'id' | 'title'>[];
+}
+
+export function MapApp(props: MapAppProps) {
+    const { landUse, places, lines, corrections, sources, people, families, spots, methods } = props;
+    const map = useSelection(places, lines, people);
+    const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
+    const directory: Directory = { people, families, spots, shown, sources, open: map.show };
+    const { selected, close } = map;
+
+    return (
+        <Layout>
+            <EmbroideryDefs />
+            <Frieze id="frieze" />
+            <MapView
+                lines={map.shownLines}
+                onSelect={map.open}
+                places={map.shownPlaces}
+                selected={selected}
+                showGround={!map.attestedOnly}
+                target={map.target}
+            />
+            <Side>
+                <Panel inert={selected !== undefined}>
+                    <h1>urbarium</h1>
+                    <p>1300</p>
+                    <Entries
+                        directory={directory}
+                        lines={lines}
+                        places={places}
+                    >
+                        <LayerSwitches
+                            hidden={map.hidden}
+                            lines={lines}
+                            onToggle={map.toggleLayer}
+                        />
+                        <AttestedSwitch
+                            checked={map.attestedOnly}
+                            lines={lines}
+                            onToggle={map.toggleAttested}
+                            places={places}
+                        />
+                    </Entries>
+                    <Notes
+                        corrections={corrections}
+                        methods={methods}
+                        landUse={landUse}
+                        sources={sources}
+                    />
+                </Panel>
+                <SelectedCard
+                    {...props}
+                    directory={directory}
+                    onClose={close}
+                    selected={selected}
+                />
+            </Side>
+            <Frieze id="frieze-bottom" />
+        </Layout>
+    );
+}

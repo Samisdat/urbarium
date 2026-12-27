@@ -1,0 +1,28 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Zufluss bei Nolthausen",
+        "kind": "bach",
+        "ground": "tal",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Lauf nach der Uraufnahme. Das Tal ist alt, das Bett um 1300 ist unbekannt. Der Name ist eine Behelfsbezeichnung."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [361621, 5679465],
+            [361387, 5679304],
+            [361240, 5679181],
+            [361035, 5679123],
+            [360830, 5679143],
+            [360655, 5679211],
+            [360450, 5679216],
+            [360157, 5679187],
+            [359923, 5679099],
+            [359811, 5678982],
+            [359849, 5678836],
+            [359688, 5678631],
+            [359576, 5678455]
+        ]
+    }
+}

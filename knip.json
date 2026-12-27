@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/**/*.mjs"]
+    },
+    "packages/color-scheme": {
+      "entry": ["terrazzo.config.ts"]
+    },
+    "packages/data": {
+      "entry": ["scripts/*.ts"]
+    },
+    "packages/website": {
+      "entry": ["e2e/**/*.ts"]
+    }
+  },
+  "ignoreBinaries": ["gitleaks"]
+}

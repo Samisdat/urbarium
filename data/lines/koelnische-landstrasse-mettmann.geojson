@@ -1,0 +1,38 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Kölnische Landstraße, Trills bis Velbert über Mettmann",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["wikipedia-koelnische-landstrasse", "krumme-1961", "eggerath-1992", "topplus-open"],
+        "reason": "Über das Neandertal, Mettmann, den Bibelskircher Weg und Siepen, zwischen den Stationen nach heutigen Straßen verbunden. Krumme und Eggerath sind noch nicht selbst gelesen."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [356818, 5675142],
+            [356616, 5675950],
+            [356464, 5676354],
+            [356514, 5676809],
+            [356595, 5677061],
+            [357020, 5677162],
+            [357373, 5677768],
+            [357726, 5678273],
+            [358332, 5678980],
+            [358794, 5679727],
+            [359040, 5680495],
+            [359494, 5681101],
+            [359939, 5681526],
+            [360394, 5682233],
+            [360696, 5682839],
+            [360848, 5683748],
+            [361050, 5684556],
+            [361302, 5685465],
+            [361404, 5686677],
+            [361656, 5687788],
+            [361504, 5688899],
+            [361908, 5689920],
+            [362161, 5690678]
+        ]
+    }
+}

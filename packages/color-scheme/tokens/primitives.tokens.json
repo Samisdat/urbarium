@@ -1,0 +1,164 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "dye": {
+    "$type": "color",
+    "linen": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.897, 0.039, 87.6]
+      },
+      "$description": "Leinen"
+    },
+    "vellum": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.941, 0.027, 88.8]
+      },
+      "$description": "Pergament"
+    },
+    "madder": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.513, 0.142, 33.2]
+        },
+        "$description": "Krapp, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.501, 0.143, 33.2]
+        },
+        "$description": "Krapp, für Text"
+      }
+    },
+    "vermilion": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.541, 0.182, 31.5]
+        },
+        "$description": "Zinnober, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.504, 0.181, 31.6]
+        },
+        "$description": "Zinnober, für Text"
+      }
+    },
+    "woad": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.438, 0.065, 242.5]
+        },
+        "$description": "Waid, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.438, 0.065, 242.5]
+        },
+        "$description": "Waid, für Text"
+      }
+    },
+    "lapis": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.448, 0.127, 259.8]
+        },
+        "$description": "Lapis, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.448, 0.127, 259.8]
+        },
+        "$description": "Lapis, für Text"
+      }
+    },
+    "verdigris": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.519, 0.062, 149]
+        },
+        "$description": "Grünspan, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.478, 0.063, 148.8]
+        },
+        "$description": "Grünspan, für Text"
+      }
+    },
+    "weld": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.662, 0.077, 119.4]
+        },
+        "$description": "Wau, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.48, 0.078, 119.8]
+        },
+        "$description": "Wau, für Text"
+      }
+    },
+    "ochre": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.696, 0.128, 78.3]
+        },
+        "$description": "Ocker, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.486, 0.1, 78.1]
+        },
+        "$description": "Ocker, für Text"
+      }
+    },
+    "gilt": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.744, 0.142, 82.5]
+        },
+        "$description": "Gold, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.486, 0.098, 83]
+        },
+        "$description": "Gold, für Text"
+      }
+    },
+    "iron-gall": {
+      "yarn": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.291, 0.019, 289.3]
+        },
+        "$description": "Eisengallus, für Flächen und Linien"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.291, 0.019, 289.3]
+        },
+        "$description": "Eisengallus, für Text"
+      }
+    }
+  }
+}

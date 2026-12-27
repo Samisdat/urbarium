@@ -1,0 +1,40 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Alte Ruhr bei Duisburg",
+        "kind": "fluss",
+        "ground": "rekonstruktion",
+        "width": 200,
+        "sources": ["krause-ruhrort"],
+        "reason": "Von Hand nachgezeichnet nach der Karte „um 1300“ von Hans Scheller. Die Ruhr floss an Duissern und Duisburg vorbei und dann durch das alte Bett des Rheins. Ein zweiter Lauf ging weiter nördlich an Meiderich vorbei. Das erste Stück bis Duissern ist nur verbunden, nicht belegt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [346788, 5702172],
+            [346542, 5701415],
+            [346256, 5701154],
+            [345787, 5700902],
+            [345637, 5700612],
+            [345448, 5700475],
+            [345220, 5700486],
+            [345044, 5700640],
+            [344941, 5700873],
+            [344933, 5701193],
+            [344925, 5701513],
+            [345020, 5701874],
+            [345026, 5702194],
+            [344925, 5702473],
+            [344728, 5702655],
+            [344364, 5702686],
+            [343905, 5702635],
+            [343629, 5702602],
+            [343421, 5702543],
+            [343176, 5702682],
+            [342774, 5702884],
+            [342411, 5702933],
+            [342047, 5702964],
+            [341733, 5702887]
+        ]
+    }
+}

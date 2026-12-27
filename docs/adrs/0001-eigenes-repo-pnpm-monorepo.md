@@ -6,17 +6,18 @@ Datum: 2026-12-23 · Status: Akzeptiert
 
 Die Karte braucht eine Website, eine Komponentenbibliothek, ein Farbschema
 und Skripte für die Geodaten. Sie könnte als Paket im Monorepo von
-samisdat.org liegen. Dieses Repo ist öffentlich, die Karte soll zunächst
-privat bleiben.
+samisdat.org liegen, hat mit dem Blog aber fachlich nichts zu tun.
 
 ## Entscheidung
 
-`urbarium` ist ein eigenes, privates Repo unter dem persönlichen Konto
+`urbarium` ist ein eigenes, öffentliches Repo unter dem persönlichen Konto
 `Samisdat`. Es ist ein pnpm-Workspace mit allen Paketen unter `packages/`.
 
 ## Konsequenzen
 
 - Pakete aus samisdat.org lassen sich nicht per `workspace:*` einbinden.
   Farbschema und Komponenten entstehen hier neu (ADR 0003, 0004).
-- Vor einer Veröffentlichung müssen die Lizenzen der Quellen geklärt sein
-  (ADR 0011).
+- Alles im Repo ist mit dem Push veröffentlicht, auch die History. Was nicht
+  öffentlich sein darf, kommt deshalb gar nicht erst hinein (ADR 0011).
+- Branch-Regeln, CodeQL und Secret Scanning sind bei öffentlichen Repos
+  verfügbar und tragen die Gates aus ADR 0014.

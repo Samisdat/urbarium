@@ -1,0 +1,27 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Weg nach Gruiten",
+        "kind": "weg",
+        "ground": "verlauf",
+        "sources": ["uraufnahme-1846"],
+        "reason": "Verlauf nach der Uraufnahme. Ob der Weg um 1300 schon bestand, ist unbekannt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [360602, 5678110],
+            [360743, 5678001],
+            [360947, 5677840],
+            [361109, 5677679],
+            [361255, 5677694],
+            [361343, 5677591],
+            [361211, 5677474],
+            [361123, 5677313],
+            [361079, 5677137],
+            [361035, 5676903],
+            [360991, 5676640],
+            [360947, 5676377]
+        ]
+    }
+}

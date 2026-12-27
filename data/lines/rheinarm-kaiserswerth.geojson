@@ -1,0 +1,27 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Fleeth bei Kaiserswerth",
+        "kind": "fluss",
+        "ground": "annahme",
+        "sources": ["kuladig-kaiserswerth", "topplus-open"],
+        "reason": "Kaiserswerth war eine Insel. Der östliche Arm verlandete im 13. Jahrhundert, um 1300 stand darin wohl nur noch zeitweise Wasser. Der Verlauf ist angenommen, er folgt dem heutigen Grünstreifen um die Altstadt."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [341550, 5685112],
+            [341712, 5685175],
+            [341900, 5685288],
+            [342112, 5685358],
+            [342275, 5685475],
+            [342350, 5685638],
+            [342375, 5685788],
+            [342355, 5685962],
+            [342288, 5686100],
+            [342230, 5686262],
+            [342212, 5686450],
+            [342112, 5686525]
+        ]
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "type": "Feature",
+    "properties": {
+        "name": "Mauspfad, Hilden bis Ratingen",
+        "kind": "strasse",
+        "ground": "stationen",
+        "sources": ["kuladig-mauspfad-erkrath", "kuladig-strasse-morp", "wikipedia-mauspfad", "topplus-open"],
+        "reason": "Über Unterbach, die Hohlwege bei Hochscheidt, Haus Morp und die Gerresheimer Höhen, zwischen den Stationen nach heutigen Straßen verbunden."
+    },
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [355707, 5670839],
+            [355202, 5671495],
+            [355050, 5672112],
+            [354798, 5672617],
+            [354394, 5673223],
+            [353748, 5674236],
+            [353384, 5675041],
+            [352804, 5676052],
+            [352561, 5677176],
+            [351879, 5677491],
+            [351464, 5678172],
+            [351262, 5679182],
+            [351566, 5680192],
+            [351818, 5681101],
+            [351868, 5681960],
+            [350960, 5682567],
+            [350404, 5683425],
+            [350064, 5685079]
+        ]
+    }
+}
