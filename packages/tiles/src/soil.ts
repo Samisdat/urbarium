@@ -87,7 +87,7 @@ async function writeAreas(database: DatabaseSync, table: Row, folder: string, ar
         if (!(blob instanceof Uint8Array)) continue;
         if (!fill(raster, ringsOf(blob), areas.length + 1, area, SOIL_CELL)) continue;
         areas.push(readable(row, geometry));
-        if (areas.length > MOST_AREAS) throw new Error(`${name}: mehr als ${MOST_AREAS} Flächen im Quadrat`);
+        if (areas.length > MOST_AREAS) return `Übersprungen: mehr als ${MOST_AREAS} Flächen im Quadrat`;
     }
     if (areas.length === 0) return 'Keine Fläche im Quadrat';
 
@@ -99,6 +99,15 @@ async function writeAreas(database: DatabaseSync, table: Row, folder: string, ar
     writeFileSync(join(folder, `${name}.json.gz`), gzipSync(JSON.stringify(areas)));
     const empty = raster.cells.reduce((sum, value) => sum + (value === 0 ? 1 : 0), 0);
     return `${areas.length} Flächen im Quadrat, ${((100 * empty) / raster.cells.length).toFixed(1)} % ohne Fläche`;
+}
+
+/** One table that cannot be read must not cost the others. The report says what went wrong. */
+async function tryAreas(...args: Parameters<typeof writeAreas>): Promise<string> {
+    try {
+        return await writeAreas(...args);
+    } catch (error) {
+        return `Fehler: ${error instanceof Error ? error.message : String(error)}`;
+    }
 }
 
 /**
@@ -129,7 +138,7 @@ export async function cutSoil(file: string, folder: string, area: Bounds): Promi
                 const type = textOf(shape['geometry_type_name']).toUpperCase();
                 report.push(
                     type.endsWith('POLYGON')
-                        ? await writeAreas(database, shape, folder, area)
+                        ? await tryAreas(database, shape, folder, area)
                         : `Übersprungen: Geometrie ${type}`
                 );
             }

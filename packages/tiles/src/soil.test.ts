@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -118,5 +118,31 @@ describe('cutSoil', () => {
 
     it('leaves out other coordinate systems', async () => {
         expect(await cutSoil(soilMap(4326), folder, AREA)).toContain('Koordinatensystem 4326');
+    });
+
+    it('goes on after tables with too many areas or broken shapes', async () => {
+        const file = soilMap();
+        const database = new DatabaseSync(file);
+        database.exec(`
+            CREATE TABLE A_kaputt (SHAPE BLOB);
+            CREATE TABLE B_zu_viele (SHAPE BLOB);
+            INSERT INTO gpkg_contents VALUES ('A_kaputt', 'features'), ('B_zu_viele', 'features');
+            INSERT INTO gpkg_geometry_columns VALUES
+                ('A_kaputt', 'SHAPE', 'POLYGON', 25832), ('B_zu_viele', 'SHAPE', 'POLYGON', 25832);
+            INSERT INTO A_kaputt VALUES (zeroblob(20));
+        `);
+        database
+            .prepare(
+                `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 65536)
+                 INSERT INTO B_zu_viele SELECT ? FROM n`
+            )
+            .run(geometry([[box(1000, 2000, 1025, 2025)]]));
+        database.close();
+
+        const report = await cutSoil(file, folder, AREA);
+        expect(report).toContain('Fehler: Keine Geometrie eines GeoPackage');
+        expect(report).toContain('Übersprungen: mehr als 65535 Flächen im Quadrat');
+        expect(report).toContain('2 Flächen im Quadrat');
+        expect(existsSync(join(folder, 'B_zu_viele.png'))).toBe(false);
     });
 });
