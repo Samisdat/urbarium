@@ -21,12 +21,13 @@ Jede Stelle ist Wald, Acker, Wiese, Weide oder Obstgarten. Hier entsteht der Wal
 1. Mengen prüfen: Anteil Wald, Acker je Hof. Sie sind Annahmen und stehen in `data/periods/1300.md`.
 2. Rechnen: `pnpm --filter @urbarium/tiles render`
 3. Ergebnis ansehen: Wo weicht es von den Waldhinweisen ab, und warum? Das Modell nennt den Grund je Zelle.
-4. Falsche Flächen nicht übermalen. Entweder fehlt ein Befund, oder die Korrektur bekommt eine Begründung.
+4. An den Rändern einen Streifen der Nachbarblätter mitrechnen, damit keine Sprünge entstehen.
+5. Falsche Flächen nicht übermalen. Entweder fehlt ein Befund, oder die Korrektur bekommt eine Begründung.
 
 ## Fertig, wenn
 
 - [ ] **Treffer:** Zur Probe einmal ohne die Wälder von 1846 rechnen. Sie müssen dann deutlich öfter im berechneten Wald liegen, als der Zufall erwarten lässt. Mit ihnen wäre der Vergleich ein Zirkelschluss. Den Grenzwert legt der erste Lauf fest.
-- [ ] **Regel:** Die Mengen treffen die Vorgabe auf einen Prozentpunkt genau.
+- [ ] **Regel:** Die Mengen treffen die Vorgabe je Blatt auf einen Prozentpunkt genau.
 - [ ] **Regel:** Kein Acker im Talboden, kein Wald auf einem Hof.
 - [ ] **Regel:** Belegte Befunde sind eingehalten.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
@@ -35,5 +36,6 @@ Jede Stelle ist Wald, Acker, Wiese, Weide oder Obstgarten. Hier entsteht der Wal
 
 ## Was noch fehlt
 
+- Die Mengen gelten heute für das ganze Gebiet. Ein neuer Hof kann so weit entfernt Wald verschieben. Sie müssen je Blatt gelten
 - Die Rechnung läuft im Feinen nur um Düssel (`COVERAGE`)
 - Die Höfe von 1846 zählen heute alle mit, ergänzte Höfe noch nicht

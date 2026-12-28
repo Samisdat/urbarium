@@ -16,13 +16,20 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 
 ## Entscheidung
 
-- **18 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
+- **19 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
   Die Anleitungen stehen in [`docs/steps`](../steps/README.md), eine Datei je
   Schritt, alle gleich aufgebaut.
 - **Der Wald entsteht in zwei Schritten.** Schritt 5 sammelt Hinweise. Schritt
   18 berechnet Wald, Acker, Wiese und Weide, wenn alle Höfe bekannt sind.
 - **Reproduzierbar heißt zweierlei.** Gerechnetes ist bei gleichen Eingaben
   gleich. Bei Gelesenem stehen Quellenliste und Vorgehen fest.
+- **Eine Szene für Luftbild und 3D** entsteht im letzten Schritt. Sie ist eine
+  Liste von Dingen mit Maßen und Herkunft, kein fertiges Modell. Die Karte
+  behält ihre eigenen Zeichen (ADR 0006).
+- **Änderungen bleiben klein.** Jeder Hof ist eine eigene Teilszene mit eigenem
+  Zufall, und nur betroffene Kacheln werden neu gerechnet.
+- **Mengen je Blatt.** Der Anteil Wald gilt je Blatt, nicht für das ganze
+  Gebiet. Sonst verschiebt ein neuer Hof weit entfernt den Wald.
 - **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze
   Stufe, Kleinteiliges wie Höfe je Blatt von 10 × 10 km.
 - **Korrekturen liegen getrennt** vom Berechneten und werden danach angewendet.
@@ -41,6 +48,9 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 - **Ergänzen in jedem Schritt.** Erfundenes würde dann die nächsten Schichten
   beeinflussen, bevor alles Belegte bekannt ist.
 - **Der Wald ohne Höfe.** Einfacher, aber ungenauer.
+- **Ein 3D-Modell als Grundlage, auch für die Karte.** In einem Modell geht
+  verloren, was belegt ist. Es lässt sich in Git kaum vergleichen, und von oben
+  gesehen ergibt es ein Luftbild, keine Karte.
 
 ## Konsequenzen
 
@@ -53,6 +63,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 ## Offen
 
 - Grenze von 3 Fehlern je 60 und die Stufen 40, 30 und 20
+- Format der Szene
+- Ob der Anteil Wald je Blatt verschieden sein soll, etwa Ebene und Hügelland
 - Trefferquoten für Wälder und Höfe, bisher gesetzt
 - Wie die Bäche in der Rheinebene entstehen. Das Verfahren aus ADR 0035 taugt
   dort kaum, Kaiserswerth wird das zeigen
