@@ -2,13 +2,24 @@
 export type Block =
     | { kind: 'heading'; level: 2 | 3; text: string }
     | { kind: 'paragraph'; text: string }
-    | { kind: 'list'; ordered: boolean; items: string[] };
+    | { kind: 'list'; ordered: boolean; items: string[] }
+    | { kind: 'image'; name: string; alt: string; caption: string };
 
 export type Span = { kind: 'text' | 'strong' | 'code'; text: string };
 
+/** ![What it shows](name.webp "Caption"), alone in its paragraph. The file is in public/images. */
+const IMAGE = /^!\[([^\]]+)\]\(([a-z0-9-]+\.webp) "([^"]+)"\)$/;
 const ITEM = /^(?:- |\d+\. )/;
 
-// shortcut: only headings, paragraphs, flat lists, bold and code; add a markdown library once articles need more.
+function parseImage(text: string): Block {
+    const [, alt, name, caption] = IMAGE.exec(text) ?? [];
+    if (alt === undefined || name === undefined || caption === undefined) {
+        throw new Error(`Ein Bild braucht Beschreibung, Datei und Unterschrift: ${text}`);
+    }
+    return { kind: 'image', name, alt, caption };
+}
+
+// shortcut: only headings, paragraphs, flat lists, images, bold and code; add a markdown library once articles need more.
 export function parseBlocks(markdown: string): Block[] {
     return markdown
         .trim()
@@ -19,8 +30,9 @@ export function parseBlocks(markdown: string): Block[] {
                 return { kind: 'heading', level: heading[1].length === 2 ? 2 : 3, text: heading[2] };
             }
             const lines = chunk.split('\n');
-            if (!ITEM.test(lines[0] ?? ''))
-                return { kind: 'paragraph', text: lines.map(line => line.trim()).join(' ') };
+            const text = lines.map(line => line.trim()).join(' ');
+            if (text.startsWith('![')) return parseImage(text);
+            if (!ITEM.test(lines[0] ?? '')) return { kind: 'paragraph', text };
             const items: string[] = [];
             for (const line of lines) {
                 if (ITEM.test(line)) items.push(line.replace(ITEM, ''));

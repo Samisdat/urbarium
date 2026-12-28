@@ -59,3 +59,18 @@ test('a blog post says its kind and date and leads back to all posts', async ({ 
     await page.getByRole('link', { name: 'Beiträge' }).click();
     await expect(page).toHaveURL(/\/posts$/);
 });
+
+test('the images of a post load and say what they show', async ({ page }) => {
+    await page.goto('/posts/boden');
+    const images = page.getByRole('figure').getByRole('img');
+    await expect(images).toHaveCount(5);
+    for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toHaveAttribute('alt', /\S/);
+        await expect(image).toHaveJSProperty('naturalWidth', 1280);
+        await expect(image).toHaveJSProperty('naturalHeight', 960);
+    }
+    // The licence of the soil map asks for this (ADR 0011).
+    await expect(page.getByRole('main')).toContainText('© Geologischer Dienst NRW, 2026, Daten bearbeitet');
+    expect(await violations(page)).toEqual([]);
+});

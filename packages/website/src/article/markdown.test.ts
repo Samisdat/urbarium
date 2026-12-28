@@ -13,6 +13,13 @@ describe('articles', () => {
         ]);
     });
 
+    it('read an image with its description and caption', () => {
+        expect(parseBlocks('![Wald um\nDüssel](wald.webp "Stand 1846")')).toEqual([
+            { kind: 'image', name: 'wald.webp', alt: 'Wald um Düssel', caption: 'Stand 1846' },
+        ]);
+        expect(() => parseBlocks('![Wald](wald.webp)')).toThrow('Unterschrift');
+    });
+
     it('mark bold text and source ids', () => {
         expect(parseSpans('**Wald:** nach `bork-1998`, S. 2')).toEqual([
             { kind: 'strong', text: 'Wald:' },
