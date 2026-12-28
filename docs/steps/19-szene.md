@@ -88,9 +88,9 @@ gelten, sagt die Landschaft, in der er liegt.
 | Börde | Dorf mit Kirche, teils noch lockere Hofgruppen | mehrere Gebäude, teils mit Keller | offene Äcker, wenig Wald | gestützt |
 | Rheinebene | Dörfer auf trockenen Terrassen | wie Börde | Acker oben, Weide in der Aue, Wein | Hof angenommen |
 | Sandstreifen am Bergrand | wenige Höfe | klein | Heide, Wald | angenommen |
-| Niederrhein | Einzelhöfe, oft auf aufgeschütteten Hügeln | großes Wohnstallhaus | Acker hoch, Vieh in der Aue | Siedlung gestützt |
-| Hellweg und Ruhr | Dörfer auf Anhöhen | großes Wohnstallhaus | viel Getreide | Siedlung gestützt |
-| Emscher und Lippe | Einzelhöfe, kleine Gruppen | Wohnstallhaus, Graben um den Hof | Bruch, Weide | Hof gestützt |
+| Niederrhein | Einzelhöfe, in der Rheinaue auf aufgeschütteten Hügeln | großes Wohnstallhaus | Acker hoch, Vieh in der Aue | Siedlung gestützt |
+| Hellweg und Ruhr | Dörfer auf Anhöhen | großes Wohnstallhaus | viel Getreide | Siedlung gestützt, kaum datiert |
+| Emscher und Lippe | Einzelhöfe, kleine Gruppen | Wohnstallhaus, Graben um den Hof | Bruch, Weide | Hof gestützt, für große Bauern |
 | Niederberg | kleine Kirchdörfer, Weiler, Höfe | Wohnstallhaus, Scheune, Speicher | Acker und Wald gemischt | übertragen |
 | Bergische Hochfläche | Weiler, Höfe | wie Niederberg, kleiner | Hafer, Roggen, Vieh | teils gestützt |
 | Sauerland | Weiler, Kirchdörfer | Wohnstallhaus | viel Wald, Eisen | Hof angenommen |
@@ -112,19 +112,40 @@ je 10 km.
 
 ## Rang des Hofes
 
-Stein gab es auf dem Land fast nur bei reichen Höfen. Dann muss es diese Höfe
-auch geben. Jeder Hof bekommt deshalb einen Rang, bevor sein Haus gewählt wird.
+Ganze Häuser aus Stein gab es auf dem Land fast nur bei reichen Höfen. Dann muss
+es diese Höfe auch geben. Jeder Hof bekommt deshalb einen Rang, bevor sein Haus gewählt wird.
 
-| Rang | Anteil der Haushalte | Ausstattung |
-| --- | --- | --- |
-| Kötter | 45 % | kleines Haus, Garten, kaum Vieh |
-| Bauer | 40 % | Wohnstallhaus, kleine Scheune |
-| Großer Bauer | 12 % | großes Haus auf Steinsockel, Scheune, Speicher, Pferde |
-| Fronhof oder Rittersitz | 3 % | mehrere große Bauten, Graben oder Mauer, etwa jeder vierte mit Steinspeicher |
+| Rang | Anteil der Haushalte | Ausstattung | Stein |
+| --- | --- | --- | --- |
+| Kötter | 45 % | kleines Haus, Garten, kaum Vieh | keiner |
+| Bauer | 41 % | Wohnstallhaus, kleine Scheune | selten ein kleiner Keller |
+| Großer Bauer | 12 % | großes Haus, Scheune, Speicher, Pferde | Nebenbau auf Steinfundament oder Keller, manchmal ein Sockel am Haus |
+| Fronhof oder Rittersitz | 2 % | mehrere große Bauten, Graben oder Mauer | bei etwa jedem vierten ein Speicher aus Stein, in Einzelfällen ein großes Steinhaus |
 
-**Anteile und Ausstattung sind eigene Annahmen.** Auf dem Blatt 360-5680 mit rund
-430 Haushalten ergäben sie etwa 13 Höfe des obersten Rangs, 3 davon mit
-Steinspeicher. Die Urbare von Werden und Gerresheim (#8, #6) sollen das prüfen.
+**Anteile und Ausstattung sind eigene Annahmen.** Für die Fronhöfe gibt es einen
+Anhalt:
+
+| Grundherrschaft | Fronhöfe | Abhängige Höfe | Anteil Fronhöfe |
+| --- | --- | --- | --- |
+| Werden, 25 Hofverbände, Mitte des 12. Jh. | 38 | 1.240 | 3,0 % |
+| davon 7 Verbände um Werden und Velbert | 9 | 284 | 3,1 % |
+| Gerresheim, um 1212 bis 1232 | 12 | 264 Hufen | 4,3 % |
+
+- **Zählung:** Ein Verband mit zwei Namen, etwa Einern-Kalkofen, zählt als zwei
+  Fronhöfe. Verbände ohne Zahl oder mit Zahlen aus anderer Zeit fehlen.
+- **Umrechnung:** Kötter fehlen in solchen Listen oft. Rechnet man die
+  angenommenen 45 % dazu, bleiben etwa 2 % aller Haushalte.
+- **Grenzen:** Rittersitze sind nicht gezählt, und eine Hufe ist nicht immer ein Hof.
+
+Auf dem Blatt 360-5680 mit rund 430 Haushalten ergäben sich etwa 9 Höfe des
+obersten Rangs, 2 davon mit Steinspeicher.
+
+Für die **großen Bauern** gibt es nur eine kleine Probe: das Zehntregister des
+Hofs Barkhofen, vor 1415. Von 18 Gütern geben 16 zwischen 10 und 20 Bündel
+Getreide, zwei dagegen 40 und 45. Das sind 11 % der Güter, also etwa 6 % aller
+Haushalte. Die angenommenen 12 % sind damit eher zu hoch. Die Probe ist klein und
+hundert Jahre zu jung, deshalb bleibt der Wert vorerst. Die Abgaben je Hof in den
+Urbaren (#8, #6) sollen das prüfen.
 
 1. **Belegtes zuerst.** Nennt eine Quelle einen Fronhof oder Rittersitz, steht der
    Rang fest.
@@ -136,7 +157,9 @@ Steinspeicher. Die Urbare von Werden und Gerresheim (#8, #6) sollen das prüfen.
    Sauerland Grauwacke, am Rhein Tuff. Wo er fehlt, bleibt es häufiger beim
    Speicher aus Holz. Auch das ist eine Annahme.
 5. **Rang und Besitzer sind zwei Angaben.** Auf einem Fronhof saß oft ein
-   Verwalter, der Hof gehörte einem Stift oder Herrn.
+   Verwalter, der Hof gehörte einem Stift oder Herrn. Auch ein Verwalter konnte
+   reich sein: Den Steinbau in Weitmar errichtete laut Grabung wohl der
+   Bewirtschafter des Hofs.
 
 ## Belege für Baukasten und Rang
 
@@ -147,16 +170,19 @@ nachgelesen und als Quelle angelegt werden.
 | --- | --- | --- |
 | Pier, 12. Jh.: Pfostenbauten mit Keller, viele Hofeinheiten | [Rünger](https://www.archaeologie-stiftung.de/media/projekte/projekte_251_300/263_ruenger/KB_263_Ruenger.pdf) | Kurzbericht |
 | Pier: noch kein geschlossenes Dorf | [Universität Bonn](https://www.vfgarch.uni-bonn.de/forschung-europa/aktuelle-projekte/von-der-spaetantike-zum-hohen-mittelalter.-landschaftsarchaeologische-untersuchungen-im-raum-inden-pier) | Auszug |
-| Niederrhein: Einzelhöfe auf aufgeschütteten Hügeln | [KuLaDig](https://www.kuladig.de/Objektansicht/A-EK-20080619-0010) | Auszug |
-| Hellweg: Dörfer auf Anhöhen mit Löss | [KuLaDig](https://www.kuladig.de/Objektansicht/A-P363N410-20090626-0003) | Auszug |
-| Dorsten, 12./13. Jh.: Wohnstallhaus etwa 28 × 7 m, Graben um den Hof | [LWL-Archäologie](https://www.lwl-archaeologie.de/media/filer_public/75/22/7522895f-c814-4547-93d5-1b30efade942/ein_hochmittelalterlicher_bauernhof_dorsten_pfeffer.pdf) | erster Teil |
+| Niederrhein: Einzelhöfe auf aufgeschütteten Hügeln. Ohne Zeitangabe, das einzige Beispiel liegt in der Rheinaue | [KuLaDig](https://www.kuladig.de/Objektansicht/A-EK-20080619-0010) | Seite |
+| Hellweg: Dörfer auf Anhöhen mit Löss, nur „frühe Siedlungsphasen“ genannt | [KuLaDig](https://www.kuladig.de/Objektansicht/A-P363N410-20090626-0003) | Seite |
+| Dorsten, 12./13. Jh.: Wohnstallhaus etwa 28 × 7 m, Graben um den Hof. Die Bewohner standen etwas über dem Durchschnitt, also ein großer Bauer | [LWL-Archäologie](https://www.lwl-archaeologie.de/media/filer_public/75/22/7522895f-c814-4547-93d5-1b30efade942/ein_hochmittelalterlicher_bauernhof_dorsten_pfeffer.pdf) | größter Teil |
 | Bergisches Land: Dörfer auf den Höhen, Weiler am Hang, Vieh wichtiger als Acker. Kaum datiert | [Freilichtmuseum Kommern](https://kommern.lvr.de/de/baugruppen/bergisches_land/bergisches_land_1.html) | Seite |
 | Sauerland: Weiler und Kirchdörfer | [LWL](https://www.lwl-dlbw.de/media/filer_public/64/36/6436702a-a186-4c40-8f2f-c84e256292fd/kulturlandschaftslicher_fachbeitrag_zur_regionalplanung_regierungsbezirk_arnsberg.pdf) | Auszug |
-| Wein bis Rheinberg, 1003 | [KuLaDig](https://www.kuladig.de/Objektansicht/Drucken/KLD-256253) | Auszug |
+| Wein bis Rheinberg, 1003 | [KuLaDig](https://www.kuladig.de/Objektansicht/Drucken/KLD-256253) | Seite |
 | Westfalen: Wechsel vom Pfosten- zum Ständerbau, 11. bis 14. Jh. | [Speckmann](https://www.gefao.de/fileadmin/user_upload/Dokumente/Publikationen/AiO09/Speckmann.pdf) | Aufsatz |
 | Huckingen: Steinspeicher etwa 7 × 7 m, vorläufig spätes 12. Jh., auf dem Land eine Ausnahme, auch Kalk aus Wülfrath | [Stadt Duisburg](https://duisburg.de/vv/oe/Dezernat-VII/63/2/6/denkmalschutz.php.media/82682/DU-Denkmalthemen-3.pdf) | Aufsatz |
 | Gödinghoven: Hof des Stifts Gerresheim mit mittelalterlichem Steinspeicher, ob schon 1300, ist offen | [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-265554) | Seite |
-| Vilich-Müldorf: zwei Häuser mit Steinfundament auf einem Hof | [Archäologie im Rheinland 2013](https://journals.ub.uni-heidelberg.de/index.php/air/article/download/90826/85537) | Auszug |
+| Vilich-Müldorf, Mitte bis letztes Drittel des 12. Jh.: zwei kleine Bauten auf Steinfundament, 7,5 × 2,9 m und 5,2 × 3 m, neben Pfostenbauten. Rang unbekannt. Die Bauweise setzt sich auf dem Land erst im 13. Jh. durch | El-Kassem, Maass und Sambale, [Archäologie im Rheinland 2013](https://journals.ub.uni-heidelberg.de/index.php/air/article/download/90826/85537), S. 172 bis 175 | Aufsatz |
+| Weitmar: Oberhof der Abtei Werden, Graben seit dem 12. Jh. Steinbau von 27 × 13 m und Kapelle, spätestens erste Hälfte des 13. Jh. | Eggenstein und Essling-Wintzer, [Archäologie in Westfalen-Lippe 2014](https://journals.ub.uni-heidelberg.de/index.php/aiw/article/download/33929/27616), S. 166 bis 169 | Aufsatz |
+| Gerresheim: 12 Fronhöfe und 264 Hufen | [Buhlmann](http://www.michael-buhlmann.de/Gerresheim_Quellen/1212_1232.htm) | Seite |
+| Werden: Hofverbände mit Zahl der Höfe, Mitte des 12. Jh. Zehntregister Barkhofen, vor 1415 | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 6 und 23, nach Kötzschke | beide Stellen |
 
 ## Damit eine Änderung klein bleibt
 
@@ -184,7 +210,7 @@ nachgelesen und als Quelle angelegt werden.
 - [ ] **Regel:** Alle Abstände mit `meidet` und „immer“ sind eingehalten.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
-- [ ] **Regel:** Ein Steinspeicher steht nur auf einem Fronhof oder Rittersitz.
+- [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
 - [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
