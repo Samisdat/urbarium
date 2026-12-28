@@ -32,7 +32,24 @@ Es gibt vier Arten:
 | `führt zu` | verbindet zwei Dinge | Weg vom Tor des Kirchhofs zur Kirchentür |
 | `umgibt` | füllt eine Fläche rundherum | Gräber um die Kirche, dichter nahe der Kirche |
 | `liegt an` | braucht die Nähe | Mühle am Bach, Garten am Haus |
-| `meidet` | hält Abstand | Gräber meiden Weg, Bäume und Gebäude |
+| `meidet` | hält zusätzlich Abstand | Bienenstand vom Weg, Kalkofen vom Strohdach |
+
+**Grundsatz: Auf einer Fläche liegt nur ein Ding.** Kein Haus im Fluss, kein
+Bienenstand auf der Straße, kein Grab auf dem Weg. Das gilt für alles, auch für
+Arten, die später dazukommen. Niemand muss dafür eine Regel schreiben.
+
+Erlaubt ist nur, was als Ausnahme eingetragen ist:
+
+| Ausnahme | Warum |
+| --- | --- |
+| Brücke, Furt und Fähre auf Wasser und Weg | Dort treffen sich beide |
+| Wassermühle und Steg am Ufer | Das Mühlrad braucht das Wasser |
+| Schiffsmühle auf dem Fluss | Sie schwimmt |
+| Baumkrone über Weg, Zaun oder Dach | Der Stamm steht daneben |
+| Vieh auf Weide und Brache | Dort gehört es hin |
+
+`meidet` braucht es nur noch, wenn etwas mehr Abstand halten soll: Bienen vom
+Weg, der Kalkofen vom Strohdach, die Gerberei oberhalb eines Brunnens.
 
 - **Reihenfolge:** Festes zuerst, Füllendes zuletzt: Wasser, Gebäude, Wege,
   Zäune und Mauern, Gärten, Gräber und Bäume. Was schon liegt, hat Vorrang, und
@@ -54,13 +71,12 @@ around: pfarrkirche
 steps:
   - path: { from: tor, to: kirchentuer }
   - fill: graeber
-    avoid: [weg, gebaeude, baum]
-    distance: 0.5
     facing: { direction: osten, strength: meistens }
 ```
 
-Jede Regel mit `meidet` wird zugleich ein Test: Liegt nach dem Lauf ein Grab
-auf dem Weg, bricht er ab.
+Dass Gräber nicht auf dem Weg liegen, steht dort nicht. Es folgt aus dem
+Grundsatz. Ein einziger Test prüft ihn für alle Arten zugleich: Überdecken sich
+zwei Dinge ohne Ausnahme, bricht der Lauf ab.
 
 ## Damit eine Änderung klein bleibt
 
@@ -83,8 +99,8 @@ auf dem Weg, bricht er ab.
 
 ## Fertig, wenn
 
-- [ ] **Regel:** Kein Gebäude steht im Wasser, auf einem Weg oder in einem anderen.
-- [ ] **Regel:** Alle Regeln mit `meidet` und „immer“ sind eingehalten, zum Beispiel kein Grab auf einem Weg.
+- [ ] **Regel:** Keine zwei Dinge überdecken sich, außer eine Ausnahme erlaubt es.
+- [ ] **Regel:** Alle Abstände mit `meidet` und „immer“ sind eingehalten.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
 - [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene.

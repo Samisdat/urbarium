@@ -29,8 +29,9 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 - **Änderungen bleiben klein.** Jeder Hof ist eine eigene Teilszene mit eigenem
   Zufall, und nur betroffene Kacheln werden neu gerechnet.
 - **Regeln legen die Szene aus**, als lesbare Daten mit Begründung: Ein Weg führt
-  zur Kirche, Gräber umgeben sie, auf dem Weg liegen keine. Jedes Verbot wird
-  zugleich ein Test.
+  zur Kirche, Gräber umgeben sie. Auf einer Fläche liegt grundsätzlich nur ein
+  Ding, Ausnahmen wie eine Brücke sind eingetragen. Ein Test prüft das für
+  alles, auch für Arten, die später dazukommen.
 - **Mengen je Blatt.** Der Anteil Wald gilt je Blatt, nicht für das ganze
   Gebiet. Sonst verschiebt ein neuer Hof weit entfernt den Wald.
 - **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze
