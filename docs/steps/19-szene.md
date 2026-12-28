@@ -20,6 +20,48 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 | Luftbild | dieselben Körper von oben, mit Schatten |
 | Karte | eigene Zeichen an denselben Stellen, nicht aus der Szene abgeleitet |
 
+## Regeln
+
+Was wo steht, sagen Regeln, nicht der Code. Beispiel Kirchhof: Ein Weg führt
+zur Kirche. Um die Kirche liegen Gräber. Auf dem Weg liegen keine.
+
+Es gibt vier Arten:
+
+| Art | Bedeutung | Beispiel |
+| --- | --- | --- |
+| `führt zu` | verbindet zwei Dinge | Weg vom Tor des Kirchhofs zur Kirchentür |
+| `umgibt` | füllt eine Fläche rundherum | Gräber um die Kirche, dichter nahe der Kirche |
+| `liegt an` | braucht die Nähe | Mühle am Bach, Garten am Haus |
+| `meidet` | hält Abstand | Gräber meiden Weg, Bäume und Gebäude |
+
+- **Reihenfolge:** Festes zuerst, Füllendes zuletzt: Wasser, Gebäude, Wege,
+  Zäune und Mauern, Gärten, Gräber und Bäume. Was schon liegt, hat Vorrang, und
+  alles Spätere weicht aus.
+- **Belegtes weicht nie.** Steht eine Kirche nachweislich an einer Stelle, muss
+  der ergänzte Weg um sie herum.
+- **Findet etwas keinen Platz, fällt es weg** und steht im Protokoll. Es wird
+  nicht hineingezwängt.
+- **Gewohnheit ist kein Gesetz.** Eine Regel kann „immer“ oder „meistens“
+  sagen. Gräber liegen immer neben dem Weg, aber nur meistens nach Osten.
+- **Jede Regel hat eine Begründung**, mit Quelle oder als eigene Annahme, wie
+  die Regeln in `data/rules`.
+
+So könnte eine Regel aussehen, das Format ist noch offen:
+
+```yaml
+name: Kirchhof
+around: pfarrkirche
+steps:
+  - path: { from: tor, to: kirchentuer }
+  - fill: graeber
+    avoid: [weg, gebaeude, baum]
+    distance: 0.5
+    facing: { direction: osten, strength: meistens }
+```
+
+Jede Regel mit `meidet` wird zugleich ein Test: Liegt nach dem Lauf ein Grab
+auf dem Weg, bricht er ab.
+
 ## Damit eine Änderung klein bleibt
 
 1. **Jedes Ding würfelt für sich.** Der Zufall hängt nur an der Kennung des
@@ -33,8 +75,8 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 ## Ablauf
 
 1. Für jeden Ort nachsehen, ob es eine Teilszene von Hand gibt.
-2. Alle anderen nach Regel auslegen: Kirche mit Kirchhof, Herrenhof, Höfe nach
-   der Zahl der Haushalte, Gassen zum Wegenetz.
+2. Alle anderen nach den Regeln auslegen, in ihrer Reihenfolge: Kirche mit
+   Kirchhof, Herrenhof, Höfe nach der Zahl der Haushalte, Gassen zum Wegenetz.
 3. Bäume, Hecken und Feldstreifen aus der Landnutzung ableiten.
 4. Zu jedem Ding die Herkunft festhalten: belegt, erschlossen oder ergänzt.
 5. Betroffene Kacheln neu rechnen.
@@ -42,6 +84,7 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 ## Fertig, wenn
 
 - [ ] **Regel:** Kein Gebäude steht im Wasser, auf einem Weg oder in einem anderen.
+- [ ] **Regel:** Alle Regeln mit `meidet` und „immer“ sind eingehalten, zum Beispiel kein Grab auf einem Weg.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
 - [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene.
@@ -53,5 +96,6 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 
 - Alles davon im Repo (#121). Der Prototyp vom 28.12.2026 würfelt alle Höfe in
   einer Reihe aus, ein neuer Hof ändert dort alle folgenden
+- Format und Ort der Regeln, vermutlich neben `data/rules`
 - Regeln für Dörfer und Höfe (#101)
 - Regeln für die Fiktion (#95)

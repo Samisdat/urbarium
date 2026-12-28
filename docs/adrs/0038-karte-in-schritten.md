@@ -28,6 +28,9 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
   behält ihre eigenen Zeichen (ADR 0006).
 - **Änderungen bleiben klein.** Jeder Hof ist eine eigene Teilszene mit eigenem
   Zufall, und nur betroffene Kacheln werden neu gerechnet.
+- **Regeln legen die Szene aus**, als lesbare Daten mit Begründung: Ein Weg führt
+  zur Kirche, Gräber umgeben sie, auf dem Weg liegen keine. Jedes Verbot wird
+  zugleich ein Test.
 - **Mengen je Blatt.** Der Anteil Wald gilt je Blatt, nicht für das ganze
   Gebiet. Sonst verschiebt ein neuer Hof weit entfernt den Wald.
 - **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze
@@ -63,7 +66,7 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 ## Offen
 
 - Grenze von 3 Fehlern je 60 und die Stufen 40, 30 und 20
-- Format der Szene
+- Format der Szene und ihrer Regeln
 - Ob der Anteil Wald je Blatt verschieden sein soll, etwa Ebene und Hügelland
 - Trefferquoten für Wälder und Höfe, bisher gesetzt
 - Wie die Bäche in der Rheinebene entstehen. Das Verfahren aus ADR 0035 taugt
