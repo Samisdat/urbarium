@@ -9,6 +9,7 @@
   },
   "scripts": {
     "download": "tsx scripts/download.ts",
+    "prototype": "tsx scripts/prototype.ts",
     "render": "tsx scripts/render.ts",
     "streams": "tsx scripts/streams.ts"
   },
