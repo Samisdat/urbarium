@@ -1,4 +1,5 @@
 import { styled } from '@linaria/react';
+import Image from 'next/image';
 
 import { SourceLink } from '../map/Certainty.tsx';
 import { parseBlocks, parseSpans } from './markdown.ts';
@@ -13,6 +14,16 @@ export const Page = styled.main`
     padding: 1.5rem 16px 3rem;
     background: var(--surface-card);
     min-height: 100vh;
+`;
+
+const Figure = styled.figure`
+    margin: 1.5rem 0;
+
+    & img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 `;
 
 interface ArticleProps {
@@ -54,6 +65,20 @@ export function Article({ title, kind, body, sources, children }: ArticleProps) 
             <p>{kind}</p>
             <h1>{title}</h1>
             {parseBlocks(body).map(block => {
+                if (block.kind === 'image') {
+                    return (
+                        <Figure key={block.src}>
+                            <Image
+                                alt={block.alt}
+                                // shortcut: a guess until the image is loaded, then its own ratio counts.
+                                height={900}
+                                src={block.src}
+                                width={1200}
+                            />
+                            <figcaption>{block.caption}</figcaption>
+                        </Figure>
+                    );
+                }
                 const key = block.kind === 'list' ? block.items.join() : block.text;
                 if (block.kind === 'heading') {
                     const Heading = block.level === 2 ? 'h2' : 'h3';

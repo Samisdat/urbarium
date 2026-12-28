@@ -22,6 +22,9 @@ Vorgehen, sondern ein Bericht.
   liegt auf Karte und Geschichte, nicht auf dem Code.
 - Ein Blogbeitrag nennt Quellen wie die Daten, über ihre Kennung. Was er
   behauptet, muss mit den Daten und ADRs übereinstimmen.
+- Ein Beitrag darf Bilder haben, als WebP unter
+  `packages/website/public/images/<kennung>/`. Jedes Bild braucht eine
+  Beschreibung und eine Unterschrift, sonst bricht der Build ab.
 - Eine Kennung gilt über beide Arten. Kommt sie doppelt vor, bricht der Build
   ab.
 - Die Seite zeigt über dem Titel, welche Art ein Artikel ist, beim Blog

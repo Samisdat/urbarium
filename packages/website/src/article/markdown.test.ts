@@ -13,6 +13,19 @@ describe('articles', () => {
         ]);
     });
 
+    it('read an image with its description and caption', () => {
+        expect(parseBlocks('![Ein Weg](/images/a/b.webp "Der Weg")')).toEqual([
+            { kind: 'image', src: '/images/a/b.webp', alt: 'Ein Weg', caption: 'Der Weg' },
+        ]);
+    });
+
+    it.each(['![](/images/a/b.webp "Der Weg")', '![Ein Weg](/images/a/b.webp)'])(
+        'reject the incomplete image %s',
+        text => {
+            expect(() => parseBlocks(text)).toThrow('Bild ohne');
+        }
+    );
+
     it('mark bold text and source ids', () => {
         expect(parseSpans('**Wald:** nach `bork-1998`, S. 2')).toEqual([
             { kind: 'strong', text: 'Wald:' },
