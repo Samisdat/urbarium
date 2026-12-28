@@ -51,7 +51,7 @@ Grabungsberichten.
 
 ### Probe: Dorf Düssel
 
-![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit Gräben. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
+![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
 
 | Person | Jahr | Quelle | Gelesen |
 | --- | --- | --- | --- |
@@ -63,10 +63,13 @@ Grabungsberichten.
 
 - **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind elf
   Haushalte, passend zu den 9 bis 13 in den Daten.
-- **Herreninsel:** in der Südwestecke der Hauptinsel, durch einen rechtwinkligen
-  Graben getrennt, nach [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-262070).
-  Maße und Bauten sind ergänzt. Die Burg entstand Ende des 13. oder im
-  14. Jahrhundert, um 1300 ist sie also nicht sicher.
+- **Hof zu Düssel um 1300:** ein Hof mit Graben, noch keine Burg (Entscheidung vom
+  29.12.2026, #96). Der Speicher aus Stein steht in der Südwestecke, wo später die
+  Herreninsel abgetrennt wurde. [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-262070)
+  setzt die Burg Ende des 13. oder ins 14. Jahrhundert. Graben, Speicher und
+  Bauten sind angenommen.
+- **Zäune:** Jeder Hof hat seinen eigenen, Nachbarn teilen sich eine Linie. Auch
+  das ist angenommen.
 - **Kirche:** Die Achse folgt dem heutigen Bau. Wo das alte Langhaus genau darin
   liegt, ist angenommen.
 - **Bäche und Wege** sind von heute abgelesen (TopPlusOpen).
@@ -215,6 +218,47 @@ Urbaren (#8, #6) sollen das prüfen.
    reich sein: Den Steinbau in Weitmar errichtete laut Grabung wohl der
    Bewirtschafter des Hofs.
 
+## Kleinigkeiten
+
+Luftbild und 3D sollen zeigen, wie sich das Leben angefühlt haben kann. Das
+unterscheidet die Karte von einer archäologischen Zeichnung. Flächendeckend
+belegen lässt sich davon nichts. Alles hier ist **ergänzt** und steht **nie im
+Plan**.
+
+| Wo | Was |
+| --- | --- |
+| Am Haus | Misthaufen, Brennholz, Hackklotz, Leiter, Bank, Regenfass, Rauch aus dem Giebel |
+| Im Hof | Brunnen, Backofen, Schweinekoben, Abort, Hühner, Gänse, Hund, Wagen, Karren, Pflug, Egge, Schleifstein |
+| Garten | Kohl, Lauch, Bohnen, Kräuter, Hopfen am Zaun, Bienenkörbe unter einem Dach |
+| Obstwiese | Apfel, Birne, Pflaume, Haselnuss, Holunder, darunter Schafe |
+| Arbeit | Flachs zum Trocknen, Leinen auf der Bleiche, Webhaus, Eicheln im Wasser, Kohlenmeiler |
+| Feld | Heuhaufen, Garben, Grenzsteine, Pflugspuren, Hirte mit Herde, Gatter |
+| Am Bach | Waschplatz, Steg, Tränke, Reusen, Kopfweiden |
+| Dorf | Linde, Wegkreuz, Pfützen, Trampelpfade, Schmiede etwas abseits |
+
+1. **Der Rang entscheidet.** Der Kötter hat Hühner und ein Beet, der große Bauer
+   Pferde und Wagen.
+2. **Ein fester Tag im Jahr.** Sonst stehen Garben neben Apfelblüten. Vorschlag:
+   Anfang September, mit reifem Obst und Stoppelfeldern.
+3. **Nähe hat Gründe.** Der Backofen steht weg vom Strohdach, die Bienen stehen
+   weg vom Weg, der Mist liegt nah am Stall.
+4. **Nicht jeder hat alles.** Jeder Hof würfelt für sich, und manches ist kaputt
+   oder halb fertig.
+
+**Nicht in die Szene:** Schornsteine auf Bauernhäusern, Kartoffeln, Mais,
+Sonnenblumen, Glasfenster in Bauernhäusern, schnurgerade Beete.
+
+### Anhaltspunkte
+
+| Was | Quelle | Gelesen |
+| --- | --- | --- |
+| Was ein Schultheiß bei der Übergabe dalassen muss: vier Pferde, zwei Kühe mit Kälbern, ein Eber, eine Sau mit fünf Ferkeln, ein Hahn, zwei Hennen, Wagen und Pflüge | Zinsrolle Gerresheim, undatierter Abschnitt, Harleß S. 132 bis 134, siehe `data/places/derner-hof.md` | im Repo |
+| Flachs, Hühner und ein Schwein als Abgaben | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 11 und 23, 12. und 15. Jh. | beide Stellen |
+| Brunnen, Schmiede, Eicheln im Wasser, Reste von Pflaume, Pfirsich, Fenchel und Bohnenkraut | Grabung Dorsten, siehe unten | größter Teil |
+| Backofen, Abort und Schweinekoben mit Abstand zum Zaun, Hopfen über dem Zaun | [Sachsenspiegel, Landrecht II, 51 und 52](http://reppichau.de/index.php/home/kunstprojekt-sachsenspiegel/sachsenspiegel-landrecht-ii). Sächsisches Recht, hier nur ein Vergleich | nur Überschriften |
+
+Alles Übrige ist Annahme.
+
 ## Belege für Baukasten und Rang
 
 „Auszug“ heißt: nur Teile gelesen. Vor der Aufnahme in `data` muss jede Stelle
@@ -265,6 +309,9 @@ nachgelesen und als Quelle angelegt werden.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
 - [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
+- [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist als ergänzt gekennzeichnet.
+- [ ] **Regel:** Alles in der Szene passt zur selben Jahreszeit.
+- [ ] **Regel:** Benachbarte Höfe haben eine gemeinsame Zaunlinie.
 - [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
 - [ ] **Regel:** Keine belegte Person steht an einem ergänzten Haus.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
@@ -282,6 +329,7 @@ nachgelesen und als Quelle angelegt werden.
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf
 - Regeln für die Fiktion (#95)
+- Der feste Tag im Jahr ist noch nicht entschieden
 - Heutige Gebäude des Landes als Eingabe für den Plan, mit Lizenz geprüft
 - Der Plan gefällt Bastian besser als „Belegt“ und „Rekonstruiert“ (29.12.2026).
   Ob seine Linien den Schalter „Nur Belegtes zeigen“ ersetzen, muss in ADR 0022
