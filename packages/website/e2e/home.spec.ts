@@ -214,3 +214,52 @@ test('a family links to its seat on the map, and the place links back', async ({
     await family.getByRole('button', { name: 'Hof zu Düssel' }).click();
     await expect(card(page, 'Hof zu Düssel').getByRole('heading')).toBeFocused();
 });
+
+test('selecting a place only adds its glow and name, every other motif and name stays', async ({ page }) => {
+    const others = map(page).locator('button[data-place]:not([data-place="hof-duessel"])');
+    const shown = async () => ({
+        places: await others.evaluateAll(buttons => buttons.map(button => button.getAttribute('data-place'))),
+        names: await others.allInnerTexts(),
+    });
+    await farm(page).click();
+    await expect(card(page, 'Hof zu Düssel')).toBeVisible();
+    const selected = await shown();
+    await page.keyboard.press('Escape');
+    await expect(card(page, 'Hof zu Düssel')).toBeHidden();
+    expect(await shown()).toEqual(selected);
+});
+
+test('the name of the selected place lies above the motifs of its neighbours', async ({ page }) => {
+    // At this zoom the name reaches over the motifs of St. Caecilien and St. Maria im Kapitol.
+    await page.getByRole('button', { name: /^Kloster der Augustinereremiten in Köln/ }).click();
+    await expect(card(page, 'Kloster der Augustinereremiten in Köln')).toBeVisible();
+    const name = map(page).locator('[data-place="kloster-augustinereremiten"] span');
+    const box = await name.boundingBox();
+    if (box === null) throw new Error('the selected place has no name');
+    const hits = await page.evaluate(
+        ({ x, y, width, height }) =>
+            [0.1, 0.3, 0.5, 0.7, 0.9].map(
+                share =>
+                    document
+                        .elementFromPoint(x + width * share, y + height / 2)
+                        ?.closest('[data-place]')
+                        ?.getAttribute('data-place') ?? null
+            ),
+        box
+    );
+    expect(hits).toEqual(Array(5).fill('kloster-augustinereremiten'));
+});
+
+test('every motif stands on its own place at every zoom', async ({ page }) => {
+    // Köln, the most important place, is shown at every zoom.
+    for (const metresPerPixel of [2, 20, 120]) {
+        await page.goto('about:blank');
+        await page.goto(`/karte#356670,5644986,${metresPerPixel}`);
+        await expect(map(page).locator('[data-place="koeln"]')).toBeAttached();
+        const middle = await map(page).boundingBox();
+        const marker = await map(page).locator('[data-place="koeln"]').boundingBox();
+        if (middle === null || marker === null) throw new Error('Köln is not on the map');
+        expect(marker.x + marker.width / 2).toBeCloseTo(middle.x + middle.width / 2, 0);
+        expect(marker.y + marker.height).toBeCloseTo(middle.y + middle.height / 2, 0);
+    }
+});
