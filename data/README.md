@@ -20,6 +20,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
 | `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
+| `model` | Annahmen für Einwohner und Berufe im großen Quadrat ([Erklärung](../docs/modell-einwohner-und-berufe.md)) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
 
 ## Eine Nutzung eintragen

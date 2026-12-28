@@ -1,0 +1,77 @@
+{
+  "note": "Eigene Schätzung, ungeprüft. Menschen je km² auf dem Land, ohne Städte. Bergisches Land nach ADR 0017.",
+  "landscapes": [
+    {
+      "code": "N",
+      "name": "Niederrheinische Platte",
+      "density": 28
+    },
+    {
+      "code": "M",
+      "name": "Maastal",
+      "density": 28
+    },
+    {
+      "code": "R",
+      "name": "Rheinebene",
+      "density": 35
+    },
+    {
+      "code": "E",
+      "name": "Emscher und Lippe",
+      "density": 15
+    },
+    {
+      "code": "H",
+      "name": "Hellweg und Ruhr",
+      "density": 35
+    },
+    {
+      "code": "G",
+      "name": "Bergisches Land",
+      "density": 26
+    },
+    {
+      "code": "S",
+      "name": "Sauerland",
+      "density": 10
+    },
+    {
+      "code": "B",
+      "name": "Jülicher und Zülpicher Börde",
+      "density": 45
+    },
+    {
+      "code": "A",
+      "name": "Aachener Land",
+      "density": 28
+    },
+    {
+      "code": "V",
+      "name": "Voreifel und Ville",
+      "density": 22
+    },
+    {
+      "code": "F",
+      "name": "Eifelrand",
+      "density": 10
+    }
+  ],
+  "west": 280000,
+  "north": 5740000,
+  "rows": [
+    "NNMNRREEEEEEE",
+    "NNMNRREEEEEEE",
+    "NNMNNRREEEEEE",
+    "NNMNNRRHHHHHH",
+    "NMMNNRRGGGHHS",
+    "MMNNNRRGGGGSS",
+    "MMNNBRRRGGGSS",
+    "MMBBBBRRGGGGS",
+    "ABBBBBBRRGGGS",
+    "AABBBBVRRGGGG",
+    "AAABBBVRRGGGG",
+    "AAVVBBVRRRGGG",
+    "FFFFVBBVRRGGG"
+  ]
+}

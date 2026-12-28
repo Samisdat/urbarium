@@ -1,0 +1,329 @@
+{
+  "note": "Eigene Schätzung, ungeprüft. Köln nach der gängigen Zahl von rund 40.000, Dortmund in der Spanne von 6.000 bis 10.000. Koordinaten auf 100 m gerundet.",
+  "towns": [
+    {
+      "name": "Köln",
+      "east": 356500,
+      "north": 5644900,
+      "residents": 40000
+    },
+    {
+      "name": "Aachen",
+      "east": 294400,
+      "north": 5629000,
+      "residents": 10000
+    },
+    {
+      "name": "Dortmund",
+      "east": 393600,
+      "north": 5708100,
+      "residents": 8000
+    },
+    {
+      "name": "Neuss",
+      "east": 338800,
+      "north": 5674500,
+      "residents": 4000
+    },
+    {
+      "name": "Roermond",
+      "east": 289500,
+      "north": 5675700,
+      "residents": 4000
+    },
+    {
+      "name": "Wesel",
+      "east": 335200,
+      "north": 5725700,
+      "residents": 3000
+    },
+    {
+      "name": "Duisburg",
+      "east": 344400,
+      "north": 5700600,
+      "residents": 3000
+    },
+    {
+      "name": "Düren",
+      "east": 322600,
+      "north": 5631100,
+      "residents": 3000
+    },
+    {
+      "name": "Bonn",
+      "east": 365900,
+      "north": 5622000,
+      "residents": 3000
+    },
+    {
+      "name": "Siegburg",
+      "east": 373600,
+      "north": 5628700,
+      "residents": 2000
+    },
+    {
+      "name": "Essen",
+      "east": 362000,
+      "north": 5702400,
+      "residents": 2000
+    },
+    {
+      "name": "Xanten",
+      "east": 323900,
+      "north": 5726500,
+      "residents": 2000
+    },
+    {
+      "name": "Venlo",
+      "east": 303200,
+      "north": 5694800,
+      "residents": 1500
+    },
+    {
+      "name": "Geldern",
+      "east": 314400,
+      "north": 5710700,
+      "residents": 1500
+    },
+    {
+      "name": "Goch",
+      "east": 303600,
+      "north": 5729200,
+      "residents": 1500
+    },
+    {
+      "name": "Zülpich",
+      "east": 334300,
+      "north": 5618400,
+      "residents": 1500
+    },
+    {
+      "name": "Recklinghausen",
+      "east": 375200,
+      "north": 5719600,
+      "residents": 1500
+    },
+    {
+      "name": "Kempen",
+      "east": 320300,
+      "north": 5693700,
+      "residents": 1200
+    },
+    {
+      "name": "Jülich",
+      "east": 314300,
+      "north": 5644500,
+      "residents": 1200
+    },
+    {
+      "name": "Kaiserswerth",
+      "east": 342200,
+      "north": 5685600,
+      "residents": 1000
+    },
+    {
+      "name": "Rheinberg",
+      "east": 333600,
+      "north": 5713400,
+      "residents": 1000
+    },
+    {
+      "name": "Düsseldorf",
+      "east": 344500,
+      "north": 5677400,
+      "residents": 1000
+    },
+    {
+      "name": "Deutz",
+      "east": 357700,
+      "north": 5644800,
+      "residents": 800
+    },
+    {
+      "name": "Ratingen",
+      "east": 350100,
+      "north": 5685000,
+      "residents": 800
+    },
+    {
+      "name": "Uerdingen",
+      "east": 336200,
+      "north": 5691700,
+      "residents": 800
+    },
+    {
+      "name": "Mönchengladbach",
+      "east": 320600,
+      "north": 5674300,
+      "residents": 800
+    },
+    {
+      "name": "Erkelenz",
+      "east": 311900,
+      "north": 5662000,
+      "residents": 800
+    },
+    {
+      "name": "Euskirchen",
+      "east": 343600,
+      "north": 5614400,
+      "residents": 800
+    },
+    {
+      "name": "Wipperfürth",
+      "east": 387900,
+      "north": 5663900,
+      "residents": 800
+    },
+    {
+      "name": "Lennep",
+      "east": 378300,
+      "north": 5672600,
+      "residents": 800
+    },
+    {
+      "name": "Dorsten",
+      "east": 359200,
+      "north": 5725200,
+      "residents": 800
+    },
+    {
+      "name": "Schwerte",
+      "east": 400300,
+      "north": 5700100,
+      "residents": 800
+    },
+    {
+      "name": "Heinsberg",
+      "east": 296500,
+      "north": 5660800,
+      "residents": 800
+    },
+    {
+      "name": "Werden",
+      "east": 361000,
+      "north": 5694900,
+      "residents": 700
+    },
+    {
+      "name": "Lechenich",
+      "east": 342600,
+      "north": 5630100,
+      "residents": 600
+    },
+    {
+      "name": "Lünen",
+      "east": 398100,
+      "north": 5719400,
+      "residents": 600
+    },
+    {
+      "name": "Lüdenscheid",
+      "east": 404100,
+      "north": 5675100,
+      "residents": 600
+    },
+    {
+      "name": "Brühl",
+      "east": 352500,
+      "north": 5632900,
+      "residents": 600
+    },
+    {
+      "name": "Bochum",
+      "east": 376100,
+      "north": 5704900,
+      "residents": 500
+    },
+    {
+      "name": "Breckerfeld",
+      "east": 393100,
+      "north": 5680100,
+      "residents": 500
+    },
+    {
+      "name": "Wassenberg",
+      "east": 300800,
+      "north": 5664800,
+      "residents": 500
+    },
+    {
+      "name": "Linnich",
+      "east": 308400,
+      "north": 5651000,
+      "residents": 500
+    },
+    {
+      "name": "Dinslaken",
+      "east": 343000,
+      "north": 5715300,
+      "residents": 500
+    },
+    {
+      "name": "Nideggen",
+      "east": 322300,
+      "north": 5618600,
+      "residents": 500
+    },
+    {
+      "name": "Gerresheim",
+      "east": 350600,
+      "north": 5678600,
+      "residents": 500
+    },
+    {
+      "name": "Geilenkirchen",
+      "east": 297700,
+      "north": 5649900,
+      "residents": 400
+    },
+    {
+      "name": "Grevenbroich",
+      "east": 331000,
+      "north": 5662400,
+      "residents": 400
+    },
+    {
+      "name": "Wachtendonk",
+      "east": 314700,
+      "north": 5698500,
+      "residents": 400
+    },
+    {
+      "name": "Linn",
+      "east": 335300,
+      "north": 5689600,
+      "residents": 400
+    },
+    {
+      "name": "Orsoy",
+      "east": 339500,
+      "north": 5710500,
+      "residents": 400
+    },
+    {
+      "name": "Bergheim",
+      "east": 334200,
+      "north": 5647500,
+      "residents": 400
+    },
+    {
+      "name": "Straelen",
+      "east": 310100,
+      "north": 5702500,
+      "residents": 400
+    },
+    {
+      "name": "Blankenberg",
+      "east": 384600,
+      "north": 5625100,
+      "residents": 400
+    },
+    {
+      "name": "Hattingen",
+      "east": 373800,
+      "north": 5695800,
+      "residents": 300
+    }
+  ]
+}
