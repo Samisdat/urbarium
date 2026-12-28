@@ -282,9 +282,34 @@ nachgelesen und als Quelle angelegt werden.
 | Gerresheim: 12 Fronhöfe und 264 Hufen | [Buhlmann](http://www.michael-buhlmann.de/Gerresheim_Quellen/1212_1232.htm) | Seite |
 | Werden: Hofverbände mit Zahl der Höfe, Mitte des 12. Jh. Zehntregister Barkhofen, vor 1415 | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 6 und 23, nach Kötzschke | beide Stellen |
 
+## Einmal würfeln, dann festhalten
+
+Wer wiederkommt, soll die Karte wiedererkennen. Deshalb wird für jedes Ding nur
+**einmal** gewürfelt. Das Ergebnis steht danach in einer Datei im Repo, und jedes
+Rendern liest nur noch diese Datei.
+
+1. **Belegtes wird nie gewürfelt.**
+2. **Gewürfelt wird nur, was in der Datei fehlt.** Was dort steht, bleibt.
+3. **Neue Regeln gelten nur für neue Höfe.** Ändert sich etwa der Anteil der großen
+   Bauern, bleiben die alten Höfe, wie sie sind. Die Anteile stimmen dann nicht
+   mehr genau, das ist gewollt.
+4. **Neu gewürfelt wird nur auf ausdrücklichen Wunsch,** für einzelne Höfe oder ein
+   Blatt.
+5. **Ein neuer Beleg ersetzt das Gewürfelte.** Der Lauf meldet jede Änderung.
+6. **Von Hand ändern ist erlaubt.** Der Eintrag sagt, ob er gewürfelt oder von Hand
+   gesetzt ist. Beides bleibt „ergänzt“.
+7. **Passt etwas Festgehaltenes nicht mehr,** weil dort zum Beispiel ein belegter
+   Weg dazukommt, meldet der Lauf das und fragt. Er würfelt nicht still neu.
+
+| Steht in der Datei | Folgt fest aus der Koordinate |
+| --- | --- |
+| Rang, Gebäude mit Maßen und Stelle, Zäune, Vieh, Kleinigkeiten | Bäume im Wald, Grashalme, Feldstreifen, Farbton eines Dachs |
+
+Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
+
 ## Damit eine Änderung klein bleibt
 
-1. **Jedes Ding würfelt für sich.** Der Zufall hängt nur an der Kennung des
+1. **Jedes Ding würfelt für sich.** Der erste Wurf hängt nur an der Kennung des
    Dings. Ein neuer Nachbar ändert nichts.
 2. **Kleine Einheiten.** Hof, Burg, Kirche und Dorf sind eigene Teilszenen.
    Bäume und Feldstreifen hängen an ihrer Koordinate.
@@ -295,12 +320,13 @@ nachgelesen und als Quelle angelegt werden.
 ## Ablauf
 
 1. Für jeden Ort nachsehen, ob es eine Teilszene von Hand gibt.
-2. Für jeden Hof Landschaft und Rang bestimmen.
+2. Festgehaltenes lesen. Nur für Höfe ohne Eintrag Landschaft und Rang bestimmen.
 3. Alle anderen nach den Regeln auslegen, in ihrer Reihenfolge: Kirche mit
    Kirchhof, Herrenhof, Höfe nach der Zahl der Haushalte, Gassen zum Wegenetz.
 4. Bäume, Hecken und Feldstreifen aus der Landnutzung ableiten.
 5. Zu jedem Ding die Herkunft festhalten: belegt, erschlossen oder ergänzt.
-6. Betroffene Kacheln neu rechnen.
+6. Neue Entscheidungen festhalten und Änderungen melden.
+7. Betroffene Kacheln neu rechnen.
 
 ## Fertig, wenn
 
@@ -315,7 +341,8 @@ nachgelesen und als Quelle angelegt werden.
 - [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
 - [ ] **Regel:** Keine belegte Person steht an einem ergänzten Haus.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
-- [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene.
+- [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene und ändert keine Datei.
+- [ ] **Regel:** Eine geänderte Regel ändert keinen Hof, der schon festgehalten ist.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
 - [ ] `pnpm gate:push` ist grün
 - [ ] Das [Protokoll](README.md#protokoll) liegt vor
@@ -325,6 +352,7 @@ nachgelesen und als Quelle angelegt werden.
 - Alles davon im Repo (#121). Der Prototyp vom 28.12.2026 würfelt alle Höfe in
   einer Reihe aus, ein neuer Hof ändert dort alle folgenden
 - Format und Ort der Regeln, vermutlich neben `data/rules`
+- Format und Ort der festgehaltenen Entscheidungen, vermutlich eine Datei je Blatt
 - Regeln für Dörfer und Höfe (#101)
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf

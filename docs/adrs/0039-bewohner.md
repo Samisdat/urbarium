@@ -21,12 +21,15 @@ Personen.
 - **Niemand schreibt Biografien einzeln.** Aus den Häusern und der geschätzten
   Einwohnerzahl entstehen Haushalte, daraus Menschen mit Alter, Ehe, Kindern,
   Todesfällen, Arbeit und Abgaben.
-- **Gleiche Eingaben ergeben gleiche Menschen.** Jeder Haushalt hat eigenen
-  Zufall aus seiner ID, wie die Teilszenen in ADR 0038. Ein neuer Hof ändert die
-  Bewohner der anderen Höfe nicht.
+- **Einmal würfeln, dann festhalten** (ADR 0038). Name, Alter, Familie, Arbeit und
+  Ereignisse stehen danach im Repo, getrennt von `data/people`. Hadwig heißt beim
+  nächsten Besuch noch Hadwig, auch wenn sich die Regeln ändern.
+- **Jeder Haushalt würfelt für sich**, mit Zufall aus seiner ID. Ein neuer Hof
+  ändert die Bewohner der anderen Höfe nicht.
 - **Haushalte sind verbunden**, etwa durch Heirat und Patenschaft. Kommt ein Hof
   dazu oder fällt einer weg, dürfen sich nur diese Verbindungen ändern.
-- **Der Text entsteht aus den Daten**, erst beim Öffnen und immer gleich.
+- **Der Text entsteht aus diesen Daten**, erst beim Öffnen. Die Formulierung darf sich
+  mit einer besseren Vorlage ändern, das Leben dahinter nicht.
 - **Geprüft werden Regeln und eine Stichprobe**, nicht jede Biografie.
 - **Namen** folgen den Häufigkeiten in Quellen der Gegend. Mehrere Heinriche in
   einem Dorf sind richtig. Der erste Vorrat kommt aus den Gerresheimer Listen

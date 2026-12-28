@@ -28,6 +28,10 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
   behält ihre eigenen Zeichen (ADR 0006).
 - **Änderungen bleiben klein.** Jeder Hof ist eine eigene Teilszene mit eigenem
   Zufall, und nur betroffene Kacheln werden neu gerechnet.
+- **Einmal würfeln, dann festhalten.** Was für einen Hof gewürfelt wurde, steht
+  danach im Repo und wird nur noch gelesen. So erkennt man die Karte wieder. Neue
+  Regeln gelten nur für neue Höfe, neu gewürfelt wird nur auf Wunsch. Ein neuer
+  Beleg ersetzt das Gewürfelte.
 - **Regeln legen die Szene aus**, als lesbare Daten mit Begründung: Ein Weg führt
   zur Kirche, Gräber umgeben sie. Auf einer Fläche liegt grundsätzlich nur ein
   Ding, Ausnahmen wie eine Brücke sind eingetragen. Ein Test prüft das für
@@ -52,12 +56,16 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 - **Ergänzen in jedem Schritt.** Erfundenes würde dann die nächsten Schichten
   beeinflussen, bevor alles Belegte bekannt ist.
 - **Der Wald ohne Höfe.** Einfacher, aber ungenauer.
+- **Bei jedem Lauf aus der Kennung neu berechnen.** Braucht keine Dateien, aber eine
+  geänderte Regel würde viele Höfe auf einmal verändern.
 - **Ein 3D-Modell als Grundlage, auch für die Karte.** In einem Modell geht
   verloren, was belegt ist. Es lässt sich in Git kaum vergleichen, und von oben
   gesehen ergibt es ein Luftbild, keine Karte.
 
 ## Konsequenzen
 
+- Das Repo wächst mit jedem fertigen Blatt um die festgehaltenen Entscheidungen.
+  Die Anteile auf der Karte können von den aktuellen Regeln abweichen.
 - ADR 0035 ändert sich: Ein von Hand berichtigter Bach wird eine Korrektur. Das
   Skript überspringt ihn nicht mehr.
 - Einige Schritte haben noch kein Skript. Jede Anleitung nennt, was fehlt.
@@ -66,6 +74,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 
 ## Offen
 
+- Ob auch die Stellen aus Schritt 16 festgehalten werden. ADR 0020 berechnet sie
+  bei jedem Lauf, dieselbe Überlegung spricht dagegen
 - Grenze von 3 Fehlern je 60 und die Stufen 40, 30 und 20
 - Format der Szene und ihrer Regeln
 - Ob der Anteil Wald je Blatt verschieden sein soll, etwa Ebene und Hügelland
