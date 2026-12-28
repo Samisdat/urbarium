@@ -1,6 +1,6 @@
 # Schritt 19: Szene
 
-Aus den Daten wird eine Liste von Dingen mit Ort, Maßen und Herkunft. Luftbild und 3D entstehen beide aus ihr.
+Aus den Daten wird eine Liste von Dingen mit Ort, Maßen und Herkunft. Luftbild, 3D und Plan entstehen alle aus ihr.
 
 | | |
 | --- | --- |
@@ -18,7 +18,61 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 | --- | --- |
 | 3D | Körper auf dem Gelände |
 | Luftbild | dieselben Körper von oben, mit Schatten |
+| Plan | Umrisse von oben wie in einem Grabungsbericht, das heutige Dorf blass darunter |
 | Karte | eigene Zeichen an denselben Stellen, nicht aus der Szene abgeleitet |
+
+## Der Plan
+
+Der Plan sagt mit seinen Linien, wie sicher etwas ist. Vorbild sind die Pläne in
+Grabungsberichten.
+
+| Linie | Bedeutung | Beispiel |
+| --- | --- | --- |
+| durchgezogen, kräftig | belegt | Langhaus von St. Maximin |
+| lang gestrichelt | erschlossen | Kirchhof, Weg |
+| kurz gestrichelt | ergänzt, frei angenommen | Häuser, Zäune, Gräben |
+| blasse Fläche | heute | Gebäude und Straßen von heute |
+
+- **Die Linienart trägt die Aussage, die Farbe hilft nur.** So bleibt der Plan
+  auch ohne Farbe lesbar (ADR 0013).
+- **Immer dabei:** Legende, Maßstab, Nordpfeil, Kreuze mit Koordinaten und der
+  Satz „Rekonstruktion, kein Grabungsplan“.
+- **Punkte in einem Wohnhaus** stehen für Pfosten.
+
+### Belegte Personen
+
+- **Mit Nummer:** Eine Quelle verbindet die Person mit einem Ort im Plan. Das
+  heißt nicht, dass sie dort wohnte.
+- **Ohne Nummer:** Die Person ist belegt, ihre Stelle ist unbekannt. Sie steht nur
+  in der Liste, nie an einem ergänzten Haus.
+- **Immer mit Jahr.** Personen aus anderer Zeit sind erlaubt, das Jahr zeigt den
+  Abstand zu 1300.
+- **Erfundene Bewohner** (ADR 0039) stehen nicht in dieser Liste.
+
+### Probe: Dorf Düssel
+
+![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit Gräben. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
+
+| Person | Jahr | Quelle | Gelesen |
+| --- | --- | --- | --- |
+| Hermann von Schöller, Unterpächter des Hofs | 1182 | [Denkmalsatzung Düssel](https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf), S. 7 | aus zweiter Hand |
+| Gerhard von Düssel, Ordensritter in Horst an der Lippe | 1298 | [Bürgerverein Düssel](https://bv-duessel.de/dorfrundgang/geschichtliches/), [Pfarrei](https://www.kath-wuelfrath.de/st-maximin-2/) | aus zweiter Hand |
+| Johann von Düssel, schenkt der Pfarrkirche ein Grundstück am Weiher | 1353 | [Bürgerverein Düssel](https://bv-duessel.de/dorfrundgang/geschichtliches/) | aus zweiter Hand |
+| Gerhard „aufm Eigen“, gibt vier Malter Getreide an den Hof Kalkofen | Nachtrag im Urbar des 12. Jh. | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 9. Den Ort Düssel hat Buhlmann ergänzt | Übersetzung |
+| Pfarrer und Vikar, ohne Namen | um 1300 | Liber valoris, siehe `data/places/duessel.md` | im Repo |
+
+- **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind elf
+  Haushalte, passend zu den 9 bis 13 in den Daten.
+- **Herreninsel:** in der Südwestecke der Hauptinsel, durch einen rechtwinkligen
+  Graben getrennt, nach [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-262070).
+  Maße und Bauten sind ergänzt. Die Burg entstand Ende des 13. oder im
+  14. Jahrhundert, um 1300 ist sie also nicht sicher.
+- **Kirche:** Die Achse folgt dem heutigen Bau. Wo das alte Langhaus genau darin
+  liegt, ist angenommen.
+- **Bäche und Wege** sind von heute abgelesen (TopPlusOpen).
+- **Kein heutiges Dorf im Bild,** weil Kartenbilder von TopPlusOpen nicht ins Repo
+  gehören. Dafür braucht es die Gebäudedaten des Landes.
+- **Von Hand gezeichnet:** Die Probe kommt noch nicht aus der Szene.
 
 ## Regeln
 
@@ -211,6 +265,8 @@ nachgelesen und als Quelle angelegt werden.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
 - [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
+- [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
+- [ ] **Regel:** Keine belegte Person steht an einem ergänzten Haus.
 - [ ] **Regel:** Ein zusätzlicher Hof ändert nur Kacheln in seiner Umgebung.
 - [ ] **Regel:** Ein zweiter Lauf ergibt dieselbe Szene.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
@@ -226,3 +282,7 @@ nachgelesen und als Quelle angelegt werden.
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf
 - Regeln für die Fiktion (#95)
+- Heutige Gebäude des Landes als Eingabe für den Plan, mit Lizenz geprüft
+- Der Plan gefällt Bastian besser als „Belegt“ und „Rekonstruiert“ (29.12.2026).
+  Ob seine Linien den Schalter „Nur Belegtes zeigen“ ersetzen, muss in ADR 0022
+  entschieden werden
