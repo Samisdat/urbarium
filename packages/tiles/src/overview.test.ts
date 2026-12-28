@@ -16,6 +16,9 @@ import type { Terrain } from './heights.ts';
 import type { Soil } from './soil-hints.ts';
 import type { Dataset } from '@urbarium/data';
 
+/** The estimate covers the whole square. On the machines of GitHub it takes longer than the usual 5 seconds. */
+const PATIENCE = { timeout: 20_000 };
+
 /** The real square. Its land use takes seconds, so both tests share one estimate. */
 let real: { terrain: Terrain; data: Dataset; land: ReturnType<typeof estimateLandUse> };
 
@@ -75,7 +78,7 @@ describe('estimateOverview', () => {
         };
     };
 
-    it('puts woods on slopes and meadows next to rivers, and invents no fields', () => {
+    it('puts woods on slopes and meadows next to rivers, and invents no fields', PATIENCE, () => {
         const { data, land: detail } = real;
         const { uses, columns, cell: metres } = estimateOverview(terrain as never, soil, data, detail);
         const useAt = (east: number, north: number) =>
