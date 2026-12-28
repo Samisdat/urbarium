@@ -3,22 +3,21 @@ export type Block =
     | { kind: 'heading'; level: 2 | 3; text: string }
     | { kind: 'paragraph'; text: string }
     | { kind: 'list'; ordered: boolean; items: string[] }
-    | { kind: 'image'; src: string; alt: string; caption: string };
+    | { kind: 'image'; name: string; alt: string; caption: string };
 
 export type Span = { kind: 'text' | 'strong' | 'code'; text: string };
 
-/** `![what it shows](/images/post/file.webp "caption")`, alone in its paragraph. Text and caption are required. */
-const IMAGE = /^!\[([^\]]+)\]\((\/images\/[\w/-]+\.webp) "([^"]+)"\)$/;
-
-function parseImage(chunk: string): Block {
-    const [, alt, src, caption] = IMAGE.exec(chunk) ?? [];
-    if (alt === undefined || src === undefined || caption === undefined) {
-        throw new Error(`Bild ohne Beschreibung, Pfad oder Unterschrift: ${chunk}`);
-    }
-    return { kind: 'image', src, alt, caption };
-}
-
+/** ![What it shows](name.webp "Caption"), alone in its paragraph. The file is in public/images. */
+const IMAGE = /^!\[([^\]]+)\]\(([a-z0-9-]+\.webp) "([^"]+)"\)$/;
 const ITEM = /^(?:- |\d+\. )/;
+
+function parseImage(text: string): Block {
+    const [, alt, name, caption] = IMAGE.exec(text) ?? [];
+    if (alt === undefined || name === undefined || caption === undefined) {
+        throw new Error(`Ein Bild braucht Beschreibung, Datei und Unterschrift: ${text}`);
+    }
+    return { kind: 'image', name, alt, caption };
+}
 
 // shortcut: only headings, paragraphs, flat lists, images, bold and code; add a markdown library once articles need more.
 export function parseBlocks(markdown: string): Block[] {
@@ -30,10 +29,10 @@ export function parseBlocks(markdown: string): Block[] {
             if (heading?.[1] !== undefined && heading[2] !== undefined && !chunk.includes('\n')) {
                 return { kind: 'heading', level: heading[1].length === 2 ? 2 : 3, text: heading[2] };
             }
-            if (chunk.startsWith('![')) return parseImage(chunk);
             const lines = chunk.split('\n');
-            if (!ITEM.test(lines[0] ?? ''))
-                return { kind: 'paragraph', text: lines.map(line => line.trim()).join(' ') };
+            const text = lines.map(line => line.trim()).join(' ');
+            if (text.startsWith('![')) return parseImage(text);
+            if (!ITEM.test(lines[0] ?? '')) return { kind: 'paragraph', text };
             const items: string[] = [];
             for (const line of lines) {
                 if (ITEM.test(line)) items.push(line.replace(ITEM, ''));

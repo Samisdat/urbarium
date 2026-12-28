@@ -14,17 +14,11 @@ describe('articles', () => {
     });
 
     it('read an image with its description and caption', () => {
-        expect(parseBlocks('![Ein Weg](/images/a/b.webp "Der Weg")')).toEqual([
-            { kind: 'image', src: '/images/a/b.webp', alt: 'Ein Weg', caption: 'Der Weg' },
+        expect(parseBlocks('![Wald um\nDüssel](wald.webp "Stand 1846")')).toEqual([
+            { kind: 'image', name: 'wald.webp', alt: 'Wald um Düssel', caption: 'Stand 1846' },
         ]);
+        expect(() => parseBlocks('![Wald](wald.webp)')).toThrow('Unterschrift');
     });
-
-    it.each(['![](/images/a/b.webp "Der Weg")', '![Ein Weg](/images/a/b.webp)'])(
-        'reject the incomplete image %s',
-        text => {
-            expect(() => parseBlocks(text)).toThrow('Bild ohne');
-        }
-    );
 
     it('mark bold text and source ids', () => {
         expect(parseSpans('**Wald:** nach `bork-1998`, S. 2')).toEqual([

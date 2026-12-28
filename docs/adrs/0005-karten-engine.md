@@ -63,6 +63,12 @@ steht noch aus.
   in einem Durchgang.
 - Ändert sich ein Ort, eine Linie oder eine Fläche, müssen die Kacheln neu
   gerendert werden, weil Bäume und Äcker ihnen ausweichen.
-- Liegen Orte zu dicht, rücken ihre Motive bis zu 90 Pixel auseinander.
+- Jedes Motiv steht auf seinem Ort, bei jedem Zoom. Liegen Orte zu dicht,
+  bleibt das wichtigere sichtbar, das andere erscheint beim Hineinzoomen.
+  Geändert am 2026-12-28: Vorher rückten Motive bis zu 90 Pixel
+  auseinander und wanderten dadurch beim Zoomen, auch über den Rahmen.
+  Ein Ort am Ufer ragt deshalb mit seinem Motiv über das Wasser.
+- Die Auswahl eines Orts ändert nur Glanz und Namen, nicht, was sonst zu sehen
+  ist.
 - Steinbrüche und Bahndämme müssen aus den Höhen entfernt werden, bisher von
   Hand.

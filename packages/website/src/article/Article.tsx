@@ -19,12 +19,20 @@ export const Page = styled.main`
 const Figure = styled.figure`
     margin: 1.5rem 0;
 
-    & img {
+    img {
         display: block;
         width: 100%;
         height: auto;
     }
+
+    figcaption {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+    }
 `;
+
+/** Every image has this size, so the page keeps its place while one loads. */
+const IMAGE_SIZE = { width: 1280, height: 960 };
 
 interface ArticleProps {
     title: string;
@@ -67,15 +75,19 @@ export function Article({ title, kind, body, sources, children }: ArticleProps) 
             {parseBlocks(body).map(block => {
                 if (block.kind === 'image') {
                     return (
-                        <Figure key={block.src}>
+                        <Figure key={block.name}>
                             <Image
                                 alt={block.alt}
-                                // shortcut: a guess until the image is loaded, then its own ratio counts.
-                                height={900}
-                                src={block.src}
-                                width={1200}
+                                src={`/images/${block.name}`}
+                                unoptimized
+                                {...IMAGE_SIZE}
                             />
-                            <figcaption>{block.caption}</figcaption>
+                            <figcaption>
+                                <Inline
+                                    sources={sources}
+                                    text={block.caption}
+                                />
+                            </figcaption>
                         </Figure>
                     );
                 }
