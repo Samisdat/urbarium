@@ -13,8 +13,8 @@ S. 111 bis 144, gemeinfrei.
 
 - **Um 1300:** Nachtrag (§ 31), Zinsrolle und Wachszinsige, 182 Nennungen, davon
   152 Männer und 30 Frauen. Danach richtet sich der Vorrat.
-- **Um 1225:** das ältere Register (§§ 3 bis 11, 13, 14, 18, 20, 22 und 23), 215
-  Nennungen, davon 202 Männer und 13 Frauen. Das ist die Generation der Großeltern.
+- **Um 1225:** das ältere Register (§§ 3 bis 11, 13, 14, 18, 20, 22 und 23), 213
+  Nennungen, davon 200 Männer und 13 Frauen. Das ist die Generation der Großeltern.
 - Gezählt sind Nennungen, nicht Menschen. Wer in zwei Listen steht, zählt doppelt.
 - Weggelassen sind Äbtissinnen, Geistliche und Ritter, dazu alle, bei denen der
   Rufname fehlt oder nicht lesbar ist.
@@ -55,10 +55,10 @@ S. 111 bis 144, gemeinfrei.
 | Gottfried | 1 | 8 | Gotfridus |
 | Wolbero | 1 | 5 | Wolbero |
 | Heidenreich | 1 | 3 | Heydenricus |
-| Volmar | 1 | 2 | Volmarus |
 | Albrand | 1 | 1 | Aylbrandus |
 | Hildebrand | 1 | 1 | Hyldebrandus |
 | Lambert | 1 | 1 | Lambertus |
+| Volmar | 1 | 1 | Volmarus |
 | Apollonius | 1 | 0 | Appolonius |
 | Bruno | 1 | 0 | Bruno |
 | Dietlieb | 1 | 0 | Dytlig |
