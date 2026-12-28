@@ -68,11 +68,17 @@ Fehlerquote mit 95 % Sicherheit unter 5 %. Bei 20 sind es unter 14 %.
 
 Die Grenze von 3 Fehlern und die Stufen 40, 30 und 20 sind Vorschläge.
 
-## Referenzgebiet
+## Referenzgebiete
 
-Verglichen wird mit dem Ausschnitt um Düssel, Schöller und Gruiten. Dort ist
-vieles von Hand gezeichnet. Die Verfahren sind aber zum Teil an diesem Gebiet
-entstanden. Sobald ein zweites Blatt von Hand geprüft ist, gilt dieses.
+| Gebiet | Blatt | Wofür |
+| --- | --- | --- |
+| Düssel, Schöller und Gruiten | Ausschnitt `COVERAGE` | Hügelland, vieles schon von Hand gezeichnet |
+| Kaiserswerth | 340-5680 | Rheinebene: flach, nasse Böden, alte Rheinarme |
+
+Die Verfahren sind zum Teil an Düssel entstanden, dort zu messen schmeichelt
+ihnen. Deshalb kommt Kaiserswerth dazu, sobald das Blatt von Hand geprüft ist.
+Ab dann muss ein Verfahren die Quote in beiden Gebieten einzeln erreichen. Das
+Ergebnis von Kaiserswerth dient nur zum Messen, nicht zum Anpassen.
 
 ## Protokoll
 
@@ -87,7 +93,7 @@ Jeder Lauf bekommt eine Datei in `docs/steps/runs`, zum Beispiel
 - Rohdaten: Datum des Abrufs
 - Quellenliste: Fassung
 - Eingetragen, geändert, verworfen:
-- Treffer am Referenzgebiet:
+- Treffer in Düssel und in Kaiserswerth:
 - Stichprobe: Startwert, geprüft, Fehler
 - Gesucht und nicht gefunden:
 - Offene Fragen:

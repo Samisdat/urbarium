@@ -30,6 +30,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
   Landnutzung, denn auch ergänzte Höfe brauchen Acker.
 - **Abnahme** über Treffer am Referenzgebiet, automatische Regeln und eine
   Stichprobe, die bei 60 Einträgen beginnt und sinkt.
+- **Zwei Referenzgebiete:** Düssel für das Hügelland und das Blatt 340-5680 um
+  Kaiserswerth für die Rheinebene. Gemessen wird in beiden getrennt.
 - **Rohdaten** liegen als eigene Kopie in R2, die Prüfsummen in Git.
 
 ## Alternativen
@@ -52,4 +54,5 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 
 - Grenze von 3 Fehlern je 60 und die Stufen 40, 30 und 20
 - Trefferquoten für Wälder und Höfe, bisher gesetzt
-- Welches Blatt das zweite Referenzgebiet wird
+- Wie die Bäche in der Rheinebene entstehen. Das Verfahren aus ADR 0035 taugt
+  dort kaum, Kaiserswerth wird das zeigen
