@@ -40,3 +40,4 @@
 | [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |
 | [0037](0037-beitraege.md) | Beiträge mit Vorgehen und Blog | Vorgeschlagen |
 | [0038](0038-karte-in-schritten.md) | Eine Karte in festen Schritten | Vorgeschlagen |
+| [0039](0039-bewohner.md) | Jeder Bewohner hat einen Namen und ein Leben | Vorgeschlagen |

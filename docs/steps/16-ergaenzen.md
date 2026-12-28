@@ -21,7 +21,7 @@ Die Lücken sind mit plausiblen Rekonstruktionen geschlossen. Alles davor ist be
 2. Je Sache eine Datei in `data/projections` mit Vorkommen, Dichte und Platzierung.
 3. Belegte Einträge auf die Anzahl anrechnen. Nur der Rest wird ergänzt.
 4. Platzieren lassen. Gleiche Daten ergeben immer dieselben Stellen.
-5. Keine Personen und keine Urkunden erfinden, solange #95 nichts anderes festlegt.
+5. Keine Personen und keine Urkunden erfinden. Bewohner kommen erst danach (ADR 0039).
 
 ## Fertig, wenn
 
