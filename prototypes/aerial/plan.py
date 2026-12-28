@@ -46,14 +46,18 @@ def make(c,out,today=True):
       for i in range(n+1):
         for s in(-1,1):
           X,Y=p(*f(u-w/2+w*i/n,v+s*h*.24));o.append(f'<circle cx="{X}" cy="{Y}" r="2.6" fill="{c["erg"]}"/>')
-  def farm(x,y,deg,rank,m=1):
+  def farm(x,y,deg,rank,m=1,own=True):
     f=loc(x,y,math.radians(deg))
-    if rank=='G':path(box(f,0,0,46,38),True,fill='none',**A);house(f,-4*m,10,26,7.4);house(f,m*15,-6,8,13,False);house(f,-m*14,-8,4.6,4.6,False);path(box(f,0,-12,12,8),True,fill='none',**A)
-    if rank=='B':path(box(f,0,0,30,27),True,fill='none',**A);house(f,-3*m,6.5,17,7.4);house(f,m*9.5,-6,7,9,False);path(box(f,-m*7,-7,10,7),True,fill='none',**A)
-    if rank=='K':path(box(f,0,0,20,17),True,fill='none',**A);house(f,0,3,10.5,5.8);path(box(f,-m*2,-4.7,9,4.4),True,fill='none',**A)
-  F=[(311,801,-28,'G',1),(384,829,7,'B',1),(374,867,8,'B',-1),(437,836,-8,'K',1),(420,877,3,'K',1),(346,719,-43,'B',1),(272,692,65,'K',1),(433,682,-8,'K',-1),(299,652,62,'B',-1)]
+    if rank=='G':own and path(box(f,0,0,46,38),True,fill='none',**A);house(f,-4*m,10,26,7.4);house(f,m*15,-6,8,13,False);house(f,-m*14,-8,4.6,4.6,False);path(box(f,0,-12,12,8),True,fill='none',**A)
+    if rank=='B':own and path(box(f,0,0,30,27),True,fill='none',**A);house(f,-3*m,6.5,17,7.4);house(f,m*9.5,-6,7,9,False);path(box(f,-m*7,-7,10,7),True,fill='none',**A)
+    if rank=='K':own and path(box(f,0,0,20,17),True,fill='none',**A);house(f,0,3,10.5,5.8);path(box(f,-m*2,-4.7,9,4.4),True,fill='none',**A)
+  F=[(311,801,-28,'G',1),(384,827,7,'B',1,False),(374.5,865,8,'B',-1,False),(424.5,826,-8,'K',1,False),(420,844,-8,'K',1,False),(346,719,-43,'B',1),(272,692,65,'K',1),(433,682,-8,'K',-1),(299,652,62,'B',-1)]
   for q in F:farm(*q)
-  f=loc(392,801,math.radians(5));path(box(f,0,0,22,15),True,fill='none',**A);house(f,-2,2.5,11,6)
+  f=loc(388,800,math.radians(4));house(f,-4,0,12,6.4);path(box(f,11,-.5,8,8),True,fill='none',**A)
+  # Neighbours share one fence line
+  path([(365,792),(408,792),(403,809),(393.5,846),(386,884),(360,884),(365,846),(370,809)],True,fill='none',**A)
+  path([(370,809),(403,809)],fill='none',**A);path([(365,846),(393.5,846)],fill='none',**A)
+  path([(413,815),(437,818),(432,855),(406,852)],True,fill='none',**A);path([(409.6,834),(434.5,837)],fill='none',**A)
   # Churchyard
   cx,cy=386.5,757;rg=lambda t:(cx+22.5*math.cos(t)*(1+.03*math.sin(3*t)),cy+22.5*math.sin(t))
   full=[rg(math.radians(t)) for t in range(0,361,4)]
@@ -67,22 +71,22 @@ def make(c,out,today=True):
   for v,r in((0,2.9),(5.2,1.5),(-5.2,1.5)):path(arc(v,r),fill=c['erf'],stroke=c['ers'],stroke_width=3.6)
   # Hof zu Düssel, the lord's island in the south-west corner
   f=loc(449,748,math.radians(-8))
-  path(box(f,0,0,58,56),True,**E)
-  path(box(f,0,0,50,44),True,fill='none',**A)
-  k=loc(*f(-14,-11.5),math.radians(-8));path([f(-25,3),f(-2,3),f(-2,-22)],fill='none',**A);path([f(-25,-1.5),f(-6.5,-1.5),f(-6.5,-22)],fill='none',**A)
-  house(k,-1.5,-1.5,10,9,False);house(f,8,16,24,8.6);house(f,19,-3,8,22,False);house(f,7,-17,12,6.5,False)
+  o_,i_=[p(*z) for z in box(f,0,0,60,58)],[p(*z) for z in box(f,0,0,48,46)];D=lambda q:'M'+'L'.join('%s %s'%z for z in q)+'Z'
+  o.append(f'<path d="{D(o_)}{D(i_)}" fill="{c["water"]}" fill-opacity=".28" fill-rule="evenodd"/>')
+  path(box(f,0,0,60,58),True,fill='none',**A);path(box(f,0,0,48,46),True,**E);path(box(f,-9,26,4,7.5),True,fill=c['map'],**A)
+  house(f,8,15,22,9);house(f,17.5,-5,8,22,False);house(f,2,-17.5,13,6.5,False);path(box(f,-17,-15.5,7.5,7.5),True,fill=c['erf'],stroke=c['erg'],stroke_width=5,stroke_dasharray='8 6')
   # People
   def mark(x,y,n):X,Y=p(x,y);o.append(f'<circle cx="{X}" cy="{Y}" r="19" fill="{c["bel"]}" stroke="{c["map"]}" stroke-width="4"/><text x="{X}" y="{Y+9}" font-size="25" font-weight="700" text-anchor="middle" fill="{c["map"]}">{n}</text>')
-  mark(429,767.5,'1');mark(440,766,'2');mark(386.5,756.5,'3')
+  mark(*f(-18,14),'1');mark(*f(-8,14),'2');mark(386.5,756.5,'3')
   # Grid
   for x in range(300,550,50):
     for y in range(650,905,50):
       X,Y=p(x,y);o.append(f'<path d="M{X-9} {Y}H{X+9}M{X} {Y-9}V{Y+9}" stroke="{c["sub"]}" stroke-width="1.4"/>')
   text(361,744,'St. Maximin',26,c['bel'],'end','700');
-  text(456,781,'Hof zu Düssel',26,c['ers'],'middle','700')
-  text(446,711,'Wasserburg?',22,c['erg'],'middle','400','italic')
+  text(456,785,'Hof zu Düssel',26,c['ers'],'middle','700')
+  text(447,709,'Graben und Steinspeicher angenommen',19,c['erg'],'middle','400','italic')
   text(386,782.5,'Mauerrest',20,c['bel'],'middle','700')
-  text(405,804,'Pfarrhof',20,c['erg'],'start','400','italic')
+  text(417,801,'Pfarrhof',20,c['erg'],'start','400','italic')
   text(311,826,'Großer Bauer',20,c['erg'],'middle','400','italic')
   text(505,700,'zur Furt durch\ndie Düssel',20,c['ers'],'start','400','italic')
   text(392,633,'Holzer Bach',20,c['water'],'start','400','italic')
