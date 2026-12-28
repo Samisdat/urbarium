@@ -2,7 +2,7 @@ import { styled } from '@linaria/react';
 import { useMemo } from 'react';
 
 import { toWorld } from './camera.ts';
-import { spread, visibleLabels, visibleMarkers } from './declutter.ts';
+import { visibleLabels, visibleMarkers } from './declutter.ts';
 import { Motif } from './Embroidery.tsx';
 import { drawingScale, motifOf } from './motifs.ts';
 
@@ -46,6 +46,11 @@ const MarkerButton = styled.button`
         bottom: 0;
         left: 50%;
         overflow: visible;
+    }
+
+    /* Markers further south are painted later; the selected one and its name stay on top. */
+    &[data-selected] {
+        z-index: 1;
     }
 
     &[data-selected] svg {
@@ -104,7 +109,7 @@ export function PlaceLayer({ camera, places, selected, onSelect }: PlaceLayerPro
             id: place.id,
             place,
             motif,
-            rank: place.id === selected ? -1 : rankOf(place),
+            rank: rankOf(place),
             labelWidth: place.name.length * (isLarge(place) ? 13 : 9.5),
             width: Math.max(MIN_TAP_SIZE, motif.width * unit),
             height: Math.max(MIN_TAP_SIZE, motif.height * unit),
@@ -112,16 +117,19 @@ export function PlaceLayer({ camera, places, selected, onSelect }: PlaceLayerPro
             y: y * camera.scale + camera.y,
         };
     });
-    const apart = spread(all);
-    const visible = visibleMarkers(apart);
-    const markers = apart.filter(({ id }) => visible.has(id)).sort((a, b) => a.y - b.y);
-    const labelled = visibleLabels(markers);
+    // Every motif stands on its own spot at every zoom; what covers another is hidden by rank.
+    // The selection only adds glow and name: what else is shown never depends on it.
+    const visible = visibleMarkers(all);
+    const labelled = visibleLabels(all.filter(({ id }) => visible.has(id)));
+    if (selected !== undefined) labelled.add(selected);
+    const markers = all.filter(({ id }) => visible.has(id) || id === selected).sort((a, b) => a.y - b.y);
 
     return (
         <div aria-hidden="true">
             {markers.map(({ id, place, motif, x, y, width, height }) => (
                 <MarkerButton
                     key={id}
+                    data-place={id}
                     data-selected={id === selected || undefined}
                     onClick={() => onSelect(id)}
                     style={{ width, height, transform: `translate(${x - width / 2}px, ${y - height}px)` }}

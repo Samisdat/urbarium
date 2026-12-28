@@ -46,7 +46,7 @@ test('the start page says the site is under construction and leads to the map', 
     await expect(page.getByRole('main')).toContainText('Proof of Concept');
     expect(await violations(page)).toEqual([]);
     await page.getByRole('link', { name: 'Zur Karte' }).click();
-    await expect(page).toHaveURL(/\/karte$/);
+    await expect(page).toHaveURL(/\/karte(#.*)?$/);
     await expect(page.getByRole('application', { name: /^Karte/ })).toBeVisible();
 });
 
