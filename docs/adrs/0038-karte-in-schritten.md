@@ -1,0 +1,55 @@
+# ADR 0038: Eine Karte in festen Schritten
+
+Datum: 2026-12-28 · Status: Vorgeschlagen
+
+## Kontext
+
+Die Karte wächst in Ausbaustufen (Meilensteine „stage 01“ bis „stage 10“). Jede
+Stufe braucht dieselben Schichten: Gelände, Boden, Wasser, Straßen, Orte und
+Nutzung. Bisher ist nur bei Bächen und Wald aufgeschrieben, wie sie entstehen.
+Ich will die Grundlage reproduzierbar haben und jede Stufe auf dieselbe Weise
+erzeugen.
+
+Meine erste Reihenfolge hatte 13 Schritte mit dem Wald an fünfter Stelle. Das
+Modell verteilt den Wald aber nach der Entfernung zu Höfen und Orten. Außerdem
+fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
+
+## Entscheidung
+
+- **18 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
+  Die Anleitungen stehen in [`docs/steps`](../steps/README.md), eine Datei je
+  Schritt, alle gleich aufgebaut.
+- **Der Wald entsteht in zwei Schritten.** Schritt 5 sammelt Hinweise. Schritt
+  18 berechnet Wald, Acker, Wiese und Weide, wenn alle Höfe bekannt sind.
+- **Reproduzierbar heißt zweierlei.** Gerechnetes ist bei gleichen Eingaben
+  gleich. Bei Gelesenem stehen Quellenliste und Vorgehen fest.
+- **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze
+  Stufe, Kleinteiliges wie Höfe je Blatt von 10 × 10 km.
+- **Korrekturen liegen getrennt** vom Berechneten und werden danach angewendet.
+- **Ergänzt wird in einem eigenen Schritt** nach allem Belegten und vor der
+  Landnutzung, denn auch ergänzte Höfe brauchen Acker.
+- **Abnahme** über Treffer am Referenzgebiet, automatische Regeln und eine
+  Stichprobe, die bei 60 Einträgen beginnt und sinkt.
+- **Rohdaten** liegen als eigene Kopie in R2, die Prüfsummen in Git.
+
+## Alternativen
+
+- **Alles auf Knopfdruck.** Quellen zu lesen lässt sich nicht so festlegen,
+  dass immer dasselbe herauskommt.
+- **Ergänzen in jedem Schritt.** Erfundenes würde dann die nächsten Schichten
+  beeinflussen, bevor alles Belegte bekannt ist.
+- **Der Wald ohne Höfe.** Einfacher, aber ungenauer.
+
+## Konsequenzen
+
+- ADR 0035 ändert sich: Ein von Hand berichtigter Bach wird eine Korrektur. Das
+  Skript überspringt ihn nicht mehr.
+- Einige Schritte haben noch kein Skript. Jede Anleitung nennt, was fehlt.
+- Die Quellenlisten sind Fassung 1. Ich muss sie prüfen, bevor der erste Lauf
+  beginnt.
+
+## Offen
+
+- Grenze von 3 Fehlern je 60 und die Stufen 40, 30 und 20
+- Trefferquoten für Wälder und Höfe, bisher gesetzt
+- Welches Blatt das zweite Referenzgebiet wird

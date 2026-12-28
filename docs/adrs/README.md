@@ -39,3 +39,4 @@
 | [0035](0035-baeche.md) | Kleine Bäche aus Höhen und Boden vorzeichnen | Vorgeschlagen |
 | [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |
 | [0037](0037-beitraege.md) | Beiträge mit Vorgehen und Blog | Vorgeschlagen |
+| [0038](0038-karte-in-schritten.md) | Eine Karte in festen Schritten | Vorgeschlagen |
