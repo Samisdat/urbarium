@@ -60,6 +60,8 @@ Trotzdem soll sie zur Zeit passen:
   Karte mit eingeschaltetem Schalter leer. Das ist gewollt und wird erklärt.
 - Der Rand auf der Karte zeigt weiter drei Stufen: durchgehend heißt belegt,
   gestrichelt und gepunktet heißen rekonstruiert.
+- Bei Gebäuden zeigt der Plan, was belegt ist. Luftbild und Schrägsicht
+  kennzeichnen nichts und haben keinen Schalter ([ADR 0040](0040-vier-ansichten.md)).
 
 ## Offen
 

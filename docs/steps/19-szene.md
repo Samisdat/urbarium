@@ -16,10 +16,13 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 
 | Ansicht | Was sie aus den Daten macht |
 | --- | --- |
-| 3D | Körper auf dem Gelände |
+| Schrägsicht in 3D | Körper auf dem Gelände |
 | Luftbild | dieselben Körper von oben, mit Schatten |
 | Plan | Umrisse von oben wie in einem Grabungsbericht, das heutige Dorf blass darunter |
 | Karte | eigene Zeichen an denselben Stellen, nicht aus der Szene abgeleitet |
+
+Nur der Plan zeigt bei Gebäuden, was belegt und was erfunden ist. Luftbild und
+Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
 
 ## Der Plan
 
@@ -336,7 +339,7 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
 - [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
-- [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist als ergänzt gekennzeichnet.
+- [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist in den Daten als ergänzt eingetragen.
 - [ ] **Regel:** Alles in der Szene passt zur selben Jahreszeit.
 - [ ] **Regel:** Benachbarte Höfe haben eine gemeinsame Zaunlinie.
 - [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
@@ -357,9 +360,5 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - Regeln für Dörfer und Höfe (#101)
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf
-- Regeln für die Fiktion (#95)
 - Der feste Tag im Jahr ist noch nicht entschieden
 - Heutige Gebäude des Landes als Eingabe für den Plan, mit Lizenz geprüft
-- Der Plan gefällt Bastian besser als „Belegt“ und „Rekonstruiert“ (29.12.2026).
-  Ob seine Linien den Schalter „Nur Belegtes zeigen“ ersetzen, muss in ADR 0022
-  entschieden werden
