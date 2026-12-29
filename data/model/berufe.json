@@ -1,0 +1,2049 @@
+{
+  "note": "Eigene Schätzung, ungeprüft. rates je 10.000 Einwohner, main ist der Anteil im Haupterwerb.",
+  "professions": [
+    {
+      "name": "Knechte und Mägde",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 800,
+        "small": 900,
+        "medium": 1000,
+        "cologne": 1200
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "unterschätzt",
+      "reason": "Auf dem Land etwa zwei je fünf Haushalte, in der Stadt mehr. Clark setzt für England 1381 rund 10 % der Beschäftigten an, ebenfalls als Annahme."
+    },
+    {
+      "name": "Tagelöhner",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 500,
+        "small": 500,
+        "medium": 500,
+        "cologne": 500
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Sie zahlten kaum Steuern und stehen deshalb selten in Listen."
+    },
+    {
+      "name": "Schultheißen und Meier",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 25,
+        "small": 10,
+        "medium": 3,
+        "cologne": 1
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.1,
+        "large": 0.2
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "gut belegt",
+      "reason": "Etwa einer je Fronhof. In Urbaren gerade sie, nicht ihre Leute."
+    },
+    {
+      "name": "Hirten und Schäfer",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 60,
+        "small": 30,
+        "medium": 10,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.8,
+        "small": 0.8,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 1.7,
+      "visibility": "fast unsichtbar",
+      "paris1292": 0.6,
+      "reason": "Etwa einer je Dorf oder größerem Weiler, oft Kinder und Alte."
+    },
+    {
+      "name": "Weingärtner",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 8,
+        "small": 20,
+        "medium": 25,
+        "cologne": 75
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 2,
+      "spread": "Weinbau",
+      "visibility": "passt",
+      "reason": "Weinbau vor allem von Köln bis ins Siebengebirge, auch innerhalb der Kölner Mauer."
+    },
+    {
+      "name": "Förster und Waldhüter",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 4,
+        "small": 2,
+        "medium": 1,
+        "cologne": 0.5
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.5,
+        "large": 0.5
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "spread": "Wald",
+      "visibility": "gut belegt",
+      "reason": "Dienst für den Grundherrn, deshalb oft genannt."
+    },
+    {
+      "name": "Imker und Zeidler",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 3,
+        "small": 1,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.1,
+        "large": 0
+      },
+      "low": 0.5,
+      "high": 3,
+      "spread": "Wald",
+      "visibility": "unterschätzt",
+      "reason": "Wachszinsige zeigen den Bedarf an Wachs, der Imker selbst fehlt."
+    },
+    {
+      "name": "Fischer",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 6,
+        "small": 10,
+        "medium": 15,
+        "cologne": 12
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 2,
+      "spread": "Wasser",
+      "visibility": "unterschätzt",
+      "paris1292": 2.6,
+      "reason": "Fastentage machten Fisch zur Pflichtware. Häufung an Rhein, Maas und Ruhr."
+    },
+    {
+      "name": "Schmiede",
+      "group": "Metall",
+      "rates": {
+        "country": 20,
+        "small": 25,
+        "medium": 20,
+        "cologne": 12
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.7,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 2.5,
+      "visibility": "überschätzt",
+      "paris1292": 5.4,
+      "reason": "Einer für etwa 500 Menschen, also für mehrere Weiler. England 1381 hätte rund das Drei- bis Vierfache, gezählt aber in ausgewählten Dörfern."
+    },
+    {
+      "name": "Schlosser und Kleinschmiede",
+      "group": "Metall",
+      "rates": {
+        "country": 0.3,
+        "small": 3,
+        "medium": 8,
+        "cologne": 6
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 1.4,
+      "reason": "Stadtgewerbe."
+    },
+    {
+      "name": "Messermacher und Schwertfeger",
+      "group": "Metall",
+      "rates": {
+        "country": 1.5,
+        "small": 5,
+        "medium": 10,
+        "cologne": 12
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 2,
+      "spread": "Eisen",
+      "visibility": "überschätzt",
+      "reason": "Solingen war um 1300 noch kein Klingenort von Rang. Vorsicht vor Rückprojektion."
+    },
+    {
+      "name": "Harnischmacher",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 0.5,
+        "medium": 4,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "überschätzt",
+      "paris1292": 1.1,
+      "reason": "Köln, wenige andere Städte."
+    },
+    {
+      "name": "Kannen-, Bronze- und Kupferhandwerker",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 2,
+        "medium": 8,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 0.9,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Stadtgewerbe."
+    },
+    {
+      "name": "Goldschmiede",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 5,
+        "cologne": 15
+      },
+      "main": {
+        "country": 0,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "visibility": "überschätzt",
+      "paris1292": 6.5,
+      "reason": "Reiche Hausbesitzer, darum in den Schreinsbüchern gut sichtbar."
+    },
+    {
+      "name": "Müller",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 20,
+        "small": 15,
+        "medium": 10,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.85,
+        "small": 0.95,
+        "large": 1
+      },
+      "low": 0.7,
+      "high": 1.4,
+      "visibility": "passt",
+      "paris1292": 3.2,
+      "reason": "Etwa eine Mühle auf 500 Menschen, abgeleitet aus rund 10.000 Mühlen in England um 1300."
+    },
+    {
+      "name": "Bäcker",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 3,
+        "small": 25,
+        "medium": 36,
+        "cologne": 34
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "passt",
+      "paris1292": 11.2,
+      "reason": "Auf dem Land backte man selbst. Städte angepasst an Nürnberg 1363 (75 Meister bei gut 20.000 Einwohnern)."
+    },
+    {
+      "name": "Fleischer",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 2,
+        "small": 18,
+        "medium": 32,
+        "cologne": 32
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.7,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 2.6,
+      "reason": "Auf dem Land schlachtete man selbst. Städte angepasst an Nürnberg 1363 (71 Meister)."
+    },
+    {
+      "name": "Brauer und Brauerinnen",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 5,
+        "small": 15,
+        "medium": 20,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.3,
+        "large": 0.5
+      },
+      "low": 0.5,
+      "high": 3,
+      "visibility": "unterschätzt",
+      "paris1292": 1.9,
+      "reason": "Viel Bier entstand nebenbei und oft durch Frauen."
+    },
+    {
+      "name": "Wirte und Weinzapfer",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 8,
+        "small": 25,
+        "medium": 25,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.2,
+        "small": 0.4,
+        "large": 0.6
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "spread": "Fernstraße",
+      "visibility": "unterschätzt",
+      "paris1292": 5.2,
+      "reason": "An den Fernstraßen dichter."
+    },
+    {
+      "name": "Garköche",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 5,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 0.8,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "unterschätzt",
+      "reason": "Nur wo viele Fremde und Arme ohne Herd lebten."
+    },
+    {
+      "name": "Hökerinnen und Kleinhändler",
+      "group": "Handel",
+      "rates": {
+        "country": 3,
+        "small": 25,
+        "medium": 45,
+        "cologne": 50
+      },
+      "main": {
+        "country": 0.2,
+        "small": 0.5,
+        "large": 0.7
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Verkauf von Eiern, Käse, Gemüse und Fisch, meist Frauen."
+    },
+    {
+      "name": "Krämer und Hausierer",
+      "group": "Handel",
+      "rates": {
+        "country": 3,
+        "small": 20,
+        "medium": 25,
+        "cologne": 30
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.7,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 1.7,
+      "visibility": "unterschätzt",
+      "paris1292": 3.5,
+      "reason": "Hausierer waren unterwegs und sind selten erfasst."
+    },
+    {
+      "name": "Kaufleute",
+      "group": "Handel",
+      "rates": {
+        "country": 0.3,
+        "small": 20,
+        "medium": 45,
+        "cologne": 75
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "visibility": "überschätzt",
+      "reason": "Besitzer, Zeugen und Ratsherren: Die Quellen handeln vor allem von ihnen."
+    },
+    {
+      "name": "Geldwechsler und Geldverleiher",
+      "group": "Handel",
+      "rates": {
+        "country": 0,
+        "small": 2,
+        "medium": 6,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0,
+        "small": 0.7,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "überschätzt",
+      "reason": "Christliche und jüdische Geldgeber, durch Pfänder gut belegt."
+    },
+    {
+      "name": "Makler",
+      "group": "Handel",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 4,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Vermittler im Großhandel, vor allem in Köln."
+    },
+    {
+      "name": "Spinnerinnen gegen Lohn",
+      "group": "Kleidung",
+      "rates": {
+        "country": 10,
+        "small": 40,
+        "medium": 80,
+        "cologne": 100
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.6,
+        "large": 0.9
+      },
+      "low": 0.3,
+      "high": 3,
+      "visibility": "fast unsichtbar",
+      "paris1292": 0.7,
+      "reason": "Dazu spann fast jede Frau für den eigenen Haushalt. Mehrere Spinnerinnen versorgten einen Webstuhl."
+    },
+    {
+      "name": "Wollweber",
+      "group": "Kleidung",
+      "rates": {
+        "country": 3,
+        "small": 30,
+        "medium": 70,
+        "cologne": 75
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.7,
+      "visibility": "passt",
+      "paris1292": 4.1,
+      "reason": "Größtes Gewerbe in Köln und Aachen."
+    },
+    {
+      "name": "Leineweber",
+      "group": "Kleidung",
+      "rates": {
+        "country": 60,
+        "small": 40,
+        "medium": 25,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.4,
+        "large": 0.8
+      },
+      "low": 0.4,
+      "high": 1.7,
+      "visibility": "unterschätzt",
+      "reason": "Auf dem Land im Winter neben dem Hof."
+    },
+    {
+      "name": "Walker und Tuchscherer",
+      "group": "Kleidung",
+      "rates": {
+        "country": 1,
+        "small": 5,
+        "medium": 12,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 1.2,
+      "reason": "Hängt am Wollgewerbe."
+    },
+    {
+      "name": "Färber",
+      "group": "Kleidung",
+      "rates": {
+        "country": 0.2,
+        "small": 3,
+        "medium": 8,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 0.8,
+      "reason": "Hängt am Wollgewerbe, braucht fließendes Wasser."
+    },
+    {
+      "name": "Schneider",
+      "group": "Kleidung",
+      "rates": {
+        "country": 10,
+        "small": 25,
+        "medium": 36,
+        "cologne": 36
+      },
+      "main": {
+        "country": 0.35,
+        "small": 0.75,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 2,
+      "visibility": "passt",
+      "paris1292": 11.4,
+      "reason": "Auf dem Land zogen sie von Hof zu Hof. Städte angepasst an Nürnberg 1363 (76 Meister)."
+    },
+    {
+      "name": "Schuster",
+      "group": "Kleidung",
+      "rates": {
+        "country": 8,
+        "small": 35,
+        "medium": 45,
+        "cologne": 40
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.75,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 2,
+      "visibility": "passt",
+      "paris1292": 12.6,
+      "reason": "Auf dem Land einer für mehrere Dörfer. Nürnberg 1363 hatte 81 Meister, das passt."
+    },
+    {
+      "name": "Gerber",
+      "group": "Leder",
+      "rates": {
+        "country": 2,
+        "small": 15,
+        "medium": 20,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.85,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 1.3,
+      "reason": "Am Wasser, in Köln am Duffesbach."
+    },
+    {
+      "name": "Kürschner",
+      "group": "Leder",
+      "rates": {
+        "country": 0.5,
+        "small": 8,
+        "medium": 15,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.85,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "visibility": "überschätzt",
+      "paris1292": 10.7,
+      "reason": "Teure Ware, wohlhabende Meister."
+    },
+    {
+      "name": "Sattler und Riemer",
+      "group": "Leder",
+      "rates": {
+        "country": 0.8,
+        "small": 6,
+        "medium": 10,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.35,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Zaumzeug für Fuhrwerk und Reiter."
+    },
+    {
+      "name": "Beutler, Gürtler und Taschner",
+      "group": "Leder",
+      "rates": {
+        "country": 0,
+        "small": 4,
+        "medium": 10,
+        "cologne": 12
+      },
+      "main": {
+        "country": 0,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Stadtgewerbe."
+    },
+    {
+      "name": "Zimmerleute",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 15,
+        "small": 25,
+        "medium": 25,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.7,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 3,
+      "visibility": "unterschätzt",
+      "paris1292": 4.8,
+      "reason": "Fachwerk brauchte überall Zimmerleute. In England 1381 waren sie eines der größten Handwerke."
+    },
+    {
+      "name": "Steinmetze und Maurer",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 2,
+        "small": 8,
+        "medium": 15,
+        "cologne": 25
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 5.2,
+      "reason": "Kirchen, Burgen, Stadtmauern. In Köln kommt die Dombauhütte dazu."
+    },
+    {
+      "name": "Dachdecker und Lehmbauer",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 4,
+        "small": 10,
+        "medium": 12,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 1.7,
+      "visibility": "unterschätzt",
+      "reason": "Stroh und Lehm machte man auf dem Land oft selbst."
+    },
+    {
+      "name": "Fassbinder",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 4,
+        "small": 12,
+        "medium": 20,
+        "cologne": 25
+      },
+      "main": {
+        "country": 0.35,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 3.5,
+      "reason": "Alles reiste im Fass, vor allem Wein."
+    },
+    {
+      "name": "Wagner und Stellmacher",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 5,
+        "small": 8,
+        "medium": 5,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.7,
+        "large": 0.95
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "visibility": "unterschätzt",
+      "paris1292": 0.9,
+      "reason": "Ohne sie fährt kein Karren und kein Pflug."
+    },
+    {
+      "name": "Tischler und Drechsler",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 2,
+        "small": 6,
+        "medium": 8,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.75,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Auf dem Land meist Eigenarbeit."
+    },
+    {
+      "name": "Töpfer",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 3,
+        "small": 4,
+        "medium": 3,
+        "cologne": 2
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.7,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "spread": "Ton",
+      "visibility": "passt",
+      "paris1292": 2.7,
+      "reason": "Wenige Orte mit gutem Ton, etwa Siegburg und das Vorgebirge."
+    },
+    {
+      "name": "Seiler und Korbmacher",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 3,
+        "small": 6,
+        "medium": 6,
+        "cologne": 5
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.4,
+        "large": 0.75
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Körbe flocht man auf dem Land nebenbei."
+    },
+    {
+      "name": "Maler und Glaser",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 3,
+        "cologne": 6
+      },
+      "main": {
+        "country": 0,
+        "small": 0.9,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "überschätzt",
+      "paris1292": 1.7,
+      "reason": "Werke sind erhalten, darum kennt man ihre Namen eher."
+    },
+    {
+      "name": "Bergleute",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 3,
+        "small": 0,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0,
+        "large": 0
+      },
+      "low": 0.2,
+      "high": 2,
+      "spread": "Erz",
+      "visibility": "unterschätzt",
+      "reason": "Um 1300 im Rückgang. Bensberg und das Sauerland sind unsicher."
+    },
+    {
+      "name": "Kohlengräber",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 1.5,
+        "small": 0.5,
+        "medium": 0.5,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.15,
+        "small": 0.2,
+        "large": 0.3
+      },
+      "low": 0.3,
+      "high": 2,
+      "spread": "Kohle",
+      "visibility": "unterschätzt",
+      "reason": "An der Ruhr und an der Wurm, kleine Gruben am Hang."
+    },
+    {
+      "name": "Eisenschmelzer",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 4,
+        "small": 0,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0,
+        "large": 0
+      },
+      "low": 0.4,
+      "high": 2,
+      "spread": "Erz",
+      "visibility": "unterschätzt",
+      "reason": "Rennöfen im Wald, schriftlich kaum genannt, durch Funde besser belegt."
+    },
+    {
+      "name": "Köhler",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 8,
+        "small": 1,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.3,
+        "large": 0
+      },
+      "low": 0.5,
+      "high": 2,
+      "spread": "Wald",
+      "visibility": "fast unsichtbar",
+      "reason": "Für Schmieden und Schmelzer unverzichtbar. Jeder Zentner Eisen braucht Kohle."
+    },
+    {
+      "name": "Steinbrecher und Kalkbrenner",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 4,
+        "small": 1,
+        "medium": 1,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.4,
+        "large": 0.6
+      },
+      "low": 0.4,
+      "high": 2,
+      "spread": "Kalk",
+      "visibility": "unterschätzt",
+      "reason": "Bergischer Kalk und Drachenfels liefern für Kirchen und Mauern."
+    },
+    {
+      "name": "Torfstecher",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 3,
+        "small": 0,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0,
+        "large": 0
+      },
+      "low": 0.3,
+      "high": 2,
+      "spread": "Moor",
+      "visibility": "unterschätzt",
+      "reason": "Niederrhein und Emscher."
+    },
+    {
+      "name": "Fuhrleute gegen Lohn",
+      "group": "Verkehr",
+      "rates": {
+        "country": 4,
+        "small": 25,
+        "medium": 30,
+        "cologne": 30
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.75,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 2,
+      "spread": "Fernstraße",
+      "visibility": "unterschätzt",
+      "paris1292": 2.4,
+      "reason": "Eigene Überschlagsrechnung: Köln brauchte grob 50.000 t Korn und Brennholz im Jahr. Einen Teil trugen Schiffe, viel fuhren Bauern."
+    },
+    {
+      "name": "Bauern mit Fuhrdienst",
+      "group": "Verkehr",
+      "rates": {
+        "country": 100,
+        "small": 20,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0,
+        "small": 0,
+        "large": 0
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Fahren für den Grundherrn war Pflicht, nicht Beruf. Trotzdem lief so viel Verkehr."
+    },
+    {
+      "name": "Träger und Weinschröter",
+      "group": "Verkehr",
+      "rates": {
+        "country": 0,
+        "small": 10,
+        "medium": 35,
+        "cologne": 50
+      },
+      "main": {
+        "country": 0,
+        "small": 0.6,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 1.7,
+      "visibility": "unterschätzt",
+      "paris1292": 6.3,
+      "reason": "Paris 1292 hat mehr Träger als Fuhrleute."
+    },
+    {
+      "name": "Schiffer und Treidler",
+      "group": "Verkehr",
+      "rates": {
+        "country": 4,
+        "small": 15,
+        "medium": 30,
+        "cologne": 40
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "spread": "Rhein und Maas",
+      "visibility": "unterschätzt",
+      "paris1292": 0.1,
+      "reason": "Rhein und Maas, stark im Stapelplatz Köln."
+    },
+    {
+      "name": "Fährleute",
+      "group": "Verkehr",
+      "rates": {
+        "country": 2.5,
+        "small": 3,
+        "medium": 2,
+        "cologne": 2
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.5,
+        "large": 0.7
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "spread": "Wasser",
+      "visibility": "passt",
+      "paris1292": 1.5,
+      "reason": "Rechte an Fähren sind gut belegt, die Leute selbst seltener."
+    },
+    {
+      "name": "Boten",
+      "group": "Verkehr",
+      "rates": {
+        "country": 0.3,
+        "small": 1,
+        "medium": 2,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Im Dienst von Stadt, Stift und Herrn."
+    },
+    {
+      "name": "Hebammen",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 20,
+        "small": 18,
+        "medium": 15,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0,
+        "small": 0.15,
+        "large": 0.4
+      },
+      "low": 0.7,
+      "high": 1.5,
+      "visibility": "fast unsichtbar",
+      "paris1292": 0.1,
+      "reason": "Aus Geburten gerechnet: rund 40 je 1.000 Einwohner, 20 je Helferin auf dem Land und 40 in Köln."
+    },
+    {
+      "name": "Heilkundige Frauen und Männer",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 15,
+        "small": 10,
+        "medium": 8,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 0.1,
+        "large": 0.2
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Kräuter, Knochen richten, Vieh heilen. Nie als Beruf verzeichnet."
+    },
+    {
+      "name": "Bader",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 1,
+        "small": 12,
+        "medium": 12,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.85,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "paris1292": 1.1,
+      "reason": "Badestuben gab es fast in jeder Stadt."
+    },
+    {
+      "name": "Barbiere und Wundärzte",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0.5,
+        "small": 4,
+        "medium": 8,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0.3,
+        "small": 0.7,
+        "large": 0.95
+      },
+      "low": 0.5,
+      "high": 1.6,
+      "visibility": "passt",
+      "paris1292": 7.6,
+      "reason": "Praktische Medizin für die meisten Menschen."
+    },
+    {
+      "name": "Gelehrte Ärzte",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0,
+        "small": 0.3,
+        "medium": 1.5,
+        "cologne": 2
+      },
+      "main": {
+        "country": 0,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "überschätzt",
+      "paris1292": 1.9,
+      "reason": "Nur bei Hof, Stift und in großen Städten, darunter jüdische Ärzte."
+    },
+    {
+      "name": "Apotheker",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0,
+        "small": 0,
+        "medium": 0.8,
+        "cologne": 1.5
+      },
+      "main": {
+        "country": 0,
+        "small": 0,
+        "large": 1
+      },
+      "low": 0.3,
+      "high": 2,
+      "visibility": "überschätzt",
+      "reason": "Um 1300 nur in wenigen Städten."
+    },
+    {
+      "name": "Wäscherinnen",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0,
+        "small": 8,
+        "medium": 18,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0,
+        "small": 0.4,
+        "large": 0.6
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "paris1292": 2.2,
+      "reason": "Paris 1292 nennt 43, sicher nur die besseren."
+    },
+    {
+      "name": "Ammen",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0.5,
+        "small": 3,
+        "medium": 6,
+        "cologne": 8
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.3,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Für reiche Bürger und Adlige."
+    },
+    {
+      "name": "Pfarrer und Kapläne",
+      "group": "Kirche",
+      "rates": {
+        "country": 20,
+        "small": 25,
+        "medium": 40,
+        "cologne": 150
+      },
+      "main": {
+        "country": 0.85,
+        "small": 0.95,
+        "large": 1
+      },
+      "low": 0.7,
+      "high": 1.3,
+      "visibility": "überschätzt",
+      "reason": "Die Schreiber der Quellen selbst. In Köln viele Altarpriester und Stiftsherren."
+    },
+    {
+      "name": "Mönche und Brüder",
+      "group": "Kirche",
+      "rates": {
+        "country": 25,
+        "small": 60,
+        "medium": 60,
+        "cologne": 120
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "spread": "Männerklöster",
+      "visibility": "überschätzt",
+      "reason": "Mit Laienbrüdern. Auf dem Land nur an wenigen Orten, dort aber viele."
+    },
+    {
+      "name": "Nonnen und Stiftsdamen",
+      "group": "Kirche",
+      "rates": {
+        "country": 20,
+        "small": 40,
+        "medium": 60,
+        "cologne": 120
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "spread": "Frauenklöster",
+      "visibility": "passt",
+      "reason": "Wie die Mönche nur an wenigen Orten."
+    },
+    {
+      "name": "Beginen",
+      "group": "Kirche",
+      "rates": {
+        "country": 1,
+        "small": 15,
+        "medium": 60,
+        "cologne": 270
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.7,
+      "high": 1.3,
+      "visibility": "passt",
+      "reason": "89 Konvente in Köln um 1320 mit meist zwölf Frauen."
+    },
+    {
+      "name": "Küster und Totengräber",
+      "group": "Kirche",
+      "rates": {
+        "country": 17,
+        "small": 10,
+        "medium": 8,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.3,
+        "large": 0.6
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "visibility": "unterschätzt",
+      "reason": "Einer je Kirche, oft neben dem Hof."
+    },
+    {
+      "name": "Schreiber und Notare",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0.5,
+        "small": 4,
+        "medium": 10,
+        "cologne": 15
+      },
+      "main": {
+        "country": 0.7,
+        "small": 0.8,
+        "large": 0.9
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "überschätzt",
+      "paris1292": 4.6,
+      "reason": "Auf dem Land schrieb ein Geistlicher, wenn überhaupt."
+    },
+    {
+      "name": "Schulmeister",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0.3,
+        "small": 3,
+        "medium": 4,
+        "cologne": 4
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.6,
+        "large": 0.7
+      },
+      "low": 0.5,
+      "high": 1.6,
+      "visibility": "überschätzt",
+      "paris1292": 0.6,
+      "reason": "An Stiften und Stadtschulen."
+    },
+    {
+      "name": "Zöllner",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0.8,
+        "small": 4,
+        "medium": 4,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "spread": "Rhein und Maas",
+      "visibility": "überschätzt",
+      "reason": "Am Rhein und an Stadttoren."
+    },
+    {
+      "name": "Wächter und Stadtdiener",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0,
+        "small": 15,
+        "medium": 15,
+        "cologne": 20
+      },
+      "main": {
+        "country": 0,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "unterschätzt",
+      "reason": "Tore, Türme, Markt."
+    },
+    {
+      "name": "Gerichtsboten",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 8,
+        "small": 4,
+        "medium": 3,
+        "cologne": 2
+      },
+      "main": {
+        "country": 0.1,
+        "small": 0.3,
+        "large": 0.6
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "passt",
+      "reason": "Einer je Gericht oder Honschaft, meist ein Bauer."
+    },
+    {
+      "name": "Henker",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0,
+        "small": 0.2,
+        "medium": 0.5,
+        "cologne": 0.25
+      },
+      "main": {
+        "country": 0,
+        "small": 0.5,
+        "large": 0.9
+      },
+      "low": 0.3,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Eigener Beruf erst im Entstehen."
+    },
+    {
+      "name": "Ritter und Knappen",
+      "group": "Herrschaft",
+      "rates": {
+        "country": 6,
+        "small": 5,
+        "medium": 5,
+        "cologne": 5
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "überschätzt",
+      "reason": "Bezeugen fast jede Urkunde."
+    },
+    {
+      "name": "Burgmannen und Kriegsknechte",
+      "group": "Herrschaft",
+      "rates": {
+        "country": 12,
+        "small": 12,
+        "medium": 6,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.7,
+        "small": 0.8,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 2.5,
+      "visibility": "unterschätzt",
+      "reason": "Dauernd bewaffnet im Dienst eines Herrn. Namenlos hinter ihren Herren."
+    },
+    {
+      "name": "Spielleute",
+      "group": "Am Rand",
+      "rates": {
+        "country": 1.5,
+        "small": 3,
+        "medium": 5,
+        "cologne": 6
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.6,
+        "large": 0.7
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "paris1292": 0.2,
+      "reason": "Unterwegs und rechtlos."
+    },
+    {
+      "name": "Prostituierte",
+      "group": "Am Rand",
+      "rates": {
+        "country": 0.5,
+        "small": 6,
+        "medium": 15,
+        "cologne": 25
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.8,
+        "large": 0.9
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Kaum genannt, vor allem in Städten und an Straßen."
+    },
+    {
+      "name": "Bettler und Arme",
+      "group": "Am Rand",
+      "rates": {
+        "country": 80,
+        "small": 150,
+        "medium": 200,
+        "cologne": 250
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "fast unsichtbar",
+      "reason": "Sichtbar nur in Stiftungen und Hospitälern."
+    },
+    {
+      "name": "Söldner",
+      "group": "Herrschaft",
+      "rates": {
+        "country": 1,
+        "small": 3,
+        "medium": 6,
+        "cologne": 10
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.3,
+      "high": 5,
+      "visibility": "unterschätzt",
+      "reason": "Nur im Frieden so wenige. In einer Fehde waren es kurz viel mehr. Der größte Teil eines Heeres waren Ritter, Knechte, Bürger und Bauern."
+    },
+    {
+      "name": "Amtleute, Vögte und Richter",
+      "group": "Herrschaft",
+      "rates": {
+        "country": 2,
+        "small": 3,
+        "medium": 2,
+        "cologne": 1
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.6,
+        "large": 0.6
+      },
+      "low": 0.6,
+      "high": 1.5,
+      "visibility": "überschätzt",
+      "reason": "Vertreter der Landesherren, in Urkunden oft genannt."
+    },
+    {
+      "name": "Münzer",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 0.3,
+        "medium": 1,
+        "cologne": 5
+      },
+      "main": {
+        "country": 0,
+        "small": 0.9,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 1.5,
+      "visibility": "überschätzt",
+      "reason": "Nur in Orten mit Münze."
+    },
+    {
+      "name": "Nadler, Spengler und Kammmacher",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 6,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 0.85,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.6,
+      "visibility": "passt",
+      "paris1292": 0.3,
+      "reason": "Eigene Zünfte in Köln, belegt vor allem im 14. und 15. Jahrhundert."
+    },
+    {
+      "name": "Bogen- und Armbrustmacher",
+      "group": "Metall",
+      "rates": {
+        "country": 0,
+        "small": 0.5,
+        "medium": 2,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "paris1292": 0.3,
+      "reason": "Ausrüster für Städte und Burgen."
+    },
+    {
+      "name": "Hut- und Handschuhmacher",
+      "group": "Kleidung",
+      "rates": {
+        "country": 0,
+        "small": 3,
+        "medium": 8,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0,
+        "small": 0.8,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.6,
+      "visibility": "passt",
+      "paris1292": 3.8,
+      "reason": "Beide als Zünfte in Köln belegt."
+    },
+    {
+      "name": "Seidmacherinnen und Stickerinnen",
+      "group": "Kleidung",
+      "rates": {
+        "country": 0,
+        "small": 0,
+        "medium": 1,
+        "cologne": 6
+      },
+      "main": {
+        "country": 0,
+        "small": 0,
+        "large": 0.8
+      },
+      "low": 0.4,
+      "high": 1.7,
+      "visibility": "unterschätzt",
+      "paris1292": 0.4,
+      "reason": "Kölner Frauengewerbe, eigene Zünfte erst nach 1300."
+    },
+    {
+      "name": "Gewandschneider",
+      "group": "Handel",
+      "rates": {
+        "country": 0,
+        "small": 3,
+        "medium": 6,
+        "cologne": 10
+      },
+      "main": {
+        "country": 0,
+        "small": 0.8,
+        "large": 0.95
+      },
+      "low": 0.6,
+      "high": 1.4,
+      "visibility": "überschätzt",
+      "reason": "Tuchhändler, die vom Ballen schnitten. Reich und gut belegt."
+    },
+    {
+      "name": "Kerzenmacher",
+      "group": "Handel",
+      "rates": {
+        "country": 0,
+        "small": 2,
+        "medium": 5,
+        "cologne": 8
+      },
+      "main": {
+        "country": 0,
+        "small": 0.6,
+        "large": 0.85
+      },
+      "low": 0.5,
+      "high": 1.6,
+      "visibility": "unterschätzt",
+      "paris1292": 3.6,
+      "reason": "Wachs für die Kirchen, Talg für die Häuser."
+    },
+    {
+      "name": "Holzschuhmacher",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 4,
+        "small": 5,
+        "medium": 5,
+        "cologne": 4
+      },
+      "main": {
+        "country": 0.15,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.4,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Schuhe der meisten Menschen auf dem Land."
+    },
+    {
+      "name": "Schiffbauer",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 0.8,
+        "small": 1,
+        "medium": 1,
+        "cologne": 3
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.7,
+        "large": 0.95
+      },
+      "low": 0.5,
+      "high": 1.7,
+      "spread": "Rhein und Maas",
+      "visibility": "unterschätzt",
+      "reason": "Am Rhein und an der Maas."
+    },
+    {
+      "name": "Ziegler",
+      "group": "Bau und Holz",
+      "rates": {
+        "country": 0.7,
+        "small": 1,
+        "medium": 1,
+        "cologne": 1
+      },
+      "main": {
+        "country": 0.4,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.3,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Backstein und Dachziegel setzten sich gerade erst durch."
+    },
+    {
+      "name": "Ölschläger",
+      "group": "Essen und Trinken",
+      "rates": {
+        "country": 1.5,
+        "small": 4,
+        "medium": 5,
+        "cologne": 5
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "visibility": "passt",
+      "paris1292": 2.2,
+      "reason": "Öl aus Rüben und Lein, als Zunft in Köln belegt."
+    },
+    {
+      "name": "Gärtner",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 1,
+        "small": 8,
+        "medium": 8,
+        "cologne": 12
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.6,
+        "large": 0.8
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Kohlgärten in und vor den Städten."
+    },
+    {
+      "name": "Jäger und Falkner",
+      "group": "Haus und Hof",
+      "rates": {
+        "country": 1,
+        "small": 0.5,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.6,
+        "small": 0.5,
+        "large": 0
+      },
+      "low": 0.4,
+      "high": 1.6,
+      "spread": "Wald",
+      "visibility": "unterschätzt",
+      "reason": "Im Dienst des Adels."
+    },
+    {
+      "name": "Holzhauer",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 8,
+        "small": 2,
+        "medium": 1,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.15,
+        "small": 0.3,
+        "large": 0.5
+      },
+      "low": 0.4,
+      "high": 2,
+      "spread": "Wald",
+      "visibility": "fast unsichtbar",
+      "reason": "Brennholz und Bauholz, meist im Winter durch Bauern."
+    },
+    {
+      "name": "Flößer",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 0.8,
+        "small": 1,
+        "medium": 1,
+        "cologne": 1
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.6,
+        "large": 0.7
+      },
+      "low": 0.3,
+      "high": 2,
+      "spread": "Rhein und Maas",
+      "visibility": "unterschätzt",
+      "reason": "Bauholz kam auf dem Rhein."
+    },
+    {
+      "name": "Aschenbrenner und Pechsieder",
+      "group": "Wald und Berg",
+      "rates": {
+        "country": 1,
+        "small": 0,
+        "medium": 0,
+        "cologne": 0
+      },
+      "main": {
+        "country": 0.25,
+        "small": 0,
+        "large": 0
+      },
+      "low": 0.3,
+      "high": 2,
+      "spread": "Wald",
+      "visibility": "fast unsichtbar",
+      "reason": "Pottasche für Färber und Glas, Pech für Fässer und Schiffe."
+    },
+    {
+      "name": "Abdecker",
+      "group": "Am Rand",
+      "rates": {
+        "country": 0.7,
+        "small": 2,
+        "medium": 2,
+        "cologne": 1
+      },
+      "main": {
+        "country": 0.5,
+        "small": 0.7,
+        "large": 0.8
+      },
+      "low": 0.4,
+      "high": 1.8,
+      "visibility": "fast unsichtbar",
+      "reason": "Totes Vieh beseitigen, gemieden und selten genannt."
+    },
+    {
+      "name": "Pfleger im Hospital",
+      "group": "Körper und Gesundheit",
+      "rates": {
+        "country": 0,
+        "small": 2,
+        "medium": 4,
+        "cologne": 5
+      },
+      "main": {
+        "country": 0,
+        "small": 0.9,
+        "large": 1
+      },
+      "low": 0.5,
+      "high": 1.8,
+      "visibility": "unterschätzt",
+      "reason": "Dazu halfen Beginen und Ordensleute."
+    },
+    {
+      "name": "Waage-, Kran- und Marktbeamte",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0,
+        "small": 1,
+        "medium": 3,
+        "cologne": 4
+      },
+      "main": {
+        "country": 0,
+        "small": 0.5,
+        "large": 0.8
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "gut belegt",
+      "reason": "Maß, Gewicht und Abgaben."
+    },
+    {
+      "name": "Pergamenter und Buchbinder",
+      "group": "Schrift und Amt",
+      "rates": {
+        "country": 0,
+        "small": 0,
+        "medium": 0.5,
+        "cologne": 2
+      },
+      "main": {
+        "country": 0,
+        "small": 0,
+        "large": 0.9
+      },
+      "low": 0.5,
+      "high": 2,
+      "visibility": "unterschätzt",
+      "reason": "Arbeiteten für Stifte und Klöster, die vieles selbst machten."
+    },
+    {
+      "name": "Gesellen und Lehrlinge",
+      "group": "Handwerk allgemein",
+      "rates": {
+        "country": 5,
+        "small": 150,
+        "medium": 350,
+        "cologne": 500
+      },
+      "main": {
+        "country": 1,
+        "small": 1,
+        "large": 1
+      },
+      "low": 0.6,
+      "high": 1.6,
+      "visibility": "unterschätzt",
+      "reason": "In allen Handwerken zusammen, etwa einer je Meister."
+    }
+  ]
+}
