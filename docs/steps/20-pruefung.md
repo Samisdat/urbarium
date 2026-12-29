@@ -36,7 +36,7 @@ Belege haben ein Jahr, und die wenigsten stammen genau von 1300. Das gilt für A
 | Nach 1350 sonst | Hinweis | nur eine Zeile im Bericht |
 
 - **Dagegen spricht** eine jüngere Quelle, nach der es endete, etwa ein Verkauf, eine Befreiung oder eine Zahlung in Geld. Dann zählt die jüngere Quelle.
-- **Ein Zeitraum zählt als belegt,** wenn er sich mit 1250 bis 1350 überschneidet.
+- **Bei einem Zeitraum gilt der ungünstigste Fall** (ADR 0025): Nur wenn er ganz zwischen 1250 und 1350 liegt, zählt er als Beleg für 1300. Reicht er darüber hinaus, zählt er wie ein Beleg vor 1250.
 - **Beispiel für alt bestätigt:** Graf Engelbert III. bestätigt 1355 die alte Freiheit Wetter.
 - **Ohne ältere Belege ginge es nicht.** Alle zwölf Dienste, die am 29.12.2026 im Repo stehen, stammen von etwa 1150 oder 1225.
 
@@ -227,7 +227,7 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 ## Was noch fehlt
 
 - Das Skript (#138)
-- Abgaben und Dienste stehen heute nur im Fließtext der Nennungen. Das Skript braucht sie als Felder: Ware oder Dienst, Menge, Einheit, bei Diensten die Tage
+- Abgaben und Dienste stehen erst bei Hetterscheidt als Felder (`dues` und `services`, ADR 0018), bei allen anderen Orten nur im Text der Nennungen
 - `rights` kennt bisher nur `stadt`, `oberhof` und `gericht`. Markt, Münze, Fähre, Offenhaus und Schutz für Juden stehen nur im Text
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
