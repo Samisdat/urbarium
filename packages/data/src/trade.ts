@@ -3,8 +3,9 @@ import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { id as idSchema, precisionSchema, roadMentionSchema, text } from './schema.ts';
+import { precisionSchema, roadMentionSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
+import { id as idSchema, text } from './words.ts';
 
 import type { Mention } from './mention.ts';
 

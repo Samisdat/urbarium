@@ -93,6 +93,36 @@ rights:
     mention: '1276'
 ```
 
+## Abgaben und Dienste eintragen
+
+Was ein Hof zahlen und leisten musste, steht im Kopf der Datei unter der Nennung, die es belegt (ADR 0018). Der Text der Nennung bleibt daneben stehen und wird geprüft.
+
+```yaml
+dues:
+  um 1150:
+    - { good: roggen, amount: 30, unit: scheffel }
+    - { good: eber, amount: 1, every: 2 }
+    - good: schwein
+      amount: 1
+      or: { good: geld, amount: 6, unit: pfennig }
+      from: [Rutbert in Lobeke, Hermann in Lobeke]
+      to: hetterscheidt
+services:
+  um 1150:
+    - { service: beherbergen, times: 3 }
+    - { service: fuhren, times: jederzeit, from: alle Leute des Hofs }
+```
+
+- **Ohne weitere Angabe** zahlt der Hof selbst, jedes Jahr, an den Grundherrn der Nennung.
+- `good`: geld, roggen, gerste, korn, hafermalz, huhn, schwein, mastschwein, eber oder zehnt. Neue Waren kommen dazu, sobald eine Quelle sie nennt.
+- `amount` und `unit`: Tiere zählen ohne Einheit. Geld steht in `schilling` oder `pfennig`, ein halber Pfennig ist 0.5. Fehlt die Menge in der Quelle, fehlt sie auch hier.
+- `from`: wer zahlt. Mehrere Namen heißt, dass jeder dasselbe schuldet.
+- `to`: ein Grundherr aus `lords` oder ein Ort aus `places`.
+- `every: 2` heißt jedes zweite Jahr. `or` ist der Ersatz, den die Quelle erlaubt.
+- `instead: frondienst` heißt, dass Geld den Dienst ablöst.
+- `unsure`: `good`, `amount` oder `unit`, wenn die Lesung oder Deutung offen ist. Darauf baut keine Prüfung.
+- `service`: beherbergen, fuhren oder pferd-fuettern, dazu `times` im Jahr oder `jederzeit`, `amount` und `months`.
+
 ## Einen Kirchhof eintragen
 
 Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.

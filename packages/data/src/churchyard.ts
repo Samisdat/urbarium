@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 import { holds } from './period.ts';
-import { text } from './schema.ts';
 import { groundStatement } from './statement.ts';
+import { text } from './words.ts';
 
 import type { Period } from './period.ts';
 import type { placeHeadSchema } from './schema.ts';

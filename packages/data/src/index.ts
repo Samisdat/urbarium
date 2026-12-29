@@ -6,6 +6,7 @@ export type { Area, Correction, Dataset, Line } from './load.ts';
 export type { Source } from './source.ts';
 export type { BlogPost } from './blog.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
+export type { Due, Service } from './obligation.ts';
 export type { Origin } from './origin.ts';
 export type { Mention } from './mention.ts';
 export type { Method } from './method.ts';

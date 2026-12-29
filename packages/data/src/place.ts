@@ -3,6 +3,7 @@ import matter from 'gray-matter';
 import { readChurchyard } from './churchyard.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
+import { readOwed } from './obligation.ts';
 import { originOfPlace } from './origin.ts';
 import { holds } from './period.ts';
 import { bestResolution, withPrecision } from './precision.ts';
@@ -13,6 +14,7 @@ import { existenceStatement, groundStatement, lordStatement, yearStatement } fro
 import type { Churchyard } from './churchyard.ts';
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
+import type { Due, Service } from './obligation.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { PlaceKind, Resolution, rightSchema } from './schema.ts';
@@ -44,6 +46,9 @@ export interface Place {
     symbol: 'turm' | undefined;
     /** Only rights that the place had by the time of the map. */
     rights: Right[];
+    /** Of every time, with their mention. */
+    dues: Due[];
+    services: Service[];
     east: number;
     north: number;
     position: Statement;
@@ -143,7 +148,8 @@ export function parsePlace(
     period: Period
 ): Place | undefined {
     const { data, content } = matter(markdown);
-    const { name, kind: kinds, kindAssumed, symbol, rights, statements, precision } = placeHeadSchema.parse(data);
+    const head = placeHeadSchema.parse(data);
+    const { name, kind: kinds, kindAssumed, symbol, rights, statements, precision } = head;
     const sections = splitSections(content);
     const residents = takeOnce(sections, 'Einwohner');
     const churchyard = takeOnce(sections, 'Kirchhof');
@@ -155,6 +161,10 @@ export function parsePlace(
     const { east, north, level: noted } = positionSchema.parse(evidence.position.fields);
     const hints = { existence: statements.existence?.indirect ?? [], lord: statements.lord?.indirect ?? [] };
     for (const [use, titles] of Object.entries(hints)) for (const title of titles) mentionOf(title, mentions, use);
+
+    const proof = (title: string, use: string) => mentionOf(title, mentions, use);
+    const dues = readOwed('Abgaben', head.dues, proof);
+    const services = readOwed('Dienste', head.services, proof);
 
     const position = groundStatement(
         statements.position.ground,
@@ -178,6 +188,8 @@ export function parsePlace(
         kindAssumed,
         symbol,
         rights: readRights(rights, mentions, period),
+        dues,
+        services,
         east,
         north,
         position,
