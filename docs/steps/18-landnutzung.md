@@ -35,15 +35,30 @@ Für den Rest zählt die Siedlungsform:
 | Weiler und Einzelhof | Eigene Blöcke nah am Hof |
 | Alle | Wiesen am Bach, Weide und Wald werden gemeinsam genutzt |
 
-Wie viel Acker ein Hof hat, hängt am Rang ([Schritt 19](19-szene.md)). Die Zahlen
-sind Annahmen:
+Wie viel ein Hof hat, hängt am Rang ([Schritt 19](19-szene.md)). Ein Reicher hat von
+allem mehr. Die Zahlen sind Startwerte und eigene Annahmen, Bastian hat sie am
+29.12.2026 so freigegeben. [Schritt 20](20-pruefung.md) prüft, ob sie aufgehen:
 
-| Hof | Acker |
-| --- | --- |
-| Fronhof, Beispiel Hof zu Düssel | 45 ha |
-| Großer Bauer | 20 ha |
-| Bauer, Pfarrer | 10 ha |
-| Kötter | 2 ha |
+| | Kötter | Bauer, Pfarrer | Großer Bauer | Fronhof |
+| --- | --- | --- | --- | --- |
+| Garten | 0,1 ha | 0,2 ha | 0,35 ha | 0,8 ha |
+| Obst | 1 bis 3 Bäume | 0,3 ha | 0,8 ha | 1,5 ha |
+| Acker | 0 bis 4 ha | 10 ha | 20 ha | 45 ha |
+| Pferde | 0 | 2 | 4 | 6 |
+| Pflug | keiner | 1 | 1 bis 2 | 3 |
+| Wagen oder Karren | Handkarren | 1 | 2 | 3 |
+| Kühe | 0 bis 1 | 2 bis 4 | 4 bis 6 | 12 |
+| Schweine | 1 | 4 | 8 | 20 |
+| Schafe | 0 | 5 | 15 | 60 |
+| Holz im Jahr | 4 t | 6 t | 9 t | 20 t |
+
+- **Kötter:** Etwa die Hälfte hat nur einen Garten, die anderen 1 bis 4 ha. Schritt
+  20 rechnet mit 2 ha im Mittel, das ist eher zu viel. Viele arbeiten zusätzlich im
+  Tagelohn oder im Handwerk. Ihre Häuser stehen am Dorfrand oder auf schlechterem
+  Boden. Das Wort ist erst ab dem 14. Jahrhundert belegt
+  ([Wikipedia](https://de.wikipedia.org/wiki/Kossate), Auszug).
+- **Pflug und Wagen** gehören zum Rang, weil Dienste sie voraussetzen. Ihre Zahl hat
+  Bastian noch nicht bestätigt, sie ist ein Vorschlag vom selben Tag.
 
 Für das Dorf Düssel ergibt das etwa 120 ha, also Felder bis rund 800 m um den Ort,
 wenn dort gut die Hälfte des Landes Acker ist.
@@ -56,12 +71,61 @@ wenn dort gut die Hälfte des Landes Acker ist.
 **Für Düssel und das Niederbergische fehlt ein Beleg.** Wie weit Streifenfluren um
 1300 schon ausgebildet waren, ist in der Forschung umstritten.
 
+## Was liegt wo?
+
+Reihenfolge: erst der Beleg, dann der Rang, dann das Gelände, dann der Bedarf. Nur
+was dann noch offen ist, wird gewürfelt. Die Summe je Blatt muss aufgehen.
+
+| Nutzung | Gelände | Gewürfelt wird |
+| --- | --- | --- |
+| Garten, Obst | direkt am Haus | Beete, Baumarten |
+| Wiese | Talboden, nasser Boden | Kopfweiden |
+| Acker | guter Boden, sanfter Hang | Nutzung der mittleren Böden |
+| Weide | staunass, mager, dazu die Brache | Hecken, einzelne Bäume |
+| Niederwald | steil, mager | Alter jedes Schlags, bis 20 Jahre |
+| Wald für die Schweinemast | flacher, weiter weg | alte Eichen und Buchen |
+
+- **Zwischen Zaun und Acker** liegt immer Garten, Wiese oder Weide.
+- **Jeder Hof hat einen Weg** vom Tor zum nächsten Weg.
+- **Dächer aus Stroh.** Reet nur, wo es wächst: an Altarmen und in der Rheinebene.
+
+### Form der Felder
+
+Gepflügt wurde mit dem Beetpflug, der die Erde immer zur selben Seite wirft. Wenden
+kostet Mühe. Deshalb:
+
+- **Lang und schmal,** nicht quadratisch. In der Mitte jedes Beets wächst ein Rücken.
+- **An beiden Enden ein Streifen zum Wenden.** Mit Ochsen gepflügte Beete sind oft
+  leicht geschwungen, mit Pferden weniger.
+- **Klare Grenzen zum Vieh:** Hecke, Zaun oder Rain. Eine Wiese ragt nur dann ins
+  Feld, wenn dort eine nasse Mulde oder ein Hang liegt.
+- **Einzelhof:** eingehegte Kämpe, darin lange Beete. Ein eingehegter Weg führt das
+  Vieh zur Weide.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Beete in Westfalen meist 15,5 bis 19,5 m breit, bis 500 m lang, teils rund 1 km | [Bergmann 2014](https://karolinum.cz/data/clanek/5497/Praehist_2_31_2014_585-612.pdf), S. 592 bis 595 | Auszug |
+| Kämpe im Münsterland 100 bis 300 m groß, Eingesätes wird gegen das Vieh umzäunt | [Pfister, Traditionelle Nutzungssysteme](https://www.wiwi.uni-muenster.de/wisoge/sites/wisoge/files/downloads/skripte/landwirtschaft_neu/s04_traditionelle_nutzungssysteme.pdf) | Auszug |
+| Umgekehrtes S durch das Wenden mit Ochsen, in England | [Universität Nottingham](https://nottingham.ac.uk/manuscriptsandspecialcollections/learning/laxton/theme2/arablefarming.aspx) | Auszug |
+| Niederberg: Flurnamen deuten auf Hecken, vermutlich Kämpe mit Viehtriften | [LVR und LWL, Fachbeitrag Kulturlandschaft](https://www.lwl.org/walb-download/pdf/KuLEP/Teil3.pdf) | nur Suchtreffer |
+
+### Was dabei noch nicht aufgeht
+
+Gerechnet für das Blatt Düssel mit 431 Haushalten:
+
+- **Wald:** Brennholz braucht bei 2 t Zuwachs je Hektar rund 1.250 ha Niederwald, die
+  Mast bei einem Hektar je Schwein fast 1.500 ha. Angenommen sind nur etwa 2.000 ha
+  Wald. Entweder teilen sich beide Flächen, oder die Zahlen sind zu hoch.
+- **Heu:** 1.000 ha Wiese geben bei 1,5 t je Hektar nur etwa 0,6 t je Großvieh. Das
+  ist wenig für einen Winter. Vermutlich ist der Viehbestand zu groß.
+
 ## Fertig, wenn
 
 - [ ] **Treffer:** Zur Probe einmal ohne die Wälder von 1846 rechnen. Sie müssen dann deutlich öfter im berechneten Wald liegen, als der Zufall erwarten lässt. Mit ihnen wäre der Vergleich ein Zirkelschluss. Den Grenzwert legt der erste Lauf fest.
 - [ ] **Regel:** Die Mengen treffen die Vorgabe je Blatt auf einen Prozentpunkt genau.
 - [ ] **Regel:** Kein Acker im Talboden, kein Wald auf einem Hof.
 - [ ] **Regel:** Belegte Befunde sind eingehalten.
+- [ ] **Regel:** Jeder Hof hat einen Weg, und kein Acker reicht bis an seinen Zaun.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
 - [ ] `pnpm gate:push` ist grün
 - [ ] Das [Protokoll](README.md#protokoll) liegt vor
