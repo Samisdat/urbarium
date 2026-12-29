@@ -6,7 +6,6 @@ TODAY=HERE+'/input/today.json'
 bg=json.load(open(TODAY)) if os.path.exists(TODAY) else None
 X0,Y1,W=250,905,300;S=4;PX=W*S
 LIGHT=dict(paper='#ffffff',map='#ffffff',hb='#e9e9e9',hl='#b9b9b9',road='#cfcfcf',ink='#1a1a1a',bel='#111111',ers='#b4491a',erg='#2b6a9b',erf='#f6e9a8',water='#9cc0dc',sub='#666666')
-DARK=dict(paper='#1e142e',map='#0f051d',hb='#2b1f3d',hl='#574c6a',road='#574c6a',ink='#f6d5d0',bel='#f6d5d0',ers='#e7a75c',erg='#1ad4e0',erf='#45385b',water='#6fbaff',sub='#ceafa9')
 PERS=[('1','Hermann von Schöller, 1182','pachtet den Hof vom Kölner Stift St. Gereon'),
 ('2','Gerhard von Düssel, 1298','erster Namensträger, Ordensritter in Horst an der Lippe'),
 ('3','Johann von Düssel, 1353','schenkt der Pfarrkirche ein Grundstück am Weiher'),
@@ -108,4 +107,4 @@ def make(c,out,today=True):
   frame+=t(24,y,'Nummer: Person mit diesem Ort verbunden, nicht unbedingt dort wohnhaft. Ohne Nummer: Stelle unbekannt.',19,c['sub'])+t(24,y+29,'Kreuze alle 50 m, EPSG:25832. Mitte: Ost 364400, Nord 5680755. Personen aus zweiter Hand, ungeprüft.',19,c['sub'])
   if today:frame+=t(24,y+58,'Hintergrund: © BKG 2026, dl-de/by-2-0, TopPlusOpen, verändert. Datenquellen:',19,c['sub'])+t(24,y+84,'https://sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf',19,c['sub'])
   open(OUT+out+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PX} {H+EXTRA}" width="{PX}" height="{H+EXTRA}" font-family="DejaVu Sans, Verdana, sans-serif">{im}{"".join(o)}{frame}</svg>')
-make(LIGHT,'plan-duessel-hell',bg is not None);make(DARK,'plan-duessel-dunkel',bg is not None)
+make(LIGHT,'plan-duessel',bg is not None)
