@@ -49,6 +49,8 @@ Hochgerechnetes (ADR 0020) kommen dazu, sobald es gebaut ist.
 - Eine zweite Karte braucht eine Datei in `data/periods` und Zeiträume an den
   Annahmen. Die Nennungen bleiben, wie sie sind, samt Urteilen aus solarsteinn.
 
+ADR 0041 schlägt vor, dass die erste Karte 1303 statt 1300 zeigt.
+
 ## Offen
 
 Erst nötig, wenn eine zweite Karte kommt:
