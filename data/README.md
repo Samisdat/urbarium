@@ -107,6 +107,28 @@ Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 
 - `link` ist freiwillig und führt zur ersten Quelle.
 - Bei einer Kapelle nur eintragen, wenn eine Quelle das Begräbnis dort nennt.
 
+## Patron und Kirchweih eintragen
+
+Beide sind Abschnitte bei der Kirche (ADR 0042). Hat die Kirche keine eigene Datei, stehen sie beim Dorf. Im Kopf gehört `statements: patron` dazu, bei einem bekannten Weihetag auch `statements: dedication`.
+
+```md
+## Patron
+
+- saints: maximin
+- reason: Wer den Patron nennt und wann.
+- link: https://example.org/seite-der-quelle
+
+## Kirchweih
+
+- day: 4. August
+- reason: Woher der Tag bekannt ist.
+```
+
+- `saints` ist der Name einer Datei in `data/saints`. Dort steht der Festtag, einmal für alle Kirchen.
+- Heilige mit gemeinsamem Tag teilen sich eine Datei, etwa `chrysanthus-und-daria`.
+- „Kirchweih“ nur eintragen, wenn eine Quelle den Tag der Weihe nennt. Fehlt der Abschnitt, nimmt der Build den Festtag des Patrons an.
+- Wochentag und Abstand zu Ostern rechnet der Build aus.
+
 ## Eine Straße eintragen
 
 Nennt eine Quelle die Straße, bekommt sie eine Datei in `roads`. Der Verlauf bleibt als GeoJSON in `lines`. Hier ein erfundenes Beispiel:
@@ -286,6 +308,8 @@ statements:
 
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
 - `churchyard`, wenn es den Abschnitt „Kirchhof“ gibt: kirchhof (eine Quelle beschreibt ihn) oder pfarrkirche (nur aus dem Rang der Kirche erschlossen)
+- `patron`, wenn es den Abschnitt „Patron“ gibt: zeitgenoessisch (eine Quelle bis 1350 nennt ihn) oder spaeter
+- `dedication`, wenn es den Abschnitt „Kirchweih“ gibt: inschrift
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)

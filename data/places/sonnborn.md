@@ -8,6 +8,9 @@ statements:
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
+  patron:
+    ground: spaeter
+    sources: [clemen-1894-mettmann]
 precision:
   um 1225: { from: 1218, to: 1231, resolution: anlage }
   um 1300: { from: 1290, to: 1310, resolution: ort }
@@ -27,6 +30,12 @@ precision:
 
 - reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und wohl ihren Pfarrer. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
 - link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
+
+## Patron
+
+- saints: remigius
+- reason: Clemen schreibt 1894, Remigius sei der Patron gewesen (S. 228, im Heft S. 56). Um 1550 wurde die Kirche reformiert, seitdem gab es dort keinen Patron mehr. Ob er es um 1300 schon war, sagt Clemen nicht.
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7849584.pdf
 
 ## Nennung um 1225
 

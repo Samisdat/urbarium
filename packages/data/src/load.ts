@@ -2,13 +2,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 import { readPosts } from './blog.ts';
+import { parseSaint } from './feast.ts';
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { unknownMethods } from './method.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
-import { parsePlace } from './place.ts';
+import { parsePlace, statementsOf } from './place.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, terrainSchema } from './schema.ts';
@@ -202,8 +203,9 @@ export function loadDataset(root: string, year?: number): Dataset {
         });
 
     const sources = readSources(readAll, errors);
+    const saints = readAll('saints', '.md', parseSaint);
     const places = readAll('places', '.md', (id, text) =>
-        parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
+        parsePlace(id, text, verifiedIn(`places/${id}.md`), period, saints)
     ).filter(place => place !== undefined);
     const placeExists = (id: string) => existsSync(join(root, `places/${id}.md`));
     const society = readSociety({ readAll, verifiedIn, placeExists, period });
@@ -252,16 +254,12 @@ export function loadDataset(root: string, year?: number): Dataset {
         ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
         ...[
-            ...places.flatMap(({ id, position, residents, churchyard }) => [
-                { id, statement: position },
-                ...(residents ? [{ id, statement: residents.statement }] : []),
-                ...(churchyard ? [{ id, statement: churchyard.statement }] : []),
-            ]),
+            ...places.flatMap(place => statementsOf(place).map(statement => ({ id: place.id, statement }))),
             ...lines.map(({ id, course }) => ({ id, statement: course })),
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
-        ...[...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
+        ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
             entry.sources.map(source => ({ id: entry.id, source }))
         ),
     ];

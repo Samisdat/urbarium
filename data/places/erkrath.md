@@ -8,6 +8,9 @@ statements:
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
+  patron:
+    ground: spaeter
+    sources: [clemen-1894-duesseldorf]
 precision:
   um 1225: { from: 1218, to: 1231, resolution: anlage }
   um 1300: { from: 1290, to: 1310, resolution: ort }
@@ -28,6 +31,12 @@ precision:
 
 - reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Der eingetragene Punkt des Orts liegt an der Kirche.
 - link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
+
+## Patron
+
+- saints: johannes-enthauptung
+- reason: Clemen nennt 1894 die Enthauptung Johannes des Täufers (im Heft S. 89). Das Hauptfest des Täufers am 24. Juni ist ein anderer Tag. Ob das um 1300 schon galt, sagt er nicht.
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7854387.pdf
 
 ## Nennung um 1225
 

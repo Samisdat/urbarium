@@ -41,3 +41,4 @@
 | [0037](0037-beitraege.md) | Beiträge mit Vorgehen und Blog | Vorgeschlagen |
 | [0038](0038-karte-in-schritten.md) | Eine Karte in festen Schritten | Vorgeschlagen |
 | [0039](0039-bewohner.md) | Jeder Bewohner hat einen Namen und ein Leben | Vorgeschlagen |
+| [0042](0042-patron-und-kirchweih.md) | Patron und Kirchweih einer Kirche | Vorgeschlagen |
