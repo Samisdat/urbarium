@@ -24,6 +24,38 @@ Jede Stelle ist Wald, Acker, Wiese, Weide oder Obstgarten. Hier entsteht der Wal
 4. An den Rändern einen Streifen der Nachbarblätter mitrechnen, damit keine Sprünge entstehen.
 5. Falsche Flächen nicht übermalen. Entweder fehlt ein Befund, oder die Korrektur bekommt eine Begründung.
 
+## Wem gehören die Felder?
+
+Am Hof liegen nur Garten, Obstwiese und höchstens ein kleiner eingehegter Kamp.
+Für den Rest zählt die Siedlungsform:
+
+| Siedlung | Lage der Äcker |
+| --- | --- |
+| Dorf | Drei große Felder um den Ort. Jeder Hof hat Streifen in allen dreien, zwischen denen der Nachbarn |
+| Weiler und Einzelhof | Eigene Blöcke nah am Hof |
+| Alle | Wiesen am Bach, Weide und Wald werden gemeinsam genutzt |
+
+Wie viel Acker ein Hof hat, hängt am Rang ([Schritt 19](19-szene.md)). Die Zahlen
+sind Annahmen:
+
+| Hof | Acker |
+| --- | --- |
+| Fronhof, Beispiel Hof zu Düssel | 45 ha |
+| Großer Bauer | 20 ha |
+| Bauer, Pfarrer | 10 ha |
+| Kötter | 2 ha |
+
+Für das Dorf Düssel ergibt das etwa 120 ha, also Felder bis rund 800 m um den Ort,
+wenn dort gut die Hälfte des Landes Acker ist.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Bei drei Zelgen sollte ein voller Hof in jeder etwa gleich viel Land haben, in Gemengelage | [Historisches Lexikon der Schweiz, Zelgensysteme](https://hls-dhs-dss.ch/de/articles/013702/) | Auszug |
+| Münsterland: Kämpe in eigener Bewirtschaftung, oft bei Einzelhöfen | [LWL, Mittelalterliche Landwirtschaft](https://www.lwl.org/westfalen-regional-download/PDF/056n_Mittelalt_Landwirtschaft.pdf) | Auszug |
+
+**Für Düssel und das Niederbergische fehlt ein Beleg.** Wie weit Streifenfluren um
+1300 schon ausgebildet waren, ist in der Forschung umstritten.
+
 ## Fertig, wenn
 
 - [ ] **Treffer:** Zur Probe einmal ohne die Wälder von 1846 rechnen. Sie müssen dann deutlich öfter im berechneten Wald liegen, als der Zufall erwarten lässt. Mit ihnen wäre der Vergleich ein Zirkelschluss. Den Grenzwert legt der erste Lauf fest.
@@ -39,3 +71,6 @@ Jede Stelle ist Wald, Acker, Wiese, Weide oder Obstgarten. Hier entsteht der Wal
 - Die Mengen gelten heute für das ganze Gebiet. Ein neuer Hof kann so weit entfernt Wald verschieben. Sie müssen je Blatt gelten
 - Die Rechnung läuft im Feinen nur um Düssel (`COVERAGE`)
 - Die Höfe von 1846 zählen heute alle mit, ergänzte Höfe noch nicht
+- Das Modell gibt jedem Hof gleich viel Acker (`arablePerFarm`, 10 ha). Es muss
+  nach Rang unterscheiden
+- Welcher Streifen welchem Hof gehört, steht noch nirgends
