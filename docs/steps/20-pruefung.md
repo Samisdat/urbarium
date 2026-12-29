@@ -147,7 +147,7 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 
 ## Was noch fehlt
 
-- Das Skript (siehe Ticket zu diesem Schritt)
+- Das Skript (#138)
 - Abgaben und Dienste stehen heute nur im Fließtext der Nennungen. Das Skript braucht sie als Felder: Ware oder Dienst, Menge, Einheit, bei Diensten die Tage
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
