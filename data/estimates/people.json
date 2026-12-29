@@ -1,0 +1,800 @@
+{
+  "residents": 536984,
+  "sheets": {
+    "280-5730": 168,
+    "290-5730": 560,
+    "300-5730": 560,
+    "310-5730": 560,
+    "320-5730": 700,
+    "330-5730": 700,
+    "340-5730": 300,
+    "350-5730": 300,
+    "360-5730": 300,
+    "370-5730": 300,
+    "380-5730": 300,
+    "390-5730": 300,
+    "400-5730": 210,
+    "280-5720": 840,
+    "290-5720": 2800,
+    "300-5720": 4300,
+    "310-5720": 2800,
+    "320-5720": 5500,
+    "330-5720": 6500,
+    "340-5720": 1500,
+    "350-5720": 2300,
+    "360-5720": 1500,
+    "370-5720": 1500,
+    "380-5720": 1500,
+    "390-5720": 1500,
+    "400-5720": 1050,
+    "280-5710": 840,
+    "290-5710": 2800,
+    "300-5710": 2800,
+    "310-5710": 4300,
+    "320-5710": 2800,
+    "330-5710": 4900,
+    "340-5710": 4000,
+    "350-5710": 1500,
+    "360-5710": 1500,
+    "370-5710": 3000,
+    "380-5710": 1500,
+    "390-5710": 2100,
+    "400-5710": 1050,
+    "280-5700": 840,
+    "290-5700": 2800,
+    "300-5700": 2800,
+    "310-5700": 3200,
+    "320-5700": 2800,
+    "330-5700": 3500,
+    "340-5700": 6500,
+    "350-5700": 3500,
+    "360-5700": 5500,
+    "370-5700": 4000,
+    "380-5700": 3500,
+    "390-5700": 11500,
+    "400-5700": 3250,
+    "280-5690": 840,
+    "290-5690": 2800,
+    "300-5690": 4300,
+    "310-5690": 3200,
+    "320-5690": 4000,
+    "330-5690": 4300,
+    "340-5690": 3500,
+    "350-5690": 2600,
+    "360-5690": 3300,
+    "370-5690": 2900,
+    "380-5690": 3500,
+    "390-5690": 3500,
+    "400-5690": 700,
+    "280-5680": 840,
+    "290-5680": 2800,
+    "300-5680": 2800,
+    "310-5680": 2800,
+    "320-5680": 2800,
+    "330-5680": 3900,
+    "340-5680": 4500,
+    "350-5680": 3400,
+    "360-5680": 2600,
+    "370-5680": 2600,
+    "380-5680": 2600,
+    "390-5680": 1500,
+    "400-5680": 700,
+    "280-5670": 4840,
+    "290-5670": 2800,
+    "300-5670": 2800,
+    "310-5670": 2800,
+    "320-5670": 5300,
+    "330-5670": 7500,
+    "340-5670": 4500,
+    "350-5670": 4000,
+    "360-5670": 2600,
+    "370-5670": 3400,
+    "380-5670": 2600,
+    "390-5670": 1000,
+    "400-5670": 1300,
+    "280-5660": 840,
+    "290-5660": 3600,
+    "300-5660": 5000,
+    "310-5660": 5300,
+    "320-5660": 4500,
+    "330-5660": 4900,
+    "340-5660": 3500,
+    "350-5660": 3500,
+    "360-5660": 2600,
+    "370-5660": 2600,
+    "380-5660": 3400,
+    "390-5660": 2600,
+    "400-5660": 700,
+    "280-5650": 840,
+    "290-5650": 4500,
+    "300-5650": 5000,
+    "310-5650": 4500,
+    "320-5650": 4500,
+    "330-5650": 4500,
+    "340-5650": 4500,
+    "350-5650": 3500,
+    "360-5650": 3500,
+    "370-5650": 2600,
+    "380-5650": 2600,
+    "390-5650": 2600,
+    "400-5650": 700,
+    "280-5640": 840,
+    "290-5640": 3200,
+    "300-5640": 4500,
+    "310-5640": 5700,
+    "320-5640": 4500,
+    "330-5640": 4900,
+    "340-5640": 2200,
+    "350-5640": 44300,
+    "360-5640": 3500,
+    "370-5640": 2600,
+    "380-5640": 2600,
+    "390-5640": 2600,
+    "400-5640": 1820,
+    "280-5630": 840,
+    "290-5630": 2800,
+    "300-5630": 2800,
+    "310-5630": 4500,
+    "320-5630": 7500,
+    "330-5630": 4500,
+    "340-5630": 2800,
+    "350-5630": 4100,
+    "360-5630": 3500,
+    "370-5630": 2600,
+    "380-5630": 2600,
+    "390-5630": 2600,
+    "400-5630": 1820,
+    "280-5620": 840,
+    "290-5620": 12800,
+    "300-5620": 2200,
+    "310-5620": 2200,
+    "320-5620": 4500,
+    "330-5620": 4500,
+    "340-5620": 2200,
+    "350-5620": 3500,
+    "360-5620": 6500,
+    "370-5620": 5500,
+    "380-5620": 3000,
+    "390-5620": 2600,
+    "400-5620": 1820,
+    "280-5610": 240,
+    "290-5610": 800,
+    "300-5610": 800,
+    "310-5610": 800,
+    "320-5610": 2260,
+    "330-5610": 5100,
+    "340-5610": 4400,
+    "350-5610": 1760,
+    "360-5610": 2800,
+    "370-5610": 2800,
+    "380-5610": 2080,
+    "390-5610": 2080,
+    "400-5610": 1456
+  },
+  "professions": {
+    "Knechte und Mägde": {
+      "total": 45697,
+      "from": 27418,
+      "to": 68545,
+      "main": 45697
+    },
+    "Tagelöhner": {
+      "total": 26849,
+      "from": 13425,
+      "to": 53698,
+      "main": 17853
+    },
+    "Schultheißen und Meier": {
+      "total": 1106,
+      "from": 664,
+      "to": 1659,
+      "main": 112
+    },
+    "Hirten und Schäfer": {
+      "total": 2691,
+      "from": 1345,
+      "to": 4574,
+      "main": 2152
+    },
+    "Weingärtner": {
+      "total": 808,
+      "from": 404,
+      "to": 1615,
+      "main": 564
+    },
+    "Förster und Waldhüter": {
+      "total": 182,
+      "from": 91,
+      "to": 273,
+      "main": 74
+    },
+    "Imker und Zeidler": {
+      "total": 130,
+      "from": 65,
+      "to": 390,
+      "main": 13
+    },
+    "Fischer": {
+      "total": 396,
+      "from": 198,
+      "to": 791,
+      "main": 208
+    },
+    "Schmiede": {
+      "total": 1061,
+      "from": 637,
+      "to": 2652,
+      "main": 401
+    },
+    "Schlosser und Kleinschmiede": {
+      "total": 78,
+      "from": 39,
+      "to": 118,
+      "main": 67
+    },
+    "Messermacher und Schwertfeger": {
+      "total": 168,
+      "from": 84,
+      "to": 336,
+      "main": 120
+    },
+    "Harnischmacher": {
+      "total": 49,
+      "from": 25,
+      "to": 74,
+      "main": 49
+    },
+    "Kannen-, Bronze- und Kupferhandwerker": {
+      "total": 70,
+      "from": 35,
+      "to": 105,
+      "main": 69
+    },
+    "Goldschmiede": {
+      "total": 83,
+      "from": 50,
+      "to": 116,
+      "main": 83
+    },
+    "Müller": {
+      "total": 977,
+      "from": 684,
+      "to": 1368,
+      "main": 848
+    },
+    "Bäcker": {
+      "total": 494,
+      "from": 296,
+      "to": 790,
+      "main": 399
+    },
+    "Fleischer": {
+      "total": 402,
+      "from": 241,
+      "to": 603,
+      "main": 310
+    },
+    "Brauer und Brauerinnen": {
+      "total": 423,
+      "from": 212,
+      "to": 1270,
+      "main": 116
+    },
+    "Wirte und Weinzapfer": {
+      "total": 606,
+      "from": 303,
+      "to": 1092,
+      "main": 210
+    },
+    "Garköche": {
+      "total": 55,
+      "from": 27,
+      "to": 82,
+      "main": 49
+    },
+    "Hökerinnen und Kleinhändler": {
+      "total": 592,
+      "from": 296,
+      "to": 1184,
+      "main": 332
+    },
+    "Krämer und Hausierer": {
+      "total": 417,
+      "from": 208,
+      "to": 709,
+      "main": 310
+    },
+    "Kaufleute": {
+      "total": 559,
+      "from": 336,
+      "to": 783,
+      "main": 516
+    },
+    "Geldwechsler und Geldverleiher": {
+      "total": 70,
+      "from": 35,
+      "to": 106,
+      "main": 56
+    },
+    "Makler": {
+      "total": 59,
+      "from": 29,
+      "to": 88,
+      "main": 46
+    },
+    "Spinnerinnen gegen Lohn": {
+      "total": 1276,
+      "from": 383,
+      "to": 3829,
+      "main": 851
+    },
+    "Wollweber": {
+      "total": 806,
+      "from": 483,
+      "to": 1370,
+      "main": 707
+    },
+    "Leineweber": {
+      "total": 2853,
+      "from": 1141,
+      "to": 4851,
+      "main": 453
+    },
+    "Walker und Tuchscherer": {
+      "total": 147,
+      "from": 73,
+      "to": 220,
+      "main": 122
+    },
+    "Färber": {
+      "total": 82,
+      "from": 41,
+      "to": 123,
+      "main": 76
+    },
+    "Schneider": {
+      "total": 796,
+      "from": 478,
+      "to": 1593,
+      "main": 499
+    },
+    "Schuster": {
+      "total": 800,
+      "from": 480,
+      "to": 1600,
+      "main": 531
+    },
+    "Gerber": {
+      "total": 297,
+      "from": 178,
+      "to": 445,
+      "main": 238
+    },
+    "Kürschner": {
+      "total": 188,
+      "from": 113,
+      "to": 264,
+      "main": 173
+    },
+    "Sattler und Riemer": {
+      "total": 134,
+      "from": 81,
+      "to": 202,
+      "main": 108
+    },
+    "Beutler, Gürtler und Taschner": {
+      "total": 101,
+      "from": 51,
+      "to": 152,
+      "main": 98
+    },
+    "Zimmerleute": {
+      "total": 901,
+      "from": 541,
+      "to": 2704,
+      "main": 390
+    },
+    "Steinmetze und Maurer": {
+      "total": 271,
+      "from": 163,
+      "to": 407,
+      "main": 224
+    },
+    "Dachdecker und Lehmbauer": {
+      "total": 292,
+      "from": 146,
+      "to": 496,
+      "main": 104
+    },
+    "Fassbinder": {
+      "total": 390,
+      "from": 234,
+      "to": 585,
+      "main": 271
+    },
+    "Wagner und Stellmacher": {
+      "total": 272,
+      "from": 136,
+      "to": 489,
+      "main": 103
+    },
+    "Tischler und Drechsler": {
+      "total": 169,
+      "from": 85,
+      "to": 254,
+      "main": 100
+    },
+    "Töpfer": {
+      "total": 161,
+      "from": 80,
+      "to": 290,
+      "main": 91
+    },
+    "Seiler und Korbmacher": {
+      "total": 192,
+      "from": 96,
+      "to": 384,
+      "main": 54
+    },
+    "Maler und Glaser": {
+      "total": 39,
+      "from": 20,
+      "to": 59,
+      "main": 39
+    },
+    "Bergleute": {
+      "total": 126,
+      "from": 25,
+      "to": 253,
+      "main": 76
+    },
+    "Kohlengräber": {
+      "total": 67,
+      "from": 20,
+      "to": 134,
+      "main": 10
+    },
+    "Eisenschmelzer": {
+      "total": 168,
+      "from": 67,
+      "to": 337,
+      "main": 67
+    },
+    "Köhler": {
+      "total": 341,
+      "from": 170,
+      "to": 681,
+      "main": 85
+    },
+    "Steinbrecher und Kalkbrenner": {
+      "total": 176,
+      "from": 70,
+      "to": 352,
+      "main": 46
+    },
+    "Torfstecher": {
+      "total": 126,
+      "from": 38,
+      "to": 253,
+      "main": 13
+    },
+    "Fuhrleute gegen Lohn": {
+      "total": 497,
+      "from": 298,
+      "to": 994,
+      "main": 377
+    },
+    "Bauern mit Fuhrdienst": {
+      "total": 4287,
+      "from": 2144,
+      "to": 8575,
+      "main": 0
+    },
+    "Träger und Weinschröter": {
+      "total": 371,
+      "from": 185,
+      "to": 630,
+      "main": 322
+    },
+    "Schiffer und Treidler": {
+      "total": 499,
+      "from": 250,
+      "to": 899,
+      "main": 407
+    },
+    "Fährleute": {
+      "total": 132,
+      "from": 79,
+      "to": 212,
+      "main": 59
+    },
+    "Boten": {
+      "total": 36,
+      "from": 18,
+      "to": 72,
+      "main": 21
+    },
+    "Hebammen": {
+      "total": 1007,
+      "from": 705,
+      "to": 1511,
+      "main": 49
+    },
+    "Heilkundige Frauen und Männer": {
+      "total": 732,
+      "from": 293,
+      "to": 1464,
+      "main": 16
+    },
+    "Bader": {
+      "total": 173,
+      "from": 87,
+      "to": 260,
+      "main": 145
+    },
+    "Barbiere und Wundärzte": {
+      "total": 107,
+      "from": 53,
+      "to": 171,
+      "main": 84
+    },
+    "Gelehrte Ärzte": {
+      "total": 15,
+      "from": 6,
+      "to": 30,
+      "main": 15
+    },
+    "Apotheker": {
+      "total": 9,
+      "from": 3,
+      "to": 18,
+      "main": 9
+    },
+    "Wäscherinnen": {
+      "total": 179,
+      "from": 89,
+      "to": 357,
+      "main": 101
+    },
+    "Ammen": {
+      "total": 87,
+      "from": 26,
+      "to": 174,
+      "main": 87
+    },
+    "Pfarrer und Kapläne": {
+      "total": 1689,
+      "from": 1182,
+      "to": 2196,
+      "main": 1558
+    },
+    "Mönche und Brüder": {
+      "total": 1988,
+      "from": 1193,
+      "to": 2783,
+      "main": 1988
+    },
+    "Nonnen und Stiftsdamen": {
+      "total": 1702,
+      "from": 1021,
+      "to": 2382,
+      "main": 1702
+    },
+    "Beginen": {
+      "total": 1407,
+      "from": 985,
+      "to": 1829,
+      "main": 1407
+    },
+    "Küster und Totengräber": {
+      "total": 816,
+      "from": 490,
+      "to": 1143,
+      "main": 120
+    },
+    "Schreiber und Notare": {
+      "total": 134,
+      "from": 81,
+      "to": 215,
+      "main": 115
+    },
+    "Schulmeister": {
+      "total": 55,
+      "from": 28,
+      "to": 88,
+      "main": 34
+    },
+    "Zöllner": {
+      "total": 76,
+      "from": 46,
+      "to": 114,
+      "main": 44
+    },
+    "Wächter und Stadtdiener": {
+      "total": 194,
+      "from": 116,
+      "to": 310,
+      "main": 138
+    },
+    "Gerichtsboten": {
+      "total": 371,
+      "from": 186,
+      "to": 557,
+      "main": 50
+    },
+    "Henker": {
+      "total": 4,
+      "from": 1,
+      "to": 7,
+      "main": 3
+    },
+    "Ritter und Knappen": {
+      "total": 311,
+      "from": 186,
+      "to": 497,
+      "main": 311
+    },
+    "Burgmannen und Kriegsknechte": {
+      "total": 586,
+      "from": 293,
+      "to": 1464,
+      "main": 421
+    },
+    "Spielleute": {
+      "total": 118,
+      "from": 47,
+      "to": 235,
+      "main": 68
+    },
+    "Prostituierte": {
+      "total": 201,
+      "from": 80,
+      "to": 401,
+      "main": 172
+    },
+    "Bettler und Arme": {
+      "total": 5696,
+      "from": 2848,
+      "to": 11393,
+      "main": 5696
+    },
+    "Söldner": {
+      "total": 116,
+      "from": 35,
+      "to": 581,
+      "main": 116
+    },
+    "Amtleute, Vögte und Richter": {
+      "total": 107,
+      "from": 64,
+      "to": 161,
+      "main": 64
+    },
+    "Münzer": {
+      "total": 25,
+      "from": 12,
+      "to": 37,
+      "main": 22
+    },
+    "Nadler, Spengler und Kammmacher": {
+      "total": 59,
+      "from": 29,
+      "to": 94,
+      "main": 58
+    },
+    "Bogen- und Armbrustmacher": {
+      "total": 21,
+      "from": 9,
+      "to": 43,
+      "main": 20
+    },
+    "Hut- und Handschuhmacher": {
+      "total": 82,
+      "from": 41,
+      "to": 131,
+      "main": 79
+    },
+    "Seidmacherinnen und Stickerinnen": {
+      "total": 28,
+      "from": 11,
+      "to": 47,
+      "main": 22
+    },
+    "Gewandschneider": {
+      "total": 74,
+      "from": 44,
+      "to": 104,
+      "main": 69
+    },
+    "Kerzenmacher": {
+      "total": 59,
+      "from": 29,
+      "to": 94,
+      "main": 48
+    },
+    "Holzschuhmacher": {
+      "total": 222,
+      "from": 89,
+      "to": 445,
+      "main": 63
+    },
+    "Schiffbauer": {
+      "total": 53,
+      "from": 27,
+      "to": 91,
+      "main": 35
+    },
+    "Ziegler": {
+      "total": 41,
+      "from": 12,
+      "to": 82,
+      "main": 20
+    },
+    "Ölschläger": {
+      "total": 117,
+      "from": 59,
+      "to": 211,
+      "main": 55
+    },
+    "Gärtner": {
+      "total": 151,
+      "from": 75,
+      "to": 302,
+      "main": 102
+    },
+    "Jäger und Falkner": {
+      "total": 44,
+      "from": 18,
+      "to": 70,
+      "main": 26
+    },
+    "Holzhauer": {
+      "total": 348,
+      "from": 139,
+      "to": 697,
+      "main": 55
+    },
+    "Flößer": {
+      "total": 45,
+      "from": 14,
+      "to": 91,
+      "main": 25
+    },
+    "Aschenbrenner und Pechsieder": {
+      "total": 42,
+      "from": 13,
+      "to": 84,
+      "main": 11
+    },
+    "Abdecker": {
+      "total": 49,
+      "from": 19,
+      "to": 88,
+      "main": 29
+    },
+    "Pfleger im Hospital": {
+      "total": 43,
+      "from": 21,
+      "to": 77,
+      "main": 42
+    },
+    "Waage-, Kran- und Marktbeamte": {
+      "total": 31,
+      "from": 19,
+      "to": 50,
+      "main": 24
+    },
+    "Pergamenter und Buchbinder": {
+      "total": 10,
+      "from": 5,
+      "to": 20,
+      "main": 9
+    },
+    "Gesellen und Lehrlinge": {
+      "total": 4108,
+      "from": 2465,
+      "to": 6572,
+      "main": 4108
+    }
+  }
+}
