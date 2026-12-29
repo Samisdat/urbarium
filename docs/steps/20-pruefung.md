@@ -201,7 +201,7 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 - **Im mittleren Jahr geht es fast genau auf.** Die Kötter brauchen 192 t mehr, als sie ernten, die anderen haben 230 t übrig. Ohne Lohn und Austausch hungern die Kötter.
 - **Im guten Jahr** bleiben 362 t übrig. Dafür braucht es einen Vorrat, Zins oder einen Markt.
 - **Wachs:** Das Modell setzt etwa einen Imker auf das Blatt. An 14 Orten im Repo sind Wachszinsige genannt, der nächste zu Düssel ist im Kirchspiel Mettmann.
-- **Hetterscheidt** schuldet Roggen, Gerste, Hafer und sechs Mastschweine. All das muss in der Szene vorkommen.
+- **Hetterscheidt** schuldet Roggen, Gerste, Hafer und sechs Mastschweine. Der Beleg stammt von etwa 1150. Fehlt etwas davon in der Szene, gibt es eine Warnung.
 
 | Annahme | Wert | Quelle | Gelesen |
 | --- | --- | --- | --- |
