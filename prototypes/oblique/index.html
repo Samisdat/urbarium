@@ -1,48 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Schrägsicht um 1300, Test</title>
-<meta name="claude:search" content="Eine Karte des Jahres 1300 rund um Düssel, Schöller und Gruiten in schräger 3D-Ansicht. Man schiebt, zoomt und dreht wie bei Google Maps, Höfe, Wälder und Felder laden beim Schieben im Hintergrund nach. Testseite mit three.js, dunkle Bedienleiste über einer grünen Landschaft.">
-<style>
-/* samisdat dark */
-:root{color-scheme:dark;
---color-surface-default:#1e142e;--color-surface-emphasis:#0f051d;--color-surface-raised:#45385b;
---color-text-default:#e6c7c1;--color-text-emphasis:#f6d5d0;--color-text-secondary:#ceafa9;--color-ink-blue:#6fbaff;
---color-border-default:#978cae;--color-border-focus:#1ad4e0}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;overflow:hidden;background:var(--color-surface-default);color:var(--color-text-default);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2px}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-canvas:focus-visible{outline-offset:-4px}
-header{position:fixed;top:10px;left:10px;max-width:calc(100% - 20px);padding:8px 12px;background:var(--color-surface-emphasis);border-radius:8px}
-h1{margin:0;font-size:17px;line-height:1.2;color:var(--color-text-emphasis)}
-header p{margin:2px 0 0;font-size:13px;color:var(--color-text-secondary)}
-details{font-size:13px}summary{cursor:pointer;min-height:24px}details p{max-width:44ch}a{color:var(--color-ink-blue)}
-button,select{min-height:44px;font:inherit;color:var(--color-text-emphasis);background:var(--color-surface-emphasis);border:1px solid var(--color-border-default);border-radius:8px;cursor:pointer}
-#names{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#names button{position:absolute;left:0;top:0;min-height:28px;padding:2px 8px;border:0;border-radius:4px;font-size:14px;color:var(--color-text-default);white-space:nowrap;pointer-events:auto}
-#names .dorf{font-size:16px;font-weight:700;color:var(--color-text-emphasis)}
-footer{position:fixed;inset:auto 0 0;padding:10px 8px 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none}
-footer *{pointer-events:auto}
-footer button{padding:0 9px}footer select{padding:0 4px;width:104px}
-button[aria-pressed=true]{background:var(--color-surface-raised);border-width:2px}
-</style>
-</head>
-<body>
-<canvas id="view" tabindex="0" role="application" aria-label="Schräge 3D-Karte. Pfeiltasten schieben, mit Umschalttaste drehen und kippen, Plus und Minus zoomen."></canvas>
-<div id="names"></div>
-<header><h1>Schrägsicht um 1300, Test</h1><p id="stat" aria-hidden="true">lädt …</p>
-<details><summary>Was ist echt, woher?</summary><p>Gelände, Bäche und Hauptwege folgen Daten. Wald und Felder sind geschätzt. Häuser, Zäune, Bäume, Tiere und kleine Wege sind erfunden.</p><p>Höhen: Geobasis NRW. Böden: Geologischer Dienst NRW, Bodenkarte 1:50 000. Dorf Düssel: Wege und Bäche nach TopPlusOpen, © BKG 2026, <a href="https://sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf">Datenquellen</a>. Beides verändert, Lizenz <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>.</p></details></header>
-<footer>
-<button type="button" id="b-schraeg" aria-pressed="true">Schräg</button>
-<button type="button" id="b-oben" aria-pressed="false">Luftbild</button>
-<button type="button" id="b-namen" aria-pressed="true">Namen</button>
-<select id="ort" aria-label="Gehe zu Ort"><option value="">Gehe zu …</option></select>
-</footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script type="module" src="map.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width,initial-scale=1"
+        />
+        <title>Schrägsicht um 1300, Test</title>
+        <meta
+            name="claude:search"
+            content="Eine Karte des Jahres 1300 rund um Düssel, Schöller und Gruiten in schräger 3D-Ansicht. Man schiebt, zoomt und dreht wie bei Google Maps, Höfe, Wälder und Felder laden beim Schieben im Hintergrund nach. Testseite mit three.js, dunkle Bedienleiste über einer grünen Landschaft."
+        />
+        <style>
+            /* samisdat dark */
+            :root {
+                color-scheme: dark;
+                --color-surface-default: #1e142e;
+                --color-surface-emphasis: #0f051d;
+                --color-surface-raised: #45385b;
+                --color-text-default: #e6c7c1;
+                --color-text-emphasis: #f6d5d0;
+                --color-text-secondary: #ceafa9;
+                --color-ink-blue: #6fbaff;
+                --color-border-default: #978cae;
+                --color-border-focus: #1ad4e0;
+            }
+            * {
+                box-sizing: border-box;
+                min-width: 0;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                margin: 0;
+                overflow: hidden;
+                background: var(--color-surface-default);
+                color: var(--color-text-default);
+                font:
+                    16px/1.45 system-ui,
+                    -apple-system,
+                    'Segoe UI',
+                    sans-serif;
+            }
+            :focus-visible {
+                outline: 3px solid var(--color-border-focus);
+                outline-offset: 2px;
+            }
+            canvas {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: block;
+                touch-action: none;
+                cursor: grab;
+            }
+            canvas:focus-visible {
+                outline-offset: -4px;
+            }
+            header {
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                max-width: calc(100% - 20px);
+                padding: 8px 12px;
+                background: var(--color-surface-emphasis);
+                border-radius: 8px;
+            }
+            h1 {
+                margin: 0;
+                font-size: 17px;
+                line-height: 1.2;
+                color: var(--color-text-emphasis);
+            }
+            header p {
+                margin: 2px 0 0;
+                font-size: 13px;
+                color: var(--color-text-secondary);
+            }
+            details {
+                font-size: 13px;
+            }
+            summary {
+                cursor: pointer;
+                min-height: 24px;
+            }
+            details p {
+                max-width: 44ch;
+            }
+            a {
+                color: var(--color-ink-blue);
+            }
+            button,
+            select {
+                min-height: 44px;
+                font: inherit;
+                color: var(--color-text-emphasis);
+                background: var(--color-surface-emphasis);
+                border: 1px solid var(--color-border-default);
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            #names {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+            }
+            #names button {
+                position: absolute;
+                left: 0;
+                top: 0;
+                min-height: 28px;
+                padding: 2px 8px;
+                border: 0;
+                border-radius: 4px;
+                font-size: 14px;
+                color: var(--color-text-default);
+                white-space: nowrap;
+                pointer-events: auto;
+            }
+            #names .dorf {
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--color-text-emphasis);
+            }
+            footer {
+                position: fixed;
+                inset: auto 0 0;
+                padding: 10px 8px 14px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                justify-content: center;
+                pointer-events: none;
+            }
+            footer * {
+                pointer-events: auto;
+            }
+            footer button {
+                padding: 0 9px;
+            }
+            footer select {
+                padding: 0 4px;
+                width: 104px;
+            }
+            button[aria-pressed='true'] {
+                background: var(--color-surface-raised);
+                border-width: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas
+            id="view"
+            tabindex="0"
+            role="application"
+            aria-label="Schräge 3D-Karte. Pfeiltasten schieben, mit Umschalttaste drehen und kippen, Plus und Minus zoomen."
+        ></canvas>
+        <div id="names"></div>
+        <header>
+            <h1>Schrägsicht um 1300, Test</h1>
+            <p
+                id="stat"
+                aria-hidden="true"
+            >
+                lädt …
+            </p>
+            <details>
+                <summary>Was ist echt, woher?</summary>
+                <p>
+                    Gelände, Bäche und Hauptwege folgen Daten. Wald und Felder sind geschätzt. Häuser, Zäune, Bäume,
+                    Tiere und kleine Wege sind erfunden.
+                </p>
+                <p>
+                    Höhen: Geobasis NRW. Böden: Geologischer Dienst NRW, Bodenkarte 1:50 000. Dorf Düssel: Wege und
+                    Bäche nach TopPlusOpen, © BKG 2026,
+                    <a href="https://sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf">Datenquellen</a>.
+                    Beides verändert, Lizenz <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>.
+                </p>
+            </details>
+        </header>
+        <footer>
+            <button
+                type="button"
+                id="b-schraeg"
+                aria-pressed="true"
+            >
+                Schräg
+            </button>
+            <button
+                type="button"
+                id="b-oben"
+                aria-pressed="false"
+            >
+                Luftbild
+            </button>
+            <button
+                type="button"
+                id="b-namen"
+                aria-pressed="true"
+            >
+                Namen
+            </button>
+            <select
+                id="ort"
+                aria-label="Gehe zu Ort"
+            >
+                <option value="">Gehe zu …</option>
+            </select>
+        </footer>
+        <script type="importmap">
+            { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+        </script>
+        <script
+            type="module"
+            src="map.js"
+        ></script>
+    </body>
 </html>
