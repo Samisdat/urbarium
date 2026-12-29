@@ -24,6 +24,22 @@ Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt
 3. Fehler und Warnungen ausgeben. Bei einem Fehler wird das Blatt nicht gerendert.
 4. Ursache beheben: eine Annahme ändern oder eine Ausnahme mit Begründung eintragen. **Belegtes bleibt.** Das Skript korrigiert nichts von selbst.
 
+## Welcher Beleg zählt
+
+Belege haben ein Jahr, und die wenigsten stammen genau von 1300. Das gilt für Abgaben, Dienste und Rechte gleich:
+
+| Beleg | Gilt als | Fehlt das Nötige in der Szene |
+| --- | --- | --- |
+| Von 1250 bis 1350 | Beleg für 1300 | Fehler |
+| Vor 1250 | Annahme, dass es weiter galt, solange nichts dagegen spricht | Warnung |
+| Nach 1350, ausdrücklich als alt bestätigt | wie ein Beleg vor 1250 | Warnung |
+| Nach 1350 sonst | Hinweis | nur eine Zeile im Bericht |
+
+- **Dagegen spricht** eine jüngere Quelle, nach der es endete, etwa ein Verkauf, eine Befreiung oder eine Zahlung in Geld. Dann zählt die jüngere Quelle.
+- **Ein Zeitraum zählt als belegt,** wenn er sich mit 1250 bis 1350 überschneidet.
+- **Beispiel für alt bestätigt:** Graf Engelbert III. bestätigt 1355 die alte Freiheit Wetter.
+- **Ohne ältere Belege ginge es nicht.** Alle zwölf Dienste, die am 29.12.2026 im Repo stehen, stammen von etwa 1150 oder 1225.
+
 ## Fünf Fragen
 
 ### 1. Werden alle satt?
@@ -34,7 +50,7 @@ Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt
 
 ### 2. Können die Abgaben geleistet werden?
 
-Zu jeder Abgabe gehört ein Erzeuger in der Szene. Fehlt er, ist das ein Fehler.
+Zu jeder Abgabe gehört ein Erzeuger in der Szene. Fehlt er, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
 
 | Abgabe | Braucht |
 | --- | --- |
@@ -50,11 +66,10 @@ Zu jeder Abgabe gehört ein Erzeuger in der Szene. Fehlt er, ist das ein Fehler.
 
 - **Art und Menge zählen.** Sechs Mastschweine im Jahr brauchen mehr als ein Schwein in der Szene.
 - **Geprüft wird, wo der Hof steht,** nicht beim Empfänger. Höfe liefern über Blattgrenzen hinweg.
-- **Jahr beachten.** Eine Abgabe von 1150 ist ein Hinweis auf 1300, kein Beleg.
 
 ### 3. Können die Dienste geleistet werden?
 
-Ein Dienst braucht Tiere, Gerät und Zeit. Fehlt etwas davon, ist das ein Fehler.
+Ein Dienst braucht Tiere, Gerät und Zeit. Fehlt etwas davon, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
 
 | Dienst | Braucht |
 | --- | --- |
@@ -68,7 +83,7 @@ Ein Dienst braucht Tiere, Gerät und Zeit. Fehlt etwas davon, ist das ein Fehler
 | Backen, Brauen | Backofen oder Braustelle, dazu Holz |
 | Beherbergen | Platz, Futter und Essen für Gäste und Pferde |
 
-- **Tiere allein reichen nicht.** Ein Gespann ohne Pflug ist genauso ein Fehler wie ein Pflug ohne Gespann.
+- **Tiere allein reichen nicht.** Ein Gespann ohne Pflug reicht genauso wenig wie ein Pflug ohne Gespann.
 - **Gemeinsame Gespanne sind erlaubt,** wenn in der Szene steht, welche Höfe sich zusammentun.
 - **Die Tage zählen mit.** Wer für den Herrn pflügt, muss daneben sein eigenes Land schaffen.
 - **Auch der Empfänger wird geprüft.** Pflugdienste brauchen Herrenland. Liegt der Fronhof auf dem Blatt, muss er genug Acker haben und die Leute verpflegen können, wenn die Quelle das sagt.
@@ -83,7 +98,7 @@ Beispiele aus dem Repo:
 
 ### 4. Sind die Rechte zu sehen?
 
-Ein Recht setzt etwas voraus. Fehlt es in der Szene, ist das ein Fehler.
+Ein Recht setzt etwas voraus. Fehlt es in der Szene, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
 
 | Recht | Braucht |
 | --- | --- |
@@ -105,7 +120,7 @@ Ein Recht setzt etwas voraus. Fehlt es in der Szene, ist das ein Fehler.
 | Fischerei | Gewässer, Netze oder Reusen |
 | Bergbau | Grube |
 
-- **Ein Recht hat ein Jahr** (ADR 0018). Geprüft wird, ob es um 1300 galt. Ein jüngeres Recht ist kein Fehler, sondern ein Hinweis.
+- **Ein Recht hat ein Jahr** (ADR 0018). Danach richtet sich, wie streng geprüft wird.
 - **Ein Recht zeigt, was erlaubt war,** nicht immer, was geschah. Wurde es nie genutzt, steht das als Ausnahme mit Grund in der Liste.
 - **Umgekehrt gibt es eine Warnung:** Eine Münze, ein Zoll oder ein Markt in der Szene, aber kein Recht dazu in den Daten.
 - **Jüdische Haushalte** brauchen besondere Sorgfalt (ADR 0039). Ein Schutzbrief belegt Menschen am Ort, aber keine Synagoge und kein eigenes Viertel.
@@ -139,9 +154,11 @@ Zu viel ist genauso verdächtig wie zu wenig. Was nach Eigenbedarf, Saat, Futter
 | Befund | Folge |
 | --- | --- |
 | Im mittleren Jahr reicht das Korn nicht | Fehler |
-| Eine Abgabe hat keinen Erzeuger | Fehler |
-| Einem Dienst fehlen Tiere, Gerät, Leute oder Zeit | Fehler |
-| Ein Recht, das um 1300 galt, ist in der Szene nicht zu sehen | Fehler |
+| Eine Abgabe hat keinen Erzeuger, Beleg von 1250 bis 1350 | Fehler |
+| Einem Dienst fehlen Tiere, Gerät, Leute oder Zeit, Beleg von 1250 bis 1350 | Fehler |
+| Ein Recht ist in der Szene nicht zu sehen, Beleg von 1250 bis 1350 | Fehler |
+| Dasselbe bei einem Beleg vor 1250 oder einem später als alt bestätigten | Warnung |
+| Dasselbe bei einem anderen Beleg nach 1350 | Hinweis im Bericht |
 | Mehr als 25 % einer Ware ohne Abnehmer | Fehler |
 | 10 bis 25 % einer Ware ohne Abnehmer | Warnung |
 | Im schlechten Jahr reicht das Korn nicht | Warnung |
@@ -199,8 +216,9 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 - [ ] **Regel:** Kein Fehler ist offen.
 - [ ] **Regel:** Jede Ausnahme nennt Ware und Grund.
 - [ ] **Regel:** Jede Abgabe auf dem Blatt ist einer Ware zugeordnet. Unbekannte Waren sind ein Fehler.
-- [ ] **Regel:** Zu jedem Dienst sind Tiere, Gerät, Leute und Tage vorhanden.
-- [ ] **Regel:** Jedes Recht, das um 1300 galt, ist in der Szene zu sehen oder steht mit Grund in den Ausnahmen.
+- [ ] **Regel:** Zu jedem Dienst, der von 1250 bis 1350 belegt ist, sind Tiere, Gerät, Leute und Tage vorhanden.
+- [ ] **Regel:** Jede Warnung zu einem älteren Beleg ist behoben oder im Protokoll begründet.
+- [ ] **Regel:** Jedes Recht, das von 1250 bis 1350 belegt ist, ist in der Szene zu sehen oder steht mit Grund in den Ausnahmen.
 - [ ] **Regel:** Jeder Abnehmer liegt in Reichweite oder ist begründet.
 - [ ] **Regel:** Der Bericht nennt jede Annahme, auf der er beruht.
 - [ ] `pnpm gate:push` ist grün
