@@ -38,7 +38,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
   alles, auch für Arten, die später dazukommen.
 - **Erst prüfen, dann rendern.** Schritt 20 fragt, ob die Landwirtschaft eines
   Blatts ihre Menschen ernährt, Abgaben und Dienste leistet und ihren Überschuss
-  loswird. Bei einem Fehler wird nicht gerendert.
+  loswird, und ob seine Rechte in der Szene zu sehen sind. Bei einem Fehler wird
+  nicht gerendert. Die Fehler sind die Rückmeldung für die nächste Runde.
 - **Mengen je Blatt.** Der Anteil Wald gilt je Blatt, nicht für das ganze
   Gebiet. Sonst verschiebt ein neuer Hof weit entfernt den Wald.
 - **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze

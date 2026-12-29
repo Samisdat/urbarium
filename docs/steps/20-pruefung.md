@@ -1,6 +1,6 @@
 # Schritt 20: Wirtschaft prüfen
 
-Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt die Leute, leistet Abgaben und Dienste und erklärt ihren Überschuss.
+Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt die Leute, leistet Abgaben und Dienste und erklärt ihren Überschuss. Auch die Rechte eines Orts müssen in der Szene zu sehen sein.
 
 | | |
 | --- | --- |
@@ -13,6 +13,7 @@ Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt
 
 - Haushalte mit Rang, dazu Tagelöhner und Handwerker aus dem Modell
 - Flächen aus Schritt 18, Vieh und Gebäude aus Schritt 19
+- Rechte aus dem Kopf der Ortsdateien (`rights`) und aus `data/trade`
 - Abgaben und Dienste aus den Nennungen, die auf dem Blatt liegen
 - Handel aus `data/trade`, dazu die Ausnahmen mit Begründung
 
@@ -23,7 +24,7 @@ Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt
 3. Fehler und Warnungen ausgeben. Bei einem Fehler wird das Blatt nicht gerendert.
 4. Ursache beheben: eine Annahme ändern oder eine Ausnahme mit Begründung eintragen. **Belegtes bleibt.** Das Skript korrigiert nichts von selbst.
 
-## Vier Fragen
+## Fünf Fragen
 
 ### 1. Werden alle satt?
 
@@ -80,7 +81,46 @@ Beispiele aus dem Repo:
 | Kalkhoven | Alle müssen jederzeit mit Pferden und Wagen bereitstehen. Jede Woche ein Wagen Holz für die Küche und einer zum Brauen | um 1150 | Pferde, Wagen und Wald, auch für die Hufen in Rützkausen und Flandersbach |
 | Hetterscheidt | Der Schultheiß gibt dem Abt dreimal Quartier | um 1150 | Platz und Futter am Hof |
 
-### 4. Wohin geht der Überschuss?
+### 4. Sind die Rechte zu sehen?
+
+Ein Recht setzt etwas voraus. Fehlt es in der Szene, ist das ein Fehler.
+
+| Recht | Braucht |
+| --- | --- |
+| Markt | Marktplatz, dazu einen Weg, auf dem Leute und Vieh kommen |
+| Münze | Münzstätte und Münzer |
+| Stapel | Hafen oder Fernstraße, dazu Platz zum Lagern und Verkaufen |
+| Brückenzoll | Brücke mit Weg |
+| Rheinzoll, Landzoll | Zollstelle am Rhein oder an der Straße |
+| Fähre | Fluss, Boot und Anlegestellen auf beiden Ufern |
+| Schutz für Juden | jüdische Haushalte am Ort |
+| Öffnungsrecht, Offenhaus | Burg |
+| Befestigung | Burg, Mauer oder Graben, auch als Baustelle |
+| Gericht | Gerichtsstätte |
+| Richten über Leben und Tod | Richtstätte, meist am Rand |
+| Oberhof | Fronhof und Höfe, die zu ihm gehören |
+| Pfarrei | Kirche mit Kirchhof |
+| Mühlenbann | Mühle |
+| Holz und Schweinemast im Wald | Wald in Reichweite |
+| Fischerei | Gewässer, Netze oder Reusen |
+| Bergbau | Grube |
+
+- **Ein Recht hat ein Jahr** (ADR 0018). Geprüft wird, ob es um 1300 galt. Ein jüngeres Recht ist kein Fehler, sondern ein Hinweis.
+- **Ein Recht zeigt, was erlaubt war,** nicht immer, was geschah. Wurde es nie genutzt, steht das als Ausnahme mit Grund in der Liste.
+- **Umgekehrt gibt es eine Warnung:** Eine Münze, ein Zoll oder ein Markt in der Szene, aber kein Recht dazu in den Daten.
+- **Jüdische Haushalte** brauchen besondere Sorgfalt (ADR 0039). Ein Schutzbrief belegt Menschen am Ort, aber keine Synagoge und kein eigenes Viertel.
+
+Beispiele aus dem Repo:
+
+| Ort | Recht | Jahr | Folge für die Szene |
+| --- | --- | --- | --- |
+| Wipperfürth | Der Graf von Berg darf seine Münze hierher verlegen | 1275 | Münzstätte, oder eine Ausnahme, falls er es nicht tat |
+| Essen | Gericht, Münze und die Juden bleiben der Äbtissin vorbehalten | 1292 | Gerichtsstätte, Münzstätte, jüdische Haushalte |
+| Köln | Stapelrecht | 1259 | Hafen, Lager und Verkaufsplätze |
+| Witten | Fähre über die Ruhr, geteilt unter zwei Brüdern | 1321 | Fähre mit Anlegestellen, das Gericht bekommt einer allein |
+| Oefte | Die Burg wird Offenhaus des Kölner Erzbischofs | 1377 | für 1300 kein Fehler, das Recht ist jünger |
+
+### 5. Wohin geht der Überschuss?
 
 Zu viel ist genauso verdächtig wie zu wenig. Was nach Eigenbedarf, Saat, Futter, Vorrat und Abgaben übrig bleibt, braucht einen Abnehmer:
 
@@ -101,13 +141,33 @@ Zu viel ist genauso verdächtig wie zu wenig. Was nach Eigenbedarf, Saat, Futter
 | Im mittleren Jahr reicht das Korn nicht | Fehler |
 | Eine Abgabe hat keinen Erzeuger | Fehler |
 | Einem Dienst fehlen Tiere, Gerät, Leute oder Zeit | Fehler |
+| Ein Recht, das um 1300 galt, ist in der Szene nicht zu sehen | Fehler |
 | Mehr als 25 % einer Ware ohne Abnehmer | Fehler |
 | 10 bis 25 % einer Ware ohne Abnehmer | Warnung |
 | Im schlechten Jahr reicht das Korn nicht | Warnung |
+| Münze, Zoll oder Markt in der Szene, aber kein Recht dazu | Warnung |
 
 Die Grenzen von 10 und 25 % sind Vorschläge.
 
 **Ausnahmen** stehen in einer Liste, jede mit Ware, Grund und wenn möglich Quelle. Beispiele: Salz und Heringe kamen von weit her, Wachs konnte gekauft oder in Geld gezahlt werden. Was nicht auf der Liste steht, gilt als Fehler. Erfundener Handel heißt dort „angenommen“ und bekommt keine Datei in `data/trade`.
+
+## Die Schleife
+
+Die Prüfung ist billig, das Rendern teuer. Deshalb dient sie als Rückmeldung:
+
+1. Ein neuer Beleg kommt in die Daten, zum Beispiel ein Münzrecht.
+2. Die Prüfung schlägt fehl: Recht vorhanden, Münzstätte fehlt.
+3. Die Szene wird ergänzt.
+4. Die Prüfung läuft wieder. Erst wenn sie besteht, wird gerendert, und nur die Kacheln, die sich ändern.
+
+Damit das auch ein Agent kann, ohne zu schummeln:
+
+- **Jeder Fehler nennt** den Beleg mit Quelle, den Ort, was fehlt und welche Regel das verlangt.
+- **Geändert werden nur Annahmen.** Ein Beleg wird nie gelöscht oder umgedeutet, damit die Prüfung besteht.
+- **Regeln und Ausnahmen ändert kein Agent allein.** Sonst ist die Ausnahme der bequemste Weg zu Grün. Beides braucht Bastians Freigabe.
+- **Festgehaltenes bleibt.** Neu gewürfelt wird nur, was der Beleg betrifft ([Schritt 19](19-szene.md)).
+- **Nach drei Versuchen ist Schluss.** Dann fragt der Agent, statt weiter zu probieren. Die Zahl ist ein Vorschlag.
+- **Ein neuer Beleg gilt höchstens als vermutet,** bis Bastian ihn geprüft hat (ADR 0010).
 
 ## Probe von Hand: Blatt Düssel
 
@@ -140,6 +200,7 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 - [ ] **Regel:** Jede Ausnahme nennt Ware und Grund.
 - [ ] **Regel:** Jede Abgabe auf dem Blatt ist einer Ware zugeordnet. Unbekannte Waren sind ein Fehler.
 - [ ] **Regel:** Zu jedem Dienst sind Tiere, Gerät, Leute und Tage vorhanden.
+- [ ] **Regel:** Jedes Recht, das um 1300 galt, ist in der Szene zu sehen oder steht mit Grund in den Ausnahmen.
 - [ ] **Regel:** Jeder Abnehmer liegt in Reichweite oder ist begründet.
 - [ ] **Regel:** Der Bericht nennt jede Annahme, auf der er beruht.
 - [ ] `pnpm gate:push` ist grün
@@ -149,6 +210,7 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 
 - Das Skript (#138)
 - Abgaben und Dienste stehen heute nur im Fließtext der Nennungen. Das Skript braucht sie als Felder: Ware oder Dienst, Menge, Einheit, bei Diensten die Tage
+- `rights` kennt bisher nur `stadt`, `oberhof` und `gericht`. Markt, Münze, Fähre, Offenhaus und Schutz für Juden stehen nur im Text
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
 - Wie weit ein Bauer Korn oder Vieh zum Markt brachte
