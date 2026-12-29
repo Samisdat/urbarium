@@ -50,6 +50,19 @@ test('the start page says the site is under construction and leads to the map', 
     await expect(page.getByRole('application', { name: /^Karte/ })).toBeVisible();
 });
 
+test('a post shows its images, each with a description and a caption', async ({ page }) => {
+    await page.goto('/posts/strassen-nachgezeichnet');
+    const images = page.getByRole('main').getByRole('img');
+    await expect(images).toHaveCount(6);
+    await expect(page.locator('figcaption')).toHaveCount(6);
+    for (const image of await images.all()) {
+        await expect(image).toHaveAttribute('alt', /.{20}/);
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).not.toHaveJSProperty('naturalWidth', 0);
+    }
+    expect(await violations(page)).toEqual([]);
+});
+
 test('a blog post says its kind and date and leads back to all posts', async ({ page }) => {
     await page.goto('/posts');
     await page.getByRole('link', { name: 'Eine Karte wie eine bestickte Buchseite' }).click();
