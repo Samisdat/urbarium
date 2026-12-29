@@ -175,9 +175,11 @@ const bilinear = (a, cols, u, v) => {
         k = j * cols + i;
     return (a[k] * (1 - p) + a[k + 1] * p) * (1 - q) + (a[k + cols] * (1 - p) + a[k + cols + 1] * p) * q;
 };
+/** t.up: how much the terrain is raised */
 /** Height inside a tile with 16 m between points and two points of margin */
 export const height = (t, x, y) =>
-    t.lo / 10 + bilinear(t.h, 69, clamp((x - t.x) / 16 + 2, 0, 67.99), clamp((y - t.y) / 16 + 2, 0, 67.99)) / 10;
+    (t.lo / 10 + bilinear(t.h, 69, clamp((x - t.x) / 16 + 2, 0, 67.99), clamp((y - t.y) / 16 + 2, 0, 67.99)) / 10) *
+    (t.up ?? 1);
 let sg, bg, tg, small, stripC;
 
 export function makeGround(t, x, y, PX, trees) {

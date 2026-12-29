@@ -9,7 +9,7 @@
         <title>Schrägsicht um 1300, Test</title>
         <meta
             name="claude:search"
-            content="Eine Karte des Jahres 1300 rund um Düssel, Schöller und Gruiten in schräger 3D-Ansicht. Man schiebt, zoomt und dreht wie bei Google Maps, Höfe, Wälder und Felder laden beim Schieben im Hintergrund nach. Testseite mit three.js, dunkle Bedienleiste über einer grünen Landschaft."
+            content="Eine Karte des Jahres 1300 rund um Düssel, Schöller und Gruiten in schräger 3D-Ansicht. Man schiebt, zoomt und dreht wie bei Google Maps, Relief mit Höhenlinien lässt sich zuschalten, Höfe, Wälder und Felder laden beim Schieben im Hintergrund nach. Testseite mit three.js, dunkle Bedienleiste über einer grünen Landschaft."
         />
         <style>
             /* samisdat dark */
@@ -133,19 +133,23 @@
                 padding: 10px 8px 14px;
                 display: flex;
                 flex-wrap: wrap;
-                gap: 6px;
+                gap: 5px;
                 justify-content: center;
                 pointer-events: none;
             }
             footer * {
                 pointer-events: auto;
             }
+            footer button,
+            footer select {
+                font-size: 15px;
+            }
             footer button {
-                padding: 0 9px;
+                padding: 0 7px;
             }
             footer select {
-                padding: 0 4px;
-                width: 104px;
+                padding: 0 2px;
+                width: 88px;
             }
             button[aria-pressed='true'] {
                 background: var(--color-surface-raised);
@@ -176,6 +180,11 @@
                     Tiere und kleine Wege sind erfunden.
                 </p>
                 <p>
+                    Relief zeigt das Gelände doppelt so hoch wie in echt, mit kräftigen Höhenlinien alle 25 m und, näher
+                    dran, feinen alle 5 m. Die Höhen sind von heute, Steinbrüche und Bahndämme sind geschätzt
+                    ausgeglichen.
+                </p>
+                <p>
                     Höhen: Geobasis NRW. Böden: Geologischer Dienst NRW, Bodenkarte 1:50 000. Dorf Düssel: Wege und
                     Bäche nach TopPlusOpen, © BKG 2026,
                     <a href="https://sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf">Datenquellen</a>.
@@ -204,6 +213,13 @@
                 aria-pressed="true"
             >
                 Namen
+            </button>
+            <button
+                type="button"
+                id="b-relief"
+                aria-pressed="true"
+            >
+                Relief
             </button>
             <select
                 id="ort"

@@ -130,13 +130,17 @@ const main = async () => {
             k = j * cols + i;
         return (a[k] * (1 - p) + a[k + 1] * p) * (1 - q) + (a[k + cols] * (1 - p) + a[k + cols + 1] * p) * q;
     };
+    let up = 2,
+        relief = true; // terrain twice as high, with lines and stronger slopes
     const rough = (x, y) =>
-        bilinear(
-            world.h,
-            world.cols,
-            clamp((x - world.cx) / 64, 0, world.cols - 1.001),
-            clamp((y - world.cy) / 64, 0, world.rows - 1.001)
-        ) / 10;
+        (up *
+            bilinear(
+                world.h,
+                world.cols,
+                clamp((x - world.cx) / 64, 0, world.cols - 1.001),
+                clamp((y - world.cy) / 64, 0, world.rows - 1.001)
+            )) /
+        10;
     const height = (x, y) => {
         const t = tiles.get(tileKey(x, y));
         return t?.h ? fine(t, x, y) : rough(x, y);
@@ -146,7 +150,7 @@ const main = async () => {
         let t = tiles.get(key);
         if (!t) {
             const [i, j] = key.split('-').map(Number);
-            t = { x: X0 + i * TILE, y: Y0 + j * TILE };
+            t = { x: X0 + i * TILE, y: Y0 + j * TILE, up };
             t.ready = json(`data/${key}.json`)
                 .then(d => {
                     Object.assign(t, d);
@@ -169,7 +173,7 @@ const main = async () => {
             col = [];
         for (let j = 0; j < rows; j++)
             for (let i = 0; i < cols; i++) {
-                pos.push(cx + i * 64, world.h[j * cols + i] / 10, -(cy + j * 64));
+                pos.push(cx + i * 64, (up * world.h[j * cols + i]) / 10, -(cy + j * 64));
                 col.push(...rgb(RGB[world.u[j * cols + i]]));
             }
         const g = new T.BufferGeometry();
@@ -200,7 +204,14 @@ const main = async () => {
         const m = new T.Mesh(g, MAT.coarse);
         m.frustumCulled = false;
         scene.add(m);
-        return { fill };
+        const raise = () => {
+            const p = g.attributes.position;
+            for (let i = 0; i < p.count; i++) p.setY(i, (up * world.h[i]) / 10);
+            p.needsUpdate = true;
+            g.setIndex(all);
+            g.computeVertexNormals();
+        };
+        return { fill, raise };
     })();
 
     // ---------- One piece of 256 m. A worker paints it, so moving never waits for it
@@ -245,7 +256,10 @@ const main = async () => {
         }
     let late = !worker && typeof OffscreenCanvas === 'undefined';
     const send = (key, t) =>
-        worker?.postMessage({ key, tile: { lo: t.lo, h: t.h, u: t.u, w: t.w, r: t.r, t: t.t, x: t.x, y: t.y } });
+        worker?.postMessage({
+            key,
+            tile: { lo: t.lo, h: t.h, u: t.u, w: t.w, r: t.r, t: t.t, x: t.x, y: t.y, up: t.up },
+        });
 
     /** Asks for the ground. The answer waits in c.fresh until a frame has time for it. */
     function askGround(c, px) {
@@ -309,9 +323,10 @@ const main = async () => {
                 z = fine(t, X, Y),
                 a = fine(t, X - 8, Y) - fine(t, X + 8, Y),
                 b = fine(t, X, Y - 8) - fine(t, X, Y + 8),
-                l = Math.hypot(a, 16, b);
+                n = relief ? 1.5 : 1,
+                l = Math.hypot(n * a, 16, n * b);
             pos.push(X, z - d, -Y);
-            nor.push(a / l, 16 / l, -b / l);
+            nor.push((n * a) / l, 16 / l, (-n * b) / l);
         };
         for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) vert(i, j, 0);
         for (const e of [i => [i, 0], i => [32, i], i => [32 - i, 32], i => [0, 32 - i]])
@@ -337,12 +352,10 @@ const main = async () => {
         const mat = new T.MeshLambertMaterial({ map });
         mat.onBeforeCompile = s => {
             s.uniforms.grain = { value: grain };
+            reliefShader(s);
             s.fragmentShader =
                 'uniform sampler2D grain;\n' +
-                s.fragmentShader.replace(
-                    '#include <map_fragment>',
-                    '#include <map_fragment>\ndiffuseColor.rgb *= .25 + 1.5 * texture2D(grain, vMapUv * 24.).r;'
-                );
+                s.fragmentShader.replace('GRAIN', 'diffuseColor.rgb *= .25 + 1.5 * texture2D(grain, vMapUv * 24.).r;');
         };
         mat.customProgramCacheKey = () => 'ground';
         c.ground = new T.Mesh(geo, mat);
@@ -351,6 +364,35 @@ const main = async () => {
         coarse.fill();
     }
 
+    // Height lines every 5 m, a strong one every 25 m. They count real metres, also when the terrain is raised
+    const UP = { value: 2 },
+        LINES = { value: 1 },
+        FAR = { value: 1 },
+        SHADE = { value: 1 };
+    const SHADE_TOP = 0.4,
+        SHADE_OBLIQUE = 1; // how strongly slopes are shaded, seen from above and obliquely
+    function reliefShader(s) {
+        Object.assign(s.uniforms, { up: UP, lines: LINES, farAway: FAR, shade: SHADE });
+        s.vertexShader =
+            'varying float vH; varying vec3 vN; uniform float up;\n' +
+            s.vertexShader.replace(
+                '#include <begin_vertex>',
+                '#include <begin_vertex>\nvH = position.y / up; vN = normal;'
+            );
+        s.fragmentShader =
+            `varying float vH; varying vec3 vN; uniform float lines, farAway, shade;
+float mark(float step, float px) { float q = vH / step, d = abs(fract(q - .5) - .5) / max(fwidth(q), 1e-5); return 1. - smoothstep(px - .5, px + .7, d); }
+` +
+            s.fragmentShader.replace(
+                '#include <map_fragment>',
+                `#include <map_fragment>
+GRAIN
+float slope = dot(normalize(vN).xz, vec2(.44, .9));
+diffuseColor.rgb *= mix(1., clamp(1. + .04 * shade + shade * slope, .5, 1.4), lines);
+float strong = mark(25., .9) * .75, thin = mark(5., .45) * .5 * farAway * (1. - smoothstep(.3, .8, fwidth(vH / 5.)));
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.02, .035, .09), lines * max(strong, thin));`
+            );
+    }
     const instanced = (geo, mat, bag, shadow = true) => {
         const n = bag.m.length / 16;
         if (!n) return null;
@@ -430,6 +472,7 @@ const main = async () => {
     ctl.zoomToCursor = true;
     ctl.screenSpacePanning = false;
     const OBLIQUE = 0.9,
+        LOWEST = 1.02,
         dist = () => camera.position.distanceTo(ctl.target);
     const setView = (x, y, d, polar, turn) => {
         const z = height(x, y);
@@ -506,10 +549,10 @@ const main = async () => {
                     key = `${i}|${j}`,
                     far = Math.hypot(x + 128 - tx, y + 128 - ty);
                 ball.center.set(x + 128, height(x + 128, y + 128) + 10, -(y + 128));
-                ball.radius = 190 + 150; // 150 m ahead of the edge
+                ball.radius = 215 + 150; // 150 m ahead of the edge
                 let c = chunks.get(key);
                 if (!frustum.intersectsSphere(ball)) continue;
-                ball.radius = 190;
+                ball.radius = 215;
                 const seen = frustum.intersectsSphere(ball),
                     prio = far + (seen ? 0 : 2000);
                 const tile = needTile(tileKey(x + 1, y + 1));
@@ -649,6 +692,27 @@ const main = async () => {
     // ---------- Controls
     $('b-schraeg').addEventListener('click', () => fly({ polar: OBLIQUE }));
     $('b-oben').addEventListener('click', () => fly({ polar: 0.002, turn: 0 }));
+    $('b-relief').addEventListener('click', e => {
+        const x = ctl.target.x,
+            y = -ctl.target.z,
+            v = [dist(), ctl.getPolarAngle(), ctl.getAzimuthalAngle()];
+        relief = !relief;
+        up = relief ? 2 : 1;
+        UP.value = up;
+        LINES.value = +relief;
+        flight = null;
+        e.currentTarget.setAttribute('aria-pressed', relief);
+        for (const [k, t] of tiles) {
+            t.up = up;
+            if (t.h) send(k, t);
+        }
+        for (const [k, c] of [...chunks]) drop(k, c);
+        jobs.clear();
+        coarse.raise();
+        light = '';
+        setView(x, y, ...v);
+        dirty = shadowDue = true;
+    });
     $('b-namen').addEventListener('click', e => {
         names = !names;
         e.currentTarget.setAttribute('aria-pressed', names);
@@ -686,7 +750,7 @@ const main = async () => {
             clamp(v.x, MOVE.x0, MOVE.x1),
             clamp(v.y, MOVE.y0, MOVE.y1),
             clamp(v.d, 45, 1100),
-            clamp(v.polar, 0.002, OBLIQUE),
+            clamp(v.polar, 0.002, LOWEST),
             v.turn
         );
         dirty = true;
@@ -727,7 +791,7 @@ const main = async () => {
             if (q === 1) flight = null;
             dirty = true;
         }
-        ctl.maxPolarAngle = OBLIQUE - 0.2 * clamp((dist() - 500) / 600, 0, 1);
+        ctl.maxPolarAngle = LOWEST - 0.22 * clamp((dist() - 500) / 600, 0, 1);
         ctl.update();
         // Stay on the land and on the ground
         const sx = clamp(ctl.target.x, MOVE.x0, MOVE.x1) - ctl.target.x,
@@ -741,7 +805,11 @@ const main = async () => {
             ctl.target.y += sy;
             camera.position.y += sy;
         }
+        const floor = height(camera.position.x, -camera.position.z) + 25;
+        if (camera.position.y < floor) camera.position.y = floor;
         camera.updateMatrixWorld();
+        FAR.value = dist() < 900 ? 1 : 0;
+        SHADE.value = SHADE_TOP + (SHADE_OBLIQUE - SHADE_TOP) * clamp(ctl.getPolarAngle() / OBLIQUE, 0, 1);
         const moved = !seen.equals(camera.matrixWorld);
         if (moved) {
             seen.copy(camera.matrixWorld);
@@ -787,7 +855,7 @@ const main = async () => {
             frames = 0;
             last.push([t, fps, Math.round(worst)]);
             while (t - last[0][0] > 12000) last.shift();
-            info = `${fps} Bilder/s. Letzte 12 s: mindestens ${Math.min(...last.map(q => q[1]))}, längstes ${Math.max(...last.map(q => q[2]))} ms`;
+            info = `${fps} Bilder/s, zuletzt mindestens ${Math.min(...last.map(q => q[1]))}, längstes ${Math.max(...last.map(q => q[2]))} ms`;
             if (fps < 42 && moving > 1) moving = Math.max(1, moving - 0.25);
             else if (fps > 56 && moving < FULL && ++good > 6) {
                 moving = Math.min(FULL, moving + 0.25);
@@ -797,7 +865,7 @@ const main = async () => {
         if (t - lastText > 300) {
             lastText = t;
             $('stat').textContent =
-                `${waiting ? 'lädt … ' : ''}${Math.round(renderer.info.render.triangles / 1000)} Tsd. Dreiecke, ${info}`;
+                `${waiting ? 'lädt … ' : ''}Bildmitte ${Math.round(height(ctl.target.x, -ctl.target.z) / up)} m ü. NHN. ${info}`;
         }
         const top = ctl.getPolarAngle() < 0.1;
         $('b-oben').setAttribute('aria-pressed', top);
@@ -806,7 +874,7 @@ const main = async () => {
     await needTile(tileKey(0, 0)).ready;
     W = innerWidth;
     H = innerHeight;
-    setView(20, 0, W < H ? 330 : 260, OBLIQUE, 0.5);
+    setView(-80, -40, W < H ? 760 : 620, OBLIQUE, 0.5);
     window.map = {
         goTo,
         NAMES,
