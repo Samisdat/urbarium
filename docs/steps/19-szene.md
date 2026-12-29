@@ -38,6 +38,7 @@ Grabungsberichten.
 - **Immer dabei:** Legende, Maßstab, Nordpfeil, Kreuze mit Koordinaten und der
   Satz „Rekonstruktion, kein Grabungsplan“.
 - **Punkte in einem Wohnhaus** stehen für Pfosten.
+- **Immer hell**, wie gedruckte Grabungspläne. Eine dunkle Fassung gibt es nicht.
 
 ### Belegte Personen
 
