@@ -61,6 +61,38 @@ Personen.
 - **Ergänzungen liegen getrennt** von `data/people`. Findet sich der echte Name,
   ersetzt er den erfundenen, und die übrige Familie bleibt.
 
+### Alltag: Freude und Not
+
+Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen
+dagegen arbeiten, ohne Krankheit, Hunger und Unfreiheit zu verschweigen.
+
+1. **Jedes Leben hat beides.** Zu Verlusten und Sorgen kommen Geburten, Hochzeiten,
+   Verliebtsein, Geschenke, Spiele und Feste. Keine Biografie beginnt mit dem Leid.
+2. **Jeder besitzt ein Lieblingsding, das zum Stand passt:** ein gutes Messer, ein
+   Festkleid, ein Spielzeug.
+3. **Jedes Kirchspiel hat einen Festkalender.** Alle seine Leute feiern dieselbe
+   Kirchweih. Die Juden in Köln haben ihre eigenen Feste.
+4. **Gefühle dürfen erfunden sein, Gegenstände und Bräuche brauchen einen Beleg.**
+   Fehlt er, gelten sie als Annahme und sind so gekennzeichnet. Belegte Personen
+   bekommen Feste und Dinge, aber keine erfundenen Gefühle.
+5. **Not ist so häufig, wie die Quellen sagen,** nicht häufiger, weil es
+   mittelalterlicher klingt, und nicht seltener, weil es freundlicher ist.
+
+Ob eine Biografie Freude, Lieblingsding und Fest enthält, prüft ein Test. Ob sie
+lebendig klingt, entscheidet die Stichprobe.
+
+| Was | Beleg | Wie gut passt er? |
+| --- | --- | --- |
+| Tanz um einen Widder, Maibaum in Aachen, Kirchweih in Anrath | Cäsarius von Heisterbach | aus dem Rheinland, aber vor 1250 |
+| Eine Witwe in Duisburg braut Bier | Cäsarius von Heisterbach | aus der Gegend, aber vor 1250 |
+| Haus für Hochzeiten der Juden in Köln | Urkunde von 1300 | passt |
+| Bauern sollen nur billiges graues Tuch tragen | Bayerischer Landfriede 1244 | andere Gegend. Das Verbot spricht dafür, dass manche mehr trugen |
+| Kleidung und Schmuck, die Frauen vererben | Sachsenspiegel | anderes Rechtsgebiet, vor 1250 |
+| Tonpuppen für Kinder | Funde aus Konstanz | andere Gegend, nur im Auszug gelesen |
+| Maultrommel | Fund aus Soest | nahe, aber 14. oder 15. Jahrhundert |
+
+Was vor 1250 belegt ist, gilt um 1300 als Annahme, solange nichts dagegen spricht.
+
 ### Grenzen für Erfundene
 
 - **Die Biografie endet im Jahr der Karte.** Von der Hungersnot ab 1315 weiß niemand.
@@ -76,6 +108,8 @@ Personen.
   Karte zeigte eine Welt aus Rittern.
 - **Biografien von einem Sprachmodell schreiben lassen und einchecken.** Lebendiger,
   aber nicht zu prüfen und bei jeder Änderung am Ort veraltet.
+- **Freude und Not frei würfeln.** Einfacher, aber dann bestehen manche Leben nur aus
+  Unglück, und genau die bleiben im Gedächtnis.
 - **Belegte gar nicht ergänzen.** Einfacher, aber sie stünden ohne Mütter,
   Ehefrauen und Kinder da.
 
@@ -87,12 +121,23 @@ Personen.
   und kommen danach.
 - Zuerst entsteht ein Prototyp nur für Düssel (#123). Er entscheidet, ob
   daraus ein eigener Schritt wird.
+- Der Prototyp prüft auch die Regeln zum Alltag. Dafür braucht er einen
+  Festkalender für das Kirchspiel und eine Liste von Dingen je Stand.
 
 ## Offen
 
-- Quellen für Haushaltsgröße, Heiratsalter und Kindersterblichkeit um 1300
+- Quellen für Haushaltsgröße, Heiratsalter und Kindersterblichkeit um 1300. Aus
+  Gräbern sind für Kinder 29 bis 38 % genannt, die Zahl gilt als unsicher
+- Belege für Hochzeiten von Bauern, Geschenke, Liebe, gute Messer und Spielzeug auf
+  dem Land. Bisher ist nichts davon gefunden, alles wäre Annahme
+- Kirchweihtage und Patrone der einzelnen Kirchspiele
 - Ob sich berechnete Texte lebendig genug lesen
 - Wie stark sich Kurzformen wie Druda und Tilo von den Formen der Quellen abheben
 - Bewohner von Städten und Klöstern, dafür reicht der Vorrat aus Gerresheim nicht
 - Das jüdische Viertel in Köln. Dort sind viele Besitzer belegt, erfundene
   Nachbarn brauchen besondere Sorgfalt
+
+## Quellen
+
+- [Kaufmann 1888](https://lessing.ub.uni-duesseldorf.de/download/pdf/8097340.pdf),
+  Auswahl aus Cäsarius von Heisterbach, in Auszügen gelesen
