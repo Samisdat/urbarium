@@ -69,6 +69,7 @@ describe('dues (ADR 0018)', () => {
         ['a unit without an amount', 'good: roggen, unit: scheffel'],
         ['a wrong substitute', 'good: schwein, or: { good: geld, amount: 6, unit: scheffel }'],
         ['a service paid off in kind', 'good: huhn, instead: frondienst'],
+        ['a purpose for goods', 'good: huhn, for: schiff'],
         ['doubts about a missing unit', 'good: huhn, amount: 2, unsure: unit'],
         ['doubts about a missing amount', 'good: huhn, unsure: amount'],
         ['the same payer twice', 'good: huhn, from: [Rutbert, Rutbert]'],
@@ -97,6 +98,12 @@ describe('services (ADR 0018)', () => {
         expect(service('service: fuhren, times: jederzeit, from: alle')).toMatchObject([{ from: ['alle'] }]);
     });
 
+    it('can be due every week of a season', () => {
+        expect(service('service: holz-liefern, amount: 2, per: woche, during: Bittage bis Andreas')).toMatchObject([
+            { amount: 2, per: 'woche', during: 'Bittage bis Andreas' },
+        ]);
+    });
+
     it.each([
         ['an unknown service', 'service: singen'],
         ['more months than a year has', 'service: pferd-fuettern, months: 13'],
@@ -119,5 +126,20 @@ describe('Hetterscheidt', () => {
     it('names ten people who pay', () => {
         const payers = hof?.dues.filter(({ good }) => good !== 'zehnt').flatMap(({ from }) => from ?? []);
         expect(new Set(payers?.filter(name => !name.startsWith('ein Stück Land'))).size).toBe(10);
+    });
+});
+
+describe('the farms that pay to Kalkhoven', () => {
+    const { places } = loadDataset(DATA);
+
+    it.each([
+        ['ruetzkausen', 6, 158.5],
+        ['flandersbach', 6, 94],
+        ['katernberg', 2, 63],
+    ])('%s: %i payers owe %f pennies in all', (id, payers, pennies) => {
+        const money = places.find(place => place.id === id)?.dues.filter(({ good }) => good === 'geld') ?? [];
+        expect(new Set(money.flatMap(({ from }) => from ?? [])).size).toBe(payers);
+        expect(money.reduce((sum, { amount = 0, from = [] }) => sum + amount * from.length, 0)).toBe(pennies);
+        expect(money.every(({ to }) => to === 'kalkhoven')).toBe(true);
     });
 });

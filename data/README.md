@@ -114,14 +114,16 @@ services:
 ```
 
 - **Ohne weitere Angabe** zahlt der Hof selbst, jedes Jahr, an den Grundherrn der Nennung.
-- `good`: geld, roggen, gerste, korn, hafermalz, huhn, schwein, mastschwein, eber oder zehnt. Neue Waren kommen dazu, sobald eine Quelle sie nennt.
-- `amount` und `unit`: Tiere zählen ohne Einheit. Geld steht in `schilling` oder `pfennig`, ein halber Pfennig ist 0.5. Fehlt die Menge in der Quelle, fehlt sie auch hier.
+- `good`: geld, zehnt oder eine Ware. Die Liste steht in `packages/data/src/obligation.ts` und wächst, sobald eine Quelle eine neue nennt.
+- `amount` und `unit`: Tiere, Eier und Schüsseln zählen ohne Einheit. `brau` ist Malz für einen Brauvorgang, `pfennigwert` so viel, wie ein Pfennig kauft. Geld steht in `schilling` oder `pfennig`, ein halber Pfennig ist 0.5. Fehlt die Menge in der Quelle, fehlt sie auch hier.
 - `from`: wer zahlt. Mehrere Namen heißt, dass jeder dasselbe schuldet.
 - `to`: ein Grundherr aus `lords` oder ein Ort aus `places`.
 - `every: 2` heißt jedes zweite Jahr. `or` ist der Ersatz, den die Quelle erlaubt.
-- `instead: frondienst` heißt, dass Geld den Dienst ablöst.
+- `instead`: was Geld ersetzt, also frondienst, hofdienst oder fisch. `for`: wofür es erhoben wird, also koenigsdienst, schiff oder hof.
 - `unsure`: `good`, `amount` oder `unit`, wenn die Lesung oder Deutung offen ist. Darauf baut keine Prüfung.
-- `service`: beherbergen, fuhren oder pferd-fuettern, dazu `times` im Jahr oder `jederzeit`, `amount` und `months`.
+- `service`: beherbergen, fuhren, holz-liefern, pferd-fuettern, schweinehirt-stellen oder bauen, dazu `times` im Jahr oder `jederzeit`, `amount` und `months`. Holz zählt in Wagen.
+- `per: woche` heißt jede Woche, `during` nennt die Zeit im Jahr mit den Festen der Quelle.
+- **Zahler mit eigenem Ort** stehen in der Datei ihres Orts, mit dem Hof als Empfänger. Schulden mehrere etwas gemeinsam, steht das in `from` als ein Eintrag, etwa `Kalkhoven und Einern zusammen`.
 
 ## Einen Kirchhof eintragen
 
