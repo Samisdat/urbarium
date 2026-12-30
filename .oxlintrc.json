@@ -1,6 +1,6 @@
 {
   "plugins": ["react", "nextjs", "typescript", "jsx-a11y", "import"],
-  "ignorePatterns": ["**/generated/**", "**/.next/**", "**/out/**", "**/next-env.d.ts"],
+  "ignorePatterns": ["prototypes/**", "**/generated/**", "**/.next/**", "**/out/**", "**/next-env.d.ts"],
   "rules": {
     "complexity": [
       "error",
