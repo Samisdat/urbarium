@@ -2,8 +2,8 @@ import matter from 'gray-matter';
 import { z } from 'zod';
 
 import { daySchema, dayText, placeInYear } from './calendar.ts';
-import { id, text } from './schema.ts';
 import { groundStatement, withLink } from './statement.ts';
+import { id, text } from './words.ts';
 
 import type { Period } from './period.ts';
 import type { placeHeadSchema } from './schema.ts';

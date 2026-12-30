@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'zod';
 
-import { id } from './schema.ts';
 import { splitSections } from './sections.ts';
+import { id } from './words.ts';
 
 import type { Validity } from './schema.ts';
 
