@@ -61,6 +61,45 @@ Personen.
 - **Ergänzungen liegen getrennt** von `data/people`. Findet sich der echte Name,
   ersetzt er den erfundenen, und die übrige Familie bleibt.
 
+### Alltag: Freude und Not
+
+Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen
+dagegen arbeiten, ohne Krankheit, Hunger und Unfreiheit zu verschweigen.
+
+1. **Jedes Leben hat beides.** Zu Verlusten und Sorgen kommen Geburten, Hochzeiten,
+   Verliebtsein, Geschenke, Spiele und Feste. Keine Biografie beginnt mit dem Leid.
+2. **Jeder besitzt ein Lieblingsding, das zum Stand passt:** ein gutes Messer, ein
+   Festkleid, ein Spielzeug.
+3. **Jedes Kirchspiel hat einen Festkalender.** Alle seine Leute feiern dieselbe
+   Kirchweih. Die Juden in Köln haben ihre eigenen Feste.
+4. **Gefühle dürfen erfunden sein, Gegenstände und Bräuche brauchen einen Beleg.**
+   Fehlt er, gelten sie als Annahme und sind so gekennzeichnet. Belegte Personen
+   bekommen Feste und Dinge, aber keine erfundenen Gefühle.
+5. **Not ist so häufig, wie die Quellen sagen,** nicht häufiger, weil es
+   mittelalterlicher klingt, und nicht seltener, weil es freundlicher ist.
+
+Ob eine Biografie Freude, Lieblingsding und Fest enthält, prüft ein Test. Ob sie
+lebendig klingt, entscheidet die Stichprobe.
+
+| Was | Beleg | Wie gut passt er? |
+| --- | --- | --- |
+| Tanz um einen Widder, Maibaum in Aachen, Kirchweih in Anrath | Cäsarius von Heisterbach | aus dem Rheinland, aber vor 1250 |
+| Eine Witwe in Duisburg braut Bier | Cäsarius von Heisterbach | aus der Gegend, aber vor 1250 |
+| Haus für Hochzeiten der Juden in Köln | Urkunde von 1300 | passt |
+| Bauern sollen nur billiges graues Tuch tragen | Bayerischer Landfriede 1244 | andere Gegend. Das Verbot spricht dafür, dass manche mehr trugen |
+| Kleidung und Schmuck, die Frauen vererben | Sachsenspiegel | anderes Rechtsgebiet, vor 1250 |
+| Kegeln | Kegel und drei Holzkugeln vom Altenberg bei Müsen | 13. Jahrhundert, etwas östlich vom großen Quadrat, aber eine Bergbausiedlung |
+| Würfel und Spielsteine | Funde in der ganzen Siedlung auf dem Altenberg | wie oben. Die Ausgräber denken an wohlhabendere Leute |
+| Halbhoher Schnürschuh aus Kalbleder | Grube Bliesenbach bei Engelskirchen | aus dem großen Quadrat, wohl 13. Jahrhundert |
+| Teure Hochzeitsessen mit vielen Gästen | Zürich schränkt sie 1304 ein | Zeit passt, aber eine Stadt in anderer Gegend |
+| Messer mit Griffschalen aus Geweih | Fund aus Soest | nahe, aber 14. oder 15. Jahrhundert |
+| Tonfiguren, kleine Gefäße und Murmeln für Kinder | Stadtarchäologie Münster, ab dem 12. Jahrhundert | Zeit passt, aber eine Stadt |
+| Schuljungen essen sich in den Bäumen eines Kölner Dechanten an Kirschen satt | Cäsarius von Heisterbach | aus Köln, aber vor 1250 |
+| Tonpuppen für Kinder | Funde aus Konstanz | andere Gegend, nur im Auszug gelesen |
+| Maultrommel | Fund aus Soest | nahe, aber 14. oder 15. Jahrhundert |
+
+Was vor 1250 belegt ist, gilt um 1300 als Annahme, solange nichts dagegen spricht.
+
 ### Grenzen für Erfundene
 
 - **Die Biografie endet im Jahr der Karte.** Von der Hungersnot ab 1315 weiß niemand.
@@ -76,6 +115,8 @@ Personen.
   Karte zeigte eine Welt aus Rittern.
 - **Biografien von einem Sprachmodell schreiben lassen und einchecken.** Lebendiger,
   aber nicht zu prüfen und bei jeder Änderung am Ort veraltet.
+- **Freude und Not frei würfeln.** Einfacher, aber dann bestehen manche Leben nur aus
+  Unglück, und genau die bleiben im Gedächtnis.
 - **Belegte gar nicht ergänzen.** Einfacher, aber sie stünden ohne Mütter,
   Ehefrauen und Kinder da.
 
@@ -87,12 +128,44 @@ Personen.
   und kommen danach.
 - Zuerst entsteht ein Prototyp nur für Düssel (#123). Er entscheidet, ob
   daraus ein eigener Schritt wird.
+- Der Prototyp prüft auch die Regeln zum Alltag. Dafür braucht er einen
+  Festkalender für das Kirchspiel und eine Liste von Dingen je Stand.
 
 ## Offen
 
-- Quellen für Haushaltsgröße, Heiratsalter und Kindersterblichkeit um 1300
+- Quellen für Haushaltsgröße, Heiratsalter und Kindersterblichkeit um 1300. Aus
+  Gräbern sind für Kinder 29 bis 38 % genannt, die Zahl gilt als unsicher
+- Belege für Hochzeiten von Bauern, Geschenke, Liebe, gute Messer und Spielzeug auf
+  dem Land. Bisher gibt es sie nur aus Städten, aus anderer Zeit oder gar nicht, auf
+  dem Hof ist also alles Annahme
+- Peter Blickle, „Die Bauernhochzeit im Mittelalter“, nur gedruckt, noch nicht gelesen
+- Der Grabungsbericht zum Gehöft bei Rheinbach (Bonner Jahrbücher), noch nicht
+  gelesen. Dort könnten Kleinfunde von einem echten Hof stehen
+- Ob Bauern das „cultrum latinum“ aus dem Landfrieden von 1244 zur Kirche tragen
+  durften oder zu Hause lassen mussten
+- Neidharts Lieder erzählen von Liebe, Tanz und einem geraubten Spiegel im Dorf. Sie
+  sind Spott für den Hof und deshalb Anregung, kein Beleg
+- Kirchweihtage und Patrone der einzelnen Kirchspiele
 - Ob sich berechnete Texte lebendig genug lesen
 - Wie stark sich Kurzformen wie Druda und Tilo von den Formen der Quellen abheben
 - Bewohner von Städten und Klöstern, dafür reicht der Vorrat aus Gerresheim nicht
 - Das jüdische Viertel in Köln. Dort sind viele Besitzer belegt, erfundene
   Nachbarn brauchen besondere Sorgfalt
+
+## Quellen
+
+- [Kaufmann 1888](https://lessing.ub.uni-duesseldorf.de/download/pdf/8097340.pdf),
+  Auswahl aus Cäsarius von Heisterbach, in Auszügen gelesen. Die Kirschen stehen
+  etwa auf S. 72
+- [Zeiler, Garner und Golze 2018](https://www.altertumskommission.lwl.org/media/filer_public/02/26/0226dd47-884f-47aa-a573-42aa3790eed4/maw_1_2018.pdf),
+  Der Altenberg bei Müsen, S. 14 und 25, in Auszügen
+- [Weisgerber 1996](https://www.bergbaumuseum.de/fileadmin/forschung/zeitschriften/der-anschnitt/1996/1996-01/anschnitt-1-1996-gerd-weisgerber-mittelalterliche-bergbau-funde-aus-der-grube-bliesenbach-im-oberbergischen-kreis.pdf),
+  Funde aus der Grube Bliesenbach, S. 9 bis 16, in Auszügen
+- [Historisches Lexikon der Schweiz](https://hls-dhs-dss.ch/de/articles/027286),
+  Artikel „Hochzeit“, zu Zürich 1304
+- [Stadtarchäologie Soest](https://westfalen.museum-digital.de/object/26476), Messer
+  mit Geweihgriffschalen
+- [Stadt Münster](https://www.stadt-muenster.de/ms/ausgrabungen-stubengasse/topftrends_topftrends_spaet.html),
+  Ausgrabung Stubengasse, zum Spielzeug
+- [Bayerischer Landfriede 1244](https://www.uibk.ac.at/de/archaeologien/forschen/arbeitsgemeinschaften/abt/kleiderordnungen/bayr_landfriede/),
+  Abschnitt über die Bauern
