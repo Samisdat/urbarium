@@ -29,6 +29,7 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 | 17 | [Kleine Wege](17-kleine-wege.md) | Rechnen | je Blatt | 06, 10, 11, 13, 16 |
 | 18 | [Landnutzung](18-landnutzung.md) | Rechnen | je Blatt | 01, 02, 04, 05, 10, 11, 12, 16 |
 | 19 | [Szene](19-szene.md) | Rechnen | je Blatt | 01 bis 18 |
+| 20 | [Wirtschaft prüfen](20-pruefung.md) | Rechnen | je Blatt | 15, 18, 19 |
 
 - **Rechnen** heißt: Gleiche Eingaben ergeben gleiche Dateien.
 - **Lesen** heißt: Welche Quellen in welcher Reihenfolge durchgesehen werden,

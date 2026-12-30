@@ -1,0 +1,236 @@
+# Schritt 20: Wirtschaft prüfen
+
+Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt die Leute, leistet Abgaben und Dienste und erklärt ihren Überschuss. Auch die Rechte eines Orts müssen in der Szene zu sehen sein.
+
+| | |
+| --- | --- |
+| Art | Rechnen. Gleiche Eingaben ergeben gleiche Dateien. |
+| Gebiet | Je Blatt von 10 × 10 km |
+| Braucht | [15 Grundherren und Gerichte](15-grundherren-und-gerichte.md), [18 Landnutzung](18-landnutzung.md), [19 Szene](19-szene.md) |
+| Ergebnis | Ein Bericht je Blatt mit Fehlern und Warnungen. Er ändert nichts an den Daten. |
+
+## Eingaben
+
+- Haushalte mit Rang, dazu Tagelöhner und Handwerker aus dem Modell
+- Flächen aus Schritt 18, Vieh und Gebäude aus Schritt 19
+- Rechte aus dem Kopf der Ortsdateien (`rights`) und aus `data/trade`
+- Abgaben und Dienste aus den Nennungen, die auf dem Blatt liegen
+- Handel aus `data/trade`, dazu die Ausnahmen mit Begründung
+
+## Ablauf
+
+1. **Mengen prüfen, bevor die Szene ausgelegt wird.** Nach Schritt 18 stehen Ränge und Flächen fest. Ein Fehler ist dann noch billig.
+2. **Nach Schritt 19 noch einmal prüfen,** diesmal mit dem, was wirklich in der Szene steht.
+3. Fehler und Warnungen ausgeben. Bei einem Fehler wird das Blatt nicht gerendert.
+4. Ursache beheben: eine Annahme ändern oder eine Ausnahme mit Begründung eintragen. **Belegtes bleibt.** Das Skript korrigiert nichts von selbst.
+
+## Welcher Beleg zählt
+
+Belege haben ein Jahr, und die wenigsten stammen genau von 1300. Das gilt für Abgaben, Dienste und Rechte gleich:
+
+| Beleg | Gilt als | Fehlt das Nötige in der Szene |
+| --- | --- | --- |
+| Von 1250 bis 1350 | Beleg für 1300 | Fehler |
+| Vor 1250 | Annahme, dass es weiter galt, solange nichts dagegen spricht | Warnung |
+| Nach 1350, ausdrücklich als alt bestätigt | wie ein Beleg vor 1250 | Warnung |
+| Nach 1350 sonst | Hinweis | nur eine Zeile im Bericht |
+
+- **Dagegen spricht** eine jüngere Quelle, nach der es endete, etwa ein Verkauf, eine Befreiung oder eine Zahlung in Geld. Dann zählt die jüngere Quelle.
+- **Bei einem Zeitraum gilt der ungünstigste Fall** (ADR 0025): Nur wenn er ganz zwischen 1250 und 1350 liegt, zählt er als Beleg für 1300. Reicht er darüber hinaus, zählt er wie ein Beleg vor 1250.
+- **Beispiel für alt bestätigt:** Graf Engelbert III. bestätigt 1355 die alte Freiheit Wetter.
+- **Ohne ältere Belege ginge es nicht.** Alle zwölf Dienste, die am 29.12.2026 im Repo stehen, stammen von etwa 1150 oder 1225.
+
+## Fünf Fragen
+
+### 1. Werden alle satt?
+
+- Gerechnet wird je Rang und für das ganze Blatt, für ein schlechtes, ein mittleres und ein gutes Jahr.
+- Von der Ernte gehen ab: Saat, Zehnt, Hafer für die Pferde und der Zins an den Grundherrn.
+- Ein Kötter darf Mangel haben, wenn Lohn oder Handwerk ihn deckt. Die Arbeit und das Korn dafür müssen auf dem Blatt vorhanden sein.
+
+### 2. Können die Abgaben geleistet werden?
+
+Zu jeder Abgabe gehört ein Erzeuger in der Szene. Fehlt er, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
+
+| Abgabe | Braucht |
+| --- | --- |
+| Wachs, Honig | Imker oder Zeidler |
+| Käse, Butter | Kühe, Schafe oder Ziegen |
+| Schweine | Schweine, dazu Mast im Wald oder Futter |
+| Lämmer, Wolle | Schafe |
+| Hühner, Eier | Hühner |
+| Malz, Bier | Gerste oder Hafer |
+| Mehl | Mühle |
+| Holz, Holzkohle | Niederwald, bei Kohle auch Köhler |
+| Zehnt | alles, was der Hof erzeugt |
+
+- **Art und Menge zählen.** Sechs Mastschweine im Jahr brauchen mehr als ein Schwein in der Szene.
+- **Geprüft wird, wo der Hof steht,** nicht beim Empfänger. Höfe liefern über Blattgrenzen hinweg.
+
+### 3. Können die Dienste geleistet werden?
+
+Ein Dienst braucht Tiere, Gerät und Zeit. Fehlt etwas davon, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
+
+| Dienst | Braucht |
+| --- | --- |
+| Pflügen | Zugtiere **und** Pflug |
+| Fuhren | Zugtiere **und** Wagen, dazu einen fahrbaren Weg zum Ziel |
+| Reiten, Botengänge | Pferd, zu Fuß nur Leute |
+| Ernten, Mähen, Heuen | Leute mit Sichel oder Sense |
+| Dreschen | Leute und Scheune |
+| Holz schlagen und liefern | Wald, Axt, Zugtiere und Wagen |
+| Hüten | Hirte |
+| Backen, Brauen | Backofen oder Braustelle, dazu Holz |
+| Beherbergen | Platz, Futter und Essen für Gäste und Pferde |
+
+- **Tiere allein reichen nicht.** Ein Gespann ohne Pflug reicht genauso wenig wie ein Pflug ohne Gespann.
+- **Gemeinsame Gespanne sind erlaubt,** wenn in der Szene steht, welche Höfe sich zusammentun.
+- **Die Tage zählen mit.** Wer für den Herrn pflügt, muss daneben sein eigenes Land schaffen.
+- **Auch der Empfänger wird geprüft.** Pflugdienste brauchen Herrenland. Liegt der Fronhof auf dem Blatt, muss er genug Acker haben und die Leute verpflegen können, wenn die Quelle das sagt.
+
+Beispiele aus dem Repo:
+
+| Hof | Dienst | Jahr | Folge für die Szene |
+| --- | --- | --- | --- |
+| Sonnborn | Fünf Hufen pflügen an drei Vormittagen, mit zwei weiteren ernten sie sechs Tage. Dafür gibt es Brot, Heringe und Käse | um 1225 | Gespann und Pflug bei den Hufen, Vorräte am Hof |
+| Kalkhoven | Alle müssen jederzeit mit Pferden und Wagen bereitstehen. Jede Woche ein Wagen Holz für die Küche und einer zum Brauen | um 1150 | Pferde, Wagen und Wald, auch für die Hufen in Rützkausen und Flandersbach |
+| Hetterscheidt | Der Schultheiß gibt dem Abt dreimal Quartier | um 1150 | Platz und Futter am Hof |
+
+### 4. Sind die Rechte zu sehen?
+
+Ein Recht setzt etwas voraus. Fehlt es in der Szene, ist das ein Fehler oder eine Warnung, [je nach Jahr des Belegs](#welcher-beleg-zählt).
+
+| Recht | Braucht |
+| --- | --- |
+| Markt | Marktplatz, dazu einen Weg, auf dem Leute und Vieh kommen |
+| Münze | Münzstätte und Münzer |
+| Stapel | Hafen oder Fernstraße, dazu Platz zum Lagern und Verkaufen |
+| Brückenzoll | Brücke mit Weg |
+| Rheinzoll, Landzoll | Zollstelle am Rhein oder an der Straße |
+| Fähre | Fluss, Boot und Anlegestellen auf beiden Ufern |
+| Schutz für Juden | jüdische Haushalte am Ort |
+| Öffnungsrecht, Offenhaus | Burg |
+| Befestigung | Burg, Mauer oder Graben, auch als Baustelle |
+| Gericht | Gerichtsstätte |
+| Richten über Leben und Tod | Richtstätte, meist am Rand |
+| Oberhof | Fronhof und Höfe, die zu ihm gehören |
+| Pfarrei | Kirche mit Kirchhof |
+| Mühlenbann | Mühle |
+| Holz und Schweinemast im Wald | Wald in Reichweite |
+| Fischerei | Gewässer, Netze oder Reusen |
+| Bergbau | Grube |
+
+- **Ein Recht hat ein Jahr** (ADR 0018). Danach richtet sich, wie streng geprüft wird.
+- **Ein Recht zeigt, was erlaubt war,** nicht immer, was geschah. Wurde es nie genutzt, steht das als Ausnahme mit Grund in der Liste.
+- **Umgekehrt gibt es eine Warnung:** Eine Münze, ein Zoll oder ein Markt in der Szene, aber kein Recht dazu in den Daten.
+- **Jüdische Haushalte** brauchen besondere Sorgfalt (ADR 0039). Ein Schutzbrief belegt Menschen am Ort, aber keine Synagoge und kein eigenes Viertel.
+
+Beispiele aus dem Repo:
+
+| Ort | Recht | Jahr | Folge für die Szene |
+| --- | --- | --- | --- |
+| Wipperfürth | Der Graf von Berg darf seine Münze hierher verlegen | 1275 | Münzstätte, oder eine Ausnahme, falls er es nicht tat |
+| Essen | Gericht, Münze und die Juden bleiben der Äbtissin vorbehalten | 1292 | Gerichtsstätte, Münzstätte, jüdische Haushalte |
+| Köln | Stapelrecht | 1259 | Hafen, Lager und Verkaufsplätze |
+| Witten | Fähre über die Ruhr, geteilt unter zwei Brüdern | 1321 | Fähre mit Anlegestellen, das Gericht bekommt einer allein |
+| Oefte | Die Burg wird Offenhaus des Kölner Erzbischofs | 1377 | für 1300 kein Fehler, das Recht ist jünger |
+
+### 5. Wohin geht der Überschuss?
+
+Zu viel ist genauso verdächtig wie zu wenig. Was nach Eigenbedarf, Saat, Futter, Vorrat und Abgaben übrig bleibt, braucht einen Abnehmer:
+
+1. **Austausch auf dem Blatt:** Lohn für Kötter und Gesinde, Handwerker, Pfarrer, Burg
+2. **Der Grundherr:** Der Fronhof sammelt Abgaben und liefert sie weiter
+3. **Ein Markt in Reichweite,** belegt oder angenommen
+4. **Fernhandel,** wenn er belegt oder begründet ist
+
+- Das gilt je Ware, nicht nur für Korn: Vieh, Wolle, Käse, Wachs, Holz, Eisen, Kalk.
+- Bleibt etwas ohne Abnehmer, stimmt eine Annahme nicht: zu viel Acker, zu viel Vieh, zu hohe Erträge oder zu wenige Menschen.
+- **Abgaben beweisen keinen Überschuss.** Sie waren Pflicht (ADR 0029).
+- **Ein Zolltarif zeigt, womit gehandelt wurde,** nicht wie viel (ADR 0028). Beispiel: der Samstagsmarkt in Gerresheim um 1350 mit Zoll auf Pferde, Rinder, Schweine und Schafe (`data/trade/marktzoll-gerresheim-1350.md`).
+
+## Fehler oder Warnung
+
+| Befund | Folge |
+| --- | --- |
+| Im mittleren Jahr reicht das Korn nicht | Fehler |
+| Eine Abgabe hat keinen Erzeuger, Beleg von 1250 bis 1350 | Fehler |
+| Einem Dienst fehlen Tiere, Gerät, Leute oder Zeit, Beleg von 1250 bis 1350 | Fehler |
+| Ein Recht ist in der Szene nicht zu sehen, Beleg von 1250 bis 1350 | Fehler |
+| Dasselbe bei einem Beleg vor 1250 oder einem später als alt bestätigten | Warnung |
+| Dasselbe bei einem anderen Beleg nach 1350 | Hinweis im Bericht |
+| Mehr als 25 % einer Ware ohne Abnehmer | Fehler |
+| 10 bis 25 % einer Ware ohne Abnehmer | Warnung |
+| Im schlechten Jahr reicht das Korn nicht | Warnung |
+| Münze, Zoll oder Markt in der Szene, aber kein Recht dazu | Warnung |
+
+Die Grenzen von 10 und 25 % sind Vorschläge.
+
+**Ausnahmen** stehen in einer Liste, jede mit Ware, Grund und wenn möglich Quelle. Beispiele: Salz und Heringe kamen von weit her, Wachs konnte gekauft oder in Geld gezahlt werden. Was nicht auf der Liste steht, gilt als Fehler. Erfundener Handel heißt dort „angenommen“ und bekommt keine Datei in `data/trade`.
+
+## Die Schleife
+
+Die Prüfung ist billig, das Rendern teuer. Deshalb dient sie als Rückmeldung:
+
+1. Ein neuer Beleg kommt in die Daten, zum Beispiel ein Münzrecht.
+2. Die Prüfung schlägt fehl: Recht vorhanden, Münzstätte fehlt.
+3. Die Szene wird ergänzt.
+4. Die Prüfung läuft wieder. Erst wenn sie besteht, wird gerendert, und nur die Kacheln, die sich ändern.
+
+Damit das auch ein Agent kann, ohne zu schummeln:
+
+- **Jeder Fehler nennt** den Beleg mit Quelle, den Ort, was fehlt und welche Regel das verlangt.
+- **Geändert werden nur Annahmen.** Ein Beleg wird nie gelöscht oder umgedeutet, damit die Prüfung besteht.
+- **Regeln und Ausnahmen ändert kein Agent allein.** Sonst ist die Ausnahme der bequemste Weg zu Grün. Beides braucht Bastians Freigabe.
+- **Festgehaltenes bleibt.** Neu gewürfelt wird nur, was der Beleg betrifft ([Schritt 19](19-szene.md)).
+- **Nach drei Versuchen ist Schluss.** Dann fragt der Agent, statt weiter zu probieren. Die Zahl ist ein Vorschlag.
+- **Ein neuer Beleg gilt höchstens als vermutet,** bis Bastian ihn geprüft hat (ADR 0010).
+
+## Probe von Hand: Blatt Düssel
+
+Gerechnet am 29.12.2026 für 2.600 Menschen in 431 Haushalten, mit den Werten je Rang aus [Schritt 18](18-landnutzung.md). Ein Drittel liegt brach. Zins, Milch, Fleisch und Garten fehlen noch.
+
+| Ernte je Saatkorn | Kötter | Bauer | Großer Bauer | Fronhof | Mangel | Überschuss | Rest, Anteil der Ernte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 23 % | 60 % | 119 % | 348 % | 334 t | 49 t | −26 % |
+| 4 | 34 % | 119 % | 239 % | 617 % | 192 t | 230 t | 3 % |
+| 5 | 46 % | 179 % | 358 % | 885 % | 157 t | 519 t | 20 % |
+
+Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
+
+- **Im mittleren Jahr geht es fast genau auf.** Die Kötter brauchen 192 t mehr, als sie ernten, die anderen haben 230 t übrig. Ohne Lohn und Austausch hungern die Kötter.
+- **Im guten Jahr** bleiben 362 t übrig. Dafür braucht es einen Vorrat, Zins oder einen Markt.
+- **Wachs:** Das Modell setzt etwa einen Imker auf das Blatt. An 14 Orten im Repo sind Wachszinsige genannt, der nächste zu Düssel ist im Kirchspiel Mettmann.
+- **Hetterscheidt** schuldet Roggen, Gerste, Hafer und sechs Mastschweine. Der Beleg stammt von etwa 1150. Fehlt etwas davon in der Szene, gibt es eine Warnung.
+
+| Annahme | Wert | Quelle | Gelesen |
+| --- | --- | --- | --- |
+| Korn je Kopf und Jahr | 250 kg | [Mittelalter-Lexikon, Getreide](https://www.mittelalter-lexikon.de/wiki/Getreide): mehr als 250 kg | Auszug |
+| Saat | 150 kg je ha | [Nachrichtenblatt der Denkmalpflege](https://journals.ub.uni-heidelberg.de/index.php/nbdpfbw/article/view/11659/5512): etwa 1,5 dt | Auszug |
+| Ernte je Saatkorn | 3, 4 und 5 | [Mittelalter-Lexikon, Ernteertrag](https://www.mittelalter-lexikon.de/wiki/Ernteertrag): in Mitteleuropa später 4,0 | Auszug |
+| Hafer je Pferd und Jahr | 400 kg | eigene Annahme | – |
+| Zehnt | ein Zehntel der Ernte | eigene Annahme zur Höhe | – |
+
+## Fertig, wenn
+
+- [ ] **Regel:** Kein Fehler ist offen.
+- [ ] **Regel:** Jede Ausnahme nennt Ware und Grund.
+- [ ] **Regel:** Jede Abgabe auf dem Blatt ist einer Ware zugeordnet. Unbekannte Waren sind ein Fehler.
+- [ ] **Regel:** Zu jedem Dienst, der von 1250 bis 1350 belegt ist, sind Tiere, Gerät, Leute und Tage vorhanden.
+- [ ] **Regel:** Jede Warnung zu einem älteren Beleg ist behoben oder im Protokoll begründet.
+- [ ] **Regel:** Jedes Recht, das von 1250 bis 1350 belegt ist, ist in der Szene zu sehen oder steht mit Grund in den Ausnahmen.
+- [ ] **Regel:** Jeder Abnehmer liegt in Reichweite oder ist begründet.
+- [ ] **Regel:** Der Bericht nennt jede Annahme, auf der er beruht.
+- [ ] `pnpm gate:push` ist grün
+- [ ] Das [Protokoll](README.md#protokoll) liegt vor, mit dem Bericht
+
+## Was noch fehlt
+
+- Das Skript (#138)
+- Abgaben und Dienste stehen erst bei Hetterscheidt als Felder (`dues` und `services`, ADR 0018), bei allen anderen Orten nur im Text der Nennungen
+- `rights` kennt bisher nur `stadt`, `oberhof` und `gericht`. Markt, Münze, Fähre, Offenhaus und Schutz für Juden stehen nur im Text
+- Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
+- Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
+- Wie weit ein Bauer Korn oder Vieh zum Markt brachte
+- Höhe des Zinses je Rang, Milch, Fleisch, Garten, Heu und Brennholz in der Bilanz
+- Bessere Quellen für Ertrag und Verbrauch, möglichst aus dem Rheinland
