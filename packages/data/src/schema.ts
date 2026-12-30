@@ -2,15 +2,12 @@ import { EXTENT } from '@urbarium/grid';
 import { z } from 'zod';
 
 import { LEVELS } from './level.ts';
-
-export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
-export const text = z.string().trim().min(1);
+import { obligations } from './obligation.ts';
+import { id, mentionTitle, text } from './words.ts';
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
 export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
 
-/** A year as in the title of a mention. */
-export const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
 const hints = z.strictObject({ indirect: z.array(mentionTitle).min(1) });
 
 /** "1400" or "um 1400" */
@@ -156,6 +153,7 @@ const headSchema = z.strictObject({
             })
         )
         .default([]),
+    ...obligations,
     statements: statementsSchema,
     /** For every mention: how exact it is in time and space. */
     precision: precisionSchema,

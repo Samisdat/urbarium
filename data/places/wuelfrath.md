@@ -1,6 +1,12 @@
 ---
 name: Wülfrath
 kind: dorf
+dues:
+  um 1225:
+    - { good: geld, amount: 19.5, unit: pfennig, from: erstes Gut, to: derner-hof }
+    - { good: geld, amount: 3, unit: pfennig, from: zweites Gut, to: derner-hof }
+    - { good: geld, amount: 6, unit: pfennig, from: drittes Gut, to: derner-hof }
+    - { good: hafer, amount: 1, unit: sester, from: [erstes Gut, zweites Gut], to: derner-hof }
 statements:
   position:
     ground: ortskern
@@ -36,4 +42,4 @@ Der Ort wird als „Wolzerothe“ genannt. Das Jahrhundert ist im erkannten Text
 
 „Woylfroyde decem et nouem denarios et obulum et unum sextarium auene.“ Auf Deutsch: Wülfrath 19 Pfennige und einen halben und ein Sester Hafer.
 
-Drei Güter zahlen Zins an den Derner Hof des Stifts Gerresheim. Dass „Woylfroyde“ Wülfrath meint, ist eine Deutung von Claude.
+Drei Güter zahlen Zins an den Derner Hof des Stifts Gerresheim. Das zweite gibt drei Pfennige und ein Sester Hafer, das dritte sechs Pfennige. Dass „Woylfroyde“ Wülfrath meint, ist eine Deutung von Claude.

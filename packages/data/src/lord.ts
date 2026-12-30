@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { id, text } from './schema.ts';
+import { id, text } from './words.ts';
 
 const TINCTURES = ['gold', 'silber', 'rot', 'blau', 'schwarz', 'gruen'] as const;
 export type Tincture = (typeof TINCTURES)[number];

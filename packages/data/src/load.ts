@@ -6,6 +6,7 @@ import { addFinding, contradictions, parseFinding, parseRule } from './finding.t
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { unknownMethods } from './method.ts';
+import { misfitsOf } from './misfit.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
 import { parsePlace } from './place.ts';
@@ -147,20 +148,6 @@ function parseFarms(id: string, json: string) {
     return { id, sources: properties.sources, points: geometry.coordinates };
 }
 
-/** Places that point to a lord or to other people's homes that do not exist. */
-const misfitsOf = (places: readonly Place[], lords: Record<string, Lord>): string[] =>
-    places.flatMap(({ id, residentsAt, mentions }) => {
-        const counted = places.find(place => place.id === residentsAt);
-        return [
-            ...(residentsAt !== undefined && counted?.residents === undefined
-                ? [`${id}: „${residentsAt}“ hat keine Einwohnerzahl, zu der etwas zählen kann`]
-                : []),
-            ...mentions.flatMap(({ lord }) =>
-                lord === undefined || Object.hasOwn(lords, lord) ? [] : [`${id}: Grundherr „${lord}“ gibt es nicht`]
-            ),
-        ];
-    });
-
 /** Every assumption names an article that explains it (ADR 0031). */
 const assumptionErrors = (
     period: Period,
@@ -209,7 +196,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const society = readSociety({ readAll, verifiedIn, placeExists, period });
     const { lords, people, families } = society;
     errors.push(...society.errors);
-    errors.push(...misfitsOf(places, lords));
+    errors.push(...misfitsOf(places, lords, placeExists));
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
     errors.push(...misfits);

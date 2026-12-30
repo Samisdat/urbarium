@@ -59,6 +59,20 @@ Eine Art aus „Später“ kommt erst dazu, wenn eine Quelle sie braucht.
 4. **Im Zweifel die einfachere Art.** Nennt eine Quelle nur einen Namen, ist es
    ein Hof oder Weiler, nie eine Burg.
 
+### Abgaben und Dienste
+
+Nachgetragen am 2026-12-29. Sie stehen wie das Recht im Kopf der Datei, unter
+der Nennung, die sie belegt, als `dues` und `services`. So lässt sich später
+rechnen, ob ein Hof sie leisten konnte. Die Felder erklärt `data/README.md`.
+
+- **Der Kopf ist ein Auszug, der Text der Nennung der Beleg.** Was geprüft
+  werden soll, muss im Text stehen, denn solarsteinn sieht den Kopf nicht.
+- **Unsicheres wird markiert,** nicht weggelassen und nicht geglättet.
+- **Alle Jahre bleiben erhalten.** Wie streng ein alter Beleg zählt, entscheidet
+  die Prüfung, nicht das Einlesen.
+- Waren, Einheiten und Dienste sind feste Listen. Sie wachsen, sobald eine
+  Quelle ein neues Wort braucht.
+
 ## Konsequenzen
 
 - `oberhof` und `stadt` wandern von `kind` nach `rights`. Das betrifft drei
