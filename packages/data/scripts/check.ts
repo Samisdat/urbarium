@@ -15,9 +15,13 @@ const checks = [
         mentions.map(({ verified }) => verified)
     ),
 ];
+const withoutPatron = places
+    .filter(({ churchyard, kind, patron }) => (churchyard || kind === 'pfarrkirche') && !patron)
+    .map(({ id }) => id);
 const assumed = places.filter(({ residents }) => residents?.statement.references.length === 0).map(({ id }) => id);
 process.stdout.write(
     `${places.length} Orte, ${roads.length} Straßen, ${trade.length} Handelsbelege, ${houses.length} Häuser, ${people.length} Personen, ${families.length} Familien, ${lines.length} Linien, ${areas.length} Flächen und ${findings.usages.length + findings.activities.length} Befunde geprüft, alles in Ordnung\n` +
         `${checks.filter(Boolean).length} von ${checks.length} Lagen und Nennungen in solarsteinn geprüft\n` +
-        `Ohne Quelle, nur angenommen: Einwohner von ${assumed.join(', ')}\n`
+        `Ohne Quelle, nur angenommen: Einwohner von ${assumed.join(', ')}\n` +
+        `Kirchen ohne Patron: ${withoutPatron.join(', ')}\n`
 );

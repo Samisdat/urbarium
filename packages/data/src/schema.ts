@@ -26,26 +26,6 @@ const validitySchema = z
     );
 export type Validity = z.infer<typeof validitySchema>;
 
-/** The values that depend on the time a map shows (ADR 0023). */
-export const periodSchema = z
-    .strictObject({
-        year: z.number().int(),
-        window: z.tuple([z.number().int(), z.number().int()]),
-        lateAfter: z.number().int(),
-        landUse: z.strictObject({
-            woodShare: z.number().min(0).max(1),
-            plainWoodShare: z.number().min(0).max(1),
-            arablePerFarm: z.number().positive(),
-            sources: z.array(id).min(1),
-            /** The article that explains what of it is assumed (ADR 0031). */
-            method: id,
-        }),
-    })
-    .refine(
-        ({ year, window: [from, to], lateAfter }) => from <= year && year <= to && to <= lateAfter,
-        '„year“ muss im „window“ liegen und „lateAfter“ dahinter'
-    );
-
 /** What the statements about a place rest on, as far as its mentions do not say it (ADR 0019). */
 const statementsSchema = z.strictObject({
     position: z.strictObject({
@@ -77,6 +57,9 @@ const statementsSchema = z.strictObject({
             valid: validitySchema.optional(),
         })
         .optional(),
+    /** To whom the church is dedicated, and the day it was (ADR 0042). */
+    patron: z.strictObject({ ground: z.enum(['zeitgenoessisch', 'spaeter']), sources: z.array(id).min(1) }).optional(),
+    dedication: z.strictObject({ ground: z.enum(['inschrift']), sources: z.array(id).min(1) }).optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
     existence: hints.optional(),
     lord: hints.optional(),

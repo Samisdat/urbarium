@@ -1,6 +1,7 @@
 import matter from 'gray-matter';
 
 import { readChurchyard } from './churchyard.ts';
+import { readFeasts } from './feast.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { readEvidence } from './mention.ts';
 import { readOwed } from './obligation.ts';
@@ -12,6 +13,7 @@ import { splitSections } from './sections.ts';
 import { existenceStatement, groundStatement, lordStatement, yearStatement } from './statement.ts';
 
 import type { Churchyard } from './churchyard.ts';
+import type { Feasts, Saint } from './feast.ts';
 import type { Level } from './level.ts';
 import type { Mention } from './mention.ts';
 import type { Due, Service } from './obligation.ts';
@@ -37,7 +39,7 @@ export interface Right {
     statement: Statement;
 }
 
-export interface Place {
+export interface Place extends Feasts {
     id: string;
     name: string;
     kind: PlaceKind;
@@ -145,7 +147,8 @@ export function parsePlace(
     id: string,
     markdown: string,
     isVerified: (section: string) => boolean,
-    period: Period
+    period: Period,
+    saints: readonly Saint[] = []
 ): Place | undefined {
     const { data, content } = matter(markdown);
     const head = placeHeadSchema.parse(data);
@@ -153,8 +156,11 @@ export function parsePlace(
     const sections = splitSections(content);
     const residents = takeOnce(sections, 'Einwohner');
     const churchyard = takeOnce(sections, 'Kirchhof');
+    const patron = takeOnce(sections, 'Patron');
+    const dedication = takeOnce(sections, 'Kirchweih');
+    const aboutPlace = new Set([residents, churchyard, patron, dedication]);
     const evidence = readEvidence(
-        sections.filter(section => section !== residents && section !== churchyard),
+        sections.filter(section => !aboutPlace.has(section)),
         isVerified
     );
     const mentions = withPrecision(evidence.mentions, precision);
@@ -201,7 +207,14 @@ export function parsePlace(
         resolution: bestResolution(mentions, period),
         ...readResidents(residents?.fields, statements.residents, period),
         churchyard: readChurchyard(churchyard, statements.churchyard, isVerified, period),
+        ...readFeasts({ statements, patron, dedication }, saints, isVerified, period),
         lord: readLord(mentions, hints.lord, period),
         holder: readHolder(mentions, period),
     };
 }
+
+/** Everything it says that names its sources itself, not in a mention. */
+export const statementsOf = ({ position, residents, churchyard, patron, fair }: Place): Statement[] => [
+    position,
+    ...[residents, churchyard, patron, fair].filter(fact => fact !== undefined).map(({ statement }) => statement),
+];

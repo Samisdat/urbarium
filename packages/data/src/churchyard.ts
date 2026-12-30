@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { holds } from './period.ts';
-import { groundStatement } from './statement.ts';
+import { groundStatement, withLink } from './statement.ts';
 import { text } from './words.ts';
 
 import type { Period } from './period.ts';
@@ -30,9 +30,8 @@ export function readChurchyard(
     if (section === undefined || basis === undefined) return undefined;
     const { reason, link } = churchyardSchema.parse(section.fields);
     if (!holds(basis.valid, period)) return undefined;
-    const statement = groundStatement(basis.ground, basis.sources, isVerified(section.text));
-    const references = statement.references.map((reference, index) =>
-        index === 0 ? { ...reference, link } : reference
-    );
-    return { reason, statement: { ...statement, references } };
+    return {
+        reason,
+        statement: withLink(groundStatement(basis.ground, basis.sources, isVerified(section.text)), link),
+    };
 }

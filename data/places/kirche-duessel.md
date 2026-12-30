@@ -8,6 +8,9 @@ statements:
   churchyard:
     ground: kirchhof
     sources: [kuladig-maximinus]
+  patron:
+    ground: spaeter
+    sources: [clemen-1894-mettmann]
 precision:
   '1246': { resolution: bau }
   '1283': { resolution: bau }
@@ -32,6 +35,12 @@ precision:
 
 - countedAt: duessel
 - reason: In der Kirche wohnte niemand. Der Pfarrer lebte im Dorf.
+
+## Patron
+
+- saints: maximin
+- reason: Clemen nennt Maximin 1894 als Patron (S. 235, im Heft S. 63). Ob er es um 1300 schon war, sagt er nicht.
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7849588.pdf
 
 ## Nennung 1246
 

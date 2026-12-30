@@ -124,6 +124,11 @@ function positionText({ resolution }: Place): string {
     return `${text} Die genaueste alte Quelle ${spaceOf(resolution)}.`;
 }
 
+function fairText({ day, year, weekday, afterEaster, reason }: NonNullable<Place['fair']>): string {
+    const distance = `${Math.abs(afterEaster)} Tage ${afterEaster < 0 ? 'vor' : 'nach'} Ostern`;
+    return `${day}, im Jahr ${year} ein ${weekday}, ${distance}. ${reason}`;
+}
+
 export function PlaceInfo({ place, places, lords, directory, trade }: PlaceInfoProps) {
     const { sources } = directory;
     const facts = [
@@ -137,6 +142,16 @@ export function PlaceInfo({ place, places, lords, directory, trade }: PlaceInfoP
         ...(place.churchyard
             ? [{ term: 'Kirchhof', text: place.churchyard.reason, statement: place.churchyard.statement }]
             : []),
+        ...(place.patron
+            ? [
+                  {
+                      term: 'Patron',
+                      text: `${place.patron.name}. ${place.patron.reason}`,
+                      statement: place.patron.statement,
+                  },
+              ]
+            : []),
+        ...(place.fair ? [{ term: 'Kirchweih', text: fairText(place.fair), statement: place.fair.statement }] : []),
         ...(place.holder
             ? [
                   {
