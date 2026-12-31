@@ -67,6 +67,16 @@ describe('joinHeights', () => {
         expect(heights).toEqual([3125, 3125, 0, 0, 402, 402, 0, 0]);
     });
 
+    it('keeps every cell of the service when asked for its own size', async () => {
+        const file = join(folder, 'west.tif');
+        writeFileSync(
+            file,
+            tiff(8, (column, row) => 100 + row * 8 + column)
+        );
+        const { width, height } = await sharp(await joinHeights([{ bounds: WEST, file }], WEST, 10)).metadata();
+        expect([width, height]).toEqual([8, 8]);
+    });
+
     it('ignores the marks for missing cells', async () => {
         const heights = await joined(tiff(8, column => (column % 2 === 0 ? -9999 : 100)));
         expect(heights.slice(0, 2)).toEqual([1000, 1000]);

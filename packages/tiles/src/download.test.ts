@@ -4,7 +4,17 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { allJobs, blocksOf, checksums, fetchJob, heightJob, mapJob, mapLayer } from './download.ts';
+import {
+    allJobs,
+    blocksOf,
+    checksums,
+    fetchJob,
+    heightJob,
+    mapJob,
+    mapLayer,
+    sheetArea,
+    sheetBlocks,
+} from './download.ts';
 
 const TIFF = new Uint8Array([0x49, 0x49, 0x2a, 0, 1]);
 const BLOCK = { west: 364_000, east: 366_000, south: 5_680_000, north: 5_682_000 };
@@ -41,6 +51,20 @@ describe('jobs', () => {
         const nested = '<Layer><Name>gruppe</Name><Layer queryable="1"><Name>karte</Name></Layer></Layer>';
         expect(mapLayer(nested)).toBe('karte');
         expect(() => mapLayer('<xml/>')).toThrow('keine Ebene');
+    });
+});
+
+describe('sheets', () => {
+    it('come with 2 km around them, but not beyond the square', () => {
+        const area = sheetArea('360-5680');
+        expect(area).toEqual({ west: 358_000, east: 372_000, south: 5_678_000, north: 5_692_000 });
+        expect(sheetArea('390-5700')).toEqual({ west: 388_000, east: 395_000, south: 5_698_000, north: 5_703_000 });
+        for (const name of ['364-5680', '500-5680', 'duessel', '']) expect(() => sheetArea(name)).toThrow('kein Blatt');
+    });
+
+    it('need only the blocks that reach into them', () => {
+        const { heights, maps } = sheetBlocks(sheetArea('360-5680'));
+        expect([heights.length, maps.length]).toEqual([64, 12]);
     });
 });
 

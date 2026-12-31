@@ -29,6 +29,11 @@ Alle Karten und Messdaten liegen in einem festen Stand vor, den jeder spätere L
    pnpm --filter @urbarium/tiles download
    pnpm --filter @urbarium/tiles download boden
    ```
+   Für ein einzelnes Blatt genügt:
+
+   ```sh
+   pnpm --filter @urbarium/tiles download blatt 360-5680
+   ```
 4. Prüfsummen kontrollieren:
 
    ```sh

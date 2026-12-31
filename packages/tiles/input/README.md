@@ -39,6 +39,19 @@ pnpm --filter @urbarium/tiles download
   `packages/tiles/download`, nicht in Git. Prüfsummen stehen in `SHA256SUMS`.
 - Ein zweiter Aufruf macht dort weiter, wo der erste aufgehört hat.
 
+## Ein Blatt
+
+```sh
+pnpm --filter @urbarium/tiles download blatt 360-5680
+```
+
+- Holt Höhen und Uraufnahme für ein Blatt mit 2 km Rand auf jeder Seite. Was
+  schon in `download` liegt, wird nicht noch einmal geholt.
+- Ergebnis: `download/blatt-360-5680.tar.gz` mit den Höhen im Raster 10 m als
+  ein Bild (16 Bit, Dezimeter, 0 heißt unbekannt), der Uraufnahme und den
+  Prüfsummen aller geholten Dateien.
+- Steinbrüche, Halden und Dämme sind darin noch nicht herausgerechnet (#86).
+
 ## Höhen für die Übersicht
 
 `heights-square.png` ist `download/hoehen-quadrat.png` aus `download hoehen`.

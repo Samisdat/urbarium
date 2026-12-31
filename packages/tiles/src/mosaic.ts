@@ -26,9 +26,13 @@ async function readBlock(file: string): Promise<{ heights: Float32Array; size: n
 }
 
 /** Joins the blocks to one picture: 16 bit, metres above sea level in decimetres, 0 where nothing is known. */
-export async function joinHeights(blocks: readonly HeightBlock[], area: Bounds): Promise<Buffer> {
-    const columns = Math.round((area.east - area.west) / MOSAIC_CELL);
-    const rows = Math.round((area.north - area.south) / MOSAIC_CELL);
+export async function joinHeights(
+    blocks: readonly HeightBlock[],
+    area: Bounds,
+    metres: number = MOSAIC_CELL
+): Promise<Buffer> {
+    const columns = Math.round((area.east - area.west) / metres);
+    const rows = Math.round((area.north - area.south) / metres);
     const sums = new Float64Array(columns * rows);
     const counts = new Uint32Array(columns * rows);
 
@@ -39,8 +43,8 @@ export async function joinHeights(blocks: readonly HeightBlock[], area: Bounds):
             if (!Number.isFinite(height) || height < LOWEST) continue;
             const east = bounds.west + ((index % size) + 0.5) * step;
             const north = bounds.north - (Math.floor(index / size) + 0.5) * step;
-            const column = Math.floor((east - area.west) / MOSAIC_CELL);
-            const row = Math.floor((area.north - north) / MOSAIC_CELL);
+            const column = Math.floor((east - area.west) / metres);
+            const row = Math.floor((area.north - north) / metres);
             if (column < 0 || column >= columns || row < 0 || row >= rows) continue;
             const cell = row * columns + column;
             sums[cell] = (sums[cell] ?? 0) + height;
