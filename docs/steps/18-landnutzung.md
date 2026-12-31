@@ -102,8 +102,37 @@ kostet Mühe. Deshalb:
 - **Einzelhof:** eingehegte Kämpe, darin lange Beete. Ein eingehegter Weg führt das
   Vieh zur Weide.
 
+#### Zehn Regeln
+
+Bastian hat sie am 31.12.2026 freigegeben. Das Luftbild hält sie noch nicht ein.
+
+| Nr. | Regel | Stützt sich auf |
+| --- | --- | --- |
+| 1 | Ein Streifen ist 15 bis 20 m breit und meist 150 bis 300 m lang. Unter 100 m nur, wo das Gelände nichts anderes zulässt | Breite belegt, Länge gerechnet |
+| 2 | 6 bis 15 Streifen liegen im Bündel, gleiche Richtung, fast gleiche Länge. Keiner ragt heraus | Annahme |
+| 3 | Alle enden an einer Linie. Dort liegt quer ein Streifen zum Wenden, 6 m bei Pferden, 10 m bei Ochsen | Wendestreifen belegt, Breite angenommen |
+| 4 | Zur Wiese hin steht Hecke, Zaun oder Rain, gerade oder leicht gebogen. Im Dorf umschließt der Zaun das ganze besäte Feld, nicht jedes Bündel | Zaun belegt, Form gerechnet |
+| 5 | Wege schneiden die Felder zu, dazwischen bleibt ein Rain. An einer Weggabel darf ein Feld spitz zulaufen | Très Riches Heures, März |
+| 6 | Der Bach formt die Wiese, nicht den Acker | Annahme |
+| 7 | Am Hang laufen Streifen eher quer zum Gefälle. Ein Loch im Feld gibt es nur an nassen Mulden und Steilhängen | Annahme |
+| 8 | Im Dorf trägt ein Bündel eine Frucht. Am 12. August: Roggenstoppel, reifer Hafer, gepflügte Brache | gerechnet, für Düssel nicht belegt |
+| 9 | Bäume stehen am Rand, am Rain oder zwischen zwei Beeten, nie mitten im Beet | Annahme |
+| 10 | Am Einzelhof ist jeder Block umhegt und innen in Beete geteilt | aus dem Münsterland übertragen |
+
+Gerechnet ist mit einer Simulation: 2 Pferde, 3,2 km/h, 40 s je Wende, Furche
+24 cm, 6 Stunden am Tag. Tempo und Wendezeit sind angenommen, der Arbeitstag ist
+so gewählt, dass die Leistung zu Walter of Henley passt (0,35 ha am Tag).
+
+- **Länge:** Bei 50 m dauert ein Hektar 59 % länger als bei 200 m. Darüber ändert
+  sich kaum noch etwas.
+- **Rand:** Ein ausgefranster Rand kostet nur etwa 1 % mehr Zeit, aber bei 2 ha
+  72 % mehr Zaun.
+- **Pflug:** Einer mit zwei Pferden schafft im Modell etwa 23 ha.
+
 | Beleg | Quelle | Gelesen |
 | --- | --- | --- |
+| Ein Tag am Pflug sind 3½ Roods, also 0,35 ha, in England um 1280 | [Walter of Henley](https://sites.uwm.edu/carlin/?p=306) | Auszug |
+| Besäte Felder bekamen einen Zaun gegen das Vieh, nach der Ernte weidete es auf den Stoppeln, in der Schweiz | [Historisches Lexikon der Schweiz, Zelgensysteme](https://hls-dhs-dss.ch/de/articles/013702/2014-02-05/) | Auszug |
 | Beete in Westfalen meist 15,5 bis 19,5 m breit, bis 500 m lang, teils rund 1 km | [Bergmann 2014](https://karolinum.cz/data/clanek/5497/Praehist_2_31_2014_585-612.pdf), S. 592 bis 595 | Auszug |
 | Kämpe im Münsterland 100 bis 300 m groß, Eingesätes wird gegen das Vieh umzäunt | [Pfister, Traditionelle Nutzungssysteme](https://www.wiwi.uni-muenster.de/wisoge/sites/wisoge/files/downloads/skripte/landwirtschaft_neu/s04_traditionelle_nutzungssysteme.pdf) | Auszug |
 | Umgekehrtes S durch das Wenden mit Ochsen, in England | [Universität Nottingham](https://nottingham.ac.uk/manuscriptsandspecialcollections/learning/laxton/theme2/arablefarming.aspx) | Auszug |
