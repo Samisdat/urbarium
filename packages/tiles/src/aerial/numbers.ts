@@ -6,7 +6,7 @@ import type { Bounds } from '@urbarium/grid';
 import type { Box, Field, Furlong, Line, Part, Round, Scene, Thing, ThingKind } from '@urbarium/scene';
 
 const radians = (degrees = 0) => (degrees * Math.PI) / 180;
-const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach';
+const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach' || kind === 'muehlgraben';
 
 /** Numbers that renderer.cpp knows the roofs by. */
 const ROOFS = { stroh: 0, schindel: 1, schiefer: 2 } as const;
@@ -19,9 +19,13 @@ const LUMPS: Partial<Record<ThingKind, number>> = {
     garbenhaufen: 6,
     karren: 7,
     holzstapel: 7,
+    muehlrad: 7,
+    kalkofen: 8,
+    kalkhaufen: 9,
+    schlackenhaufen: 10,
 };
-/** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village. */
-const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8 } as const;
+/** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village, quarry. */
+const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8, quarry: 14 } as const;
 const FENCE = 0;
 const WALL = 2;
 /** From this seed on a patch has corners instead of a round edge. */
@@ -82,6 +86,7 @@ function patch(thing: Thing, seed: number): number[] {
         const { at, size, angle, kind } = thing;
         const half = [size[0] / 2, size[1] / 2];
         if (kind === 'garten') return [PATCH.beds, ...at, ...half, radians(angle), seed];
+        if (kind === 'steinbruch') return [PATCH.quarry, ...at, ...half, radians(angle), seed];
         return kind === 'hofplatz' ? [PATCH.earth, ...at, ...half, radians(angle), seed] : [];
     }
     if (thing.kind !== 'graben') return [];
@@ -104,6 +109,9 @@ const HOUSES = new Set<ThingKind>([
     'speicher',
     'steinspeicher',
     'schuppen',
+    'muehle',
+    'schmiede',
+    'muehlrad',
     'karren',
     'holzstapel',
 ]);

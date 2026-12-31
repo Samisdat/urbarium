@@ -43,7 +43,8 @@ Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
   Schrägsicht ist das Luftbild ohne Häuser und Bäume, so zeigen beide dieselben Felder.
 
 Die Tests prüfen: Nichts liegt auf etwas anderem, jeder Hof hat einen Zugang zum
-Weg, Steinhäuser gibt es nur bei Kirche und Fronhof, Belegtes nennt seine Quelle.
+Weg, Steinhäuser gibt es nur bei Kirche und Fronhof, Belegtes nennt seine Quelle,
+Werkstätten sind als hochgerechnet markiert, und Feuer steht weit weg von Strohdächern.
 
 Noch nicht gemacht:
 

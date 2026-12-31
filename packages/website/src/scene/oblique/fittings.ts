@@ -6,6 +6,7 @@ const WOOD: Colour = [130, 104, 76];
 const WATTLE: Colour = [136, 112, 82];
 const STONE: Colour = [168, 160, 144];
 const STRAW: Colour = [204, 172, 112];
+const LIME: Colour = [226, 222, 210];
 
 type Draw = (pen: Pen, radius: number, height: number) => void;
 
@@ -57,6 +58,38 @@ const sheaves: Draw = (pen, radius, height) => {
     });
 };
 
+/** Set into the slope: a ring of field stones with burnt lime on top and the fire hole downhill. */
+const kiln: Draw = (pen, radius, height) => {
+    const stones = 22;
+    for (let row = 0; row < 5; row++) {
+        for (let index = 0; index < stones; index++) {
+            const turn = ((index + (row % 2) / 2) / stones) * 2 * Math.PI;
+            const out = radius - 0.4 - row * 0.12;
+            pen.box({
+                u: out * Math.cos(turn),
+                v: out * Math.sin(turn),
+                turn,
+                lift: row === 0 ? -1.4 : (row * height) / 5,
+                size: [0.8, 0.95, height / 5 + (row === 0 ? 1.4 : 0)],
+                colour: row > 2 ? [138, 116, 96] : STONE,
+                isGrey: true,
+            });
+        }
+    }
+    pen.ball({ u: 0, v: 0, lift: height * 0.86, size: [radius * 1.5, radius * 1.5, 1.1], colour: LIME, isGrey: true });
+    pen.box({ u: -radius + 0.25, v: 0, lift: 0.1, size: [0.5, 0.9, 1.1], colour: [34, 28, 26] });
+};
+
+const heap =
+    (colour: Colour): Draw =>
+    (pen, radius, height) => {
+        for (let index = 0; index < 7; index++) {
+            const [out, turn] = [index === 0 ? 0 : radius * 0.5, index * 1.05];
+            const size = [radius * 1.1, radius * 1.1, height * (index === 0 ? 1.8 : 1.1)] as const;
+            pen.lump({ u: out * Math.cos(turn), v: out * Math.sin(turn), lift: 0.05, size, colour, isGrey: true });
+        }
+    };
+
 /** Round things by their kind. */
 export const ROUND = {
     brunnen: well,
@@ -64,6 +97,9 @@ export const ROUND = {
     backofen: oven,
     bienenstand: hives,
     garbenhaufen: sheaves,
+    kalkofen: kiln,
+    kalkhaufen: heap(LIME),
+    schlackenhaufen: heap([66, 58, 54]),
 } as const satisfies Record<string, Draw>;
 
 /** A cart with two wheels and a shaft. */
@@ -129,6 +165,35 @@ export function drawBridge(pen: Pen, length: number, width: number) {
     }
     for (const side of [-1, 1]) {
         pen.box({ u: 0, v: side * width * 0.42, lift: 0.6, size: [length, 0.25, 0.3], colour: WOOD });
+    }
+}
+
+/** An upright wheel with paddles, half in the water. */
+export function drawWheel(pen: Pen, length: number, width: number) {
+    const paddles = 12;
+    for (let index = 0; index < paddles; index++) {
+        const angle = (index / paddles) * Math.PI;
+        const tilt = { tilt: angle, colour: WOOD };
+        pen.box({ u: 0, v: 0, lift: length * 0.36, size: [length, width, 0.09], ...tilt });
+    }
+    pen.box({ u: 0, v: -width, lift: length * 0.36, size: [0.24, width * 3, 0.24], colour: WOOD });
+}
+
+/** Broken stone along the edge that is cut into the slope. The ground itself comes from the aerial view. */
+export function drawQuarry(pen: Pen, length: number, width: number) {
+    for (let index = 0; index < 70; index++) {
+        const turn = pen.between(-1.9, 1.9);
+        const out = pen.between(0.72, 0.98);
+        const size = pen.between(0.6, 1.9);
+        pen.box({
+            u: (length / 2) * out * Math.cos(turn),
+            v: (width / 2) * out * Math.sin(turn),
+            turn: pen.between(0, 3),
+            lift: -0.5,
+            size: [size, size * 0.8, 0.5 + size * pen.between(0.4, 0.9)],
+            colour: [184, 178, 162],
+            isGrey: true,
+        });
     }
 }
 

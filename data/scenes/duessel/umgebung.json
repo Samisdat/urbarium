@@ -651,6 +651,50 @@
       "at": [364478, 5680800],
       "radius": 4.8,
       "height": 15
+    },
+    {
+      "id": "kalkweg",
+      "kind": "weg",
+      "origin": "ergaenzt",
+      "line": [
+        [364722, 5680781],
+        [364738, 5680752],
+        [364762, 5680716],
+        [364788, 5680672],
+        [364808, 5680628],
+        [364826, 5680586],
+        [364840, 5680558],
+        [364845, 5680545]
+      ],
+      "width": 2.4,
+      "reason": "Zum Kalkofen, schräg den Hang hinauf. Frei angenommen."
+    },
+    {
+      "id": "zulauf",
+      "kind": "muehlgraben",
+      "origin": "ergaenzt",
+      "line": [
+        [364549, 5680857],
+        [364536, 5680849],
+        [364512, 5680831],
+        [364490, 5680815],
+        [364466, 5680801],
+        [364453, 5680793],
+        [364440, 5680784.7],
+        [364430, 5680777]
+      ],
+      "width": 1.2,
+      "reason": "KuLaDig nennt einen künstlichen Zulauf aus der Düssel an der Nordwestseite des Burggrabens. Ob es ihn 1303 schon gab, ist unbekannt, der Lauf folgt dem heutigen Gelände.",
+      "sources": ["kuladig-haus-duessel"]
+    },
+    {
+      "id": "bruecke-zulauf",
+      "kind": "bruecke",
+      "origin": "ergaenzt",
+      "at": [364440, 5680784.7],
+      "angle": -47,
+      "size": [4.4, 3.4],
+      "height": 0.3
     }
   ]
 }

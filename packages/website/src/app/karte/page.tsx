@@ -27,7 +27,8 @@ const witnessesOf = (places: readonly Place[], sources: Record<string, Source>):
         );
 
 export default function MapPage() {
-    const { places, lines, trade, people, families, corrections, lords, sources, methods, errors } = loadDataset(DATA);
+    const { places, lines, trade, people, families, corrections, lords, sources, methods, projections, errors } =
+        loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
 
     // Written together with the tiles, so text and map always agree (ADR 0015).
@@ -46,6 +47,7 @@ export default function MapPage() {
             site={{ id, name, centre, bounds }}
             witnesses={witnessesOf(places, sources)}
             corrections={corrections}
+            projections={projections}
             families={byName(families)}
             landUse={landUse}
             lines={nearby}

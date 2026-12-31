@@ -38,4 +38,5 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 ## Was noch fehlt
 
-- Noch keine Mühle ist eingetragen (#48)
+- Noch keine belegte Mühle ist eingetragen (#48). In der Szene von Düssel steht eine
+  hochgerechnete ([Schritt 16](16-ergaenzen.md))

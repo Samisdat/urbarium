@@ -1,7 +1,7 @@
 import { isBox, isLine, isRound } from '@urbarium/scene';
 
 import { drawBeast, drawBird } from './animals.ts';
-import { drawBarrier, drawBeds, drawBridge, drawCart, drawWood, ROUND } from './fittings.ts';
+import { drawBarrier, drawBeds, drawBridge, drawCart, drawQuarry, drawWheel, drawWood, ROUND } from './fittings.ts';
 import { drawHouse } from './house.ts';
 import { Pen } from './pen.ts';
 
@@ -28,6 +28,8 @@ const DOORS: Partial<Record<ThingKind, Doors>> = {
     turm: [],
     steinspeicher: [],
     schuppen: [],
+    muehle: [[-1, 1, 1.1]],
+    schmiede: [[0.4, -1, 3]],
 };
 const BEASTS = new Set<ThingKind>(['rind', 'pferd', 'schwein', 'ferkel', 'schaf']);
 
@@ -57,6 +59,8 @@ function drawBox(pen: Pen, box: Box) {
     else if (kind === 'holzstapel') drawWood(pen, ...size, height);
     else if (kind === 'garten') drawBeds(pen, ...size);
     else if (kind === 'bruecke') drawBridge(pen, ...size);
+    else if (kind === 'muehlrad') drawWheel(pen, ...size);
+    else if (kind === 'steinbruch') drawQuarry(pen, ...size);
 }
 
 function drawRound(pen: Pen, { kind, radius, height = 1 }: Round) {

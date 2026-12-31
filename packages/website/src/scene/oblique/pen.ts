@@ -24,6 +24,8 @@ export interface Detail {
     colour: Colour;
     turn?: number;
     tilt?: number;
+    /** Lighter or darker only. Pale stone would turn pink and green otherwise. */
+    isGrey?: boolean;
 }
 
 /** Draws parts of one thing, counted from its middle and turned with it. */
@@ -57,14 +59,24 @@ export class Pen {
         return [red * by(), green * by(), blue * by()];
     }
 
+    private shade([red, green, blue]: Colour): Colour {
+        const by = this.between(0.88, 1.04);
+        return [red * by, green * by, blue * by];
+    }
+
     place(u: number, v: number): [number, number] {
         return [this.x + u * this.cos - v * this.sin, this.y + u * this.sin + v * this.cos];
     }
 
-    private put(bag: Bag, { u, v, lift = 0, size, colour, turn = 0, tilt = 0 }: Detail, middle: number) {
+    private put(
+        bag: Bag,
+        { u, v, lift = 0, size, colour, turn = 0, tilt = 0, isGrey = false }: Detail,
+        middle: number
+    ) {
         const [x, y] = this.place(u, v);
+        const tone = isGrey ? this.shade(colour) : this.vary(colour);
         const at = [x, y, this.height(x, y) + lift + middle] as const;
-        bag.add({ at, size, colour: this.vary(colour), turn: this.turn + turn, tilt });
+        bag.add({ at, size, colour: tone, turn: this.turn + turn, tilt });
     }
 
     /** `lift` is the lower edge of a box and a cone, but the middle of balls and lumps. */

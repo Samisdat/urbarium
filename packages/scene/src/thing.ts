@@ -23,6 +23,8 @@ export const BUILDINGS = [
     'speicher',
     'steinspeicher',
     'schuppen',
+    'muehle',
+    'schmiede',
 ] as const;
 /** Open ground. It lies under everything else and never takes the place of a thing. */
 export const GROUNDS = ['hofplatz', 'kirchhof'] as const;
@@ -42,6 +44,8 @@ export const TRIFLES = [
     'schwein',
     'ferkel',
     'schaf',
+    'kalkhaufen',
+    'schlackenhaufen',
 ] as const;
 
 const KINDS = [
@@ -59,6 +63,10 @@ const KINDS = [
     'zugang',
     'bach',
     'fluss',
+    'muehlgraben',
+    'muehlrad',
+    'steinbruch',
+    'kalkofen',
     'baum',
     'obstbaum',
     'strauch',
@@ -116,11 +124,13 @@ export type Rank = (typeof RANKS)[number];
 export const partSchema = z.strictObject({
     id,
     name: z.string().min(1),
-    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'umgebung']),
+    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'gewerbe', 'umgebung']),
     /** Whether somebody set it or the script drew it by lot. Both stay as they are from then on. */
     by: z.enum(['hand', 'los']),
     /** The place in data/places it belongs to, if a source knows it. */
     place: id.optional(),
+    /** The file in data/projections, for what must have been there although no source names it (ADR 0020). */
+    projection: id.optional(),
     rank: z.enum(RANKS).optional(),
     landscape: z.string().optional(),
     reason: z.string().min(1),

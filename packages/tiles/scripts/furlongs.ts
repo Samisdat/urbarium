@@ -90,7 +90,10 @@ for (const id of settlementIds(DATA_DIR)) {
     const taken = near(takenBy(parts), centre, FAR.reach * 1.6);
     // A farm across the river or far outside works its own land.
     const holders: Holder[] = parts.flatMap(part =>
-        part.kind === 'umgebung' || part.kind === 'kirche' || farms.find(farm => farm.id === part.id)?.alone === true
+        part.kind === 'umgebung' ||
+        part.kind === 'kirche' ||
+        part.kind === 'gewerbe' ||
+        farms.find(farm => farm.id === part.id)?.alone === true
             ? []
             : [{ id: part.id, rank: part.rank ?? 'bauer' }]
     );

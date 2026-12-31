@@ -502,6 +502,7 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                                      : ty == 6                        ? 2.2
                                      : ty == 4 || ty == 5 || ty == 13 ? 1.6
                                      : ty == 10 || ty == 11           ? 1.8
+                                     : ty == 14                       ? 7.
                                                                       : .6);
                 F mm = sm(0, ty == 8 ? 9 : ty == 0 ? 2.5 : .7, ed);
                 if (mm <= 0)
@@ -593,6 +594,14 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                     c = mu(c, .68f + .4f * n3);
                     z = -.7f * sm(0, 2, di);
                     e.blk[k] = 2;
+                } else if (ty == 14) {
+                    // Pale layers of limestone, cut into the slope step by step
+                    F step = floorf(di / 1.6f + (n2 - .5f) * 1.2f);
+                    c = mx(rgb(158, 150, 130), rgb(124, 115, 96), rnd((int)step, sd, 86));
+                    c = mx(c, rgb(128, 118, 96), sm(.45, .7, n2) * .7f);
+                    c = mu(c, .62f + .6f * n3);
+                    z = -.6f * sm(0, 3, di) + .35f * sm(.62, .8, n3);
+                    e.blk[k] = 1;
                 } else if (ty == 6) {
                     c = mu(rgb(78, 60, 44), .7f + .6f * n3);
                     z = 1.1f * cl(di / 1.2f) + .3f * n3;
@@ -866,7 +875,7 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 F dx = X - p[0], dy = Y - p[1], u = dx * ca + dy * sa, v = -dx * sa + dy * ca;
                 F wob = ty == 0 ? (vn(u * .45 + sd, v * .45, 112) - .5f) * .55f : 0;
                 F eu, ev;
-                if (ty == 3 || ty == 5 || ty == 6) {
+                if (ty == 3 || ty == 5 || ty == 6 || ty >= 8) {
                     F r = sqrtf(u * u + v * v);
                     eu = ev = hw - r;
                 } else {
@@ -883,6 +892,8 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                     z = min(z, (F)(p[5] + sl / p[8] * max(0.f, eu)));
                 if (ty == 4)
                     z = di < 1.3f ? p[5] * (.8f + .35f * vn(X / 1.4, Y / 1.4, 117)) : .1f;
+                if (ty == 8)
+                    z = di < 1.1f ? p[5] * (.85f + .3f * vn(X / 1.1, Y / 1.1, 118)) : p[5] * .7f;
                 bool hipf = p[8] > 0 && eu / p[8] < ev;
                 F al = hipf ? v : u, dn = hipf ? eu : ev;
                 size_t k = (size_t)j * W + i;
@@ -906,8 +917,10 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                     c = mx(rgb(122, 112, 98), rgb(152, 140, 122), mix(.5f, t3, min(1., .25 / res)));
                     c = mu(c, .9f + .15f * (ro - rr));
                     c = mx(c, rgb(104, 106, 76), sm(.6, .8, n) * .4f);
+                } else if (ty == 8) { // lime kiln: a ring of stones, filled with burnt lime
+                    c = di < 1.1f ? mx(rgb(150, 138, 118), rgb(112, 98, 82), n) : mx(rgb(188, 182, 166), rgb(142, 134, 116), n);
                 } else if (ty >= 5) {
-                    C pa = ty == 5 ? rgb(176, 142, 108) : ty == 6 ? rgb(202, 174, 112) : rgb(134, 110, 82);
+                    C pa = ty == 9 ? rgb(190, 185, 170) : ty == 10 ? rgb(62, 56, 52) : ty == 5 ? rgb(176, 142, 108) : ty == 6 ? rgb(202, 174, 112) : rgb(134, 110, 82);
                     c = mu(pa, .75f + .5f * n);
                 } else if (ty == 4) {
                     c = di < 1.3f ? mx(rgb(168, 160, 142), rgb(136, 130, 114), n)

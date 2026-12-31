@@ -14,6 +14,7 @@ export type { Method } from './method.ts';
 export type { Period } from './period.ts';
 export type { Family, PersonMention } from './person.ts';
 export type { Place, Right } from './place.ts';
+export type { Projection } from './projection.ts';
 export type { Road } from './road.ts';
 export type { PlaceKind, Resolution } from './schema.ts';
 export type { Statement } from './statement.ts';

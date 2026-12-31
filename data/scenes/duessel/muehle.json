@@ -1,0 +1,79 @@
+{
+  "id": "muehle",
+  "name": "Mühle",
+  "kind": "gewerbe",
+  "by": "hand",
+  "projection": "muehle",
+  "landscape": "niederberg",
+  "reason": "Eine Mühle südlich von Haus Düssel ist erst viel später belegt, sie brannte 1902 ab. Ob hier 1303 schon eine stand, ist unbekannt.",
+  "things": [
+    {
+      "id": "muehle",
+      "kind": "muehle",
+      "origin": "ergaenzt",
+      "at": [364489.3, 5680711.2],
+      "angle": -19.5,
+      "size": [7, 5.5],
+      "height": 2.4,
+      "ridge": 6,
+      "hip": 0.4,
+      "roof": "stroh",
+      "wall": "holz"
+    },
+    {
+      "id": "muehlrad",
+      "kind": "muehlrad",
+      "origin": "ergaenzt",
+      "at": [364488, 5680707.4],
+      "angle": -19.5,
+      "size": [2.6, 0.7],
+      "height": 2.2
+    },
+    {
+      "id": "muehlgraben",
+      "kind": "muehlgraben",
+      "origin": "ergaenzt",
+      "line": [
+        [364471, 5680717],
+        [364476, 5680712.4],
+        [364482, 5680709.5],
+        [364490, 5680706.7],
+        [364498, 5680703.8]
+      ],
+      "width": 1.4,
+      "reason": "Vom Graben des Hofs zurück in die Düssel. Die Denkmalsatzung verbindet Burggraben und Mühle, vor dem Platz der Mühle steht noch ein Schütz. Der Lauf ist angenommen.",
+      "sources": ["denkmalsatzung-duessel"]
+    },
+    {
+      "id": "steg",
+      "kind": "bruecke",
+      "origin": "ergaenzt",
+      "at": [364482.4, 5680709.4],
+      "angle": 76,
+      "size": [3.6, 2],
+      "height": 0.3
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364480.5, 5680695.5],
+        [364481.2, 5680704],
+        [364483.2, 5680712.5],
+        [364485.5, 5680716],
+        [364488.5, 5680716.2]
+      ],
+      "width": 1.6
+    },
+    {
+      "id": "karren",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [364477.8, 5680701.4],
+      "angle": 80,
+      "size": [3, 1.7],
+      "height": 1.2
+    }
+  ]
+}

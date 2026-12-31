@@ -159,6 +159,36 @@ Bächen, Wald und Hang fanden sich 72 ha bis gut 1 km vom Dorf. Alle Höfe haben
 nur etwa 60 % der Fläche aus der Tabelle oben. Entweder sind die Werte je Rang zu
 hoch, oder es lebten weniger Höfe im Dorf, oder der Fronhof hatte Land weiter weg.
 
+#### Hatte der Hof zu Düssel Land weiter weg?
+
+Geprüft am 31.12.2026. **Für Düssel nicht belegt, deshalb nicht eingezeichnet.**
+
+| Frage | Befund | Quelle | Gelesen |
+| --- | --- | --- | --- |
+| Ist die Größe des Dorfs gesichert? | Nein. 9 bis 13 Haushalte sind von rund 20 Gebäuden auf der Uraufnahme zurückgeschätzt | `data/places/duessel.md` | – |
+| Sind 45 ha für den Hof plausibel? | Ja. Fronhöfe von Werden in Westfalen hatten 4 bis 5 Hufen, der Barkhof 200 Morgen, etwa 60 ha | [Rösener](https://www.lwl.org/westfaelische-geschichte/txt/wz-9390.pdf), S. 13 | Zusammenfassung |
+| Hatte er andere Höfe unter sich? | Ja, er gilt 1182 als Oberhof eines Verbands. Welche Höfe das waren, steht dort nicht | [Denkmalsatzung](https://www.wuelfrath.net/fileadmin/user_upload/pdf/satzung_denkmalbereich-duessel_01.pdf), S. 7 | Zusammenfassung |
+| Pflügte er selbst weit weg? | Eher nicht. Wo der Besitz verstreut lag, zog Werden nur Abgaben ein | Rösener, S. 13 | Zusammenfassung |
+| Bewirtschaftete er 1303 noch alles selbst? | Offen. Im 13. Jahrhundert wurde Herrenland anderswo verpachtet oder aufgeteilt | Rösener, S. 33 bis 36 | Zusammenfassung |
+
+Ferne Höfe gab es also, aber ihre Bauern bestellten sie selbst und lieferten ab. Korn
+kam eher als Abgabe ins Dorf als von eigenen Äckern des Hofs.
+
+**Was zum Leben fehlt**, gerechnet mit den Werten aus [Schritt 20](20-pruefung.md) für
+75 Menschen und 20 Pferde im Dorf, ein Drittel brach, Saat und Zehnt abgezogen:
+
+| Ernte je Saatkorn | Ertrag von 72 ha | Bedarf | gedeckt | Acker, der reichen würde |
+| --- | --- | --- | --- | --- |
+| 3 | 12,3 t | 26,8 t | 46 % | 157 ha |
+| 4 | 18,8 t | 26,8 t | 70 % | 103 ha |
+| 5 | 25,3 t | 26,8 t | 95 % | 76 ha |
+
+Im mittleren Jahr fehlen 8 t Korn oder rund 30 ha. Für die Menschen allein reicht es
+genau, die Lücke ist das Futter der Pferde. Die 123 ha nach Rang enthalten
+schon einen Überschuss. Offen ist, ob die Lücke durch Abgaben, einen kleineren Hof
+oder weniger Höfe im Dorf verschwindet. Die Urkunde von 1182 (Joerres 1893) ist noch
+nicht gelesen, sie könnte die abhängigen Höfe nennen.
+
 ### Bäume im Feld
 
 Einzelne Bäume sind plausibel. Einen Beleg aus der Gegend gibt es noch nicht.

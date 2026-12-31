@@ -112,6 +112,26 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
         }
     });
 
+    it('keeps fire away from thatch and mills at the water (step 19)', () => {
+        const waters = all.filter(isLine).filter(({ kind }) => kind === 'muehlgraben');
+        const thatched = all.filter(isBox).filter(({ roof, kind }) => roof === 'stroh' && kind !== 'schuppen');
+        for (const thing of all) {
+            if (isLine(thing)) continue;
+            if (thing.kind === 'muehlrad') {
+                expect(Math.min(...waters.map(({ line: course }) => distanceToLine(thing.at, course)))).toBeLessThan(1);
+            }
+            if (thing.kind !== 'schmiede' && thing.kind !== 'kalkofen') continue;
+            const nearest = Math.min(...thatched.map(({ at }) => Math.hypot(at[0] - thing.at[0], at[1] - thing.at[1])));
+            expect(nearest, thing.id).toBeGreaterThan(25);
+        }
+    });
+
+    it('marks every workshop as projected', () => {
+        for (const { kind, projection, id: part } of parts) {
+            if (kind === 'gewerbe') expect(projection, part).toBeDefined();
+        }
+    });
+
     it('stands inside its bounds and names every thing once', () => {
         expect(new Set(all.map(thing => thing.id)).size).toBe(all.length);
         for (const thing of all) {

@@ -30,14 +30,18 @@ function reachOf(part: Part, [, north]: Position): number {
 const FIRST = ['kirche', 'hof-zu-duessel'];
 const rankOf = (id: string) => (FIRST.includes(id) ? FIRST.indexOf(id) : FIRST.length);
 
-/** Farms, church and priest, without the ways between them. */
+/** Farms, church, priest and workshops, without the ways between them. */
 export const placesOf = ({ parts }: Scene): Part[] =>
     parts.filter(({ kind }) => kind !== 'umgebung').toSorted((a, b) => rankOf(a.id) - rankOf(b.id));
+
+/** What no source names says so right at its name (ADR 0020). */
+export const nameOf = ({ name, projection }: Part): string =>
+    projection === undefined ? name : `${name}, hochgerechnet`;
 
 export const labelsOf = (scene: Scene): Label[] =>
     placesOf(scene).map(part => {
         const at = middleOf(part);
-        return { id: part.id, name: part.name, at, reach: reachOf(part, at) };
+        return { id: part.id, name: nameOf(part), at, reach: reachOf(part, at) };
     });
 
 /** Pixels, a little more than the letters really take. */

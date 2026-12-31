@@ -199,6 +199,111 @@
         [363925.7, 5681159.4]
       ],
       "width": 0.3
+    },
+    {
+      "id": "zaun-14",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364773.7, 5681041.7],
+        [364922.5, 5680907.4]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-15",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364922.5, 5680907.4],
+        [364954.4, 5680931.2]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-16",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364955.1, 5680919.2],
+        [364930.1, 5680900.6]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-17",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364930.1, 5680900.6],
+        [364953.9, 5680879.2]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-18",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364948.8, 5681084.6],
+        [364904, 5681098.4]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-19",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364904, 5681098.4],
+        [364776, 5681046]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-20",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364776, 5681046],
+        [364773.7, 5681041.7]
+      ],
+      "width": 0.3
     }
   ]
 }

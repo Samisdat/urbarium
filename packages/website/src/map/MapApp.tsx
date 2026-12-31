@@ -20,7 +20,7 @@ import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Family, Line, Lord, Method, Person, Place, Source, Trade } from '@urbarium/data';
+import type { Correction, Family, Line, Lord, Method, Person, Place, Projection, Source, Trade } from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -82,6 +82,7 @@ interface MapAppProps {
     /** The village with a finished scene. */
     site: Site;
     witnesses: readonly Witness[];
+    projections: readonly Projection[];
     landUse: LandShares;
     places: Place[];
     lines: Line[];
@@ -129,6 +130,7 @@ export function MapApp(props: MapAppProps) {
                         <ScenePanel
                             hasFailed={hasFailed}
                             onGo={map.goTo}
+                            projections={props.projections}
                             scene={scene}
                             sources={sources}
                             view={view}

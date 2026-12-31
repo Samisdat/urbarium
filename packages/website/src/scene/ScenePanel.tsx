@@ -1,13 +1,13 @@
-import { styled } from '@linaria/react';
-
 import { SourceLink } from '../map/Certainty.tsx';
 import { Credits } from '../map/Credits.tsx';
 import { farmlandOf } from './farmland.ts';
 import { middleOf, placesOf } from './labels.ts';
+import { List } from './List.ts';
+import { Projected } from './Projected.tsx';
 
 import type { MapTarget } from '../map/MapView.tsx';
 import type { ViewId } from './views.ts';
-import type { Source } from '@urbarium/data';
+import type { Projection, Source } from '@urbarium/data';
 import type { Origin, Part, Scene } from '@urbarium/scene';
 
 /** Somebody a source names, with the place it connects them to. */
@@ -39,41 +39,6 @@ const TEXT: Record<Exclude<ViewId, 'karte'>, { title: string; text: string }> = 
 const ORIGINS: Record<Origin, string> = { belegt: 'belegt', erschlossen: 'erschlossen', ergaenzt: 'ergänzt' };
 const ORDER: readonly Origin[] = ['belegt', 'erschlossen', 'ergaenzt'];
 
-const List = styled.ul`
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
-
-    li {
-        padding: 0.35rem 0;
-        border-bottom: 1px solid var(--yarn-gilt);
-    }
-
-    button {
-        min-height: 44px;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: var(--text-link);
-        font: inherit;
-        font-size: 1.1rem;
-        text-align: left;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-    }
-
-    button:focus-visible {
-        outline: 3px solid var(--ink-lapis);
-        outline-offset: 2px;
-    }
-
-    small {
-        display: block;
-        font-size: 0.95rem;
-    }
-`;
-
 /** Says in words what the lines of the plan say, for everybody who cannot see them (ADR 0013). */
 function originsOf({ things }: Part): string {
     return ORDER.flatMap(origin => {
@@ -99,15 +64,17 @@ interface ScenePanelProps {
     scene: Scene | undefined;
     hasFailed: boolean;
     witnesses: readonly Witness[];
+    projections: readonly Projection[];
     sources: Record<string, Source>;
     onGo: (target: MapTarget) => void;
 }
 
-export function ScenePanel({ view, scene, hasFailed, witnesses, sources, onGo }: ScenePanelProps) {
+export function ScenePanel({ view, scene, hasFailed, witnesses, projections, sources, onGo }: ScenePanelProps) {
     const { title, text } = TEXT[view];
     if (scene === undefined) {
         return <output>{hasFailed ? 'Die Szene lässt sich gerade nicht laden.' : 'Die Szene wird geladen.'}</output>;
     }
+    const places = placesOf(scene).filter(({ projection }) => projection === undefined);
     const farmland = farmlandOf(scene.furlongs);
     return (
         <>
@@ -122,7 +89,7 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, sources, onGo }:
             </p>
             <h2>Was hier steht</h2>
             <List>
-                {placesOf(scene).map(part => (
+                {places.map(part => (
                     <li key={part.id}>
                         <button
                             onClick={() => {
@@ -139,6 +106,12 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, sources, onGo }:
                     </li>
                 ))}
             </List>
+            <Projected
+                onGo={onGo}
+                projections={projections}
+                scene={scene}
+                sources={sources}
+            />
             {view === 'plan' && (
                 <>
                     <h2>Belegte Personen</h2>

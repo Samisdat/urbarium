@@ -11,7 +11,7 @@ interface Exception {
 }
 
 const WAYS: readonly ThingKind[] = ['weg', 'zugang'];
-const WATERS: readonly ThingKind[] = ['bach', 'fluss', 'graben'];
+const WATERS: readonly ThingKind[] = ['bach', 'fluss', 'graben', 'muehlgraben'];
 
 /**
  * Only one thing lies on a piece of ground. That holds for every kind, also for those that come later. What is allowed all
@@ -21,6 +21,7 @@ const EXCEPTIONS: readonly Exception[] = [
     { one: ['bruecke', 'furt'], other: [...WAYS, ...WATERS], reason: 'Dort treffen sich Weg und Wasser.' },
     { one: WAYS, other: WAYS, reason: 'Wege münden ineinander.' },
     { one: WATERS, other: WATERS, reason: 'Bäche münden ineinander und speisen den Graben.' },
+    { one: ['muehlrad'], other: WATERS, reason: 'Das Rad steht im Wasser.' },
     { one: ['zaun'], other: ['zaun'], reason: 'Zäune stoßen an den Ecken zusammen.' },
     { one: ['mauer'], other: ['mauer'], reason: 'Die Mauer ist aus geraden Stücken gezeichnet.' },
     { one: ['langhaus'], other: ['turm', 'apsis'], reason: 'Teile einer Kirche sind zusammengebaut.' },

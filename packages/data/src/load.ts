@@ -3,7 +3,7 @@ import { extname, join } from 'node:path';
 
 import { readPosts } from './blog.ts';
 import { parseSaint } from './feast.ts';
-import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { collectFindings, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parseFix, sourcesOfFix } from './fix.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
@@ -12,6 +12,7 @@ import { misfitsOf } from './misfit.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
 import { parsePlace, statementsOf } from './place.ts';
+import { parseProjection, referencesOfProjection } from './projection.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, terrainSchema } from './schema.ts';
@@ -32,6 +33,7 @@ import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Family } from './person.ts';
 import type { Place } from './place.ts';
+import type { Projection } from './projection.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { ReadAll } from './society.ts';
@@ -95,6 +97,8 @@ export interface Dataset {
     fixes: Fix[];
     /** What sources say about the use of the land (ADR 0016). */
     findings: Findings;
+    /** What must have been there although no source names it (ADR 0020). */
+    projections: Projection[];
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
     /** Articles on how the map is made (ADR 0031). */
@@ -220,21 +224,16 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const fixes = readAll('fixes', '.md', parseFix);
 
+    const projections = readAll('projections', '.md', parseProjection);
+
     const farmLists = readAll('farms', '.geojson', parseFarms);
 
     const rules = readAll('rules', '.md', parseRule);
     const rawFindings = readAll('findings', '.md', (id, text) =>
         parseFinding(id, text, verifiedIn(`findings/${id}.md`))
     );
-    const findings: Findings = { usages: [], activities: [] };
-    for (const raw of rawFindings) {
-        try {
-            addFinding(findings, raw, { places, rules, period, placeExists });
-        } catch (error) {
-            errors.push(`findings/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
-        }
-    }
-    errors.push(...contradictions(findings.usages));
+    const { findings, errors: refused } = collectFindings(rawFindings, { places, rules, period, placeExists });
+    errors.push(...refused, ...contradictions(findings.usages));
 
     const { methods, blog } = readPosts(readAll);
     errors.push(...assumptionErrors(period, places, rules, lines, methods));
@@ -252,6 +251,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
+        ...projections.flatMap(referencesOfProjection),
         ...fixes.flatMap(fix => sourcesOfFix(fix).map(source => ({ id: `fixes/${fix.id}`, source }))),
         ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
             entry.sources.map(source => ({ id: entry.id, source }))
@@ -275,6 +275,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         fixes,
         farms,
         findings,
+        projections,
         lords,
         sources,
         methods,
