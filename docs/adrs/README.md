@@ -42,5 +42,5 @@
 | [0038](0038-karte-in-schritten.md) | Eine Karte in festen Schritten | Vorgeschlagen |
 | [0039](0039-bewohner.md) | Jeder Bewohner hat einen Namen und ein Leben | Vorgeschlagen |
 | [0040](0040-vier-ansichten.md) | Vier Ansichten, und was sie erfinden dürfen | Vorgeschlagen |
-| [0041](0041-das-jahr-der-karte.md) | Die Karte zeigt das Jahr 1303 | Vorgeschlagen |
+| [0041](0041-das-jahr-der-karte.md) | Die Karte zeigt das Jahr 1303 | Akzeptiert |
 | [0042](0042-patron-und-kirchweih.md) | Patron und Kirchweih einer Kirche | Vorgeschlagen |
