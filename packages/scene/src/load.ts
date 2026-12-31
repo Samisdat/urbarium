@@ -2,9 +2,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { furlongSchema } from './furlong.ts';
+import { groundSchema } from './ground.ts';
 import { partSchema, settlementSchema } from './thing.ts';
 
 import type { Furlong } from './furlong.ts';
+import type { Ground } from './ground.ts';
 import type { Part, Scene, Settlement } from './thing.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
@@ -36,8 +38,19 @@ export function loadFurlongs(root: string, id: string): Furlong[] {
     return existsSync(file) ? furlongSchema.array().parse(read(file)) : [];
 }
 
+/** Woods and meadows around a village, drawn once by the script grounds.ts. */
+function loadGrounds(root: string, id: string): Ground[] {
+    const file = join(root, 'grounds', `${id}.json`);
+    return existsSync(file) ? groundSchema.array().parse(read(file)) : [];
+}
+
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
     const { farms: _, herds: _h, zones: _z, ...settlement } = loadSettlement(root, id);
-    return { ...settlement, parts: loadParts(root, id), furlongs: loadFurlongs(root, id) };
+    return {
+        ...settlement,
+        parts: loadParts(root, id),
+        furlongs: loadFurlongs(root, id),
+        grounds: loadGrounds(root, id),
+    };
 }

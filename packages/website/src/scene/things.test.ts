@@ -42,7 +42,7 @@ test('everything of a farm is in its list, every kind of animal once', () => {
 });
 
 test('from far away a tap means something nearby, not something across the village', () => {
-    expect(selectionAt(scene, [scene.bounds.west - 500, scene.bounds.south - 500], 5)).toBeUndefined();
+    expect(selectionAt(scene, [scene.bounds.west - 5000, scene.bounds.south], 5)).toBeUndefined();
 });
 
 test('the edge of a farm holds everything that stands on it', () => {

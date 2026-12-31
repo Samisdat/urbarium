@@ -21,17 +21,15 @@ describe('aerial view', () => {
             softness: 1,
             positionOf: (column: number, row: number): [number, number] => [column * 16, -row * 16],
         };
-        const land = { columns: 2, rows: 2, west: 0, north: 0 };
-        const numbers = numbersFor(scene, { west: 0, east: 64, south: 0, north: 32 }, 0.5, {
-            terrain,
-            land: land as never,
-            uses: new Float32Array(16),
-        });
+        const numbers = numbersFor(scene, { west: 0, east: 64, south: 0, north: 32 }, 0.5, terrain);
         const [width, height, , , metres] = numbers;
         expect([width, height, metres]).toEqual([128, 64, 0.5]);
-        const [roads = 0, patches = 0, houses = 0, trees = 0, walls = 0, furlongs = 0] = numbers.slice(14, 20);
+        const [roads = 0, patches = 0, houses = 0, trees = 0, walls = 0, furlongs = 0, grounds = 0] = numbers.slice(
+            10,
+            17
+        );
         expect(numbers).toHaveLength(
-            20 + 16 + 6 + 7 * roads + 7 * patches + 10 * houses + 5 * trees + 7 * walls + furlongs
+            17 + 6 + 7 * roads + 7 * patches + 10 * houses + 5 * trees + 7 * walls + furlongs + grounds
         );
         expect(houses).toBeGreaterThan(30);
         expect(numbers.every(Number.isFinite)).toBe(true);

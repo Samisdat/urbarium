@@ -43,6 +43,8 @@ export interface Batch {
     ball: Bag;
     /** Uneven balls for crowns, dung and bushes. */
     lump: Bag;
+    /** The same with fewer corners, for the thousands of bushes and young stems. */
+    twig: Bag;
     cone: Bag;
     roofs: Roofs;
 }
@@ -51,6 +53,7 @@ export const emptyBatch = (): Batch => ({
     box: new Bag(),
     ball: new Bag(),
     lump: new Bag(),
+    twig: new Bag(),
     cone: new Bag(),
     roofs: { positions: [], normals: [], uvs: [], colours: [] },
 });

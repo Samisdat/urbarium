@@ -84,7 +84,7 @@ was dann noch offen ist, wird gewürfelt. Die Summe je Blatt muss aufgehen.
 | Wiese | Talboden, nasser Boden | Kopfweiden |
 | Acker | guter Boden, sanfter Hang | Nutzung der mittleren Böden |
 | Weide | staunass, mager, dazu die Brache | Hecken, einzelne Bäume |
-| Niederwald | steil, mager | Alter jedes Schlags, bis 20 Jahre |
+| Niederwald | nah am Dorf, sonst steil und mager | Alter jedes Schlags, bis 20 Jahre ([ADR 0046](../adrs/0046-niederwald.md)) |
 | Wald für die Schweinemast | flacher, weiter weg | alte Eichen und Buchen |
 
 - **Zwischen Zaun und Acker** liegt immer Garten, Wiese oder Weide.

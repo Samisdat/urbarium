@@ -2,6 +2,7 @@ import { styled } from '@linaria/react';
 import { useEffect, useMemo, useRef } from 'react';
 
 import { labelsOf } from '../labels.ts';
+import { treesOf } from '../land.ts';
 import { SceneLabel } from '../SceneLabels.tsx';
 import { ringsOf, selectionAt } from '../things.ts';
 import { ObliqueControls, TURN, ZOOM } from './ObliqueControls.tsx';
@@ -10,7 +11,7 @@ import { useStage } from './useStage.ts';
 import type { Selection } from '../../map/InfoCard.tsx';
 import type { MapTarget } from '../../map/MapView.tsx';
 import type { Look } from './stage.ts';
-import type { Scene } from '@urbarium/scene';
+import type { Position, Scene } from '@urbarium/scene';
 import type { KeyboardEvent, PointerEvent } from 'react';
 
 const Canvas = styled.canvas`
@@ -89,7 +90,8 @@ export function ObliqueView({ scene, target, selected, onSelect }: ObliqueViewPr
 
     useEffect(() => {
         const [east, north] = scene.centre;
-        stage.current?.mark(ringsOf(scene, selected).map(ring => ring.map(([x, y]) => [x - east, y - north])));
+        const rings = ringsOf(scene, selected).map(ring => ring.map(([x, y]): Position => [x - east, y - north]));
+        stage.current?.mark(rings, selected?.kind === 'land' ? treesOf(scene, selected.id) : undefined);
     }, [selected, scene, stage, state]);
 
     const pressed = useRef<{ x: number; y: number }>(undefined);

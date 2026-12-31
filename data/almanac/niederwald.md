@@ -16,8 +16,20 @@ sections:
   - title: "Welche Bäume?"
     text: "Eiche, Hainbuche, Hasel, Birke, Linde und Erle treiben gut wieder aus. Buchen können das schlecht."
     sources: [spektrum-niederwald]
+  - title: "Warum genau so viele Stücke?"
+    text: "Man teilte den Wald in so viele Schläge, wie das Holz Jahre zum Wachsen brauchte. Jedes Jahr kam einer dran, so ging das Holz nie aus."
+    sources: [waldwissen-niederwald]
+  - title: "Und das Vieh?"
+    text: "Es musste ein paar Jahre draußen bleiben, sonst hätte es die jungen Triebe abgefressen."
+    sources: [lwl-waldnutzung]
+  - title: "Die großen Bäume dazwischen"
+    text: "Einzelne Eichen ließ man stehen. Sie gaben Bauholz, Eicheln und Samen."
+    sources: [lwl-waldnutzung]
+  - title: "Im Bergischen Land"
+    text: "Reste solcher Bauernwälder gibt es hier noch, erkennbar an mehrstämmigen Hainbuchen. Für Düssel ist um 1300 keiner belegt."
+    sources: [kuladig-niederwald-niederflosbach]
   - title: "Auf dieser Karte"
-    text: "Er ist noch nicht eingezeichnet. Das kommt als Nächstes."
+    text: "Das Dorf braucht gerechnet 63 t Brennholz im Jahr. Dafür reichen 20 Schläge mit zusammen rund 33 ha."
     sources: []
 related: [brennholz, kalk, schmiede, zaun]
 ---

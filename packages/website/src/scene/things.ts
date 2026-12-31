@@ -1,6 +1,7 @@
 import { cornersOf, isBox, isLine, stripAt, thingAt, yardAt } from '@urbarium/scene';
 
 import { cornersOfStrip, idOf, siblingsOf, stripOf } from './field.ts';
+import { landAt } from './land.ts';
 
 import type { Selection } from '../map/InfoCard.tsx';
 import type { AlmanacEntry } from '@urbarium/data';
@@ -119,7 +120,9 @@ export function selectionAt(scene: Scene, spot: Position, metresPerPixel: number
     const yard = hit?.part ?? yardAt(scene.parts, spot);
     if (yard !== undefined) return { kind: 'part', id: yard.id };
     const strip = stripAt(scene.furlongs, spot);
-    return strip && { kind: 'field', id: idOf(strip) };
+    if (strip !== undefined) return { kind: 'field', id: idOf(strip) };
+    const land = landAt(scene, spot);
+    return land === undefined ? undefined : { kind: 'land', id: land };
 }
 
 /** Left side there, right side back. */
@@ -177,6 +180,7 @@ export function ringsOf(scene: Scene, selected: Selection | undefined): Position
         const strip = stripOf(scene, selected.id);
         return strip === undefined ? [] : [strip, ...siblingsOf(scene, strip)].map(cornersOfStrip);
     }
+    if (selected?.kind === 'land') return scene.grounds.find(({ id }) => id === selected.id)?.rings ?? [];
     if (selected?.kind === 'part') {
         const part = scene.parts.find(({ id }) => id === selected.id);
         return part === undefined ? [] : [yardOf(part)];

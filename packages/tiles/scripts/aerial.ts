@@ -3,18 +3,16 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { loadDataset } from '@urbarium/data';
-import { AERIAL_LEVELS, COVERAGE, resolutionOf, TILE_SIZE, tileBounds, tilePath, tilesIn } from '@urbarium/grid';
+import { AERIAL_LEVELS, resolutionOf, TILE_SIZE, tileBounds, tilePath, tilesIn } from '@urbarium/grid';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { blur2 } from 'd3-array';
 import sharp from 'sharp';
 
 import { AERIAL_DIR, AERIAL_FINGERPRINT, aerialFingerprint, FAR, farBounds, RENDERER } from '../src/aerial/files.ts';
 import { numbersFor } from '../src/aerial/numbers.ts';
-import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from '../src/fingerprint.ts';
+import { DATA_DIR, HEIGHTS_FILE } from '../src/fingerprint.ts';
 import { loadTerrain } from '../src/heights.ts';
-import { estimateLandUse, sampler } from '../src/landuse.ts';
-import { loadSoil } from '../src/soil-hints.ts';
+import { sampler } from '../src/landuse.ts';
 
 import type { Bounds } from '@urbarium/grid';
 import type { Scene } from '@urbarium/scene';
@@ -22,7 +20,6 @@ import type { Scene } from '@urbarium/scene';
 /** The credit that the licence of the soil map asks for travels inside every picture (ADR 0011). */
 const CREDIT =
     'Rekonstruktion, gerechnet, kein Foto. Daten: Urbarium; Geobasis NRW; Geologischer Dienst NRW, Bodenkarte 1:50 000, dl-de/by-2-0, verändert';
-const USES = ['wood', 'arable', 'meadow', 'pasture'] as const;
 /** Pixels are calculated twice as fine as they are shown. */
 const FINER = 2;
 /** Shadows and crowns reach in from outside. */
@@ -30,19 +27,10 @@ const MARGIN = 36;
 /** Metres per pixel of the ground in the oblique view. */
 const GROUND = 0.5;
 
-const data = loadDataset(DATA_DIR);
-if (data.errors.length > 0) throw new Error(data.errors.join('\n'));
 const raw = await loadTerrain(HEIGHTS_FILE);
 const smooth = { data: [...raw.heights], width: raw.width, height: raw.height };
 blur2(smooth, 1);
 const terrain = { ...raw, heights: smooth.data };
-const land = estimateLandUse(raw, await loadSoil(SOIL_FILE), data, COVERAGE);
-const uses = new Float32Array(land.columns * land.rows * USES.length);
-for (const [layer, use] of USES.entries()) {
-    const mask = { data: land.uses.map(other => Number(other === use)), width: land.columns, height: land.rows };
-    blur2(mask, 0.55);
-    uses.set(mask.data, layer * land.columns * land.rows);
-}
 
 const work = mkdtempSync(join(tmpdir(), 'urbarium-'));
 const renderer = join(work, 'renderer');
@@ -62,7 +50,7 @@ const grow = ({ west, east, south, north }: Bounds): Bounds => ({
 async function renderBlock(scene: Scene, area: Bounds, metres = finest / FINER) {
     const bounds = grow(area);
     const [input, output] = [join(work, 'numbers'), join(work, 'block')];
-    writeFileSync(input, numbersFor(scene, bounds, metres, { terrain, land, uses }));
+    writeFileSync(input, numbersFor(scene, bounds, metres, terrain));
     execFileSync(renderer, [input, output], { stdio: 'inherit' });
     const size = {
         width: Math.round((bounds.east - bounds.west) / metres),

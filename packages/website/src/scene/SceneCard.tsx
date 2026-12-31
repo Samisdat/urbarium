@@ -2,6 +2,7 @@ import { InfoCard } from '../map/InfoCard.tsx';
 import { AlmanacText, Links } from './cardParts.tsx';
 import { stripOf } from './field.ts';
 import { FieldInfo } from './FieldInfo.tsx';
+import { LandCard } from './LandCard.tsx';
 import { PartCard } from './PartCard.tsx';
 import { ThingCard } from './ThingCard.tsx';
 import { hitOf } from './things.ts';
@@ -45,6 +46,7 @@ export function SceneCard({ selected, scene, villages, ...rest }: SceneCardProps
     const { kind, id } = selected;
     const key = `${kind} ${id}`;
     if (kind === 'entry') return <EntryCard {...{ key, id, world }} />;
+    if (kind === 'land') return <LandCard {...{ key, id, world }} />;
     if (kind === 'village') return <VillageCard {...{ key, world }} />;
     if (kind === 'field') {
         const strip = stripOf(world.scene, id);

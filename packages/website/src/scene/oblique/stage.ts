@@ -50,8 +50,8 @@ export interface Stage {
     project: (x: number, y: number, lift: number) => { left: number; top: number } | undefined;
     /** What lies under a pixel, on the ground of the scene, and the metres that a pixel covers there. Undefined in the sky. */
     pick: (left: number, top: number) => [spot: Position, metresPerPixel: number] | undefined;
-    /** Draws an edge around pieces of ground, the first one strongest. */
-    mark: (rings: readonly Position[][]) => void;
+    /** Draws an edge around pieces of ground, the first one strongest, `lift` metres above the ground. */
+    mark: (rings: readonly Position[][], lift?: number) => void;
     resize: (width: number, height: number) => void;
     dispose: () => void;
 }
@@ -204,8 +204,8 @@ export async function openStage(canvas: HTMLCanvasElement, scene: Scene, onDraw:
     return {
         look,
         pick: (left, top) => pickOn(left, top, size),
-        mark: rings => {
-            markOn(rings);
+        mark: (rings, lift) => {
+            markOn(rings, lift);
             wake();
         },
         lookAt: change => {

@@ -62,9 +62,6 @@ struct Env {
     int W, H;
     D x0, y0, res;
     F *ter, *surf, *alb;
-    const F *use;
-    int uc, ur;
-    D uw, un;
     const F *dem;
     int dw, dh;
     D dx0, dy0, dc;
@@ -73,6 +70,9 @@ struct Env {
     /** Which bundle of strips lies here, how far its edge is, and the strip in it. */
     vector<int> fu, st;
     vector<F> fe, fq, fend;
+    /** Which wood or meadow lies here, or -1 on pasture, and metres to its edge. */
+    vector<int> gr;
+    vector<F> ge;
 };
 static F dem(const Env &e, D x, D y) {
     D u = (x - e.dx0) / e.dc - .5, v = (e.dy0 - y) / e.dc - .5;
@@ -95,22 +95,6 @@ static F dem(const Env &e, D x, D y) {
             r += q[m] * p[n] * e.dem[(j + m - 1) * e.dw + i + n - 1];
     return r;
 }
-static void uses(const Env &e, D x, D y, F *o) {
-    D wx = x + (fbm(x / 38, y / 38, 901, 3) - .5) * 46, wy = y + (fbm(x / 38, y / 38, 902, 3) - .5) * 46;
-    D u = (wx - e.uw) / 32 - .5, v = (e.un - wy) / 32 - .5;
-    u = min(max(u, 0.), (D)e.uc - 1.001);
-    v = min(max(v, 0.), (D)e.ur - 1.001);
-    int i = u, j = v;
-    F a = u - i, b = v - j;
-    for (int k = 0; k < 4; k++) {
-        const F *g = e.use + k * e.uc * e.ur;
-        o[k] = mix(mix(g[j * e.uc + i], g[j * e.uc + i + 1], a),
-                   mix(g[(j + 1) * e.uc + i], g[(j + 1) * e.uc + i + 1], a), b);
-    }
-    // The model only says where ploughland fits. Real fields are furlongs, what is left between them is grass.
-    o[3] = max(o[3], o[1]);
-    o[1] = 0;
-}
 static vector<D> TL;
 static void tree(Env &e, D x, D y, F R, F h, int kind, uint32_t id) {
     TL.insert(TL.end(), {x, y, R, h, (D)kind});
@@ -126,6 +110,8 @@ static void tree(Env &e, D x, D y, F R, F h, int kind, uint32_t id) {
         c = mx(rgb(82, 94, 62), rgb(108, 113, 78), t); // birch, willow
     else if (kind == 3)
         c = mx(rgb(84, 94, 56), rgb(104, 108, 68), t); // fruit
+    else if (kind == 5)
+        c = h < 4 ? mx(rgb(104, 118, 62), rgb(126, 134, 76), t) : mx(rgb(78, 92, 50), rgb(100, 112, 62), t); // shoots
     else
         c = mx(rgb(64, 74, 42), rgb(96, 96, 54), t); // shrub
     c = mu(c, .86 + .28 * t2);
@@ -225,6 +211,52 @@ static void layFurlongs(Env &e) {
             }
     }
 }
+enum { COPPICE, HIGH, MEADOW, PASTURE };
+/** A wood or meadow: rings one after another, each closed for itself. */
+struct Ground {
+    int use, age;
+    vector<vector<D>> px, py;
+};
+static vector<Ground> GR;
+/** Writes woods and meadows into the picture, once for all that ask later. */
+static void layGrounds(Env &e) {
+    size_t N = (size_t)e.W * e.H;
+    e.gr.assign(N, -1);
+    e.ge.assign(N, 99);
+    for (size_t q = 0; q < GR.size(); q++) {
+        const Ground &g = GR[q];
+        const auto &ox = g.px[0], &oy = g.py[0];
+        const D reach = 8;
+        int a = max(0, (int)((*min_element(ox.begin(), ox.end()) - reach - e.x0) / e.res)),
+            b = min(e.W - 1, (int)((*max_element(ox.begin(), ox.end()) + reach - e.x0) / e.res)),
+            c = max(0, (int)((e.y0 - *max_element(oy.begin(), oy.end()) - reach) / e.res)),
+            d = min(e.H - 1, (int)((e.y0 - *min_element(oy.begin(), oy.end()) + reach) / e.res));
+        for (int j = c; j <= d; j++)
+            for (int i = a; i <= b; i++) {
+                size_t k = (size_t)j * e.W + i;
+                if (e.gr[k] >= 0)
+                    continue;
+                D X = e.x0 + (i + .5) * e.res, Y = e.y0 - (j + .5) * e.res;
+                D x = X + (fbm(X / 26, Y / 26, 931, 3) - .5) * 14, y = Y + (fbm(X / 26, Y / 26, 932, 3) - .5) * 14;
+                bool in = false;
+                D edge = 1e9;
+                for (size_t r = 0; r < g.px.size(); r++)
+                    for (size_t m = 0, n = g.px[r].size(), l = n - 1; m < n; l = m++) {
+                        D ax = g.px[r][l], ay = g.py[r][l], bx = g.px[r][m], by = g.py[r][m];
+                        if ((ay > y) != (by > y) && x < ax + (y - ay) / (by - ay) * (bx - ax))
+                            in = !in;
+                        D dx = bx - ax, dy = by - ay,
+                          t = min(1., max(0., ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy + 1e-9)));
+                        edge = min(edge, hypot(x - ax - t * dx, y - ay - t * dy));
+                    }
+                if (!in)
+                    continue;
+                e.gr[k] = q;
+                e.ge[k] = edge;
+            }
+    }
+}
+static int useAt(const Env &e, size_t k) { return e.gr[k] < 0 ? PASTURE : GR[e.gr[k]].use; }
 static void stook(Env &e, D x, D y, F R, uint32_t id) {
     TL.insert(TL.end(), {x, y, R, 1.4, 9});
     int x0 = max(0, (int)((x - R - e.x0) / e.res)), x1 = min(e.W - 1, (int)((x + R - e.x0) / e.res) + 1),
@@ -243,8 +275,7 @@ static void stook(Env &e, D x, D y, F R, uint32_t id) {
             e.alb[3 * k + 2] = q.b;
         }
 }
-static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur, D uw, D un, const F *dm, int dw,
-                  int dh, D dx0, D dy0, D dc, const D *seg, int ns, const D *pat, int np, const D *bld, int nb,
+static void build(int W, int H, D x0, D y0, D res, const F *dm, int dw, int dh, D dx0, D dy0, D dc, const D *seg, int ns, const D *pat, int np, const D *bld, int nb,
                   const D *tr, int nt, const D *wal, int nw, F *ter, F *surf, F *alb, F *bare) {
     TL.clear();
     Env e;
@@ -256,11 +287,6 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
     e.ter = ter;
     e.surf = surf;
     e.alb = alb;
-    e.use = use;
-    e.uc = uc;
-    e.ur = ur;
-    e.uw = uw;
-    e.un = un;
     e.dem = dm;
     e.dw = dw;
     e.dh = dh;
@@ -320,6 +346,7 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
             }
     }
     layFurlongs(e);
+    layGrounds(e);
     // Ground
     for (int j = 0; j < H; j++)
         for (int i = 0; i < W; i++) {
@@ -328,12 +355,8 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
             ter[k] = dem(e, X, Y);
             F z = 0;
             C c;
-            F u[4];
-            uses(e, X, Y, u);
-            int m = 0;
-            for (int q = 1; q < 4; q++)
-                if (u[q] > u[m])
-                    m = q;
+            int use = useAt(e, k);
+            int m = use == PASTURE ? 3 : use == MEADOW ? 2 : 0;
             F ds = e.ds[k];
             if (ds < 14 + 10 * vn(X / 40, Y / 40, 8) && m != 0)
                 m = 2;
@@ -354,6 +377,13 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
             else if (m == 0) {
                 c = mx(rgb(82, 80, 48), rgb(104, 102, 58), n2);
                 c = mx(c, rgb(92, 76, 52), sm(.5, .7, n1) * .5f);
+                if (use == COPPICE) {
+                    // Light reaches the ground for a few years: brushwood first, then grass and brambles
+                    F open = sm(5, 0, GR[e.gr[k]].age);
+                    C cut = mx(rgb(142, 124, 90), rgb(118, 122, 72), sm(0, 3, GR[e.gr[k]].age) * .7f + .3f * n2);
+                    c = mx(c, mx(cut, rgb(96, 78, 56), sm(.55, .8, n2) * .6f), open);
+                    c = mx(c, rgb(134, 118, 84), sm(1.7f, .7f, e.ge[k]) * .8f);
+                }
             } else if (m == 2) { // meadow, partly mown
                 D sx = X / 85, sy = Y / 85;
                 F b1 = 9, b2 = 9;
@@ -732,10 +762,8 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 F ds = e.ds[k];
                 if (ds < .8f)
                     continue;
-                F u[4];
-                uses(e, X, Y, u);
-                F oth = max(u[1], max(u[2], u[3]));
-                F w = u[0] - oth;
+                int use = useAt(e, k);
+                bool wood = use == COPPICE || use == HIGH;
                 int fi = e.fu[k];
                 if (fi >= 0) {
                     // Single trees stay on the edge or between two strips, never in the way of the plough
@@ -749,30 +777,29 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 uint32_t id = hs(i, j, sd + 5) >> 4;
                 F gl = fbm(X / 55, Y / 55, 101, 3);
                 F stand = vn(X / 150, Y / 150, 102);
+                if (use == COPPICE) {
+                    // The way around a plot stays open
+                    if (e.ge[k] < 1.5f)
+                        continue;
+                    int age = GR[e.gr[k]].age;
+                    if (mode == 0 && r < .035f)
+                        tree(e, X, Y, 3.2f + 1.6f * r2, 14 + 6 * r3, 0, id);
+                    else if (mode == 1 && r < .93f)
+                        tree(e, X, Y, min(2.f, .6f + .11f * age) * (.8f + .4f * r2),
+                             min(9.f, .9f + .8f * age) * (.8f + .35f * r3), 5, id);
+                    continue;
+                }
                 if (mode == 0) {
-                    F p = sm(-.12, .12, w) * mix(.25f, .97f, sm(.3, .46, gl));
+                    F p = wood ? mix(.35f, .97f, sm(.3, .46, gl)) : 0;
                     if (r < p) {
                         F R = 3.1f + 2.9f * r2;
-                        F h = mix(12.f, 23.f, r3) * (.75f + .25f * sm(-.1, .3, w));
-                        F cop = vn(X / 110, Y / 110, 109);
-                        if (cop > .68f && r3 < .8f) {
-                            R *= .55f;
-                            h *= .42f;
-                        }
-                        tree(e, X, Y, R, h,
-                             cop > .68f && r3 < .8f ? 2
-                             : stand > .5f          ? (r2 > .2f ? 1 : 0)
-                             : r3 > .9f             ? 2
-                                                    : 0,
+                        tree(e, X, Y, R, mix(12.f, 23.f, r3),
+                             stand > .5f ? (r2 > .2f ? 1 : 0)
+                             : r3 > .9f  ? 2
+                                         : 0,
                              id);
-                    } else if (w < 0) {
-                        int mu_ = 0;
-                        for (int q = 1; q < 4; q++)
-                            if (u[q] > u[mu_])
-                                mu_ = q;
-                        F pp = mu_ == 3   ? .008f + .42f * sm(.56, .7, gl)
-                               : mu_ == 2 ? .004f + .05f * sm(.6, .7, gl)
-                                          : .0015f;
+                    } else if (!wood) {
+                        F pp = use == MEADOW ? .004f + .05f * sm(.6, .7, gl) : .008f + .42f * sm(.56, .7, gl);
                         if (ds < 7 && ds > .8f)
                             pp = .62f * sm(.36, .56, vn(X / 45, Y / 45, 107));
                         else if (ds < 14)
@@ -787,16 +814,10 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                         }
                     }
                 } else {
-                    F p = 0;
-                    if (w > -.15f)
-                        p = .55f * sm(-.15, .05, w);
-                    if (w <= 0) {
-                        int mu_ = 0;
-                        for (int q = 1; q < 4; q++)
-                            if (u[q] > u[mu_])
-                                mu_ = q;
+                    F p = wood ? .55f : 0;
+                    if (!wood) {
                         F s = fbm(X / 42, Y / 42, 103, 4);
-                        p = max(p, mu_ == 3 ? .55f * sm(.56, .72, s) + .35f * sm(.6, .7, gl) : 0.f);
+                        p = use == PASTURE ? .55f * sm(.56, .72, s) + .35f * sm(.6, .7, gl) : 0.f;
                         if (ds < 6)
                             p = max(p, .5f * sm(.3, .55, vn(X / 45, Y / 45, 107)));
                     }
@@ -1009,11 +1030,9 @@ int main(int argc, char **argv) {
     vector<D> d(bytes / 8);
     f.seekg(0);
     f.read((char *)d.data(), bytes);
-    int W = d[0], H = d[1], uc = d[5], ur = d[6], dw = d[9], dh = d[10], ns = d[14], np = d[15], nb = d[16], nt = d[17],
-        nw = d[18], nf = d[19];
-    const D *p = d.data() + 20;
-    vector<F> use(p, p + 4 * uc * ur);
-    p += 4 * uc * ur;
+    int W = d[0], H = d[1], dw = d[5], dh = d[6], ns = d[10], np = d[11], nb = d[12], nt = d[13], nw = d[14],
+        nf = d[15], ng = d[16];
+    const D *p = d.data() + 17;
     vector<F> dm(p, p + dw * dh);
     p += dw * dh;
     const D *seg = p;
@@ -1038,13 +1057,28 @@ int main(int argc, char **argv) {
         p += strips;
         FU.push_back(f);
     }
+    for (const D *end = p + ng; p < end;) {
+        Ground g{(int)p[0], (int)p[1], {}, {}};
+        int rings = p[2];
+        p += 3;
+        for (int r = 0; r < rings; r++) {
+            int n = *p++;
+            g.px.emplace_back();
+            g.py.emplace_back();
+            for (int i = 0; i < n; i++, p += 2) {
+                g.px.back().push_back(p[0]);
+                g.py.back().push_back(p[1]);
+            }
+        }
+        GR.push_back(g);
+    }
     if (p != d.data() + d.size()) {
         fprintf(stderr, "wrong number of numbers\n");
         return 1;
     }
     size_t N = (size_t)W * H;
     vector<F> ter(N), surf(N), alb(3 * N), bare(3 * N);
-    build(W, H, d[2], d[3], d[4], use.data(), uc, ur, d[7], d[8], dm.data(), dw, dh, d[11], d[12], d[13], seg, ns, pat,
+    build(W, H, d[2], d[3], d[4], dm.data(), dw, dh, d[7], d[8], d[9], seg, ns, pat,
           np, bld, nb, tr, nt, wal, nw, ter.data(), surf.data(), alb.data(), bare.data());
     // Soft shade in corners needs the height blurred twice, with a small and a large box
     auto blur = [&](D metres) {

@@ -27,8 +27,9 @@ export function aerialFingerprint(): string {
         .filter(file => file.endsWith('.json'))
         .toSorted();
     for (const file of scenes) hash.update(file).update(readFileSync(`${DATA_DIR}/scenes/${file}`));
-    for (const file of readdirSync(`${DATA_DIR}/furlongs`).toSorted())
-        hash.update(file).update(readFileSync(`${DATA_DIR}/furlongs/${file}`));
+    for (const folder of ['furlongs', 'grounds'])
+        for (const file of readdirSync(`${DATA_DIR}/${folder}`).toSorted())
+            hash.update(file).update(readFileSync(`${DATA_DIR}/${folder}/${file}`));
     for (const file of [RENDERER, local('./numbers.ts')]) hash.update(readFileSync(file));
     return hash.digest('hex');
 }

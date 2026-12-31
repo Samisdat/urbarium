@@ -1,9 +1,8 @@
 import { cornersOf, isBox, isLine, isRound, stripsOf } from '@urbarium/scene';
 
 import type { Terrain } from '../heights.ts';
-import type { LandUse } from '../landuse.ts';
 import type { Bounds } from '@urbarium/grid';
-import type { Box, Furlong, Line, Part, Round, Scene, StripState, Thing, ThingKind } from '@urbarium/scene';
+import type { Box, Furlong, Ground, Line, Part, Round, Scene, StripState, Thing, ThingKind } from '@urbarium/scene';
 
 const radians = (degrees = 0) => (degrees * Math.PI) / 180;
 const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach' || kind === 'muehlgraben';
@@ -176,15 +175,19 @@ function furlongNumbers(furlong: Furlong, seed: number): number[] {
     return [radians(angle), from, width, seed, corners.length, looks.length, ...corners.flat(), ...looks];
 }
 
-interface Ground {
-    terrain: Terrain;
-    land: LandUse;
-    /** Four layers after another: wood, arable, meadow, pasture. */
-    uses: Float32Array;
-}
+/** Numbers that renderer.cpp knows the woods and meadows by. */
+const USE: Record<Ground['use'], number> = { niederwald: 0, hochwald: 1, wiese: 2 };
+
+/** Kind, winters since the cut and the number of rings, then every ring with the number of its corners. */
+const groundNumbers = ({ use, age = 0, rings }: Ground): number[] => [
+    USE[use],
+    age,
+    rings.length,
+    ...rings.flatMap(ring => [ring.length, ...ring.flat()]),
+];
 
 /** Everything renderer.cpp needs for one picture, in the order in which it reads it. */
-export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain, land, uses }: Ground): Float64Array {
+export function numbersFor(scene: Scene, area: Bounds, metres: number, terrain: Terrain): Float64Array {
     const things = scene.parts.flatMap(part => part.things);
     const lines = things.filter(isLine);
     const road = lines.filter(({ kind }) => isWater(kind) || kind === 'weg' || kind === 'zugang').flatMap(segments);
@@ -196,6 +199,7 @@ export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain
         ...things.flatMap(bridge),
     ];
     const furlongs = scene.furlongs.flatMap(furlongNumbers);
+    const grounds = scene.grounds.flatMap(groundNumbers);
     const [west, north] = terrain.positionOf(0, 0);
     const [next] = terrain.positionOf(1, 0);
     const head = [
@@ -204,10 +208,6 @@ export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain
         area.west,
         area.north,
         metres,
-        land.columns,
-        land.rows,
-        land.west,
-        land.north,
         terrain.width,
         terrain.height,
         west,
@@ -219,8 +219,9 @@ export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain
         trees.length / 5,
         barriers.length / 7,
         furlongs.length,
+        grounds.length,
     ];
-    const parts = [head, uses, terrain.heights, road, patches, houses, trees, barriers, furlongs];
+    const parts = [head, terrain.heights, road, patches, houses, trees, barriers, furlongs, grounds];
     const numbers = new Float64Array(parts.reduce((sum, part) => sum + part.length, 0));
     let offset = 0;
     for (const part of parts) {

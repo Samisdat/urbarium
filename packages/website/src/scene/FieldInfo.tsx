@@ -1,36 +1,11 @@
-import { styled } from '@linaria/react';
-
 import { SourceLink } from '../map/Certainty.tsx';
 import { InfoCard } from '../map/InfoCard.tsx';
 import { LinkButton, Links } from './cardParts.tsx';
 import { allStrips, factsOf, idOf, middleOfStrip, siblingsOf } from './field.ts';
+import { Steps } from './Steps.ts';
 
 import type { CardWorld } from './cardParts.tsx';
 import type { Strip } from '@urbarium/scene';
-
-const Steps = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-
-    button {
-        min-height: 44px;
-        padding: 0 0.9rem;
-        border: 2px solid var(--yarn-iron-gall);
-        border-radius: 6px;
-        background: var(--surface-card);
-        color: var(--ink-madder);
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    button:focus-visible {
-        outline: 3px solid var(--ink-lapis);
-        outline-offset: 2px;
-    }
-`;
 
 /** The manor belonged to the chapter. Whose land the others worked, nobody has found yet. */
 const MANOR = 'hof-zu-duessel';

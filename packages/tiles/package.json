@@ -10,6 +10,7 @@
   "scripts": {
     "aerial": "tsx scripts/aerial.ts",
     "download": "tsx scripts/download.ts",
+    "grounds": "tsx scripts/grounds.ts",
     "furlongs": "tsx scripts/furlongs.ts",
     "model": "tsx scripts/model.ts",
     "prototype": "tsx scripts/prototype.ts",

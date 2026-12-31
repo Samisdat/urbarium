@@ -4,6 +4,7 @@ import { id, point } from './basics.ts';
 import { zoneSchema } from './furlong.ts';
 
 import type { Furlong } from './furlong.ts';
+import type { Ground } from './ground.ts';
 
 export type { Position } from './basics.ts';
 
@@ -198,4 +199,5 @@ export type Settlement = z.infer<typeof settlementSchema>;
 export interface Scene extends Omit<Settlement, 'farms' | 'herds' | 'zones'> {
     parts: Part[];
     furlongs: Furlong[];
+    grounds: Ground[];
 }

@@ -32,6 +32,5 @@ Dazu will er wissen, wofür etwas gut war, etwa Kalk, ein Niederwald oder ein Pf
 ## Konsequenzen
 
 - Eine neue Art von Ding braucht einen Eintrag im Almanach, sonst wird ein Test rot.
-- Wiesen, Weiden, Wald und die Bäume außerhalb der Höfe sind noch keine Dinge der
-  Szene. Antippen lassen sie sich erst, wenn sie es sind.
+- Wiesen, Weiden und Wald folgen mit ADR 0046.
 - Zwischen dicht stehenden Schafen trifft ein Tipp eher ein Schaf als das Feld darunter.

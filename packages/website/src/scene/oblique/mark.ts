@@ -23,7 +23,7 @@ function bandOf(ring: readonly Position[]): number {
 }
 
 /** A band along the edge of a piece of ground. Lines in WebGL are only a pixel wide. */
-function makeMark(ring: readonly Position[], width: number, height: Height): Mesh {
+function makeMark(ring: readonly Position[], width: number, height: Height, lift: number): Mesh {
     const positions: number[] = [];
     for (const [index, [bx, by]] of ring.entries()) {
         const [ax, ay] = ring.at(index - 1) ?? [bx, by];
@@ -34,7 +34,7 @@ function makeMark(ring: readonly Position[], width: number, height: Height): Mes
         const point = (share: number, side: number) => {
             const x = ax + (bx - ax) * share + nx * side;
             const y = ay + (by - ay) * share + ny * side;
-            return [x, height(x, y) + LIFT, -y];
+            return [x, height(x, y) + lift, -y];
         };
         for (let step = 0; step < count; step++) {
             const [from, to] = [step / count, (step + 1) / count];
@@ -50,12 +50,12 @@ function makeMark(ring: readonly Position[], width: number, height: Height): Mes
 /** Draws an edge around things and pieces of ground instead of the ones before. The first one is the chosen one. */
 export function marker(world: World, height: Height) {
     let marks: Mesh[] = [];
-    return (rings: readonly Position[][]) => {
+    return (rings: readonly Position[][], lift = LIFT) => {
         for (const old of marks) {
             world.remove(old);
             old.geometry.dispose();
         }
-        marks = rings.map((ring, index) => makeMark(ring, bandOf(ring) / (index === 0 ? 1 : 3), height));
+        marks = rings.map((ring, index) => makeMark(ring, bandOf(ring) / (index === 0 ? 1 : 3), height, lift));
         if (marks.length > 0) world.add(...marks);
     };
 }

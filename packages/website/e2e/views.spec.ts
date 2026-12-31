@@ -116,10 +116,21 @@ test('a hen leads to its farm, the farm to the village and the village to its lo
 test('the almanac opens from the list and leads from one entry to the next', async ({ page }) => {
     await page.goto(`/karte?ansicht=plan${VILLAGE}`);
     await page.getByText(/^Wald \(\d+\)$/).click();
-    await page.getByRole('button', { name: 'Niederwald' }).press('Enter');
+    await page.getByRole('button', { name: 'Niederwald', exact: true }).press('Enter');
     const card = page.getByRole('dialog');
     await expect(card.getByText('Was ist das?')).toBeVisible();
     expect(await violations(page)).toEqual([]);
     await card.getByRole('button', { name: 'Kalk', exact: true }).press('Enter');
     await expect(card.getByText('Wofür braucht man Kalk?')).toBeVisible();
+});
+
+test('the coppice opens from the list and leafs from plot to plot', async ({ page }) => {
+    await page.goto(`/karte?ansicht=luftbild${VILLAGE}`);
+    await page.getByRole('button', { name: 'Niederwald am Dorf' }).press('Enter');
+    const card = page.getByRole('dialog');
+    await expect(card.getByRole('heading', { name: 'Niederwald, frisch geschlagen' })).toBeVisible();
+    await expect(card.getByText('Zuletzt im Winter 1302/03')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Älterer Schlag' }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Niederwald, seit 1 Jahr' })).toBeVisible();
 });

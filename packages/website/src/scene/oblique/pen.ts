@@ -95,4 +95,8 @@ export class Pen {
     lump(detail: Detail) {
         this.put(this.batch.lump, detail, 0);
     }
+
+    twig(detail: Detail) {
+        this.put(this.batch.twig, detail, 0);
+    }
 }

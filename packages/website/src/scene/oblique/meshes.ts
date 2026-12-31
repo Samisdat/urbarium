@@ -23,8 +23,8 @@ import type { Bag, Batch, Colour, Roofs } from './bag.ts';
 import type { Height } from './pen.ts';
 
 /** A ball with dents, one metre across like all the other shapes. */
-function lumpShape(): BufferGeometry {
-    const geometry = new IcosahedronGeometry(0.5, 2);
+function lumpShape(detail: number): BufferGeometry {
+    const geometry = new IcosahedronGeometry(0.5, detail);
     const points = geometry.getAttribute('position');
     const point = new Vector3();
     for (let index = 0; index < points.count; index++) {
@@ -79,12 +79,13 @@ function roofMesh({ positions, normals, uvs, colours }: Roofs): Mesh {
     return mesh;
 }
 
-export function meshesOf({ box, ball, lump, cone, roofs }: Batch): Group {
+export function meshesOf({ box, ball, lump, twig, cone, roofs }: Batch): Group {
     const group = new Group();
     group.add(
         copies(box, new BoxGeometry(1, 1, 1), false),
         copies(ball, new SphereGeometry(0.5, 12, 8), false),
-        copies(lump, lumpShape(), true),
+        copies(lump, lumpShape(2), true),
+        copies(twig, lumpShape(1), true),
         copies(cone, new ConeGeometry(0.5, 1, 9), true)
     );
     if (roofs.positions.length > 0) group.add(roofMesh(roofs));
@@ -96,12 +97,15 @@ export type TreeRow = readonly [number, number, number, number, number];
 
 const STOOK = 9;
 const BUSH = 4;
+/** Young stems of a coppice, many from one stump. */
+const SHOOTS = 5;
 const CROWNS: Record<number, Colour> = {
     0: [82, 100, 46],
     1: [76, 98, 44],
     2: [110, 122, 68],
     3: [104, 118, 58],
     4: [86, 102, 48],
+    5: [92, 108, 56],
 };
 /** Trees this close to the middle of the village get a fuller crown. */
 const NEAR = 260;
@@ -118,8 +122,15 @@ export function plant(rows: readonly TreeRow[], batch: Batch, height: Height, co
         const colour = CROWNS[kind] ?? CROWNS[0] ?? [82, 100, 46];
         const crown = (u: number, v: number, lift: number, size: number, tall: number) =>
             pen.lump({ u, v, lift, size: [size, size, tall], colour: pen.vary(colour, 0.12), turn: pen.random() * 6 });
-        if (kind === BUSH) {
-            crown(0, 0, top * 0.45, 2 * radius, top);
+        if (kind === BUSH || kind === SHOOTS) {
+            pen.twig({
+                u: 0,
+                v: 0,
+                lift: top * 0.45,
+                size: [2 * radius, 2 * radius, top],
+                colour: pen.vary(colour, 0.12),
+                turn: pen.random() * 6,
+            });
             continue;
         }
         const isNear = Math.hypot(x, y) < NEAR;

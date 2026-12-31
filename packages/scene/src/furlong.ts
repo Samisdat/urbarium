@@ -95,7 +95,8 @@ export function stripCorners(bundle: Pick<Furlong, 'corners' | 'angle' | 'strips
     return keep(keep(turned, from + index * width, 1), from + (index + 1) * width, -1).map(back);
 }
 
-const isInside = ([x, y]: Position, corners: readonly Position[]) =>
+/** Whether a spot lies in a ring. */
+export const isInside = ([x, y]: Position, corners: readonly Position[]) =>
     corners.reduce((isIn, [bx, by], index) => {
         const [ax, ay] = corners.at(index - 1) ?? [bx, by];
         return ay > y !== by > y && x < ax + ((y - ay) / (by - ay)) * (bx - ax) ? !isIn : isIn;
