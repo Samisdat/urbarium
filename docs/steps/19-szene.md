@@ -242,8 +242,9 @@ Plan**.
 
 1. **Der Rang entscheidet.** Der Kötter hat Hühner und ein Beet, der große Bauer
    Pferde und Wagen.
-2. **Ein fester Tag im Jahr.** Sonst stehen Garben neben Apfelblüten. Vorschlag:
-   Anfang September, mit reifem Obst und Stoppelfeldern.
+2. **Ein fester Tag im Jahr:** der 12. August 1303
+   ([ADR 0043](../adrs/0043-tag-im-jahr.md)). Sonst stehen Garben neben Apfelblüten.
+   Was nicht das ganze Jahr da ist, nennt seinen Zeitraum.
 3. **Nähe hat Gründe.** Der Backofen steht weg vom Strohdach, die Bienen stehen
    weg vom Weg, der Mist liegt nah am Stall.
 4. **Nicht jeder hat alles.** Jeder Hof würfelt für sich, und manches ist kaputt
@@ -340,7 +341,7 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
 - [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
 - [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist in den Daten als ergänzt eingetragen.
-- [ ] **Regel:** Alles in der Szene passt zur selben Jahreszeit.
+- [ ] **Regel:** Alles in der Szene passt zum 12. August. Was nicht das ganze Jahr da ist, nennt seinen Zeitraum.
 - [ ] **Regel:** Benachbarte Höfe haben eine gemeinsame Zaunlinie.
 - [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
 - [ ] **Regel:** Keine belegte Person steht an einem ergänzten Haus.
@@ -360,5 +361,5 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - Regeln für Dörfer und Höfe (#101)
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf
-- Der feste Tag im Jahr ist noch nicht entschieden
+- Die Zeiträume im Jahr und der Regler mit zehn Tagen (ADR 0043)
 - Heutige Gebäude des Landes als Eingabe für den Plan, mit Lizenz geprüft

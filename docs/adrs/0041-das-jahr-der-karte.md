@@ -82,7 +82,8 @@ Angermund, Heinrich Flecke in Langel und Lank und den Streit um den Hof Kappel.
 - **1300 behalten.** Kostet nichts, bleibt aber glatt und ohne Wetterbericht.
 - **„Um 1300“ ohne festes Jahr.** Ehrlicher bei den Belegen, aber dann haben
   Biografien kein Alter, kein Wetter und keine Ereignisse.
-- **Ein Zeitregler.** Nicht geplant (ADR 0023).
+- **Ein Zeitregler durch die Jahrhunderte.** Nicht geplant (ADR 0023). Den Tag im
+  Jahr regelt ADR 0043.
 
 ## Konsequenzen
 
@@ -104,7 +105,6 @@ Angermund, Heinrich Flecke in Langel und Lank und den Streit um den Hof Kappel.
 - Ob das Ende der Silberkaule wirklich 1301 heißt oder nur „irgendwann danach“
 - Wetter und Ernte am Niederrhein, etwa aus Kölner Quellen
 - Originalstelle zum Straßburger Wein und bessere Belege als Wikipedia
-- Der Tag im Jahr, den die Karte zeigt
 
 ## Quellen
 
