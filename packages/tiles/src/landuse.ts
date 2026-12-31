@@ -1,4 +1,4 @@
-import { COVERAGE } from '@urbarium/grid';
+import { areaAt, contains } from '@urbarium/grid';
 import { blur2 } from 'd3-array';
 
 import { applyActivities, readFindings, resistanceOf } from './evidence.ts';
@@ -8,7 +8,7 @@ import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
 import type { Soil } from './soil-hints.ts';
 import type { Dataset } from '@urbarium/data';
-import type { Point } from '@urbarium/grid';
+import type { Bounds, Point } from '@urbarium/grid';
 
 /** What the estimate rests on in every time (ADR 0015). The amounts come from the period (ADR 0023). */
 export const ASSUMPTIONS = {
@@ -37,7 +37,6 @@ export interface LandUse {
     reasons: string[];
     /** Direction of the contour line in every cell, in radians: fields are ploughed along the slope. */
     along: number[];
-    shares: Record<Use, number>;
     farms: number;
 }
 
@@ -98,23 +97,25 @@ export function dense(points: readonly (readonly [number, number])[]): Point[] {
  * Estimates the use of the land at the time of the map. The amounts come from the literature, the places
  * from hints: old woods, soil, slope, wet ground and the distance to farms.
  */
-export function estimateLandUse(terrain: Terrain, soil: Soil, data: LandData): LandUse {
-    const columns = Math.round((COVERAGE.east - COVERAGE.west) / CELL);
-    const rows = Math.round((COVERAGE.north - COVERAGE.south) / CELL);
+export function estimateLandUse(terrain: Terrain, soil: Soil, data: LandData, area: Bounds): LandUse {
+    const columns = Math.ceil((area.east - area.west) / CELL);
+    const rows = Math.ceil((area.north - area.south) / CELL);
     const cells: Point[] = Array.from({ length: columns * rows }, (_, index) => ({
-        x: COVERAGE.west + ((index % columns) + 0.5) * CELL,
-        y: COVERAGE.north - (Math.floor(index / columns) + 0.5) * CELL,
+        x: area.west + ((index % columns) + 0.5) * CELL,
+        y: area.north - (Math.floor(index / columns) + 0.5) * CELL,
     }));
     const { at, gradient } = sampler(terrain);
     const waters = data.lines
         .filter(({ kind }) => kind === 'fluss' || kind === 'bach')
-        .map(({ points }) => dense(points).filter(({ x, y }) => isNear([[x, y]])))
+        .map(({ points }) => dense(points).filter(({ x, y }) => isNear([[x, y]], area)))
         .filter(points => points.length > 0);
     const oldWoods = data.areas.flatMap(({ rings }) => rings.map(ring => ring.map(([x, y]) => ({ x, y }))));
     const farms = [
         ...data.farms.map(([x, y]) => ({ x, y })),
         ...data.places.map(({ east, north }) => ({ x: east, y: north })),
     ];
+
+    const ownFarms = data.farms.filter(([x, y]) => contains(area, x, y)).length;
 
     const evidence = readFindings(cells, data.findings);
     const slopes = cells.map(gradient);
@@ -157,7 +158,7 @@ export function estimateLandUse(terrain: Terrain, soil: Soil, data: LandData): L
     const woods = fill('wood', Math.round(cells.length * data.period.woodShare), wooded);
     const arable = fill(
         'arable',
-        Math.round((data.farms.length * data.period.arablePerFarm * 10_000) / CELL ** 2),
+        Math.round((ownFarms * data.period.arablePerFarm * 10_000) / CELL ** 2),
         cells.map((_, index) => -(steep[index] ?? 0) - 1.5 * (remote[index] ?? 0)),
         woods
     );
@@ -171,23 +172,45 @@ export function estimateLandUse(terrain: Terrain, soil: Soil, data: LandData): L
         return evidence.hinted(index) ?? { use: 'pasture', reason: 'modell' };
     });
     const uses = decided.map(({ use }) => use);
-    const share = (use: Use) => uses.filter(other => other === use).length / uses.length;
     return {
         columns,
         rows,
         cell: CELL,
-        west: COVERAGE.west,
-        north: COVERAGE.north,
+        west: area.west,
+        north: area.north,
         uses,
         reasons: decided.map(({ reason }) => reason),
         along: slopes.map(({ x, y }) => Math.atan2(-x, -y)),
-        shares: {
-            wood: share('wood'),
-            arable: share('arable'),
-            meadow: share('meadow'),
-            pasture: share('pasture'),
-            orchard: share('orchard'),
-        },
-        farms: data.farms.length,
+        farms: ownFarms,
+    };
+}
+
+/** An area with fine tiles and the land in it. */
+export interface Detail {
+    area: Bounds;
+    land: LandUse;
+}
+
+/** How much of the finished ground has each use. Where areas overlap, only the first one counts. */
+export function sharesOf(details: readonly Detail[]): Record<Use, number> {
+    const areas = details.map(({ area }) => area);
+    const counts: Record<Use, number> = { wood: 0, arable: 0, meadow: 0, pasture: 0, orchard: 0 };
+    let total = 0;
+    for (const [owner, { area, land }] of details.entries()) {
+        for (const [index, use] of land.uses.entries()) {
+            // The last cells may reach over the edge. They still belong to the area.
+            const x = Math.min(area.east - 1, land.west + ((index % land.columns) + 0.5) * land.cell);
+            const y = Math.max(area.south + 1, land.north - (Math.floor(index / land.columns) + 0.5) * land.cell);
+            if (use === undefined || areaAt(areas, x, y) !== owner) continue;
+            counts[use]++;
+            total++;
+        }
+    }
+    return {
+        wood: counts.wood / total,
+        arable: counts.arable / total,
+        meadow: counts.meadow / total,
+        pasture: counts.pasture / total,
+        orchard: counts.orchard / total,
     };
 }

@@ -1,4 +1,4 @@
-import { COVERAGE, resolutionOf, smoothPath, TILE_SIZE, tileBounds, tilesIn } from '@urbarium/grid';
+import { resolutionOf, smoothPath, TILE_SIZE, tileBounds, tilesIn } from '@urbarium/grid';
 
 import { cottage, DEFS, hill, INK, place, satin, tree } from './embroidery/index.ts';
 import { drawFields } from './fields.ts';
@@ -17,14 +17,19 @@ import type { Bounds, Point } from '@urbarium/grid';
 
 type GroundData = Pick<Dataset, 'places' | 'lines' | 'farms'>;
 
+interface Frame {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+}
+
 /** One drawing for a block of tiles. Units are tile pixels, two for every CSS pixel. */
 export interface Ground {
     svg: string;
     size: { width: number; height: number };
-    /** Everything right of it lies outside the covered area and gets cut off. */
-    right: number;
-    /** The same below. COVERAGE ends with a tile, EXTENT does not. */
-    bottom: number;
+    /** The covered area. Everything outside of it gets cut off, because areas do not have to end with a tile. */
+    frame: Frame;
     /** Column and row of the first tile. */
     origin: { column: number; row: number };
 }
@@ -43,7 +48,7 @@ interface Scene {
     /** Farmsteads that have no entry of their own. */
     farms: Point[];
     /** The part of the drawing that is covered by data. */
-    frame: { left: number; top: number; right: number; bottom: number };
+    frame: Frame;
 }
 
 const UNITS: Record<number, number> = { 3: 0.55, 4: 0.8 };
@@ -164,7 +169,15 @@ export interface Drawing {
 /**
  * Prepares one zoom level of an area. All positions count from its first tile, so blocks of any size fit together.
  */
-export function drawLevel(level: number, area: Bounds, terrain: Terrain, data: GroundData, land: LandUse): Drawing {
+export function drawLevel(
+    level: number,
+    area: Bounds,
+    terrain: Terrain,
+    data: GroundData,
+    land: LandUse,
+    /** Set when one block holds the whole area, so nothing has to be cut into pieces. */
+    isWhole = false
+): Drawing {
     const tiles = tilesIn(area, level);
     const [first] = tiles;
     const last = tiles.at(-1);
@@ -183,7 +196,6 @@ export function drawLevel(level: number, area: Bounds, terrain: Terrain, data: G
         const row = Math.floor((land.north - north + y * resolution) / land.cell);
         return column < 0 || column >= land.columns || row < 0 ? -1 : row * land.columns + column;
     };
-    const isWhole = area === COVERAGE;
     const contourLines = contourPieces(terrain, level, toPixel, isWhole);
     const woods = woodPieces(land, toPixel);
     const base: Omit<Scene, 'canvas'> = {
@@ -233,16 +245,20 @@ export function drawLevel(level: number, area: Bounds, terrain: Terrain, data: G
         return {
             svg,
             size: { width: box.width, height: box.height },
-            right: Math.round(bottomRight.x) - box.left,
-            bottom: Math.round(bottomRight.y) - box.top,
+            frame: {
+                left: Math.round(topLeft.x) - box.left,
+                top: Math.round(topLeft.y) - box.top,
+                right: Math.round(bottomRight.x) - box.left,
+                bottom: Math.round(bottomRight.y) - box.top,
+            },
             origin: { column: first.column + firstColumn, row: first.row + firstRow },
         };
     };
     return { block, columns: last.column - first.column + 1, rows: last.row - first.row + 1 };
 }
 
-/** The embroidered area around Düssel in one piece. */
-export function drawGround(level: number, terrain: Terrain, data: GroundData, land: LandUse): Ground {
-    const { block, columns, rows } = drawLevel(level, COVERAGE, terrain, data, land);
+/** A small area in one piece. */
+export function drawGround(level: number, area: Bounds, terrain: Terrain, data: GroundData, land: LandUse): Ground {
+    const { block, columns, rows } = drawLevel(level, area, terrain, data, land, true);
     return block([0, columns - 1], [0, rows - 1]);
 }

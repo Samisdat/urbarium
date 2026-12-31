@@ -1,4 +1,4 @@
-import { COVERAGE, EXTENT } from '@urbarium/grid';
+import { areaAt, EXTENT } from '@urbarium/grid';
 import { blur2 } from 'd3-array';
 
 import { applyActivities, resistanceOf } from './evidence.ts';
@@ -7,7 +7,7 @@ import { plainCells } from './plain.ts';
 
 import type { Use } from './evidence.ts';
 import type { Terrain } from './heights.ts';
-import type { LandUse } from './landuse.ts';
+import type { Detail, LandUse } from './landuse.ts';
 import type { Soil } from './soil-hints.ts';
 import type { Dataset } from '@urbarium/data';
 
@@ -74,7 +74,12 @@ function lowCells(
  * the land they need. The plain has its own share of woods, otherwise the hills would take them all. Fields are left
  * out, because nothing says where they were.
  */
-export function estimateOverview(terrain: Terrain, soil: Soil, data: OverviewData, detail: LandUse): LandUse {
+export function estimateOverview(
+    terrain: Terrain,
+    soil: Soil,
+    data: OverviewData,
+    details: readonly Detail[]
+): LandUse {
     const columns = (EXTENT.east - EXTENT.west) / CELL;
     const rows = (EXTENT.north - EXTENT.south) / CELL;
     const { at, gradient } = sampler(terrain);
@@ -117,10 +122,13 @@ export function estimateOverview(terrain: Terrain, soil: Soil, data: OverviewDat
         ...woodsOf(false, Math.round(cells.length * data.period.woodShare) - inPlain),
     ]);
 
-    const inDetail = ({ x, y }: { x: number; y: number }): number | undefined => {
-        if (x < COVERAGE.west || x >= COVERAGE.east || y <= COVERAGE.south || y > COVERAGE.north) return undefined;
-        const column = Math.floor((x - detail.west) / detail.cell);
-        return Math.floor((detail.north - y) / detail.cell) * detail.columns + column;
+    const areas = details.map(({ area }) => area);
+    /** The fine estimate wins wherever there is one. */
+    const inDetail = ({ x, y }: { x: number; y: number }): Use | undefined => {
+        const land = details[areaAt(areas, x, y)]?.land;
+        if (land === undefined) return undefined;
+        const column = Math.floor((x - land.west) / land.cell);
+        return land.uses[Math.floor((land.north - y) / land.cell) * land.columns + column];
     };
     const guess = (index: number): Use | undefined => {
         if (wet.has(index)) return 'meadow';
@@ -129,12 +137,9 @@ export function estimateOverview(terrain: Terrain, soil: Soil, data: OverviewDat
         if (woods.has(index)) return 'wood';
         return slopeOf(index) > GENTLE ? 'pasture' : undefined;
     };
-    const uses = cells.map((cell, index) => {
-        const known = inDetail(cell);
-        return known === undefined ? guess(index) : detail.uses[known];
-    });
+    const uses = cells.map((cell, index) => inDetail(cell) ?? guess(index));
     return {
-        ...detail,
+        farms: details.reduce((sum, { land }) => sum + land.farms, 0),
         columns,
         rows,
         cell: CELL,

@@ -40,17 +40,6 @@ export function visibleBounds({ x, y, scale }: Camera, { width, height }: Size):
     };
 }
 
-/** The shared part of two areas, or undefined when they do not touch. */
-export function intersect(a: Bounds, b: Bounds): Bounds | undefined {
-    const bounds = {
-        west: Math.max(a.west, b.west),
-        east: Math.min(a.east, b.east),
-        south: Math.max(a.south, b.south),
-        north: Math.min(a.north, b.north),
-    };
-    return bounds.west < bounds.east && bounds.south < bounds.north ? bounds : undefined;
-}
-
 /** "#364429,5680777,2.50": centre in UTM 32 and metres per pixel, so 2D and 3D can share a link (ADR 0006). */
 export function toHash(camera: Camera, size: Size): string {
     const { west, east, south, north } = visibleBounds(camera, size);

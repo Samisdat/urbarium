@@ -25,7 +25,7 @@ let real: { terrain: Terrain; data: Dataset; land: ReturnType<typeof estimateLan
 beforeAll(async () => {
     const terrain = await loadTerrain(HEIGHTS_FILE);
     const data = loadDataset(DATA_DIR);
-    real = { terrain, data, land: estimateLandUse(terrain, await loadSoil(SOIL_FILE), data) };
+    real = { terrain, data, land: estimateLandUse(terrain, await loadSoil(SOIL_FILE), data, COVERAGE) };
 });
 
 const pixelsOf = ({ svg }: Ground) =>
@@ -34,7 +34,7 @@ const pixelsOf = ({ svg }: Ground) =>
 describe('drawLevel', () => {
     it('leaves no seam between two blocks', () => {
         const { terrain, data, land } = real;
-        const { block } = drawLevel(4, { ...COVERAGE }, terrain, data, land);
+        const { block } = drawLevel(4, COVERAGE, terrain, data, land);
         const both = pixelsOf(block([0, 1], [0, 0]));
         const right = pixelsOf(block([1, 1], [0, 0]));
 
@@ -80,7 +80,8 @@ describe('estimateOverview', () => {
 
     it('puts woods on slopes and meadows next to rivers, and invents no fields', PATIENCE, () => {
         const { data, land: detail } = real;
-        const { uses, columns, cell: metres } = estimateOverview(terrain as never, soil, data, detail);
+        const details = [{ area: COVERAGE, land: detail }];
+        const { uses, columns, cell: metres } = estimateOverview(terrain as never, soil, data, details);
         const useAt = (east: number, north: number) =>
             uses[Math.floor((EXTENT.north - north) / metres) * columns + Math.floor((east - EXTENT.west) / metres)];
 

@@ -28,15 +28,28 @@ Kacheln haben 1024 px Kantenlänge.
 | 2 | 16 | 4 × 4 |
 | 3 | 8 | 8 × 8 |
 | 4 | 4 | 15 × 15 |
-| 5 | 2 | nur wo Höfe bekannt sind |
-| 6 | 1 | nur wo Höfe bekannt sind |
+| 5 | 2 | nur in fertigen Gebieten |
+| 6 | 1 | nur in fertigen Gebieten |
 
 Die Stufen 0 bis 4 ergeben zusammen 310 Kacheln je Kachelebene.
 
 Gerendert werden alle Stufen 0 bis 6. `SHOWN` in `packages/grid` legt fest,
 welches Gebiet die Stufen 0 bis 4 zeigen. Ganz herausgezoomt zeigt die Karte
 160 m je Pixel, so passt das ganze Quadrat auf ein Handy. Näher herangezoomt bleibt
-außerhalb von Düssel Stufe 4 stehen.
+außerhalb der fertigen Gebiete Stufe 4 stehen.
+
+### Fertige Gebiete
+
+Die Stufen 5 und 6 gibt es für die Gebiete in
+`packages/grid/src/finished.json`. Ein neues Blatt ist dort ein Eintrag, am
+Code ändert sich nichts. Viewer, Einwohnerzahl und Landnutzung lesen dieselbe
+Liste.
+
+- **Gebiete dürfen sich überschneiden.** Dann gilt der Eintrag, der weiter oben
+  steht. Gezählt wird gemeinsamer Boden nur einmal.
+- **Jedes Gebiet braucht feine Höhen.** Fehlen sie, bricht das Rendern ab.
+- **An der Grenze zweier Gebiete ist ein Schnitt zu sehen,** denn Wald und Äcker
+  werden je Gebiet geschätzt. Das ist noch offen.
 
 ## Stop-Gate
 

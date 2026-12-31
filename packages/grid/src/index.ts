@@ -1,7 +1,7 @@
 export { COVERAGE, EXTENT, SHOWN } from './extent.ts';
+export { areaAt, contains, disjoint, FINISHED, intersect, surfaceOf } from './finished.ts';
 export { closedPath, smoothPath } from './path.ts';
 export {
-    areaOf,
     levelFor,
     OVERVIEW_LEVEL,
     resolutionOf,
@@ -9,6 +9,7 @@ export {
     TILE_SIZE,
     tileBounds,
     tilePath,
+    tilesAt,
     tilesIn,
 } from './tiles.ts';
 export type { Point } from './path.ts';

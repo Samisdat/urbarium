@@ -1,6 +1,8 @@
 import { EXTENT } from '@urbarium/grid';
 import sharp from 'sharp';
 
+import type { Bounds } from '@urbarium/grid';
+
 interface Grid {
     west: number;
     north: number;
@@ -22,6 +24,13 @@ export interface Terrain {
     softness: number;
     /** Position of a grid point, counted from the outer corner of the first cell. */
     positionOf: (column: number, row: number) => [east: number, north: number];
+}
+
+/** Whether the heights reach to every edge of an area. */
+export function reaches({ width, height, positionOf }: Terrain, area: Bounds): boolean {
+    const [west, north] = positionOf(0, 0);
+    const [east, south] = positionOf(width, height);
+    return area.west >= west && area.east <= east && area.south >= south && area.north <= north;
 }
 
 export async function loadTerrain(file: string, area = DUESSEL): Promise<Terrain> {

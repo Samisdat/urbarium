@@ -109,5 +109,7 @@ Lauf dasselbe noch einmal.
 - Skript, das die Stichprobe zieht
 - Ablage und Anwendung von Korrekturen. Das Skript für die Bäche schreibt heute
   nur Vorschläge, die ich von Hand übernehme
-- Einteilung in Blätter (#84). Fein gerechnet wird bisher nur `COVERAGE`
+- Weitere Blätter in `packages/grid/src/finished.json`, dazu fehlen feine Höhen
+  (#85). Fein gerechnet wird bisher nur `COVERAGE`
+- Übergang von Wald und Äckern an der Grenze zweier Blätter
 - Kopie der Rohdaten in R2 (#83)

@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { loadDataset } from '@urbarium/data';
+import { COVERAGE } from '@urbarium/grid';
 
 import * as motifs from '../src/embroidery/index.ts';
 import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from '../src/fingerprint.ts';
@@ -19,7 +20,7 @@ const isNear = (east: number, north: number) =>
     east > AREA.west && east < AREA.east && north > AREA.south && north < AREA.north;
 
 const data = loadDataset(DATA_DIR);
-const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), await loadSoil(SOIL_FILE), data);
+const land = estimateLandUse(await loadTerrain(HEIGHTS_FILE), await loadSoil(SOIL_FILE), data, COVERAGE);
 const scene = {
     land,
     farms: data.farms,
