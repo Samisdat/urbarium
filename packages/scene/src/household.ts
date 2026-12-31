@@ -1,6 +1,6 @@
 import { lotOf } from './lot.ts';
 
-import type { Custom, Dead, Everyday, Household, Life, Names, Resident, Role, Trade } from './people.ts';
+import type { Dead, Household, Life, Names, Resident, Role, Trade } from './people.ts';
 import type { Rank } from './thing.ts';
 
 /** People of a household. The same numbers feed the balance of grain (step 20). */
@@ -56,8 +56,8 @@ export interface Home {
     byname: string | undefined;
 }
 
-/** Somebody before belongings and links are drawn. */
-type Draft = Omit<Resident, 'treasure' | 'joy' | 'worry'>;
+/** Somebody before character and links are drawn. */
+type Draft = Omit<Resident, 'traits' | 'tales'>;
 export interface DraftHousehold extends Omit<Household, 'residents'> {
     rank: Rank | 'pfarrhof';
     residents: Draft[];
@@ -162,45 +162,4 @@ export function drawHousehold(home: Home, names: Names, year: number): DraftHous
         if (family.residents.length + open.length === PEOPLE[rank]) return { ...frame, ...family };
     }
     throw new Error(`${id}: no family of that size`);
-}
-
-/** Something each for everybody. What is rare in the village so far comes first, `seen` counts it. */
-export function furnish(
-    house: DraftHousehold,
-    { treasures, joys, worries }: Everyday,
-    year: number,
-    seen: Map<string, number>
-): Household {
-    const { rank, open: _, residents, ...rest } = house;
-    const times = ({ id }: Custom) => seen.get(id) ?? 0;
-    const choose = (lot: Lot, list: readonly Custom[], { sex, born, role }: Draft) => {
-        const age = year - born;
-        const fitting = list.filter(
-            custom =>
-                age >= custom.ages[0] &&
-                age <= custom.ages[1] &&
-                (custom.sex ?? sex) === sex &&
-                (custom.ranks?.includes(rank) ?? true) &&
-                (custom.roles?.includes(role) ?? true)
-        );
-        const least = Math.min(...fitting.map(times));
-        const chosen = pick(
-            lot,
-            fitting.filter(custom => times(custom) === least)
-        );
-        seen.set(chosen.id, least + 1);
-        return chosen.id;
-    };
-    return {
-        ...rest,
-        residents: residents.map(person => {
-            const lot = lotOf(`${person.id} everyday`);
-            return {
-                ...person,
-                treasure: choose(lot, treasures, person),
-                joy: choose(lot, joys, person),
-                worry: choose(lot, worries, person),
-            };
-        }),
-    };
 }

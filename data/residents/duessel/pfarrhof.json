@@ -1,7 +1,5 @@
 {
   "id": "pfarrhof",
-  "away": [],
-  "dead": [],
   "residents": [
     {
       "id": "pfarrhof-1",
@@ -10,9 +8,17 @@
       "born": 1257,
       "parents": [],
       "role": "pfarrer",
-      "treasure": "messbuch",
-      "joy": "messe",
-      "worry": "sterbende"
+      "traits": ["geschickt-mit-den-haenden", "pfeift-gut", "unbekuemmert"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "c"
+        },
+        {
+          "topic": "kirchweih",
+          "text": "d"
+        }
+      ]
     },
     {
       "id": "pfarrhof-2",
@@ -21,9 +27,17 @@
       "born": 1271,
       "parents": [],
       "role": "vikar",
-      "treasure": "messbuch",
-      "joy": "wuerfelspiel",
-      "worry": "feuer"
+      "traits": ["fromm", "gleichgueltig", "hoehenaengstlich"],
+      "tales": [
+        {
+          "topic": "pilger-traum",
+          "text": "b"
+        },
+        {
+          "topic": "wuerfeln",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "pfarrhof-3",
@@ -32,9 +46,21 @@
       "born": 1249,
       "parents": [],
       "role": "gloeckner",
-      "treasure": "messer",
-      "joy": "wuerfelspiel",
-      "worry": "augen"
+      "traits": ["steht-frueh-auf", "schnarcht"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "a"
+        },
+        {
+          "topic": "husten",
+          "text": "b"
+        },
+        {
+          "topic": "begraebnisse",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "pfarrhof-4",
@@ -43,9 +69,17 @@
       "born": 1250,
       "parents": [],
       "role": "haushaelterin",
-      "treasure": "brosche",
-      "joy": "singen",
-      "worry": "augen"
+      "traits": ["steht-frueh-auf", "nachgiebig"],
+      "tales": [
+        {
+          "topic": "geburt",
+          "text": "b"
+        },
+        {
+          "topic": "besitz",
+          "text": "c"
+        }
+      ]
     },
     {
       "id": "pfarrhof-g1",
@@ -55,9 +89,17 @@
       "parents": [],
       "role": "knecht",
       "origin": "Schöller",
-      "treasure": "guertel",
-      "joy": "tanz",
-      "worry": "lohn"
+      "traits": ["geizig", "geduldig"],
+      "tales": [
+        {
+          "topic": "hochzeit",
+          "text": "c"
+        },
+        {
+          "topic": "wolf",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "pfarrhof-g2",
@@ -67,9 +109,23 @@
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
-      "treasure": "kamm",
-      "joy": "freundin",
-      "worry": "ruecken"
+      "traits": ["schwindelt-manchmal", "traeumt-mit-offenen-augen"],
+      "tales": [
+        {
+          "topic": "erntefest",
+          "text": "b"
+        },
+        {
+          "topic": "besitz",
+          "text": "e"
+        },
+        {
+          "topic": "fremde",
+          "text": "b"
+        }
+      ]
     }
-  ]
+  ],
+  "away": [],
+  "dead": []
 }

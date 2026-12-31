@@ -1,17 +1,6 @@
 {
   "id": "hof-duesselaue",
   "byname": "jenseits der Düssel",
-  "away": [],
-  "dead": [
-    {
-      "id": "hof-duesselaue-3",
-      "name": "Margarete",
-      "sex": "frau",
-      "born": 1292,
-      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
-      "died": 1292
-    }
-  ],
   "married": 1291,
   "residents": [
     {
@@ -22,9 +11,30 @@
       "parents": [],
       "role": "mann",
       "spouse": "hof-duesselaue-2",
-      "treasure": "messer",
-      "joy": "brot",
-      "worry": "streit"
+      "traits": ["spoettisch", "kraenklich", "eitel"],
+      "tales": [
+        {
+          "topic": "kirchweih",
+          "text": "b"
+        },
+        {
+          "topic": "zeichen",
+          "text": "b"
+        },
+        {
+          "topic": "nachbarhilfe",
+          "text": "a",
+          "other": "hof-zu-duessel-1"
+        },
+        {
+          "topic": "tanz",
+          "text": "b"
+        },
+        {
+          "topic": "unwetter",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-duesselaue-2",
@@ -35,9 +45,30 @@
       "role": "frau",
       "spouse": "hof-duesselaue-1",
       "sibling": "kotten-bach-1",
-      "treasure": "spindel",
-      "joy": "freundin",
-      "worry": "feuer"
+      "traits": ["fromm", "gutglaeubig"],
+      "tales": [
+        {
+          "topic": "fastnacht",
+          "text": "b"
+        },
+        {
+          "topic": "pilger-traum",
+          "text": "a"
+        },
+        {
+          "topic": "tierstreit",
+          "text": "a",
+          "other": "hof-nordwest-1"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "d"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-duesselaue-4",
@@ -47,9 +78,17 @@
       "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
       "role": "kind",
       "godparent": "hof-zu-duessel-g5",
-      "treasure": "tonfigur",
-      "joy": "garben",
-      "worry": "gaensehut"
+      "traits": ["sommersprossig", "flink"],
+      "tales": [
+        {
+          "topic": "narbe",
+          "text": "c"
+        },
+        {
+          "topic": "markt",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-duesselaue-5",
@@ -59,9 +98,17 @@
       "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
       "role": "kind",
       "godparent": "hof-nordwest-1",
-      "treasure": "steckenpferd",
-      "joy": "kueken",
-      "worry": "dunkel"
+      "traits": ["waehlerisch-beim-essen"],
+      "tales": [
+        {
+          "topic": "lieblingstier",
+          "text": "b"
+        },
+        {
+          "topic": "spielzeug",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-duesselaue-6",
@@ -71,9 +118,13 @@
       "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
       "role": "kind",
       "godparent": "hof-nordwest-2",
-      "treasure": "holzloeffel",
-      "joy": "schoss",
-      "worry": "zahn"
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "spielzeug",
+          "text": "g"
+        }
+      ]
     },
     {
       "id": "kotten-ost-2-4",
@@ -82,9 +133,32 @@
       "born": 1284,
       "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
       "role": "knecht",
-      "treasure": "guertel",
-      "joy": "singen",
-      "worry": "narbe"
+      "traits": ["friedfertig", "spricht-mit-tieren"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "a"
+        },
+        {
+          "topic": "verliebt",
+          "text": "c"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "c"
+        }
+      ]
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-duesselaue-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1292,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "died": 1292
     }
   ]
 }

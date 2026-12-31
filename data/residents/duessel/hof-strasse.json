@@ -1,6 +1,139 @@
 {
   "id": "hof-strasse",
   "byname": "von der Straße",
+  "married": 1283,
+  "residents": [
+    {
+      "id": "hof-strasse-1",
+      "name": "Friedrich",
+      "sex": "mann",
+      "born": 1256,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-strasse-2",
+      "traits": ["schmaechtig", "laut"],
+      "tales": [
+        {
+          "topic": "fieber",
+          "text": "a"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-2",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1261,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-strasse-1",
+      "origin": "Gruiten",
+      "traits": ["wortkarg", "vergisst-nichts"],
+      "tales": [
+        {
+          "topic": "gebet",
+          "text": "b"
+        },
+        {
+          "topic": "ruecken",
+          "text": "a"
+        },
+        {
+          "topic": "koeln",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-5",
+      "name": "Nella",
+      "sex": "frau",
+      "born": 1292,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g8",
+      "traits": ["sammelt-dinge"],
+      "tales": [
+        {
+          "topic": "erste-ernte",
+          "text": "a"
+        },
+        {
+          "topic": "streich",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-6",
+      "name": "Rudolf",
+      "sex": "mann",
+      "born": 1294,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-1",
+      "traits": ["streitlustig", "redet-im-schlaf"],
+      "tales": [
+        {
+          "topic": "lieblingstier",
+          "text": "b"
+        },
+        {
+          "topic": "streich",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-9",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "hof-hintergasse-2",
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "c"
+        },
+        {
+          "topic": "ganter",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-g1",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1261,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["hoert-gut", "eifersuechtig"],
+      "tales": [
+        {
+          "topic": "geluebde",
+          "text": "b"
+        },
+        {
+          "topic": "ruecken",
+          "text": "b"
+        },
+        {
+          "topic": "diebstahl",
+          "text": "a",
+          "other": "kotten-ost-2-2"
+        }
+      ]
+    }
+  ],
   "away": [
     {
       "id": "hof-strasse-3",
@@ -34,82 +167,6 @@
       "born": 1299,
       "parents": ["hof-strasse-1", "hof-strasse-2"],
       "died": 1299
-    }
-  ],
-  "married": 1283,
-  "residents": [
-    {
-      "id": "hof-strasse-1",
-      "name": "Friedrich",
-      "sex": "mann",
-      "born": 1256,
-      "parents": [],
-      "role": "mann",
-      "spouse": "hof-strasse-2",
-      "treasure": "floete",
-      "joy": "enkel",
-      "worry": "heu"
-    },
-    {
-      "id": "hof-strasse-2",
-      "name": "Gertrud",
-      "sex": "frau",
-      "born": 1261,
-      "parents": [],
-      "role": "frau",
-      "spouse": "hof-strasse-1",
-      "origin": "Gruiten",
-      "treasure": "brosche",
-      "joy": "tanz",
-      "worry": "heu"
-    },
-    {
-      "id": "hof-strasse-5",
-      "name": "Nella",
-      "sex": "frau",
-      "born": 1292,
-      "parents": ["hof-strasse-1", "hof-strasse-2"],
-      "role": "kind",
-      "godparent": "hof-zu-duessel-g8",
-      "treasure": "murmeln",
-      "joy": "kirschen",
-      "worry": "arbeit"
-    },
-    {
-      "id": "hof-strasse-6",
-      "name": "Rudolf",
-      "sex": "mann",
-      "born": 1294,
-      "parents": ["hof-strasse-1", "hof-strasse-2"],
-      "role": "kind",
-      "godparent": "hof-zu-duessel-1",
-      "treasure": "murmeln",
-      "joy": "bach",
-      "worry": "dunkel"
-    },
-    {
-      "id": "hof-strasse-9",
-      "name": "Hilla",
-      "sex": "frau",
-      "born": 1302,
-      "parents": ["hof-strasse-1", "hof-strasse-2"],
-      "role": "kind",
-      "godparent": "hof-hintergasse-2",
-      "treasure": "holzloeffel",
-      "joy": "schoss",
-      "worry": "zahn"
-    },
-    {
-      "id": "hof-strasse-g1",
-      "name": "Arnold",
-      "sex": "mann",
-      "born": 1261,
-      "parents": [],
-      "role": "knecht",
-      "origin": "Mettmann",
-      "treasure": "truhe",
-      "joy": "brot",
-      "worry": "feuer"
     }
   ]
 }

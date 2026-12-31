@@ -3,15 +3,16 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { drawHousehold, furnish, PEOPLE } from './household.ts';
-import { loadEveryday, loadHouseholds, loadScene } from './load.ts';
-import { namesSchema } from './people.ts';
+import { drawHousehold, PEOPLE } from './household.ts';
+import { loadCharacters, loadHouseholds, loadScene } from './load.ts';
+import { householdSchema, namesSchema } from './people.ts';
+import { rollCharacters } from './roll.ts';
 import { tie } from './ties.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../data');
 const { year, parts } = loadScene(DATA, 'duessel');
 const houses = loadHouseholds(DATA, 'duessel');
-const everyday = loadEveryday(DATA);
+const characters = loadCharacters(DATA);
 const names = namesSchema.parse(JSON.parse(readFileSync(`${DATA}/names.json`, 'utf8')));
 const all = houses.flatMap(({ residents }) => residents);
 const person = (id: string | undefined) => all.find(other => other.id === id);
@@ -46,15 +47,44 @@ describe('people of Düssel (ADR 0039)', () => {
         }
     });
 
-    it('each have something they love, a joy and a sorrow that exist and rest on known sources', () => {
-        const known = (list: { id: string }[], id: string) => list.some(custom => custom.id === id);
-        for (const { id, treasure, joy, worry } of all) {
-            expect(known(everyday.treasures, treasure), id).toBe(true);
-            expect(known(everyday.joys, joy), id).toBe(true);
-            expect(known(everyday.worries, worry), id).toBe(true);
+    it('have traits and tales that suit them, and no sentence is told by many', () => {
+        const { topics, traits } = characters;
+        const counts = new Map<string, number>();
+        for (const { id, born, sex, role, ...rolled } of all) {
+            const age = year - born;
+            expect(rolled.traits.length, id).toBeGreaterThan(0);
+            expect(rolled.tales.length, id).toBeGreaterThan(0);
+            const own = rolled.traits.map(key => traits.find(trait => trait.id === key));
+            expect(own.flatMap(trait => trait?.against ?? []).filter(key => rolled.traits.includes(key))).toEqual([]);
+            const told = rolled.tales.map(tale =>
+                topics.find(topic => topic.id === tale.topic)?.texts.find(text => text.id === tale.text)
+            );
+            for (const suited of [...own, ...told]) {
+                expect(suited && age >= suited.ages[0] && age <= suited.ages[1], id).toBe(true);
+                expect(suited?.sex ?? sex, id).toBe(sex);
+                expect(suited?.roles ?? [role], id).toContain(role);
+            }
+            for (const { topic, text } of rolled.tales)
+                counts.set(`${topic} ${text}`, (counts.get(`${topic} ${text}`) ?? 0) + 1);
         }
-        for (const { sources } of [...everyday.treasures, ...everyday.joys, ...everyday.worries])
-            for (const source of sources) readFileSync(`${DATA}/sources/${source}.md`);
+        expect(Math.max(...counts.values())).toBeLessThanOrEqual(3);
+    });
+
+    it('roll on two tables of a hundred, whose links and sources exist', () => {
+        const { topics, traits } = characters;
+        const topicIds = new Set(topics.map(({ id }) => id));
+        const traitIds = new Set(traits.map(({ id }) => id));
+        expect([topicIds.size, traitIds.size]).toEqual([100, 100]);
+        expect(traits.map(({ roll }) => roll).toSorted((a, b) => a - b)).toEqual(
+            Array.from({ length: 100 }, (_, index) => index + 1)
+        );
+        for (const { more, less, against } of traits) {
+            expect([...more, ...less].filter(id => !topicIds.has(id))).toEqual([]);
+            expect(against.filter(id => !traitIds.has(id))).toEqual([]);
+        }
+        expect(topics.flatMap(({ against }) => against).filter(id => !topicIds.has(id))).toEqual([]);
+        for (const source of topics.flatMap(({ texts }) => texts.flatMap(({ sources }) => sources)))
+            readFileSync(`${DATA}/sources/${source}.md`);
     });
 
     it('stay as they are when a farm is added, only the newcomers look for ties', () => {
@@ -62,8 +92,15 @@ describe('people of Düssel (ADR 0039)', () => {
         const fresh = drawHousehold({ id: 'hof-neu', rank: 'bauer', trade: undefined, byname: undefined }, names, year);
         tie([fresh], houses, names, year);
         expect(JSON.stringify(houses)).toBe(before);
-        const house = furnish(fresh, everyday, year, new Map());
+        const { rank: _, open: _o, ...drawn } = fresh;
+        const newcomer = householdSchema.parse(drawn);
+        const village = { households: [...houses, newcomer], parts, year };
+        const rolled = rollCharacters(village, characters);
+        expect(rolled.slice(0, -1)).toEqual(houses);
+        expect(rolled).toEqual(rollCharacters(village, characters));
+        const house = rolled.at(-1) ?? newcomer;
         expect(house.residents).toHaveLength(PEOPLE.bauer);
+        expect(house.residents.every(({ traits }) => traits.length > 0)).toBe(true);
         const ties = house.residents.flatMap(({ sibling, godparent }) => [sibling ?? [], godparent ?? []].flat());
         expect(ties.every(id => person(id) !== undefined)).toBe(true);
     });

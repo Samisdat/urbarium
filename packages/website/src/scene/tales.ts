@@ -1,0 +1,88 @@
+import type { Neighbour } from './residents.ts';
+import type { Resident, Scene, Tale, Topic, TopicText, Trait } from '@urbarium/scene';
+
+const WORDS = {
+    mann: {
+        er: 'er',
+        ihm: 'ihm',
+        ihn: 'ihn',
+        sein: 'sein',
+        seine: 'seine',
+        seinen: 'seinen',
+        seinem: 'seinem',
+        seiner: 'seiner',
+    },
+    frau: {
+        er: 'sie',
+        ihm: 'ihr',
+        ihn: 'sie',
+        sein: 'ihr',
+        seine: 'ihre',
+        seinen: 'ihren',
+        seinem: 'ihrem',
+        seiner: 'ihrer',
+    },
+} as const;
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Puts the words for a man or a woman into a text of data/characters, and the name of somebody else. */
+export const spoken = (text: string, { sex }: Pick<Resident, 'sex'>, other = ''): string =>
+    text.replaceAll(/\{(\w+)\}/g, (whole, key: string) => {
+        const small = key.toLowerCase();
+        const word = small === 'wer' ? other : WORDS[sex][small as keyof (typeof WORDS)['mann']];
+        if (word === undefined || word === '') return whole;
+        return small === key ? word : capital(word);
+    });
+
+/** Something that was rolled for somebody, or for somebody else who tells about them. */
+export interface Told {
+    topic: Topic;
+    sentence: string;
+    sources: readonly string[];
+    /** The other one, if the sentence names them. */
+    other: Resident | undefined;
+}
+
+type World = Pick<Scene, 'households' | 'characters'>;
+
+const find = ({ characters }: World, tale: Tale): { topic: Topic; text: TopicText } | undefined => {
+    const topic = characters.topics.find(({ id }) => id === tale.topic);
+    const text = topic?.texts.find(({ id }) => id === tale.text);
+    return topic === undefined || text === undefined ? undefined : { topic, text };
+};
+
+/** What somebody lived through, also what others noted with them. The bright things come first (ADR 0039). */
+export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): Told[] {
+    const all = scene.households.flatMap(({ residents }) => residents);
+    const own = person.tales.flatMap(tale => {
+        const found = find(scene, tale);
+        if (found === undefined) return [];
+        const other = all.find(({ id }) => id === tale.other);
+        const { topic, text } = found;
+        return [{ topic, sentence: spoken(text.text, person, other?.name), sources: text.sources, other }];
+    });
+    const echoes = all.flatMap(other =>
+        other.tales
+            .filter(tale => tale.other === person.id)
+            .flatMap(tale => {
+                const found = find(scene, tale);
+                const echo = found?.text.echo;
+                if (found === undefined || echo === undefined) return [];
+                const isNamed = /\{wer\}/i.test(echo);
+                return [
+                    {
+                        topic: found.topic,
+                        sentence: spoken(echo, person, other.name),
+                        sources: [],
+                        other: isNamed ? other : undefined,
+                    },
+                ];
+            })
+    );
+    const isDark = ({ topic }: Told) => Number(topic.tone === 'dunkel');
+    return [...own, ...echoes].toSorted((a, b) => isDark(a) - isDark(b));
+}
+
+export const traitsOf = ({ characters }: Pick<Scene, 'characters'>, { traits }: Resident): Trait[] =>
+    traits.flatMap(key => characters.traits.find(({ id }) => id === key) ?? []);

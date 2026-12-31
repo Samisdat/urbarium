@@ -1,16 +1,14 @@
 import { ageText, fullName, standingOf, tiesOf } from './residents.ts';
+import { spoken, talesOf, traitsOf } from './tales.ts';
 
 import type { Neighbour } from './residents.ts';
-import type { Custom, Household, Resident, Role, Scene, Trade } from '@urbarium/scene';
+import type { Told } from './tales.ts';
+import type { Household, Resident, Role, Scene, Trade } from '@urbarium/scene';
 
 const WORDS = {
-    mann: { er: 'er', Er: 'Er', sein: 'sein', Sein: 'Sein', seiner: 'seiner', ihm: 'ihm' },
-    frau: { er: 'sie', Er: 'Sie', sein: 'ihr', Sein: 'Ihr', seiner: 'ihrer', ihm: 'ihr' },
+    mann: { er: 'er', Er: 'Er', sein: 'sein' },
+    frau: { er: 'sie', Er: 'Sie', sein: 'ihr' },
 } as const;
-
-/** Puts the words for a man or a woman into a text of everyday.json. */
-const spoken = (text: string, { sex }: Pick<Resident, 'sex'>): string =>
-    text.replaceAll(/\{(\w+)\}/g, (whole, key: string) => WORDS[sex][key as keyof (typeof WORDS)['mann']] ?? whole);
 
 const TRADES: Record<Trade, string> = {
     schmied:
@@ -119,65 +117,28 @@ function siblingsNear(scene: Pick<Scene, 'households'>, neighbour: Neighbour): s
     return `Im Dorf ${found.length === 1 ? 'wohnt' : 'wohnen'} auch ${list(names)}.`;
 }
 
-const FEASTS = [
-    'trifft {er} Leute aus dem ganzen Kirchspiel',
-    'bleibt {er} bis zuletzt',
-    'holt {er} die besten Kleider aus der Truhe',
-    'hebt {er} das ganze Frühjahr ein paar Pfennige auf',
-] as const;
-
-/** Everybody keeps the feast of the parish church, each in their own way. */
-function feast(person: Resident, year: number): string {
-    const { born, role } = person;
-    const age = year - born;
-    if (age === 0) return '';
-    if (role === 'pfarrer') return 'Zur Kirchweih Ende Mai liest er die Messe für das ganze Kirchspiel.';
-    if (age < 4) return spoken('Bei der Kirchweih Ende Mai saß {er} auf den Schultern der Großen.', person);
-    if (age < 14) return spoken('Auf die Kirchweih Ende Mai freut {er} sich das ganze Jahr.', person);
-    return spoken(`${born % 4 === 3 ? 'Für die' : 'Zur'} Kirchweih Ende Mai ${FEASTS[born % 4]}.`, person);
-}
-
-const customOf = (customs: readonly Custom[], key: string) => customs.find(({ id }) => id === key);
-
-export interface Story {
-    /** Paragraphs, never the sorrow first (ADR 0039). */
-    life: string[];
-    treasure: Custom | undefined;
-    joy: Custom | undefined;
-}
-
-/** The life of somebody in words, put together only when the card opens. The life behind it is fixed (ADR 0039). */
-export function storyOf(scene: Scene, neighbour: Neighbour): Story {
+/** The life of somebody in paragraphs, put together only when the card opens. Never the sorrow first (ADR 0039). */
+export function lifeOf(scene: Scene, neighbour: Neighbour): string[] {
     const { person } = neighbour;
-    const { everyday, year } = scene;
-    const [treasure, joy, worry] = [
-        customOf(everyday.treasures, person.treasure),
-        customOf(everyday.joys, person.joy),
-        customOf(everyday.worries, person.worry),
-    ];
-    const near = siblingsNear(scene, neighbour);
-    return {
-        life: [
-            [
-                `${fullName(neighbour)} ist ${ageText(person, year)}.`,
-                childhood(neighbour),
-                marriage(scene, neighbour),
-                near,
-            ],
-            [workOf(neighbour, year)],
-            [
-                joy && spoken(joy.text, person),
-                treasure &&
-                    `${WORDS[person.sex].Sein} liebster Besitz ${/^(?:zwei|drei) /.test(treasure.text) ? 'sind' : 'ist'} ${treasure.text}.`,
-                feast(person, year),
-            ],
-            [losses(neighbour), worry && spoken(worry.text, person)],
-        ]
-            .map(sentences => sentences.filter(Boolean).join(' '))
-            .filter(text => text !== ''),
-        treasure,
-        joy,
-    };
+    const { year } = scene;
+    const tales = talesOf(scene, neighbour);
+    const told = (tone: Told['topic']['tone']) =>
+        tales.filter(({ topic }) => topic.tone === tone).map(({ sentence }) => sentence);
+    return [
+        [
+            `${fullName(neighbour)} ist ${ageText(person, year)}.`,
+            childhood(neighbour),
+            marriage(scene, neighbour),
+            siblingsNear(scene, neighbour),
+        ],
+        [workOf(neighbour, year)],
+        traitsOf(scene, person).map(({ text }) => spoken(text, person)),
+        told('hell'),
+        [losses(neighbour)],
+        told('dunkel'),
+    ]
+        .map(sentences => sentences.filter(Boolean).join(' '))
+        .filter(text => text !== '');
 }
 
 /** What a list says next to the name. */

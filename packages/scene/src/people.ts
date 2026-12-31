@@ -1,20 +1,8 @@
 import { z } from 'zod';
 
 import { id } from './basics.ts';
+import { ROLES, sexSchema, taleSchema } from './character.ts';
 
-const sex = z.enum(['mann', 'frau']);
-const ROLES = [
-    'mann',
-    'frau',
-    'kind',
-    'alt',
-    'knecht',
-    'magd',
-    'pfarrer',
-    'vikar',
-    'gloeckner',
-    'haushaelterin',
-] as const;
 export type Role = (typeof ROLES)[number];
 const TRADES = ['schmied', 'mueller', 'hirte', 'kalkbrenner'] as const;
 export type Trade = (typeof TRADES)[number];
@@ -22,7 +10,7 @@ export type Trade = (typeof TRADES)[number];
 const lifeSchema = z.strictObject({
     id,
     name: z.string().min(1),
-    sex,
+    sex: sexSchema,
     born: z.number().int(),
     /** Ids of father and mother, if they are known here. */
     parents: z.array(id).default([]),
@@ -38,10 +26,9 @@ const residentSchema = lifeSchema.extend({
     godparent: id.optional(),
     /** The village somebody came from. */
     origin: z.string().min(1).optional(),
-    /** Keys of everyday.json. */
-    treasure: id,
-    joy: id,
-    worry: id,
+    /** Rolled by the script people.ts from the tables in data/characters. Delete both to roll again. */
+    traits: z.array(id).default([]),
+    tales: z.array(taleSchema).default([]),
 });
 export type Resident = z.infer<typeof residentSchema>;
 
@@ -60,26 +47,6 @@ export const householdSchema = z.strictObject({
 });
 /** Invented people, drawn once by the script people.ts and only read from then on (ADR 0039). */
 export type Household = z.infer<typeof householdSchema>;
-
-const customSchema = z.strictObject({
-    id,
-    /** With words like {er} or {sein} that change with man and woman. */
-    text: z.string().min(1),
-    ages: z.tuple([z.number(), z.number()]),
-    sex: sex.optional(),
-    ranks: z.array(z.string()).optional(),
-    roles: z.array(z.enum(ROLES)).optional(),
-    /** Without any it is an assumption of our own. */
-    sources: z.array(id).default([]),
-});
-export type Custom = z.infer<typeof customSchema>;
-export const everydaySchema = z.strictObject({
-    treasures: z.array(customSchema),
-    joys: z.array(customSchema),
-    worries: z.array(customSchema),
-});
-/** What people owned, liked and feared. */
-export type Everyday = z.infer<typeof everydaySchema>;
 
 const nameSchema = z.strictObject({ name: z.string(), late: z.number(), early: z.number() });
 export const namesSchema = z.strictObject({

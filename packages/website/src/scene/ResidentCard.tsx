@@ -2,22 +2,22 @@ import { InfoCard } from '../map/InfoCard.tsx';
 import { SourceList, Up } from './cardParts.tsx';
 import { nameOf } from './labels.ts';
 import { List } from './List.ts';
-import { fullName, standingOf, tiesOf } from './residents.ts';
-import { storyOf } from './story.ts';
+import { fullName, residentOf, standingOf, tiesOf } from './residents.ts';
+import { lifeOf } from './story.ts';
+import { talesOf, traitsOf } from './tales.ts';
 
 import type { CardWorld } from './cardParts.tsx';
-import type { Neighbour } from './residents.ts';
-import type { Custom } from '@urbarium/scene';
+import type { Neighbour, Tie } from './residents.ts';
+import type { Told } from './tales.ts';
 
-function Family({ neighbour, world: { scene, onOpen } }: { neighbour: Neighbour; world: CardWorld }) {
-    const ties = tiesOf(scene, neighbour);
+function Ties({ title, ties, neighbour, world: { scene, onOpen } }: TiesProps) {
     if (ties.length === 0) return null;
     return (
         <>
-            <h3>Familie und Paten</h3>
+            <h3>{title}</h3>
             <List>
                 {ties.map(({ role, other }) => (
-                    <li key={other.person.id}>
+                    <li key={`${role} ${other.person.id}`}>
                         <button
                             onClick={() => onOpen({ kind: 'resident', id: other.person.id })}
                             type="button"
@@ -35,12 +35,21 @@ function Family({ neighbour, world: { scene, onOpen } }: { neighbour: Neighbour;
         </>
     );
 }
+interface TiesProps {
+    title: string;
+    ties: readonly Tie[];
+    neighbour: Neighbour;
+    world: CardWorld;
+}
 
 /** Priest and vicar stand in a source, though without a name. */
 const isAttested = ({ person: { role } }: Neighbour) => role === 'pfarrer' || role === 'vikar';
 
-function Evidence({ neighbour, custom, joy, world }: EvidenceProps) {
-    const { sources } = world;
+function Evidence({ neighbour, tales, world }: EvidenceProps) {
+    const { sources, scene } = world;
+    const traits = traitsOf(scene, neighbour.person).map(({ name }) => name);
+    const topics = [...new Set(tales.map(({ topic }) => topic.title))];
+    const inspired = [...new Set(tales.flatMap(tale => tale.sources))];
     return (
         <>
             <h3>Woher kommt das?</h3>
@@ -67,52 +76,37 @@ function Evidence({ neighbour, custom, joy, world }: EvidenceProps) {
                         'Erschlossen. Solche Menschen muss es hier gegeben haben.'
                     )}
                 </dd>
-                <dt>Alter, Familie und Gefühle</dt>
+                <dt>Alter und Familie</dt>
                 <dd>Erfunden, nach eigenen Annahmen zu Heirat, Geburten und Tod.</dd>
-                <dt>Kirchweih</dt>
-                <dd>Angenommen: Ende Mai ist der Tag des heiligen Maximin, dem die Kirche geweiht ist.</dd>
-                {custom !== undefined && (
-                    <>
-                        <dt>Lieblingsding</dt>
-                        <dd>
-                            Erfunden.{' '}
-                            {custom.sources.length === 0
-                                ? 'Dass es so etwas hier gab, ist angenommen.'
-                                : 'Solche Dinge sind gefunden oder beschrieben, aber nicht in Düssel:'}
-                            <SourceList
-                                ids={custom.sources}
-                                sources={sources}
-                            />
-                        </dd>
-                    </>
-                )}
-                {joy !== undefined && joy.sources.length > 0 && (
-                    <>
-                        <dt>Was Freude macht</dt>
-                        <dd>
-                            Erfunden, angeregt von:
-                            <SourceList
-                                ids={joy.sources}
-                                sources={sources}
-                            />
-                        </dd>
-                    </>
-                )}
+                <dt>Eigenschaften und Erlebnisse</dt>
+                <dd>
+                    Erfunden und ausgewürfelt, wie bei einer Figur im Rollenspiel. Eigenschaften: {traits.join(', ')}.
+                    Themen: {topics.join(', ')}. Wie oft ein Thema vorkommt, ist geschätzt.
+                    {inspired.length > 0 && ' Solche Dinge sind gefunden oder beschrieben, aber nicht in Düssel:'}
+                    <SourceList
+                        ids={inspired}
+                        sources={sources}
+                    />
+                </dd>
             </dl>
         </>
     );
 }
 interface EvidenceProps {
     neighbour: Neighbour;
-    custom: Custom | undefined;
-    joy: Custom | undefined;
+    tales: readonly Told[];
     world: CardWorld;
 }
 
 /** An invented life. The card says so before anything else (ADR 0039). */
 export function ResidentCard({ neighbour, world }: { neighbour: Neighbour; world: CardWorld }) {
     const { scene, onOpen, onClose } = world;
-    const { life, treasure, joy } = storyOf(scene, neighbour);
+    const life = lifeOf(scene, neighbour);
+    const tales = talesOf(scene, neighbour);
+    const others = tales.flatMap(({ topic, other }) => {
+        const found = other && residentOf(scene, other.id);
+        return found === undefined ? [] : [{ role: topic.title, other: found }];
+    });
     const home = scene.parts.find(({ id }) => id === neighbour.house.id);
     return (
         <InfoCard
@@ -133,8 +127,17 @@ export function ResidentCard({ neighbour, world }: { neighbour: Neighbour; world
             {life.map(text => (
                 <p key={text}>{text}</p>
             ))}
-            <Family {...{ neighbour, world }} />
-            <Evidence {...{ neighbour, custom: treasure, joy, world }} />
+            <Ties
+                {...{ neighbour, world }}
+                ties={tiesOf(scene, neighbour)}
+                title="Familie und Paten"
+            />
+            <Ties
+                {...{ neighbour, world }}
+                ties={others}
+                title="Andere im Dorf"
+            />
+            <Evidence {...{ neighbour, tales, world }} />
         </InfoCard>
     );
 }

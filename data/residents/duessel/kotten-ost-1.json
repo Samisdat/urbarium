@@ -2,6 +2,131 @@
   "id": "kotten-ost-1",
   "byname": "der Kalkbrenner",
   "trade": "kalkbrenner",
+  "married": 1281,
+  "residents": [
+    {
+      "id": "kotten-ost-1-1",
+      "name": "Gottschalk",
+      "sex": "mann",
+      "born": 1253,
+      "parents": [],
+      "role": "mann",
+      "spouse": "kotten-ost-1-2",
+      "traits": ["fleissig", "neugierig"],
+      "tales": [
+        {
+          "topic": "schlechte-ehe",
+          "text": "b"
+        },
+        {
+          "topic": "freundschaft",
+          "text": "b",
+          "other": "kotten-sued-3"
+        }
+      ]
+    },
+    {
+      "id": "kotten-ost-1-2",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1261,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-ost-1-1",
+      "origin": "Schöller",
+      "traits": ["ungeschickt", "froehlich"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "b"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "kotten-ost-1-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "traits": ["jaehzornig"],
+      "tales": [
+        {
+          "topic": "wolf",
+          "text": "a"
+        },
+        {
+          "topic": "vogel",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "kotten-ost-1-7",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "traits": ["leichtsinnig"],
+      "tales": [
+        {
+          "topic": "fasten",
+          "text": "c"
+        },
+        {
+          "topic": "wolf",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "kotten-ost-1-8",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-ost-2-1",
+      "traits": ["eigensinnig"],
+      "tales": [
+        {
+          "topic": "geschwister",
+          "text": "b"
+        },
+        {
+          "topic": "hund",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "kotten-ost-1-9",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-g2",
+      "traits": ["lacht-viel"],
+      "tales": [
+        {
+          "topic": "ganter",
+          "text": "b"
+        },
+        {
+          "topic": "spielzeug",
+          "text": "g"
+        }
+      ]
+    }
+  ],
   "away": [],
   "dead": [
     {
@@ -27,82 +152,6 @@
       "born": 1289,
       "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
       "died": 1289
-    }
-  ],
-  "married": 1281,
-  "residents": [
-    {
-      "id": "kotten-ost-1-1",
-      "name": "Gottschalk",
-      "sex": "mann",
-      "born": 1253,
-      "parents": [],
-      "role": "mann",
-      "spouse": "kotten-ost-1-2",
-      "treasure": "gebetsschnur",
-      "joy": "enkel",
-      "worry": "augen"
-    },
-    {
-      "id": "kotten-ost-1-2",
-      "name": "Irmtrud",
-      "sex": "frau",
-      "born": 1261,
-      "parents": [],
-      "role": "frau",
-      "spouse": "kotten-ost-1-1",
-      "origin": "Schöller",
-      "treasure": "kamm",
-      "joy": "nachbarn",
-      "worry": "korn"
-    },
-    {
-      "id": "kotten-ost-1-6",
-      "name": "Adolf",
-      "sex": "mann",
-      "born": 1293,
-      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
-      "role": "kind",
-      "godparent": "kotten-sued-3",
-      "treasure": "tonfigur",
-      "joy": "pferd",
-      "worry": "dienst"
-    },
-    {
-      "id": "kotten-ost-1-7",
-      "name": "Arnold",
-      "sex": "mann",
-      "born": 1295,
-      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
-      "role": "kind",
-      "godparent": "kotten-sued-3",
-      "treasure": "steckenpferd",
-      "joy": "lamm",
-      "worry": "gaensehut"
-    },
-    {
-      "id": "kotten-ost-1-8",
-      "name": "Wilhelm",
-      "sex": "mann",
-      "born": 1299,
-      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
-      "role": "kind",
-      "godparent": "kotten-ost-2-1",
-      "treasure": "kreisel",
-      "joy": "bach",
-      "worry": "husten"
-    },
-    {
-      "id": "kotten-ost-1-9",
-      "name": "Hilla",
-      "sex": "frau",
-      "born": 1302,
-      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
-      "role": "kind",
-      "godparent": "hof-nordwest-g2",
-      "treasure": "holzloeffel",
-      "joy": "laufen",
-      "worry": "zahn"
     }
   ]
 }

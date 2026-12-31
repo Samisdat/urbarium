@@ -1,0 +1,2349 @@
+[
+  {
+    "id": "lieblingsessen",
+    "title": "Lieblingsessen",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 14,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Nichts geht {ihm} über Erbsenbrei mit einem Stück Speck darin.",
+        "ages": [5, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} isst am liebsten den Kanten vom frischen Roggenbrot, noch warm.",
+        "ages": [3, 99],
+        "sources": ["zerl-2012-roggen"]
+      },
+      {
+        "id": "c",
+        "text": "Für Birnen, die im Ofen nach dem Brot gebacken werden, lässt {er} alles stehen.",
+        "ages": [4, 99]
+      },
+      {
+        "id": "d",
+        "text": "{Sein} Lieblingsessen ist Kohl mit Speck, und {er} kann es drei Tage hintereinander essen.",
+        "ages": [10, 99]
+      },
+      {
+        "id": "e",
+        "text": "Eier in Butter gibt es selten. Wenn doch, redet {er} noch am nächsten Tag davon.",
+        "ages": [6, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "f",
+        "text": "Haferbrei mit Honig ist für {ihn} das Schönste an einem Festtag.",
+        "ages": [2, 14]
+      }
+    ]
+  },
+  {
+    "id": "abneigung",
+    "title": "Was nicht schmeckt",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Saure Milch bringt {er} nicht herunter, und das ganze Haus lacht darüber.",
+        "ages": [4, 60]
+      },
+      {
+        "id": "b",
+        "text": "Rüben isst {er} nur, wenn wirklich nichts anderes da ist.",
+        "ages": [4, 99]
+      },
+      {
+        "id": "c",
+        "text": "Seit einer verdorbenen Suppe rührt {er} keine Bohnen mehr an.",
+        "ages": [8, 99]
+      }
+    ]
+  },
+  {
+    "id": "honig",
+    "title": "Süßes",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat einmal heimlich Honig aus dem Topf geschleckt. Der Topf stand danach verdächtig sauber im Regal.",
+        "ages": [5, 15]
+      },
+      {
+        "id": "b",
+        "text": "{Er} kennt im Wald einen hohlen Baum mit wilden Bienen und verrät niemandem, wo er steht.",
+        "ages": [14, 60]
+      }
+    ]
+  },
+  {
+    "id": "bier",
+    "title": "Bier",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 6,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Sein} Bier gilt als das beste im Dorf.",
+        "ages": [20, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "magd", "haushaelterin"],
+        "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} trinkt gern ein Bier zu viel und singt dann.",
+        "ages": [18, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "c",
+        "text": "{Er} braut mit Kräutern, über die nur {er} Bescheid weiß.",
+        "ages": [25, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "haushaelterin"]
+      }
+    ]
+  },
+  {
+    "id": "hungerfruehling",
+    "title": "Knapper Frühling",
+    "area": "Essen und Trinken",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im letzten Frühling war die Korntruhe leer. Wochenlang gab es dünne Suppe mit Brennnesseln.",
+        "ages": [7, 99],
+        "ranks": ["koetter"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} gibt den Kindern den größeren Teil und behauptet, {er} sei satt.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau", "alt"],
+        "ranks": ["koetter", "bauer"]
+      }
+    ]
+  },
+  {
+    "id": "beeren",
+    "title": "Beeren und Nüsse",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} weiß, wo die ersten Brombeeren reif werden, und kommt mit blauem Mund nach Hause.",
+        "ages": [4, 16]
+      },
+      {
+        "id": "b",
+        "text": "Im Herbst sammelt {er} Haselnüsse und versteckt einen Teil für den Winter.",
+        "ages": [7, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "fasten",
+    "title": "Fastenzeit und Ostern",
+    "area": "Essen und Trinken",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "In der Fastenzeit träumt {er} jede Nacht von Käse.",
+        "ages": [10, 99]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hält jeden Fasttag ein, auch die, die andere gern vergessen.",
+        "ages": [25, 99]
+      },
+      {
+        "id": "c",
+        "text": "Das erste Ei nach der langen Fastenzeit isst {er} ganz langsam.",
+        "ages": [5, 99]
+      },
+      {
+        "id": "d",
+        "text": "In der Osternacht durfte {er} zum ersten Mal wach bleiben.",
+        "ages": [6, 12]
+      }
+    ]
+  },
+  {
+    "id": "kirchweih",
+    "title": "Kirchweih",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 9,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Auf die Kirchweih Ende Mai freut {er} sich das ganze Jahr.",
+        "ages": [4, 14]
+      },
+      {
+        "id": "b",
+        "text": "Bei der Kirchweih Ende Mai blieb {er} bis zuletzt.",
+        "ages": [15, 50],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "c",
+        "text": "Für die Kirchweih Ende Mai holt {er} die besten Kleider aus der Truhe.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "d",
+        "text": "Zur Kirchweih Ende Mai liest {er} die Messe für das ganze Kirchspiel.",
+        "ages": [25, 99],
+        "roles": ["pfarrer"]
+      }
+    ]
+  },
+  {
+    "id": "fastnacht",
+    "title": "Fastnacht",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "An Fastnacht zog {er} mit rußigem Gesicht von Hof zu Hof und bettelte um Würste.",
+        "ages": [10, 30],
+        "sex": "mann"
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat an Fastnacht so gelacht, dass {ihm} noch am Tag danach der Bauch wehtat.",
+        "ages": [8, 99]
+      }
+    ]
+  },
+  {
+    "id": "mai",
+    "title": "Mai",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "In diesem Mai hat {er} mit den anderen einen Baum aus dem Wald geholt und geschmückt.",
+        "ages": [15, 30],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat im Mai Blumen vor der eigenen Tür gefunden und fragt sich noch immer, von wem.",
+        "ages": [14, 35],
+        "sex": "frau",
+        "roles": ["magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "johannis",
+    "title": "Johannisfeuer",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Am Johannistag ist {er} über das Feuer gesprungen und hat sich den Saum versengt.",
+        "ages": [13, 35],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "An Johannis sammelt {er} Kräuter und hängt sie über die Tür.",
+        "ages": [25, 99],
+        "sex": "frau"
+      }
+    ]
+  },
+  {
+    "id": "erntefest",
+    "title": "Ende der Ernte",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} freut sich auf den Abend, an dem die letzte Garbe eingefahren ist und alle zusammen essen.",
+        "ages": [8, 99]
+      },
+      {
+        "id": "b",
+        "text": "Letztes Jahr hat {er} die letzte Garbe gebunden und wurde damit durchs Dorf getragen.",
+        "ages": [14, 40],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "martini",
+    "title": "Martini",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Martini ist für {ihn} der Tag, an dem gerechnet, gezahlt und endlich geschlachtet wird.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "Zu Martini wechselt mancher Knecht und manche Magd den Hof. {Er} überlegt noch.",
+        "ages": [16, 45],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "weihnachten",
+    "title": "Weihnachten",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Zu Weihnachten bekommt das Vieh eine Handvoll mehr. Darauf besteht {er}.",
+        "ages": [12, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "In der Christnacht trägt {er} das Licht vor den anderen her zur Kirche.",
+        "ages": [8, 16]
+      }
+    ]
+  },
+  {
+    "id": "hochzeit",
+    "title": "Hochzeiten",
+    "area": "Feste",
+    "tone": "hell",
+    "chance": 6,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Von {seiner} Hochzeit spricht {er} noch heute: Es gab Fleisch, und alle blieben bis zum Morgen.",
+        "ages": [20, 75],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "Auf {seiner} Hochzeit regnete es so, dass alle im Stall weiterfeierten.",
+        "ages": [20, 75],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "c",
+        "text": "Auf einer Hochzeit in Gruiten hat {er} mehr getanzt als das Brautpaar.",
+        "ages": [15, 50],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "d",
+        "text": "Nach einer Hochzeit in Schöller hat {er} den Heimweg nicht gefunden und in einem Heuhaufen geschlafen.",
+        "ages": [17, 60],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "pilger-nah",
+    "title": "Pilgerreise im letzten Jahr",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im letzten Jahr ist {er} nach Neuss zum heiligen Quirin gepilgert. Vom Rhein erzählt {er} seitdem oft.",
+        "ages": [16, 70],
+        "sources": ["libelli-64-quirin"]
+      },
+      {
+        "id": "b",
+        "text": "Im letzten Jahr war {er} in Köln am Schrein der Heiligen Drei Könige und stand den halben Tag an.",
+        "ages": [16, 70]
+      },
+      {
+        "id": "c",
+        "text": "Im letzten Herbst ging {er} nach Werden zum heiligen Liudger. Drei Tage war {er} fort, länger als je zuvor.",
+        "ages": [16, 65]
+      }
+    ]
+  },
+  {
+    "id": "pilger-rom",
+    "title": "Pilgerreise nach Rom",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 1,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im Jahr 1300 war {er} in Rom. Der Papst versprach allen Pilgern Vergebung, und {er} brauchte fast ein halbes Jahr hin und zurück.",
+        "ages": [23, 65],
+        "sex": "mann",
+        "sources": ["kas-2025-rom"]
+      }
+    ]
+  },
+  {
+    "id": "pilger-traum",
+    "title": "Eine Reise, die noch fehlt",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Einmal im Leben will {er} nach Aachen und die Kirche Karls des Großen sehen.",
+        "ages": [14, 99]
+      },
+      {
+        "id": "b",
+        "text": "{Er} fragt jeden Pilger nach Santiago aus und weiß genau, dass {er} selbst nie hinkommt.",
+        "ages": [20, 99]
+      }
+    ]
+  },
+  {
+    "id": "gebet",
+    "title": "Gebet",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} betet beim Melken. Im gleichen Takt geht beides besser.",
+        "ages": [14, 99],
+        "sex": "frau",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} mag den Moment, wenn in der vollen Kirche alle still werden.",
+        "ages": [20, 99]
+      }
+    ]
+  },
+  {
+    "id": "heilige",
+    "title": "Ein eigener Heiliger",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Wenn etwas verloren geht, ruft {er} den heiligen Maximin an. Meistens findet es sich.",
+        "ages": [20, 99]
+      },
+      {
+        "id": "b",
+        "text": "{Er} trägt etwas Wachs von einer Kerze aus Köln bei sich. Es soll gegen Fieber helfen.",
+        "ages": [18, 99]
+      }
+    ]
+  },
+  {
+    "id": "geluebde",
+    "title": "Gelübde",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Als ein Kind schwer krank war, gelobte {er} jeden Freitag Wasser und Brot. Das Kind lebt, und {er} hält sich daran.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "Im Gewitter auf freiem Feld hat {er} eine Kerze versprochen, so lang wie {sein} Arm. Sie fehlt noch.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "zweifel",
+    "title": "Zweifel",
+    "area": "Glaube",
+    "tone": "dunkel",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} fragt sich, warum Gott die einen Kinder nimmt und die anderen lässt. Laut sagt {er} das nicht.",
+        "ages": [25, 99]
+      }
+    ]
+  },
+  {
+    "id": "zeichen",
+    "title": "Vorzeichen",
+    "area": "Glaube",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Schreit nachts ein Käuzchen, zählt {er} morgens alle im Haus durch.",
+        "ages": [16, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} fängt freitags nichts Neues an. Das hat {er} von der Großmutter.",
+        "ages": [14, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "geister",
+    "title": "Geschichten von Toten",
+    "area": "Glaube",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} geht nachts nie am Kirchhof vorbei. Dort soll einer keine Ruhe finden.",
+        "ages": [8, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} schwört, dass {er} einmal ein Licht über dem Bach gesehen hat, das {ihm} folgte.",
+        "ages": [14, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "fieber",
+    "title": "Fieber",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Alle paar Jahre kommt das Fieber wieder, das {er} sich als Kind geholt hat. Dann zittert {er} zwei Tage unter allen Decken.",
+        "ages": [18, 99]
+      },
+      {
+        "id": "b",
+        "text": "Im Frühjahr lag {er} mit Fieber und sah Leute im Raum, die nicht da waren.",
+        "ages": [4, 60]
+      }
+    ]
+  },
+  {
+    "id": "husten",
+    "title": "Husten",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im Winter hatte {er} lange Husten. Alle hatten Angst.",
+        "ages": [1, 9]
+      },
+      {
+        "id": "b",
+        "text": "Der Rauch im Haus setzt {ihm} zu. Nachts hört man {ihn} husten.",
+        "ages": [40, 99]
+      }
+    ]
+  },
+  {
+    "id": "zaehne",
+    "title": "Zähne",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Gerade kommen Zähne, und nachts schläft niemand gut.",
+        "ages": [0, 2]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat kaum noch Zähne und isst vor allem Brei.",
+        "ages": [55, 99]
+      },
+      {
+        "id": "c",
+        "text": "Ein Backenzahn pocht seit Wochen. {Er} schiebt es auf, zum Schmied zu gehen, der ihn ziehen würde.",
+        "ages": [18, 60],
+        "roles": ["knecht", "magd", "frau", "vikar", "pfarrer", "gloeckner"]
+      }
+    ]
+  },
+  {
+    "id": "ruecken",
+    "title": "Rücken und Gelenke",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Der Rücken schmerzt nach jedem Tag auf dem Feld.",
+        "ages": [35, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "An den Knien merkt {er} einen Tag vorher, dass Regen kommt.",
+        "ages": [40, 99]
+      }
+    ]
+  },
+  {
+    "id": "augen",
+    "title": "Augen und Ohren",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Die Augen werden schlechter. Feine Arbeit geht nur noch bei hellem Licht.",
+        "ages": [45, 99]
+      },
+      {
+        "id": "b",
+        "text": "Auf einem Auge sieht {er} seit der Kindheit fast nichts.",
+        "ages": [6, 99]
+      },
+      {
+        "id": "c",
+        "text": "{Er} hört schlecht und antwortet manchmal auf Fragen, die niemand gestellt hat.",
+        "ages": [50, 99]
+      },
+      {
+        "id": "d",
+        "text": "Seit einer Krankheit ist ein Ohr taub. {Er} setzt sich immer so, dass die anderen rechts von {ihm} sind.",
+        "ages": [8, 99]
+      }
+    ]
+  },
+  {
+    "id": "bruch",
+    "title": "Gebrochene Knochen",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Ein Bein ist nach einem Sturz vom Heuwagen schief verheilt. {Er} hinkt, aber {er} kommt überallhin.",
+        "ages": [16, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "Im letzten Sommer brach {er} sich den Arm beim Klettern. Er ist gut zusammengewachsen.",
+        "ages": [6, 14]
+      }
+    ]
+  },
+  {
+    "id": "narbe",
+    "title": "Narben",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Eine schlecht verheilte Wunde an der Hand macht bei Kälte Ärger.",
+        "ages": [16, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "Die Narbe am Kinn stammt von einem Huftritt. {Er} erzählt jedes Mal eine andere Geschichte dazu.",
+        "ages": [12, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "c",
+        "text": "Als Kind fiel {er} ins Herdfeuer. Der linke Arm ist seitdem vernarbt.",
+        "ages": [6, 99]
+      }
+    ]
+  },
+  {
+    "id": "bauch",
+    "title": "Bauch",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Nach einem Schluck schlechtem Wasser lag {er} im Juli drei Tage im Stroh.",
+        "ages": [6, 99]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat oft Bauchweh. Die Großen sprechen von Würmern und geben {ihm} bitteren Tee.",
+        "ages": [3, 12]
+      }
+    ]
+  },
+  {
+    "id": "geburt",
+    "title": "Geburten",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Die letzte Geburt war schwer. {Er} hat Angst vor der nächsten.",
+        "ages": [20, 41],
+        "sex": "frau",
+        "roles": ["frau"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat bei fast jeder Geburt der letzten zwanzig Jahre geholfen.",
+        "ages": [45, 99],
+        "sex": "frau",
+        "roles": ["alt", "frau", "haushaelterin"]
+      }
+    ]
+  },
+  {
+    "id": "antoniusfeuer",
+    "title": "Antoniusfeuer",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 1,
+    "texts": [
+      {
+        "id": "a",
+        "text": "In einem nassen Jahr brannten {ihm} Finger und Zehen wie Feuer, und zwei Zehen gingen verloren. Dass es am Roggen lag, weiß 1303 niemand.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "pocken",
+    "title": "Überstandene Seuche",
+    "area": "Körper und Krankheit",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat als Kind eine Seuche überlebt, an der andere im Dorf starben. Im Gesicht sind Narben geblieben.",
+        "ages": [12, 99]
+      }
+    ]
+  },
+  {
+    "id": "heilkunde",
+    "title": "Heilen",
+    "area": "Körper und Krankheit",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} kennt Kräuter gegen Husten, Fieber und schlechten Schlaf. Die Nachbarn fragen erst {ihn} und dann den Pfarrer.",
+        "ages": [35, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "magd", "haushaelterin"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} kann Knochen einrenken, bei Tieren und zur Not bei Menschen.",
+        "ages": [30, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"]
+      }
+    ]
+  },
+  {
+    "id": "schlaf",
+    "title": "Schlaf",
+    "area": "Körper und Krankheit",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} schläft überall ein, einmal sogar im Stehen hinter dem Pflug.",
+        "ages": [14, 60],
+        "sex": "mann",
+        "roles": ["mann", "knecht", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} liegt nachts lange wach und hört dem Haus beim Atmen zu.",
+        "ages": [30, 99]
+      },
+      {
+        "id": "c",
+        "text": "Am besten schläft {er} auf dem Arm der Großen, wenn abends jemand singt.",
+        "ages": [0, 3]
+      }
+    ]
+  },
+  {
+    "id": "verliebt",
+    "title": "Verliebt",
+    "area": "Liebe und Familie",
+    "tone": "hell",
+    "chance": 12,
+    "against": ["korb"],
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} ist in {wer} verliebt und findet jeden Tag einen Grund, dort am Zaun vorbeizugehen.",
+        "ages": [16, 45],
+        "sex": "mann",
+        "roles": ["knecht", "magd", "kind"],
+        "other": {
+          "ages": [16, 45],
+          "sex": "frau",
+          "roles": ["magd", "kind"],
+          "gap": 10
+        },
+        "echo": "{Er} hat gemerkt, dass {wer} auffällig oft vorbeikommt. Gesagt hat {er} dazu noch nichts."
+      },
+      {
+        "id": "b",
+        "text": "{Er} denkt oft an {wer} und ärgert sich, dass der nichts merkt.",
+        "ages": [16, 45],
+        "sex": "frau",
+        "roles": ["magd", "kind"],
+        "other": {
+          "ages": [16, 45],
+          "sex": "mann",
+          "roles": ["knecht", "kind"],
+          "gap": 10
+        }
+      },
+      {
+        "id": "c",
+        "text": "{Er} ist in jemanden aus Mettmann verliebt. Sie haben sich dreimal gesehen und zweimal gesprochen.",
+        "ages": [15, 32],
+        "roles": ["knecht", "magd", "kind"]
+      },
+      {
+        "id": "d",
+        "text": "{Er} hat sich noch einmal verliebt, mit grauen Haaren, und findet das selbst komisch.",
+        "ages": [38, 60],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "korb",
+    "title": "Abgewiesen",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} wollte jemanden aus Wülfrath heiraten und wurde abgewiesen. Den Weg dorthin meidet {er} bis heute.",
+        "ages": [20, 60],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "gute-ehe",
+    "title": "Gute Ehe",
+    "area": "Liebe und Familie",
+    "tone": "hell",
+    "chance": 8,
+    "against": ["schlechte-ehe"],
+    "texts": [
+      {
+        "id": "a",
+        "text": "Abends sitzen die beiden noch eine Weile zusammen, wenn alle anderen schlafen.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "b",
+        "text": "In der Ehe wird viel gelacht. Das war am Anfang nicht zu erwarten, denn die Eltern hatten sie ausgesucht.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"]
+      }
+    ]
+  },
+  {
+    "id": "schlechte-ehe",
+    "title": "Schwierige Ehe",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Die beiden reden seit Wochen nur über das Vieh.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "b",
+        "text": "Beim Geld werden sie sich nie einig. Das halbe Dorf kann zuhören.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"]
+      }
+    ]
+  },
+  {
+    "id": "kein-eigenes-kind",
+    "title": "Kein eigenes Kind",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hätte gern Kinder gehabt. Beim Gesinde ist das selten möglich, denn ohne Hof keine Ehe.",
+        "ages": [33, 60],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "erbe",
+    "title": "Wer den Hof bekommt",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Nur ein Kind kann den Hof übernehmen. Darüber spricht zu Hause niemand gern.",
+        "ages": [12, 60],
+        "roles": ["mann", "frau", "kind"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "b",
+        "text": "Den Hof der Eltern hat ein Bruder bekommen. {Er} musste sich etwas anderes suchen.",
+        "ages": [20, 60],
+        "sex": "mann",
+        "roles": ["knecht"],
+        "needs": "herkunft"
+      }
+    ]
+  },
+  {
+    "id": "kinderhueten",
+    "title": "Zeit für die Kleinen",
+    "area": "Liebe und Familie",
+    "tone": "hell",
+    "chance": 12,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat Zeit für die Kleinen und schnitzt oder flicht ihnen Spielzeug.",
+        "ages": [45, 99],
+        "roles": ["alt"],
+        "needs": "kinder-im-haus"
+      },
+      {
+        "id": "b",
+        "text": "{Er} trägt das Jüngste überall mit herum und lässt es ungern wieder los.",
+        "ages": [7, 14],
+        "roles": ["kind"],
+        "needs": "juengere"
+      }
+    ]
+  },
+  {
+    "id": "geschwister",
+    "title": "Geschwister",
+    "area": "Liebe und Familie",
+    "tone": "hell",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Mit den Geschwistern gibt es jeden Morgen Streit, wer die Eier holen darf.",
+        "ages": [5, 13],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "b",
+        "text": "{Er} macht alles nach, was die Großen tun.",
+        "ages": [2, 6],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      }
+    ]
+  },
+  {
+    "id": "heimweh",
+    "title": "Heimweh",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat manchmal Heimweh, auch wenn es bis nach Hause nicht weit ist.",
+        "ages": [12, 24],
+        "roles": ["knecht", "magd"],
+        "needs": "herkunft"
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat die eigenen Eltern seit der letzten Kirchweih nicht gesehen.",
+        "ages": [17, 40],
+        "roles": ["knecht", "magd", "frau"],
+        "needs": "herkunft"
+      }
+    ]
+  },
+  {
+    "id": "dienst",
+    "title": "Bald in fremden Dienst",
+    "area": "Liebe und Familie",
+    "tone": "dunkel",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Bald ist {er} alt genug, um auf einem fremden Hof zu dienen.",
+        "ages": [9, 16],
+        "roles": ["kind"]
+      }
+    ]
+  },
+  {
+    "id": "freundschaft",
+    "title": "Freundschaft",
+    "area": "Nachbarn",
+    "tone": "hell",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Wer} ist {seine} beste Freundin. Beim Waschen am Bach reden die beiden ohne Ende.",
+        "ages": [12, 60],
+        "sex": "frau",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "other": {
+          "ages": [12, 65],
+          "sex": "frau",
+          "gap": 15
+        },
+        "echo": "Mit {wer} redet {er} beim Waschen am Bach ohne Ende."
+      },
+      {
+        "id": "b",
+        "text": "Mit {wer} ist {er} seit Jahren befreundet. Zusammen sagen sie an einem Abend keine zehn Worte.",
+        "ages": [22, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "gloeckner"],
+        "other": {
+          "ages": [22, 99],
+          "sex": "mann",
+          "gap": 15
+        },
+        "echo": "{Wer} setzt sich abends oft dazu. Die beiden müssen nicht reden, um sich zu verstehen."
+      },
+      {
+        "id": "c",
+        "text": "Mit {wer} baut {er} Dämme im Bach, bis beide nass sind.",
+        "ages": [6, 13],
+        "roles": ["kind"],
+        "other": {
+          "ages": [6, 13],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "Mit {wer} baut {er} Dämme im Bach, bis beide nass sind."
+      }
+    ]
+  },
+  {
+    "id": "grenzstreit",
+    "title": "Streit um eine Grenze",
+    "area": "Nachbarn",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Mit {wer} streitet {er} seit Jahren um eine Furche. Beide wissen genau, wo die Grenze lag.",
+        "ages": [28, 99],
+        "sex": "mann",
+        "roles": ["mann"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"],
+        "other": {
+          "ages": [28, 99],
+          "sex": "mann",
+          "roles": ["mann"],
+          "ranks": ["koetter", "bauer", "grosser-bauer"]
+        },
+        "echo": "{Er} sagt, {wer} pflüge jedes Jahr eine Handbreit zu weit."
+      }
+    ]
+  },
+  {
+    "id": "tierstreit",
+    "title": "Streit um ein Tier",
+    "area": "Nachbarn",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Die Schweine von {wer} waren im Kohl. Seitdem grüßt {er} nur noch knapp.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"],
+        "other": {
+          "ages": [20, 99],
+          "roles": ["mann", "frau"]
+        },
+        "echo": "{Er} hat sich bei {wer} für die Schweine im Kohl entschuldigt. Gereicht hat es nicht."
+      }
+    ]
+  },
+  {
+    "id": "altes-schweigen",
+    "title": "Altes Schweigen",
+    "area": "Nachbarn",
+    "tone": "dunkel",
+    "chance": 2,
+    "against": ["freundschaft"],
+    "texts": [
+      {
+        "id": "a",
+        "text": "Mit {wer} hat {er} seit vielen Jahren kein Wort gesprochen. Den Grund kennt im Dorf keiner mehr genau.",
+        "ages": [35, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [35, 99]
+        },
+        "echo": "{Wer} geht {ihm} aus dem Weg. {Er} hat aufgehört, nach dem Grund zu fragen."
+      }
+    ]
+  },
+  {
+    "id": "schulden",
+    "title": "Schulden",
+    "area": "Nachbarn",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} schuldet {wer} noch einen Sack Hafer vom letzten Winter.",
+        "ages": [22, 99],
+        "roles": ["mann", "frau"],
+        "other": {
+          "ages": [22, 99],
+          "roles": ["mann"]
+        },
+        "echo": "{Wer} schuldet {ihm} einen Sack Hafer. {Er} hat noch nichts gesagt, aber {er} denkt oft daran."
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat einem Händler in Mettmann ein Stück Tuch noch nicht bezahlt.",
+        "ages": [18, 60],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "nachbarhilfe",
+    "title": "Hilfe unter Nachbarn",
+    "area": "Nachbarn",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Als {wer} krank war, hat {er} dort zwei Wochen lang das Vieh mitversorgt.",
+        "ages": [16, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [22, 99],
+          "roles": ["mann", "frau"]
+        },
+        "echo": "Als {er} krank war, hat {wer} zwei Wochen lang das Vieh versorgt. Das vergisst {er} nicht."
+      },
+      {
+        "id": "b",
+        "text": "{Er} leiht jedem Werkzeug und bekommt es fast immer zurück.",
+        "ages": [22, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt"]
+      }
+    ]
+  },
+  {
+    "id": "gerede",
+    "title": "Gerede",
+    "area": "Nachbarn",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im Dorf wird über {ihn} geredet. {Er} tut so, als merke {er} es nicht.",
+        "ages": [18, 70]
+      },
+      {
+        "id": "b",
+        "text": "{Er} weiß alles, was im Dorf passiert, oft bevor es passiert.",
+        "ages": [30, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "haushaelterin", "gloeckner"]
+      }
+    ]
+  },
+  {
+    "id": "vorbild",
+    "title": "Vorbild",
+    "area": "Nachbarn",
+    "tone": "hell",
+    "chance": 6,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} will einmal so stark werden wie {wer}.",
+        "ages": [6, 14],
+        "sex": "mann",
+        "roles": ["kind"],
+        "other": {
+          "ages": [18, 50],
+          "sex": "mann"
+        },
+        "echo": "{Wer} läuft {ihm} auf Schritt und Tritt nach."
+      },
+      {
+        "id": "b",
+        "text": "{Er} sieht {wer} beim Spinnen zu und will es genauso gut können.",
+        "ages": [6, 14],
+        "sex": "frau",
+        "roles": ["kind"],
+        "other": {
+          "ages": [20, 75],
+          "sex": "frau"
+        },
+        "echo": "{Er} bringt {wer} das Spinnen bei."
+      }
+    ]
+  },
+  {
+    "id": "wettstreit",
+    "title": "Wettstreit",
+    "area": "Nachbarn",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Mit {wer} misst {er} sich, seit sie sich kennen: beim Mähen, beim Heben, beim Essen.",
+        "ages": [17, 50],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [17, 50],
+          "sex": "mann",
+          "roles": ["mann", "knecht"],
+          "gap": 8
+        },
+        "echo": "{Wer} will immer schneller mähen als {er}. Manchmal lässt {er} es zu."
+      }
+    ]
+  },
+  {
+    "id": "versoehnung",
+    "title": "Versöhnung",
+    "area": "Nachbarn",
+    "tone": "hell",
+    "chance": 2,
+    "against": ["altes-schweigen"],
+    "texts": [
+      {
+        "id": "a",
+        "text": "Mit {wer} gab es lange Streit. Letzte Weihnachten haben sie sich die Hand gegeben.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [25, 99]
+        },
+        "echo": "Mit {wer} ist seit letzter Weihnacht wieder Frieden. {Er} schläft seitdem besser."
+      }
+    ]
+  },
+  {
+    "id": "wilderei",
+    "title": "Wilderei",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} legt im Wald Schlingen für Hasen. Das Wild gehört den Herren, und wenn es herauskommt, wird es teuer.",
+        "ages": [16, 55],
+        "sex": "mann",
+        "roles": ["mann", "knecht"],
+        "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "b",
+        "text": "Im Winter lag bei {ihm} Reh im Topf. Die Nachbarn haben es gerochen und geschwiegen.",
+        "ages": [22, 60],
+        "roles": ["mann", "frau"],
+        "ranks": ["koetter"]
+      }
+    ]
+  },
+  {
+    "id": "diebstahl",
+    "title": "Diebstahl begangen",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im Frühjahr hat {er} bei {wer} ein Huhn genommen. Bis heute weiß es niemand.",
+        "ages": [16, 60],
+        "roles": ["mann", "frau", "knecht", "magd"],
+        "other": {
+          "ages": [20, 99],
+          "roles": ["mann", "frau"]
+        },
+        "echo": "Im Frühjahr ist {ihm} ein Huhn weggekommen. {Er} hält es für den Fuchs.",
+        "sources": ["hirsch-1922-gericht"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hat dem eigenen Herrn über Monate Korn abgezweigt, immer nur eine Mütze voll.",
+        "ages": [18, 50],
+        "roles": ["knecht", "magd"],
+        "ranks": ["fronhof"],
+        "sources": ["hirsch-1922-gericht"]
+      }
+    ]
+  },
+  {
+    "id": "bestohlen",
+    "title": "Bestohlen worden",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Auf dem Weg vom Markt hat {ihm} jemand den Beutel abgeschnitten. Darin war der Erlös für zwei Käse.",
+        "ages": [18, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "b",
+        "text": "Einer, der auf der Durchreise im Stroh schlafen durfte, hat morgens {seinen} Mantel mitgenommen.",
+        "ages": [18, 80]
+      }
+    ]
+  },
+  {
+    "id": "holzfrevel",
+    "title": "Holz ohne Erlaubnis",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat im letzten Winter mehr Holz geholt, als {ihm} zusteht. Der Frost war stärker als das Gewissen.",
+        "ages": [20, 60],
+        "sex": "mann",
+        "roles": ["mann"],
+        "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} holt manchmal grünes Holz statt Reisig und deckt es mit Zweigen zu.",
+        "ages": [10, 60],
+        "roles": ["kind", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "falscher-verdacht",
+    "title": "Falscher Verdacht",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 2,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Als auf dem Hof Geld fehlte, zeigten alle auf {ihn}. Es lag später hinter der Truhe. Entschuldigt hat sich keiner.",
+        "ages": [14, 60],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "schlaegerei",
+    "title": "Schlägerei",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Nach einem Bier zu viel hat {er} sich mit {wer} geprügelt. Beide sagen, der andere habe angefangen.",
+        "ages": [17, 45],
+        "sex": "mann",
+        "roles": ["mann", "knecht"],
+        "other": {
+          "ages": [17, 45],
+          "sex": "mann",
+          "roles": ["mann", "knecht"]
+        },
+        "echo": "{Er} hat sich mit {wer} geprügelt und dabei einen halben Zahn verloren."
+      }
+    ]
+  },
+  {
+    "id": "gericht",
+    "title": "Vor Gericht",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} musste einmal vor Gericht schwören, dass ein Nachbar die Wahrheit sagt. Die Knie zitterten {ihm} noch auf dem Heimweg.",
+        "ages": [25, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "Wegen einer Beleidigung musste {er} Buße zahlen. Das Wort war es {ihm} wert.",
+        "ages": [22, 99],
+        "roles": ["mann", "frau", "alt"]
+      }
+    ]
+  },
+  {
+    "id": "grenzstein",
+    "title": "Versetzte Grenze",
+    "area": "Recht und Unrecht",
+    "tone": "dunkel",
+    "chance": 1,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Vor Jahren hat {er} nachts einen Grenzstein versetzt, zwei Schritt weit. {Er} träumt noch davon.",
+        "ages": [35, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"]
+      }
+    ]
+  },
+  {
+    "id": "erste-ernte",
+    "title": "Zum ersten Mal dabei",
+    "area": "Arbeit",
+    "tone": "hell",
+    "chance": 14,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} darf dieses Jahr zum ersten Mal beim Garbenbinden helfen und ist stolz darauf.",
+        "ages": [7, 11]
+      },
+      {
+        "id": "b",
+        "text": "In diesem Sommer hat {er} die erste eigene Sichel bekommen.",
+        "ages": [11, 16]
+      }
+    ]
+  },
+  {
+    "id": "koennen",
+    "title": "Eine Arbeit, die gut gelingt",
+    "area": "Arbeit",
+    "tone": "hell",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Niemand zieht eine so gerade Furche wie {er}.",
+        "ages": [20, 60],
+        "sex": "mann",
+        "roles": ["mann", "knecht"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "b",
+        "text": "{Sein} Garn ist so fein, dass Leute aus Wülfrath danach fragen.",
+        "ages": [18, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "magd"]
+      },
+      {
+        "id": "c",
+        "text": "{Er} flicht Körbe, die zehn Jahre halten.",
+        "ages": [30, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "d",
+        "text": "Aus wenig macht {er} viel. An {seinem} Herd bleibt selten jemand hungrig.",
+        "ages": [18, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "magd", "haushaelterin"]
+      },
+      {
+        "id": "e",
+        "text": "{Er} lässt gern etwas anbrennen, weil {er} beim Kochen mit allen redet.",
+        "ages": [16, 99],
+        "sex": "frau",
+        "roles": ["frau", "alt", "magd", "haushaelterin"]
+      }
+    ]
+  },
+  {
+    "id": "unfall",
+    "title": "Unfall bei der Arbeit",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Seit einem Unfall mit der Axt fehlt {ihm} die Spitze des linken Daumens.",
+        "ages": [18, 99],
+        "sex": "mann",
+        "roles": ["mann", "knecht", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "Im letzten Jahr kippte der volle Wagen um. {Er} sprang gerade noch zur Seite.",
+        "ages": [14, 60],
+        "roles": ["mann", "knecht", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "markt",
+    "title": "Markt",
+    "area": "Arbeit",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} verkauft auf dem Markt Käse und Eier und lässt sich beim Preis nichts vormachen.",
+        "ages": [20, 70],
+        "sex": "frau",
+        "roles": ["frau", "magd", "haushaelterin"]
+      },
+      {
+        "id": "b",
+        "text": "Einmal im Jahr darf {er} mit nach Ratingen auf den Markt. Davor schläft {er} schlecht vor Freude.",
+        "ages": [7, 16]
+      }
+    ]
+  },
+  {
+    "id": "handdienst",
+    "title": "Dienst für die Herren",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "In der besten Erntezeit muss {er} zuerst auf dem Land der Herren mähen. Das eigene Korn wartet.",
+        "ages": [18, 60],
+        "sex": "mann",
+        "roles": ["mann", "knecht"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"]
+      }
+    ]
+  },
+  {
+    "id": "lohn",
+    "title": "Lohn",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 6,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Vom Lohn bleibt wenig übrig. Für einen eigenen Hof reicht er vielleicht nie.",
+        "ages": [18, 60],
+        "roles": ["knecht", "magd", "gloeckner", "haushaelterin"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} legt jeden Pfennig in ein Tuch unter dem Stroh. Es sind schon einundvierzig.",
+        "ages": [16, 45],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "zins",
+    "title": "Abgaben",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Der Zins muss pünktlich auf den Hof, egal wie die Ernte war.",
+        "ages": [22, 99],
+        "roles": ["mann", "frau"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"]
+      },
+      {
+        "id": "b",
+        "text": "Wenn auf dem Hof etwas fehlt, muss {er} es dem Stift erklären.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau"],
+        "ranks": ["fronhof"]
+      }
+    ]
+  },
+  {
+    "id": "traum",
+    "title": "Ein anderes Leben",
+    "area": "Arbeit",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} wäre gern Steinmetz geworden und schaut an jeder Kirche zuerst auf die Kanten.",
+        "ages": [16, 60],
+        "sex": "mann",
+        "roles": ["mann", "knecht"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} will Schiffer auf dem Rhein werden. Den Rhein hat {er} noch nie gesehen.",
+        "ages": [6, 14],
+        "sex": "mann"
+      },
+      {
+        "id": "c",
+        "text": "{Er} denkt darüber nach, nach Ratingen oder Düsseldorf zu gehen und dort neu anzufangen.",
+        "ages": [17, 32],
+        "roles": ["knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "buchstaben",
+    "title": "Buchstaben",
+    "area": "Arbeit",
+    "tone": "hell",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} kann den eigenen Namen in den Staub schreiben. Der Vikar hat es {ihm} gezeigt.",
+        "ages": [8, 30],
+        "roles": ["kind", "knecht", "magd"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} besitzt ein kleines Buch mit den Texten der Messe und schlägt es nur mit gewaschenen Händen auf.",
+        "ages": [25, 99],
+        "sex": "mann",
+        "roles": ["pfarrer", "vikar"]
+      }
+    ]
+  },
+  {
+    "id": "muede",
+    "title": "Zu viel Arbeit",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hilft schon mit wie die Großen und ist abends oft zu müde zum Spielen.",
+        "ages": [9, 15],
+        "roles": ["kind"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} steht als Erste auf und geht als Letzte schlafen.",
+        "ages": [20, 60],
+        "sex": "frau",
+        "roles": ["frau", "magd", "haushaelterin"]
+      }
+    ]
+  },
+  {
+    "id": "begraebnisse",
+    "title": "Sterbende begleiten",
+    "area": "Arbeit",
+    "tone": "dunkel",
+    "chance": 15,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat dieses Jahr schon mehrere Menschen begraben, die {er} getauft hat.",
+        "ages": [35, 99],
+        "roles": ["pfarrer", "vikar"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} hebt die Gräber aus und spricht dabei leise mit denen, die daneben liegen.",
+        "ages": [25, 99],
+        "roles": ["gloeckner"]
+      }
+    ]
+  },
+  {
+    "id": "lieblingstier",
+    "title": "Lieblingstier",
+    "area": "Tiere",
+    "tone": "hell",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Seine} Lieblingskuh hört auf ihren Namen und auf sonst niemanden.",
+        "ages": [12, 99],
+        "sex": "frau",
+        "roles": ["frau", "magd", "kind", "alt"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} trägt die Küken herum, wenn niemand hinsieht.",
+        "ages": [3, 9]
+      },
+      {
+        "id": "c",
+        "text": "Der alte Ochse bekommt von {ihm} jeden Abend einen Apfel.",
+        "ages": [10, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "d",
+        "text": "Ein Lamm, das {er} mit der Hand aufgezogen hat, läuft {ihm} noch immer nach.",
+        "ages": [7, 40],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "hund",
+    "title": "Hund",
+    "area": "Tiere",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Sein} Hund ist faul, frech und darf trotzdem ans Feuer.",
+        "ages": [10, 99],
+        "sex": "mann"
+      },
+      {
+        "id": "b",
+        "text": "{Er} teilt das Brot heimlich mit dem Hofhund.",
+        "ages": [3, 13]
+      }
+    ]
+  },
+  {
+    "id": "wolf",
+    "title": "Wolf",
+    "area": "Tiere",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} fürchtet sich vor dem Wald, seit jemand vom Wolf erzählt hat.",
+        "ages": [3, 10]
+      },
+      {
+        "id": "b",
+        "text": "Im vorletzten Winter stand {er} einem Wolf gegenüber. Beide sind weggelaufen.",
+        "ages": [14, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "ganter",
+    "title": "Gänse",
+    "area": "Tiere",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} muss die Gänse hüten, und der Ganter beißt.",
+        "ages": [6, 12]
+      },
+      {
+        "id": "b",
+        "text": "{Er} lacht über die Gänse und will zu jedem Tier.",
+        "ages": [1, 4]
+      }
+    ]
+  },
+  {
+    "id": "pferd",
+    "title": "Pferde",
+    "area": "Tiere",
+    "tone": "hell",
+    "chance": 6,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} darf mit den Pferden umgehen und ist gern bei ihnen.",
+        "ages": [10, 45],
+        "sex": "mann",
+        "roles": ["kind", "knecht", "mann"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "b",
+        "text": "Vor Pferden hat {er} Respekt, seit eines {ihn} in den Graben geworfen hat.",
+        "ages": [16, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "vikar"]
+      }
+    ]
+  },
+  {
+    "id": "vogel",
+    "title": "Vögel",
+    "area": "Tiere",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat eine Dohle gezähmt, die Löffel stiehlt.",
+        "ages": [8, 30]
+      },
+      {
+        "id": "b",
+        "text": "{Er} erkennt jeden Vogel an der Stimme.",
+        "ages": [10, 99]
+      }
+    ]
+  },
+  {
+    "id": "viehverlust",
+    "title": "Ein Tier verloren",
+    "area": "Tiere",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Im letzten Winter ging die einzige Kuh ein. Seitdem fehlt die Milch.",
+        "ages": [16, 99],
+        "roles": ["mann", "frau"],
+        "ranks": ["koetter"]
+      },
+      {
+        "id": "b",
+        "text": "Als das alte Pferd starb, hat {er} geweint und gesagt, es sei der Rauch.",
+        "ages": [20, 99],
+        "sex": "mann",
+        "roles": ["mann", "knecht", "alt"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      }
+    ]
+  },
+  {
+    "id": "besitz",
+    "title": "Lieblingsding",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 9,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Sein} liebster Besitz ist ein Messer mit Griff aus Geweih.",
+        "ages": [14, 99],
+        "sex": "mann",
+        "sources": ["soest-messer"]
+      },
+      {
+        "id": "b",
+        "text": "{Sein} liebster Besitz ist ein Paar Schnürschuhe aus Kalbleder.",
+        "ages": [16, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"],
+        "sources": ["weisgerber-1996-bliesenbach"]
+      },
+      {
+        "id": "c",
+        "text": "{Sein} liebster Besitz ist ein Kamm aus Knochen.",
+        "ages": [11, 99],
+        "sex": "frau",
+        "sources": ["tempus-vivit-knochen"]
+      },
+      {
+        "id": "d",
+        "text": "{Sein} liebster Besitz ist ein Kleid, das nur zu Festen aus der Truhe kommt.",
+        "ages": [15, 99],
+        "sex": "frau",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "e",
+        "text": "{Sein} liebster Besitz ist eine kleine Brosche, die schon die Großmutter trug.",
+        "ages": [15, 99],
+        "sex": "frau",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "f",
+        "text": "{Sein} liebster Besitz ist ein Gürtel mit einer Schnalle aus Metall.",
+        "ages": [18, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "g",
+        "text": "{Sein} liebster Besitz ist eine Schnur mit Perlen zum Beten.",
+        "ages": [45, 99]
+      },
+      {
+        "id": "h",
+        "text": "{Sein} liebster Besitz ist eine Truhe mit Schloss.",
+        "ages": [30, 99],
+        "roles": ["mann", "frau", "alt"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      }
+    ]
+  },
+  {
+    "id": "spielzeug",
+    "title": "Spielzeug",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 16,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Sein} liebstes Spielzeug ist eine Handvoll Murmeln aus Ton.",
+        "ages": [4, 12],
+        "sources": ["muenster-stubengasse"]
+      },
+      {
+        "id": "b",
+        "text": "{Sein} liebstes Spielzeug ist eine kleine Figur aus Ton.",
+        "ages": [2, 10],
+        "sources": ["muenster-stubengasse"]
+      },
+      {
+        "id": "c",
+        "text": "{Sein} liebstes Spielzeug ist ein winziges Töpfchen zum Spielen.",
+        "ages": [3, 11],
+        "sex": "frau",
+        "sources": ["muenster-stubengasse"]
+      },
+      {
+        "id": "d",
+        "text": "{Sein} liebstes Spielzeug ist ein Kreisel aus Holz.",
+        "ages": [4, 11]
+      },
+      {
+        "id": "e",
+        "text": "{Sein} liebstes Spielzeug ist eine Puppe aus Stoffresten.",
+        "ages": [2, 10],
+        "sex": "frau"
+      },
+      {
+        "id": "f",
+        "text": "{Sein} liebstes Spielzeug ist ein Stock, der ein Pferd ist.",
+        "ages": [3, 8],
+        "sex": "mann"
+      },
+      {
+        "id": "g",
+        "text": "{Sein} liebstes Spielzeug ist ein altes Tuch, ohne das der Schlaf nicht kommt.",
+        "ages": [0, 3]
+      },
+      {
+        "id": "h",
+        "text": "{Sein} liebstes Spielzeug ist ein Holzlöffel zum Kauen und Klopfen.",
+        "ages": [0, 2]
+      }
+    ]
+  },
+  {
+    "id": "kegeln",
+    "title": "Kegeln",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Nach der Messe wird gekegelt, und {er} gewinnt oft.",
+        "ages": [14, 60],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "gloeckner"],
+        "sources": ["zeiler-2018-altenberg"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} besitzt drei Holzkugeln zum Kegeln und verleiht sie nur ungern.",
+        "ages": [16, 50],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["zeiler-2018-altenberg"]
+      }
+    ]
+  },
+  {
+    "id": "wuerfeln",
+    "title": "Würfeln",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat an einem Abend beim Würfeln {seinen} Winterlohn verloren. Zurückgewonnen hat {er} ihn nie.",
+        "ages": [17, 50],
+        "sex": "mann",
+        "roles": ["knecht"],
+        "sources": ["zeiler-2018-altenberg"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} würfelt an langen Abenden mit dem Gesinde, obwohl es sich nicht gehört.",
+        "ages": [25, 70],
+        "sex": "mann",
+        "roles": ["vikar", "gloeckner"],
+        "sources": ["zeiler-2018-altenberg"]
+      }
+    ]
+  },
+  {
+    "id": "tanz",
+    "title": "Tanz",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Wenn auf dem Dorfplatz gespielt wird, tanzt {er} bis zum Schluss.",
+        "ages": [14, 45],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} tanzt schlecht und gern.",
+        "ages": [16, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["kaufmann-1888-caesarius"]
+      }
+    ]
+  },
+  {
+    "id": "musik",
+    "title": "Musik",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} spielt auf einer Flöte aus Knochen, immer dieselben drei Lieder.",
+        "ages": [8, 60],
+        "sex": "mann",
+        "sources": ["brandenburg1260-wiederkaeuer"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} singt bei der Arbeit, und die anderen fallen ein.",
+        "ages": [10, 60]
+      }
+    ]
+  },
+  {
+    "id": "erzaehlen",
+    "title": "Erzählen",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} erzählt gut. Im Winter kommen die Nachbarn deswegen ans Feuer.",
+        "ages": [35, 99]
+      },
+      {
+        "id": "b",
+        "text": "{Er} erzählt jede Geschichte dreimal, und jedes Mal wird der Hirsch größer.",
+        "ages": [25, 99],
+        "sex": "mann",
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "bachspiel",
+    "title": "Spielen am Bach",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 9,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} spielt am liebsten am Holzer Bach und kommt selten trocken zurück.",
+        "ages": [4, 12]
+      },
+      {
+        "id": "b",
+        "text": "{Er} fängt mit bloßen Händen Fische und lässt die kleinen wieder frei.",
+        "ages": [8, 16]
+      }
+    ]
+  },
+  {
+    "id": "streich",
+    "title": "Streiche",
+    "area": "Freizeit und Besitz",
+    "tone": "hell",
+    "chance": 8,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} hat dem Glöckner einen Frosch in den Schuh gesetzt.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "b",
+        "text": "{Er} klettert im Juli in die Kirschbäume der Nachbarn und isst, bis der Bauch wehtut.",
+        "ages": [6, 15],
+        "sources": ["kaufmann-1888-caesarius"]
+      }
+    ]
+  },
+  {
+    "id": "dunkelheit",
+    "title": "Angst im Dunkeln",
+    "area": "Freizeit und Besitz",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} schläft nur ein, wenn noch Glut im Herd zu sehen ist.",
+        "ages": [2, 9]
+      }
+    ]
+  },
+  {
+    "id": "koeln",
+    "title": "Köln",
+    "area": "Die Welt draußen",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} war einmal in Köln. Dort bauen sie am neuen Dom, und schon jetzt ist er höher als jeder Baum.",
+        "ages": [18, 80]
+      },
+      {
+        "id": "b",
+        "text": "{Er} will nie wieder nach Köln: zu laut, zu eng, und es stinkt.",
+        "ages": [20, 99]
+      }
+    ]
+  },
+  {
+    "id": "worringen",
+    "title": "Die Schlacht von Worringen",
+    "area": "Die Welt draußen",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "1288 war {er} bei Worringen dabei, auf der Seite des Grafen von Berg. Darüber redet {er} nur, wenn {er} getrunken hat.",
+        "ages": [33, 75],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["wikipedia-worringen-schlacht"]
+      },
+      {
+        "id": "b",
+        "text": "{Sein} Vater kam 1288 nicht aus Worringen zurück.",
+        "ages": [16, 45],
+        "roles": ["knecht", "magd", "frau", "gloeckner", "vikar"],
+        "sources": ["wikipedia-worringen-schlacht"],
+        "needs": "herkunft"
+      }
+    ]
+  },
+  {
+    "id": "fremde",
+    "title": "Fremde auf der Straße",
+    "area": "Die Welt draußen",
+    "tone": "hell",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} fragt jeden Fuhrmann auf der Straße nach Neuigkeiten und erzählt sie dann ein wenig größer weiter.",
+        "ages": [12, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "b",
+        "text": "Ein Händler hat {ihm} einmal Pfeffer zu riechen gegeben. {Er} musste niesen und hat es nie vergessen.",
+        "ages": [6, 99]
+      }
+    ]
+  },
+  {
+    "id": "unwetter",
+    "title": "Unwetter",
+    "area": "Die Welt draußen",
+    "tone": "dunkel",
+    "chance": 3,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Ein Blitz schlug in die Eiche ein, unter der {er} kurz vorher gestanden hatte.",
+        "ages": [8, 99]
+      },
+      {
+        "id": "b",
+        "text": "Vor zwei Jahren hat Hagel in einer Viertelstunde den halben Roggen zerschlagen. {Er} sieht seitdem oft zum Himmel.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      }
+    ]
+  },
+  {
+    "id": "trockenheit",
+    "title": "Trockener Sommer",
+    "area": "Die Welt draußen",
+    "tone": "dunkel",
+    "chance": 5,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Der Sommer ist trocken. {Er} fürchtet, dass das Heu nicht für alle Tiere reicht.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "b",
+        "text": "Das Wasser im Bach steht niedrig, und {er} schleppt jeden Abend Eimer in den Garten.",
+        "ages": [9, 60],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      }
+    ]
+  },
+  {
+    "id": "feuer",
+    "title": "Feuer",
+    "area": "Die Welt draußen",
+    "tone": "dunkel",
+    "chance": 4,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Funken und Strohdächer: Davor hat {er} jeden Sommer Angst.",
+        "ages": [20, 99]
+      },
+      {
+        "id": "b",
+        "text": "Als Kind sah {er} einen Hof brennen. Bis heute prüft {er} vor dem Schlafen zweimal die Glut.",
+        "ages": [16, 99]
+      }
+    ]
+  },
+  {
+    "id": "muenzfund",
+    "title": "Gefunden",
+    "area": "Die Welt draußen",
+    "tone": "hell",
+    "chance": 1,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Beim Pflügen fand {er} eine alte Münze mit einem fremden Kopf darauf. {Er} zeigt sie nur Leuten, denen {er} traut.",
+        "ages": [12, 70],
+        "sex": "mann",
+        "roles": ["mann", "knecht", "kind"]
+      }
+    ]
+  }
+]

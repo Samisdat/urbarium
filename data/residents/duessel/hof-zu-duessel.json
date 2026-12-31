@@ -1,17 +1,6 @@
 {
   "id": "hof-zu-duessel",
   "byname": "der Meier",
-  "away": [],
-  "dead": [
-    {
-      "id": "hof-zu-duessel-4",
-      "name": "Ida",
-      "sex": "frau",
-      "born": 1299,
-      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
-      "died": 1301
-    }
-  ],
   "married": 1295,
   "residents": [
     {
@@ -22,9 +11,17 @@
       "parents": [],
       "role": "mann",
       "spouse": "hof-zu-duessel-2",
-      "treasure": "wuerfel",
-      "joy": "erzaehlen",
-      "worry": "verantwortung"
+      "traits": ["schmaechtig", "ortskundig"],
+      "tales": [
+        {
+          "topic": "geister",
+          "text": "b"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-2",
@@ -35,9 +32,21 @@
       "role": "frau",
       "spouse": "hof-zu-duessel-1",
       "origin": "Schöller",
-      "treasure": "kamm",
-      "joy": "freundin",
-      "worry": "narbe"
+      "traits": ["schwimmt", "kann-mit-tieren"],
+      "tales": [
+        {
+          "topic": "heilige",
+          "text": "a"
+        },
+        {
+          "topic": "schlechte-ehe",
+          "text": "a"
+        },
+        {
+          "topic": "erbe",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-3",
@@ -47,9 +56,17 @@
       "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
       "role": "kind",
       "godparent": "hof-strasse-2",
-      "treasure": "stoffpuppe",
-      "joy": "kirschen",
-      "worry": "dunkel"
+      "traits": ["neugierig"],
+      "tales": [
+        {
+          "topic": "honig",
+          "text": "a"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-5",
@@ -59,9 +76,13 @@
       "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
       "role": "kind",
       "godparent": "hof-strasse-3",
-      "treasure": "tuch",
-      "joy": "kueken",
-      "worry": "zahn"
+      "traits": ["rothaarig"],
+      "tales": [
+        {
+          "topic": "spielzeug",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-6",
@@ -71,9 +92,13 @@
       "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
       "role": "kind",
       "godparent": "hof-hintergasse-2",
-      "treasure": "tuch",
-      "joy": "schoss",
-      "worry": "zahn"
+      "traits": ["lacht-viel"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "c"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g1",
@@ -83,9 +108,22 @@
       "parents": [],
       "role": "knecht",
       "origin": "Mettmann",
-      "treasure": "kegelkugeln",
-      "joy": "tanz",
-      "worry": "lohn"
+      "traits": ["muerrisch", "gleichgueltig"],
+      "tales": [
+        {
+          "topic": "wettstreit",
+          "text": "a",
+          "other": "pfarrhof-g1"
+        },
+        {
+          "topic": "lohn",
+          "text": "a"
+        },
+        {
+          "topic": "besitz",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g2",
@@ -95,9 +133,21 @@
       "parents": [],
       "role": "knecht",
       "origin": "Wülfrath",
-      "treasure": "guertel",
-      "joy": "kegeln",
-      "worry": "ruecken"
+      "traits": ["laut", "ordnungsliebend", "streitlustig"],
+      "tales": [
+        {
+          "topic": "martini",
+          "text": "b"
+        },
+        {
+          "topic": "hochzeit",
+          "text": "d"
+        },
+        {
+          "topic": "worringen",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g3",
@@ -107,9 +157,25 @@
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
-      "treasure": "messer",
-      "joy": "nachbarn",
-      "worry": "lohn"
+      "traits": ["ausdauernd", "eifersuechtig", "zaehlt-alles"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "c"
+        },
+        {
+          "topic": "lohn",
+          "text": "b"
+        },
+        {
+          "topic": "besitz",
+          "text": "a"
+        },
+        {
+          "topic": "kegeln",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g4",
@@ -119,9 +185,17 @@
       "parents": [],
       "role": "knecht",
       "origin": "Wülfrath",
-      "treasure": "floete",
-      "joy": "verliebt",
-      "worry": "heimweh"
+      "traits": ["frech", "eitel", "rothaarig"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "b"
+        },
+        {
+          "topic": "beeren",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g5",
@@ -131,9 +205,17 @@
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
-      "treasure": "schnuerschuhe",
-      "joy": "singen",
-      "worry": "feuer"
+      "traits": ["hoert-gut", "wetterkundig"],
+      "tales": [
+        {
+          "topic": "koennen",
+          "text": "c"
+        },
+        {
+          "topic": "musik",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g6",
@@ -143,9 +225,21 @@
       "parents": [],
       "role": "knecht",
       "origin": "Schöller",
-      "treasure": "kegelkugeln",
-      "joy": "lamm",
-      "worry": "arbeit"
+      "traits": ["friedfertig", "laut", "zaehlt-alles"],
+      "tales": [
+        {
+          "topic": "fasten",
+          "text": "a"
+        },
+        {
+          "topic": "buchstaben",
+          "text": "a"
+        },
+        {
+          "topic": "bachspiel",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g7",
@@ -155,9 +249,21 @@
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
-      "treasure": "festkleid",
-      "joy": "garten",
-      "worry": "narbe"
+      "traits": ["sammelt-dinge", "frueh-ergraut"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "b"
+        },
+        {
+          "topic": "heimweh",
+          "text": "b"
+        },
+        {
+          "topic": "gerede",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g8",
@@ -167,9 +273,17 @@
       "parents": [],
       "role": "magd",
       "origin": "Schöller",
-      "treasure": "spindel",
-      "joy": "bier",
-      "worry": "heu"
+      "traits": ["ungeduldig", "aengstlich"],
+      "tales": [
+        {
+          "topic": "honig",
+          "text": "b"
+        },
+        {
+          "topic": "johannis",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g9",
@@ -179,9 +293,18 @@
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
-      "treasure": "truhe",
-      "joy": "erzaehlen",
-      "worry": "ruecken"
+      "traits": ["vergisst-nichts", "eigensinnig", "ortskundig"],
+      "tales": [
+        {
+          "topic": "freundschaft",
+          "text": "a",
+          "other": "pfarrhof-g2"
+        },
+        {
+          "topic": "feuer",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "hof-zu-duessel-g10",
@@ -191,9 +314,32 @@
       "parents": [],
       "role": "magd",
       "origin": "Mettmann",
-      "treasure": "spindel",
-      "joy": "garten",
-      "worry": "narbe"
+      "traits": ["neidisch", "rechnet-gut", "auffallend-gross"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "a"
+        },
+        {
+          "topic": "heilkunde",
+          "text": "a"
+        },
+        {
+          "topic": "korb",
+          "text": "a"
+        }
+      ]
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-zu-duessel-4",
+      "name": "Ida",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "died": 1301
     }
   ]
 }

@@ -1,14 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { topicsSchema, traitsSchema } from './character.ts';
 import { furlongSchema } from './furlong.ts';
 import { groundSchema } from './ground.ts';
-import { everydaySchema, householdSchema } from './people.ts';
+import { householdSchema } from './people.ts';
 import { partSchema, settlementSchema } from './thing.ts';
 
+import type { Characters } from './character.ts';
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
-import type { Everyday, Household } from './people.ts';
+import type { Household } from './people.ts';
 import type { Part, Scene, Settlement } from './thing.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
@@ -55,7 +57,10 @@ export function loadHouseholds(root: string, id: string): Household[] {
         .map(file => householdSchema.parse(read(join(folder, file))));
 }
 
-export const loadEveryday = (root: string): Everyday => everydaySchema.parse(read(join(root, 'everyday.json')));
+export const loadCharacters = (root: string): Characters => ({
+    topics: topicsSchema.parse(read(join(root, 'characters/themen.json'))),
+    traits: traitsSchema.parse(read(join(root, 'characters/eigenschaften.json'))),
+});
 
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
@@ -66,6 +71,6 @@ export function loadScene(root: string, id: string): Scene {
         furlongs: loadFurlongs(root, id),
         grounds: loadGrounds(root, id),
         households: loadHouseholds(root, id),
-        everyday: loadEveryday(root),
+        characters: loadCharacters(root),
     };
 }

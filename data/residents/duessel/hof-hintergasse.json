@@ -1,6 +1,153 @@
 {
   "id": "hof-hintergasse",
   "byname": "von der Hintergasse",
+  "married": 1283,
+  "residents": [
+    {
+      "id": "hof-hintergasse-1",
+      "name": "Gottschalk",
+      "sex": "mann",
+      "born": 1256,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-hintergasse-2",
+      "traits": ["spoettisch", "friert-leicht", "pfeift-gut"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "c"
+        },
+        {
+          "topic": "narbe",
+          "text": "b"
+        },
+        {
+          "topic": "pocken",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "hof-hintergasse-2",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1266,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-hintergasse-1",
+      "sibling": "hof-duesselaue-1",
+      "traits": ["kann-gaertnern", "ehrgeizig", "auffallend-gross"],
+      "tales": [
+        {
+          "topic": "kirchweih",
+          "text": "c"
+        },
+        {
+          "topic": "zaehne",
+          "text": "c"
+        },
+        {
+          "topic": "gericht",
+          "text": "b"
+        },
+        {
+          "topic": "muede",
+          "text": "b"
+        },
+        {
+          "topic": "musik",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-hintergasse-5",
+      "name": "Jakob",
+      "sex": "mann",
+      "born": 1289,
+      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-1",
+      "traits": ["schuechtern", "ungeschickt", "aberglaeubisch"],
+      "tales": [
+        {
+          "topic": "fieber",
+          "text": "b"
+        },
+        {
+          "topic": "kinderhueten",
+          "text": "b"
+        },
+        {
+          "topic": "hund",
+          "text": "a"
+        },
+        {
+          "topic": "pferd",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "id": "hof-hintergasse-6",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1291,
+      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-1",
+      "traits": ["vergesslich"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "d"
+        },
+        {
+          "topic": "erste-ernte",
+          "text": "b"
+        },
+        {
+          "topic": "vogel",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-hintergasse-9",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1301,
+      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
+      "role": "kind",
+      "godparent": "kotten-ost-1-1",
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "spielzeug",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "id": "hof-strasse-3",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "knecht",
+      "traits": ["klettert-gut", "kann-mit-tieren", "mutig"],
+      "tales": [
+        {
+          "topic": "heilige",
+          "text": "b"
+        },
+        {
+          "topic": "tanz",
+          "text": "a"
+        }
+      ]
+    }
+  ],
   "away": [],
   "dead": [
     {
@@ -34,81 +181,6 @@
       "born": 1297,
       "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
       "died": 1297
-    }
-  ],
-  "married": 1283,
-  "residents": [
-    {
-      "id": "hof-hintergasse-1",
-      "name": "Gottschalk",
-      "sex": "mann",
-      "born": 1256,
-      "parents": [],
-      "role": "mann",
-      "spouse": "hof-hintergasse-2",
-      "treasure": "gebetsschnur",
-      "joy": "nachbarn",
-      "worry": "erbe"
-    },
-    {
-      "id": "hof-hintergasse-2",
-      "name": "Hilla",
-      "sex": "frau",
-      "born": 1266,
-      "parents": [],
-      "role": "frau",
-      "spouse": "hof-hintergasse-1",
-      "sibling": "hof-duesselaue-1",
-      "treasure": "kamm",
-      "joy": "garten",
-      "worry": "zins"
-    },
-    {
-      "id": "hof-hintergasse-5",
-      "name": "Jakob",
-      "sex": "mann",
-      "born": 1289,
-      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
-      "role": "kind",
-      "godparent": "hof-strasse-1",
-      "treasure": "kegelkugeln",
-      "joy": "lamm",
-      "worry": "arbeit"
-    },
-    {
-      "id": "hof-hintergasse-6",
-      "name": "Gobelin",
-      "sex": "mann",
-      "born": 1291,
-      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
-      "role": "kind",
-      "godparent": "hof-strasse-1",
-      "treasure": "floete",
-      "joy": "bach",
-      "worry": "gaensehut"
-    },
-    {
-      "id": "hof-hintergasse-9",
-      "name": "Dietrich",
-      "sex": "mann",
-      "born": 1301,
-      "parents": ["hof-hintergasse-1", "hof-hintergasse-2"],
-      "role": "kind",
-      "godparent": "kotten-ost-1-1",
-      "treasure": "tuch",
-      "joy": "laufen",
-      "worry": "husten"
-    },
-    {
-      "id": "hof-strasse-3",
-      "name": "Gobelin",
-      "sex": "mann",
-      "born": 1284,
-      "parents": ["hof-strasse-1", "hof-strasse-2"],
-      "role": "knecht",
-      "treasure": "wuerfel",
-      "joy": "verliebt",
-      "worry": "heimweh"
     }
   ]
 }

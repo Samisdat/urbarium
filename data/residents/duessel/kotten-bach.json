@@ -2,8 +2,6 @@
   "id": "kotten-bach",
   "byname": "der Schmied",
   "trade": "schmied",
-  "away": [],
-  "dead": [],
   "married": 1295,
   "residents": [
     {
@@ -14,9 +12,18 @@
       "parents": ["kotten-bach-3"],
       "role": "mann",
       "spouse": "kotten-bach-2",
-      "treasure": "messer",
-      "joy": "hochzeit",
-      "worry": "korn"
+      "traits": ["sparsam", "klein", "nachgiebig"],
+      "tales": [
+        {
+          "topic": "versoehnung",
+          "text": "a",
+          "other": "kotten-sued-2"
+        },
+        {
+          "topic": "wilderei",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "kotten-bach-2",
@@ -27,9 +34,17 @@
       "role": "frau",
       "spouse": "kotten-bach-1",
       "sibling": "hof-nordwest-1",
-      "treasure": "festkleid",
-      "joy": "bier",
-      "worry": "zins"
+      "traits": ["ehrlich", "gelassen"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "a"
+        },
+        {
+          "topic": "zweifel",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "kotten-bach-3",
@@ -38,9 +53,21 @@
       "born": 1246,
       "parents": [],
       "role": "alt",
-      "treasure": "gebetsschnur",
-      "joy": "messe",
-      "worry": "zaehne"
+      "traits": ["neidisch", "fleissig"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "b"
+        },
+        {
+          "topic": "schulden",
+          "text": "b"
+        },
+        {
+          "topic": "unwetter",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "kotten-bach-4",
@@ -50,9 +77,17 @@
       "parents": ["kotten-bach-1", "kotten-bach-2"],
       "role": "kind",
       "godparent": "hof-strasse-2",
-      "treasure": "toepfchen",
-      "joy": "garben",
-      "worry": "husten"
+      "traits": ["froehlich"],
+      "tales": [
+        {
+          "topic": "bachspiel",
+          "text": "a"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "a"
+        }
+      ]
     },
     {
       "id": "kotten-bach-5",
@@ -62,9 +97,13 @@
       "parents": ["kotten-bach-1", "kotten-bach-2"],
       "role": "kind",
       "godparent": "hof-duesselaue-2",
-      "treasure": "toepfchen",
-      "joy": "kueken",
-      "worry": "dunkel"
+      "traits": ["sommersprossig"],
+      "tales": [
+        {
+          "topic": "geschwister",
+          "text": "b"
+        }
+      ]
     },
     {
       "id": "kotten-bach-6",
@@ -74,9 +113,15 @@
       "parents": ["kotten-bach-1", "kotten-bach-2"],
       "role": "kind",
       "godparent": "hof-zu-duessel-1",
-      "treasure": "holzloeffel",
-      "joy": "laufen",
-      "worry": "husten"
+      "traits": ["rothaarig"],
+      "tales": [
+        {
+          "topic": "spielzeug",
+          "text": "g"
+        }
+      ]
     }
-  ]
+  ],
+  "away": [],
+  "dead": []
 }

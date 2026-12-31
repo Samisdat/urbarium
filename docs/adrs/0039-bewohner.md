@@ -66,10 +66,10 @@ Personen.
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen
 dagegen arbeiten, ohne Krankheit, Hunger und Unfreiheit zu verschweigen.
 
-1. **Jedes Leben hat beides.** Zu Verlusten und Sorgen kommen Geburten, Hochzeiten,
-   Verliebtsein, Geschenke, Spiele und Feste. Keine Biografie beginnt mit dem Leid.
-2. **Jeder besitzt ein Lieblingsding, das zum Stand passt:** ein gutes Messer, ein
-   Festkleid, ein Spielzeug.
+1. **Kein Leben besteht nur aus Leid.** Jeder hat mindestens etwas Schönes, und keine
+   Biografie beginnt mit dem Leid. Was es ist, wird gewürfelt (ADR 0048).
+2. **Nicht jeder besitzt ein Lieblingsding, und nicht jeder spricht von der Kirchweih.**
+   Beides sind zwei von hundert Themen. Was jemand besitzt, passt zum Stand.
 3. **Jedes Kirchspiel hat einen Festkalender.** Alle seine Leute feiern dieselbe
    Kirchweih. Die Juden in Köln haben ihre eigenen Feste.
 4. **Gefühle dürfen erfunden sein, Gegenstände und Bräuche brauchen einen Beleg.**
@@ -78,7 +78,7 @@ dagegen arbeiten, ohne Krankheit, Hunger und Unfreiheit zu verschweigen.
 5. **Not ist so häufig, wie die Quellen sagen,** nicht häufiger, weil es
    mittelalterlicher klingt, und nicht seltener, weil es freundlicher ist.
 
-Ob eine Biografie Freude, Lieblingsding und Fest enthält, prüft ein Test. Ob sie
+Ob eine Biografie etwas Schönes enthält und die Regeln einhält, prüft ein Test. Ob sie
 lebendig klingt, entscheidet die Stichprobe.
 
 | Was | Beleg | Wie gut passt er? |

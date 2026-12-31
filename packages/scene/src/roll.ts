@@ -1,0 +1,191 @@
+import { lotOf } from './lot.ts';
+
+import type { Characters, Tale, Topic, TopicText, Trait, Whom } from './character.ts';
+import type { Household, Resident } from './people.ts';
+import type { Part } from './thing.ts';
+
+type Lot = () => number;
+interface Neighbour {
+    person: Resident;
+    house: Household;
+}
+export interface Village {
+    households: readonly Household[];
+    parts: readonly Pick<Part, 'id' | 'rank'>[];
+    year: number;
+}
+
+/** A trait makes a topic this much more or less likely. */
+const WEIGHT = 3;
+/** The same trait appears at most this often in a village, and nobody appears in more stories of others. */
+const REPEATS = 2;
+/** A sentence appears once in a village. For small children there are too few. */
+const repeatsOf = ({ ages }: Whom) => (ages[0] < 4 ? 3 : 1);
+/** Fewest and most topics by age. Whoever rolls something else rolls again. */
+const topicsAt = (age: number): readonly [number, number] => (age < 4 ? [1, 2] : age < 14 ? [2, 4] : [2, 5]);
+
+const hundred = (lot: Lot) => Math.floor(lot() * 100) + 1;
+const everybody = ({ households }: Village): Neighbour[] =>
+    households.flatMap(house => house.residents.map(person => ({ person, house })));
+
+/** Everything rolled so far, to keep the village varied and free of contradictions. */
+class Rolled {
+    readonly #village: Village;
+    readonly #all: Neighbour[];
+    readonly #counts = new Map<string, number>();
+
+    constructor(village: Village) {
+        this.#village = village;
+        this.#all = everybody(village);
+        for (const { person } of this.#all) this.count(person);
+    }
+
+    count({ traits, tales }: Pick<Resident, 'traits' | 'tales'>) {
+        for (const key of [...traits, ...tales.map(({ topic, text }) => `${topic} ${text}`)])
+            this.#counts.set(key, this.times(key) + 1);
+    }
+
+    times(key: string): number {
+        return this.#counts.get(key) ?? 0;
+    }
+
+    suits({ person, house }: Neighbour, { ages, sex, ranks, roles }: Whom): boolean {
+        const age = this.#village.year - person.born;
+        const rank = this.#village.parts.find(({ id }) => id === house.id)?.rank ?? 'pfarrhof';
+        return (
+            age >= ages[0] &&
+            age <= ages[1] &&
+            (sex ?? person.sex) === person.sex &&
+            (ranks?.includes(rank) ?? true) &&
+            (roles?.includes(person.role) ?? true)
+        );
+    }
+
+    /** Whether the family is as the sentence says. */
+    has({ person, house }: Neighbour, needs: TopicText['needs']): boolean {
+        const children = house.residents.filter(({ role, id }) => role === 'kind' && id !== person.id);
+        if (needs === 'herkunft') return person.origin !== undefined;
+        if (needs === 'geschwister') return children.some(({ born }) => born < person.born);
+        if (needs === 'juengere') return children.some(({ born }) => this.#village.year - born < 4);
+        return needs === undefined || children.some(({ born }) => this.#village.year - born < 10);
+    }
+
+    /** Somebody from another house who is no relative and shares nothing else with this person yet. */
+    others(neighbour: Neighbour, { other }: TopicText): Resident[] {
+        if (other === undefined) return [];
+        const { person, house } = neighbour;
+        return this.#all
+            .filter(candidate => {
+                const { id, born, sibling, parents, tales } = candidate.person;
+                const isFamily = sibling === person.id || person.sibling === id || parents.includes(person.id);
+                const isKnown = tales.some(tale => tale.other === person.id);
+                return (
+                    candidate.house.id !== house.id &&
+                    !isFamily &&
+                    !person.parents.includes(id) &&
+                    !parents.some(parent => person.parents.includes(parent)) &&
+                    !isKnown &&
+                    Math.abs(born - person.born) <= (other.gap ?? 99) &&
+                    this.echoes(id) < REPEATS &&
+                    this.suits(candidate, other)
+                );
+            })
+            .map(candidate => candidate.person);
+    }
+
+    /** How many stories of others somebody already appears in. */
+    echoes(id: string): number {
+        return this.#all.flatMap(({ person }) => person.tales).filter(({ other }) => other === id).length;
+    }
+
+    spouseOf({ person }: Neighbour): Resident | undefined {
+        return this.#all.find(other => other.person.id === person.spouse)?.person;
+    }
+}
+
+function rollTraits(lot: Lot, neighbour: Neighbour, traits: readonly Trait[], age: number, rolled: Rolled): Trait[] {
+    const wanted = age < 7 ? 1 : age < 14 ? 1 + Number(lot() < 0.5) : 2 + Number(lot() < 0.3);
+    const found: Trait[] = [];
+    for (let attempt = 0; found.length < wanted && attempt < 1000; attempt++) {
+        const number = hundred(lot);
+        const trait = traits.find(({ roll }) => roll === number);
+        if (
+            trait === undefined ||
+            found.includes(trait) ||
+            rolled.times(trait.id) >= Math.max(REPEATS, repeatsOf(trait))
+        )
+            continue;
+        const isContrary = found.some(({ id, against }) => against.includes(trait.id) || trait.against.includes(id));
+        if (!isContrary && rolled.suits(neighbour, trait)) found.push(trait);
+    }
+    return found;
+}
+
+const chanceOf = ({ id, chance }: Topic, traits: readonly Trait[]) =>
+    traits.reduce((sum, { more, less }) => {
+        if (more.includes(id)) return sum * WEIGHT;
+        return less.includes(id) ? sum / WEIGHT : sum;
+    }, chance);
+
+/** Rolls once for every topic, like for every skill on a character sheet. */
+function rollTales(lot: Lot, neighbour: Neighbour, traits: readonly Trait[], topics: Topic[], rolled: Rolled) {
+    const tales: Tale[] = [];
+    const bright = new Set<string>();
+    const contrary = new Set(
+        (rolled.spouseOf(neighbour)?.tales ?? []).flatMap(({ topic }) => contraryTo(topics, topic))
+    );
+    const partners = new Set<string>();
+    for (const topic of topics) {
+        const isHit = hundred(lot) <= chanceOf(topic, traits);
+        if (!isHit || contrary.has(topic.id)) continue;
+        const texts = topic.texts.flatMap(text => {
+            const others = rolled.others(neighbour, text).filter(({ id }) => !partners.has(id));
+            const isFree = rolled.times(`${topic.id} ${text.id}`) < repeatsOf(text);
+            const suits = isFree && rolled.suits(neighbour, text) && rolled.has(neighbour, text.needs);
+            return suits && (text.other === undefined || others.length > 0) ? [{ id: text.id, others }] : [];
+        });
+        const text = texts[Math.floor(lot() * texts.length)];
+        if (text === undefined) continue;
+        const other = text.others[Math.floor(lot() * text.others.length)]?.id;
+        if (other !== undefined) partners.add(other);
+        tales.push({ topic: topic.id, text: text.id, ...(other !== undefined && { other }) });
+        if (topic.tone === 'hell') bright.add(topic.id);
+        for (const id of contraryTo(topics, topic.id)) contrary.add(id);
+    }
+    return { tales, isBright: bright.size > 0 };
+}
+
+const contraryTo = (topics: readonly Topic[], id: string): string[] =>
+    topics.flatMap(topic => {
+        if (topic.id === id) return topic.against;
+        return topic.against.includes(id) ? [topic.id] : [];
+    });
+
+function rollPerson(neighbour: Neighbour, { topics, traits }: Characters, year: number, rolled: Rolled) {
+    const age = year - neighbour.person.born;
+    const [fewest, most] = topicsAt(age);
+    const own = rollTraits(lotOf(`${neighbour.person.id} traits`), neighbour, traits, age, rolled);
+    for (let attempt = 0; attempt < 5000; attempt++) {
+        const lot = lotOf(`${neighbour.person.id} tales ${attempt}`);
+        const { tales, isBright } = rollTales(lot, neighbour, own, topics, rolled);
+        // Nobody has only misery (ADR 0039).
+        if (isBright && tales.length >= fewest && tales.length <= most) return { traits: own, tales };
+    }
+    throw new Error(`${neighbour.person.id}: no character after 5000 attempts`);
+}
+
+/** Rolls traits and tales for everybody who has none. Whoever has some keeps them (ADR 0038). */
+export function rollCharacters(village: Village, characters: Characters): Household[] {
+    const households = structuredClone([...village.households]);
+    const own = { ...village, households };
+    const rolled = new Rolled(own);
+    for (const neighbour of everybody(own)) {
+        const { person } = neighbour;
+        if (person.traits.length > 0) continue;
+        const { traits, tales } = rollPerson(neighbour, characters, village.year, rolled);
+        person.traits = traits.map(({ id }) => id);
+        person.tales = tales;
+        rolled.count(person);
+    }
+    return households;
+}

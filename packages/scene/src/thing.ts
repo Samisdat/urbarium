@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { id, point } from './basics.ts';
 import { zoneSchema } from './furlong.ts';
 
+import type { Characters } from './character.ts';
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
-import type { Everyday, Household } from './people.ts';
+import type { Household } from './people.ts';
 
 export type { Position } from './basics.ts';
 
@@ -206,5 +207,5 @@ export interface Scene extends Omit<Settlement, 'farms' | 'herds' | 'zones'> {
     furlongs: Furlong[];
     grounds: Ground[];
     households: Household[];
-    everyday: Everyday;
+    characters: Characters;
 }

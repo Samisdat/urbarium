@@ -1,9 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { drawHousehold, furnish } from '../src/household.ts';
-import { loadEveryday, loadHouseholds, loadParts, loadSettlement, settlementIds } from '../src/load.ts';
-import { namesSchema } from '../src/people.ts';
+import { drawHousehold } from '../src/household.ts';
+import { loadCharacters, loadHouseholds, loadParts, loadSettlement, settlementIds } from '../src/load.ts';
+import { householdSchema, namesSchema } from '../src/people.ts';
+import { rollCharacters } from '../src/roll.ts';
 import { toText } from '../src/text.ts';
 import { tie } from '../src/ties.ts';
 
@@ -33,10 +34,10 @@ const BYNAMES: Record<string, string> = {
 };
 
 const names = namesSchema.parse(JSON.parse(readFileSync(join(ROOT, 'names.json'), 'utf8')));
-const everyday = loadEveryday(ROOT);
+const characters = loadCharacters(ROOT);
 const isHome = ({ kind }: Part) => kind === 'hof' || kind === 'pfarrhof';
 
-/** Draws people for every farm that has none yet. Whoever is recorded stays, whatever the rules say by then. */
+/** Draws people for every farm that has none yet, and a character for everybody without one. Whoever is recorded stays, whatever the rules say by then. */
 for (const id of settlementIds(ROOT)) {
     const { year } = loadSettlement(ROOT, id);
     const recorded = loadHouseholds(ROOT, id);
@@ -46,13 +47,12 @@ for (const id of settlementIds(ROOT)) {
     );
     tie(fresh, recorded, names, year);
     mkdirSync(join(ROOT, 'residents', id), { recursive: true });
-    const seen = new Map<string, number>();
-    for (const key of recorded.flatMap(house =>
-        house.residents.flatMap(({ treasure, joy, worry }) => [treasure, joy, worry])
-    ))
-        seen.set(key, (seen.get(key) ?? 0) + 1);
-    for (const draft of fresh) {
-        const house = furnish(draft, everyday, year, seen);
+    const drawn = fresh.map(draft => {
+        const { rank: _, open: _o, ...house } = draft;
+        return householdSchema.parse(house);
+    });
+    const village = { households: [...recorded, ...drawn], parts: loadParts(ROOT, id), year };
+    for (const house of rollCharacters(village, characters)) {
         writeFileSync(join(ROOT, 'residents', id, `${house.id}.json`), toText(house));
         process.stdout.write(`${id}/${house.id}: ${house.residents.map(({ name }) => name).join(', ')}\n`);
     }

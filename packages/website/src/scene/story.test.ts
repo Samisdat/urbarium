@@ -5,17 +5,18 @@ import { loadScene } from '@urbarium/scene/load';
 import { expect, test } from 'vitest';
 
 import { residentOf, tiesOf } from './residents.ts';
-import { storyOf } from './story.ts';
+import { lifeOf } from './story.ts';
+import { talesOf } from './tales.ts';
 
 const scene = loadScene(resolve(import.meta.dirname, '../../../../data'), 'duessel');
 const everybody = scene.households.flatMap(house => house.residents.map(person => ({ person, house })));
 
-test('every life has joy, something to love and a sorrow, and never starts with the sorrow', () => {
+test('every life has something bright and never starts with a sorrow', () => {
     for (const neighbour of everybody) {
-        const { life, treasure, joy } = storyOf(scene, neighbour);
+        const life = lifeOf(scene, neighbour);
+        const tales = talesOf(scene, neighbour);
         expect(life.length, neighbour.person.id).toBeGreaterThanOrEqual(4);
-        expect(treasure, neighbour.person.id).toBeDefined();
-        expect(joy, neighbour.person.id).toBeDefined();
+        expect(tales[0]?.topic.tone, neighbour.person.id).toBe('hell');
         expect(life[0]).not.toContain('gestorben');
         expect(life.join(' ')).not.toMatch(/[{}]|undefined|\s{2}/);
     }
@@ -24,10 +25,27 @@ test('every life has joy, something to love and a sorrow, and never starts with 
 test('no life knows what comes after the year of the map', () => {
     for (const neighbour of everybody) {
         const years =
-            storyOf(scene, neighbour)
-                .life.join(' ')
+            lifeOf(scene, neighbour)
+                .join(' ')
                 .match(/\b1\d{3}\b/g) ?? [];
         expect(years.every(year => Number(year) <= scene.year)).toBe(true);
+    }
+});
+
+test('a quarrel stands on both cards, a theft that nobody noticed names no thief', () => {
+    for (const { person } of everybody) {
+        for (const { topic, text, other } of person.tales) {
+            if (other === undefined) continue;
+            const back = residentOf(scene, other);
+            if (back === undefined) throw new Error(`${other} does not live here`);
+            const echo = talesOf(scene, back).find(told => told.topic.id === topic && told.other?.id === person.id);
+            const isNamed = scene.characters.topics
+                .find(({ id }) => id === topic)
+                ?.texts.find(({ id }) => id === text)
+                ?.echo?.toLowerCase()
+                .includes('{wer}');
+            expect(echo !== undefined, `${topic} of ${person.id}`).toBe(isNamed === true);
+        }
     }
 });
 
