@@ -810,55 +810,6 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
         const D *t = tr + 5 * q;
         tree(e, t[0], t[1], t[2], t[3], t[4], hs((int)(t[0] * 7), (int)(t[1] * 7), 9) >> 4);
     }
-    // Cattle: small backs on pasture
-    if (res < .6) {
-        D sp = 26;
-        int a = floor(x0 / sp), b = floor((x0 + W * res) / sp), c = floor((y0 - H * res) / sp), d = floor(y0 / sp);
-        for (int j = c; j <= d; j++)
-            for (int i = a; i <= b; i++) {
-                D X = (i + rnd(i, j, 401)) * sp, Y = (j + rnd(i, j, 402)) * sp;
-                F he = vn(X / 120, Y / 120, 403);
-                if (he < .62f)
-                    continue;
-                F u[4];
-                uses(e, X, Y, u);
-                if (u[3] < .5f)
-                    continue;
-                int pa = (X - x0) / res, pb = (y0 - Y) / res;
-                if (pa < 0 || pb < 0 || pa >= W || pb >= H || e.fu[(size_t)pb * W + pa] >= 0)
-                    continue;
-                bool sh = vn(X / 200, Y / 200, 404) > .5f;
-                int cnt = sh ? 7 : 2;
-                for (int q = 0; q < cnt; q++) {
-                    D cx = X + (rnd(i * 31 + q, j, 405) - .5) * 16, cy = Y + (rnd(i * 31 + q, j, 406) - .5) * 16;
-                    F an = rnd(i * 31 + q, j, 407) * 6.28f;
-                    F l = sh ? .55f : 1.1f, w = sh ? .3f : .42f;
-                    F tt = rnd(i * 31 + q, j, 408);
-                    C co = sh         ? mx(rgb(214, 206, 186), rgb(180, 170, 150), tt)
-                           : tt < .5f ? rgb(112, 70, 44)
-                           : tt < .8f ? rgb(62, 46, 36)
-                                      : rgb(188, 170, 146);
-                    for (D yy = cy - 1.5; yy < cy + 1.5; yy += res)
-                        for (D xx = cx - 1.5; xx < cx + 1.5; xx += res) {
-                            int pi = floor((xx - x0) / res), pj = floor((y0 - yy) / res);
-                            if (pi < 0 || pj < 0 || pi >= W || pj >= H)
-                                continue;
-                            D PX = x0 + (pi + .5) * res - cx, PY = y0 - (pj + .5) * res - cy;
-                            F U = (PX * cosf(an) + PY * sinf(an)) / l, V = (-PX * sinf(an) + PY * cosf(an)) / w;
-                            F r = U * U + V * V;
-                            if (r > 1)
-                                continue;
-                            size_t k = (size_t)pj * W + pi;
-                            if (e.blk[k] > .3f || surf[k] > 1)
-                                continue;
-                            surf[k] = (sh ? .75f : 1.35f) * (.7f + .3f * (1 - r));
-                            alb[3 * k] = co.r;
-                            alb[3 * k + 1] = co.g;
-                            alb[3 * k + 2] = co.b;
-                        }
-                }
-            }
-    }
     // Buildings: cx,cy,length,width,angle,eaves,ridge,roof,hip,seed
     for (int q = 0; q < nb; q++) {
         const D *p = bld + 10 * q;
@@ -875,7 +826,9 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 F dx = X - p[0], dy = Y - p[1], u = dx * ca + dy * sa, v = -dx * sa + dy * ca;
                 F wob = ty == 0 ? (vn(u * .45 + sd, v * .45, 112) - .5f) * .55f : 0;
                 F eu, ev;
-                if (ty == 3 || ty == 5 || ty == 6 || ty >= 8) {
+                if (ty >= 11 && ty <= 14) { // the back of an animal
+                    eu = ev = (1 - sqrtf(u * u / (hl * hl) + v * v / (hw * hw))) * hw;
+                } else if (ty == 3 || ty == 5 || ty == 6 || ty >= 8) {
                     F r = sqrtf(u * u + v * v);
                     eu = ev = hw - r;
                 } else {
@@ -919,6 +872,13 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                     c = mx(c, rgb(104, 106, 76), sm(.6, .8, n) * .4f);
                 } else if (ty == 8) { // lime kiln: a ring of stones, filled with burnt lime
                     c = di < 1.1f ? mx(rgb(150, 138, 118), rgb(112, 98, 82), n) : mx(rgb(188, 182, 166), rgb(142, 134, 116), n);
+                } else if (ty >= 11) {
+                    c = ty == 12   ? mx(rgb(214, 206, 186), rgb(180, 170, 150), t)
+                        : ty == 13 ? mx(rgb(150, 112, 92), rgb(104, 82, 70), t)
+                        : ty == 15 ? rgb(112, 98, 84)
+                        : t < .5f  ? rgb(112, 70, 44)
+                        : t < .8f  ? rgb(66, 50, 40)
+                                   : rgb(176, 146, 112);
                 } else if (ty >= 5) {
                     C pa = ty == 9 ? rgb(190, 185, 170) : ty == 10 ? rgb(62, 56, 52) : ty == 5 ? rgb(176, 142, 108) : ty == 6 ? rgb(202, 174, 112) : rgb(134, 110, 82);
                     c = mu(pa, .75f + .5f * n);

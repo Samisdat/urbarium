@@ -223,7 +223,9 @@ export function PlanLayer({ camera, scene }: { camera: Camera; scene: Scene }) {
         .flatMap(({ id, things: all }) => all.map(thing => ({ key: `${id}/${thing.id}`, thing })))
         .filter(({ thing }) => !HIDDEN.has(thing.kind))
         .toSorted((a, b) => CERTAINTY[a.thing.origin] - CERTAINTY[b.thing.origin]);
-    const labels = labelsOf(scene).map(({ id, name, at: [east, north], reach }) => {
+    // Herds are no more in the plan than other trifles.
+    const standing = { ...scene, parts: scene.parts.filter(({ kind }) => kind !== 'herde') };
+    const labels = labelsOf(standing).map(({ id, name, at: [east, north], reach }) => {
         const { x, y } = project([east, north - reach]);
         return { id, name, spot: { left: x, top: y + 17 } };
     });

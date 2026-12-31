@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { drawFarm } from './farm.ts';
+import { headsOf } from './herd.ts';
 import { loadScene, loadSettlement, settlementIds } from './load.ts';
 import { collisions, roomAmong } from './rules.ts';
 import { distanceToLine, footprint, overlaps, placer } from './shape.ts';
@@ -134,6 +135,14 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
                     [farm, ...team].filter(name => name !== other).toSorted()
                 );
             }
+        }
+    });
+
+    it('has as many animals in the herds as the farms own (step 18)', () => {
+        const alone = settlement.farms.filter(farm => farm.alone).map(farm => farm.id);
+        for (const { id: name, kind: beast } of settlement.herds) {
+            const herd = parts.find(part => part.id === name)?.things.filter(({ kind }) => kind === beast);
+            expect(herd?.length, name).toBe(headsOf(parts, beast, alone));
         }
     });
 

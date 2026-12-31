@@ -59,7 +59,7 @@ function takenBy(parts: readonly Part[]): Position[][] {
     const roads = data.lines.filter(({ kind }) => kind !== 'bach' && kind !== 'fluss');
     const streams = data.lines.filter(({ kind }) => kind === 'bach' || kind === 'fluss');
     const homes = parts
-        .filter(({ kind }) => kind !== 'umgebung')
+        .filter(({ kind }) => kind !== 'umgebung' && kind !== 'herde')
         .flatMap(part => part.things.filter(thing => isBox(thing) || isRound(thing)))
         .flatMap(thing => (isLine(thing) ? [] : [square(thing.at, VILLAGE)]));
     return [
@@ -93,6 +93,7 @@ for (const id of settlementIds(DATA_DIR)) {
         part.kind === 'umgebung' ||
         part.kind === 'kirche' ||
         part.kind === 'gewerbe' ||
+        part.kind === 'herde' ||
         farms.find(farm => farm.id === part.id)?.alone === true
             ? []
             : [{ id: part.id, rank: part.rank ?? 'bauer' }]

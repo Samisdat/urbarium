@@ -54,6 +54,37 @@ Noch nicht gemacht:
 - Das heutige Dorf blass im Plan. Dafür fehlen die Gebäudedaten des Landes.
 - Nummern an den belegten Personen. Sie stehen nur in der Liste.
 
+### Das Vieh
+
+Die Tiere des Dorfs weiden in drei Herden, jede mit einem Hirten. Wie viele es sind,
+folgt aus dem Rang der Höfe ([Schritt 18](18-landnutzung.md)). Was auf den Hofplätzen
+steht, zählt mit.
+
+| Herde | Tiere | Ort am 12. August | Warum dort |
+| --- | --- | --- | --- |
+| Kühe | 23 | Wiese östlich der Düssel | Das Heu ist eingebracht, das Gras wächst nach |
+| Schafe | 90 | Brache im Norden | Sie fressen Unkraut und düngen |
+| Schweine | 41 | am Wald im Nordwesten | Auf Wiesen wühlen sie zu viel, Eicheln gibt es erst im Herbst |
+
+- Die Orte stehen von Hand in `herds` in `data/scenes/duessel.json`.
+  `pnpm --filter @urbarium/scene draw` legt die Herde einmal aus. Ändert sich ein Hof,
+  wird ein Test rot. Dann die Datei der Herde löschen und neu zeichnen.
+- Keine Herde steht im stehenden Korn, auch das prüft ein Test.
+- Die zufälligen Tiere, die das Luftbild früher auf die Weide streute, sind weg.
+- **Stoppeln:** Das Roggenfeld liegt fast ganz außerhalb des Bilds, deshalb weidet dort
+  niemand.
+- **Fehlt noch:** Pferde und Gänse außerhalb der Höfe, das Vieh des Einzelhofs, Hunde
+  und der Pferch auf der Brache.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Fronhöfe stellten zum Hüten eigene Leute ab, später gab es Dorfhirten je Tierart. Vieh kam auf Wiesen, Weiden und Brache, sein Dung war geschätzt. Schweine gingen morgens in den Laubwald. Ohne Jahrhundert | [Mittelalter-Lexikon, Hirt](https://www.mittelalter-lexikon.de/wiki/Hirt) | Zusammenfassung |
+| Dorfherden weideten unter Gemeindehirten auch auf den Wiesen, Schweine durften dort nicht hin. Mittelalter und frühe Neuzeit | [Naturschutz und Landschaftsplanung 2020](https://www.nul-online.de/magazin/e-paper-archiv/article-1594854-202007/mittelalterlich-fruehneuzeitliche-beweidung-der-wiesen-mitteleuropas-.html) | nur Suchtreffer |
+| Rinder in Höxter im 12. Jahrhundert: 94 bis 107 cm hoch, für die Zeit eher klein | [Archäologische Informationen](https://journals.ub.uni-heidelberg.de/index.php/arch-inf/article/download/15759/9627) | nur Suchtreffer |
+| Schweine: 65 bis 75 cm hoch, im Aussehen dem Wildschwein nah | [Burg Vechta](http://www.mittelalter-zentrum.eu/PDF/knochenfunde.pdf) | nur Suchtreffer |
+
+Ob Düssel 1303 schon gemeinsame Hirten hatte, ist angenommen.
+
 ## Der Plan
 
 Der Plan sagt mit seinen Linien, wie sicher etwas ist. Vorbild sind die Pläne in

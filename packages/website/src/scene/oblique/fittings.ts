@@ -90,6 +90,13 @@ const heap =
         }
     };
 
+const herdsman: Draw = (pen, radius, height) => {
+    pen.cone({ u: 0, v: 0, size: [2.2 * radius, 2 * radius, height * 0.86], colour: [112, 98, 84] });
+    pen.ball({ u: 0, v: 0, lift: height * 0.9, size: [0.24, 0.24, 0.28], colour: [196, 156, 128] });
+    pen.cone({ u: 0, v: 0, lift: height * 0.95, size: [0.42, 0.42, 0.14], colour: STRAW });
+    pen.box({ u: radius + 0.15, v: 0, size: [0.05, 0.05, height * 1.05], colour: WOOD });
+};
+
 /** Round things by their kind. */
 export const ROUND = {
     brunnen: well,
@@ -97,6 +104,7 @@ export const ROUND = {
     backofen: oven,
     bienenstand: hives,
     garbenhaufen: sheaves,
+    hirte: herdsman,
     kalkofen: kiln,
     kalkhaufen: heap(LIME),
     schlackenhaufen: heap([66, 58, 54]),

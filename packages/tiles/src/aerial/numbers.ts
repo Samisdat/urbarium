@@ -11,7 +11,7 @@ const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach' || kind
 /** Numbers that renderer.cpp knows the roofs by. */
 const ROOFS = { stroh: 0, schindel: 1, schiefer: 2 } as const;
 const ROUND_ROOF = 3;
-/** Small things without a roof: round ones of clay and straw, square ones of wood. */
+/** Small things without a roof: round ones of clay and straw, square ones of wood, and the backs of animals. */
 const LUMPS: Partial<Record<ThingKind, number>> = {
     brunnen: 4,
     backofen: 5,
@@ -23,6 +23,12 @@ const LUMPS: Partial<Record<ThingKind, number>> = {
     kalkofen: 8,
     kalkhaufen: 9,
     schlackenhaufen: 10,
+    rind: 11,
+    schaf: 12,
+    schwein: 13,
+    ferkel: 13,
+    pferd: 14,
+    hirte: 15,
 };
 /** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village, quarry. */
 const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8, quarry: 14 } as const;
@@ -114,6 +120,11 @@ const HOUSES = new Set<ThingKind>([
     'muehlrad',
     'karren',
     'holzstapel',
+    'rind',
+    'schaf',
+    'schwein',
+    'ferkel',
+    'pferd',
 ]);
 const TREES: Partial<Record<ThingKind, number>> = { baum: 0, obstbaum: 3, strauch: 4 };
 
@@ -139,7 +150,7 @@ function bridge(thing: Thing): number[] {
 
 /** Trodden grass around every house, so no wood grows into the village. */
 function green({ kind, things }: Part, seed: number): number[] {
-    if (kind === 'umgebung') return [];
+    if (kind === 'umgebung' || kind === 'herde') return [];
     const spots = things.flatMap(thing => (isLine(thing) ? [] : [thing.at]));
     const [xs, ys] = [spots.map(([x]) => x), spots.map(([, y]) => y)];
     const [west, east, south, north] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];

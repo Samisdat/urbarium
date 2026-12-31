@@ -1,0 +1,320 @@
+{
+  "id": "herde-kuehe",
+  "name": "Kühe des Dorfs",
+  "kind": "herde",
+  "by": "los",
+  "reason": "23 Tiere. Sie weiden nach der Heuernte auf der Wiese an der Düssel. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen.",
+  "things": [
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-1",
+      "kind": "rind",
+      "at": [364622.8, 5680770.4],
+      "angle": 81,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-2",
+      "kind": "rind",
+      "at": [364631.4, 5680827.1],
+      "angle": 95,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-3",
+      "kind": "rind",
+      "at": [364629.4, 5680855.3],
+      "angle": 49,
+      "size": [1.7, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-4",
+      "kind": "rind",
+      "at": [364598.7, 5680836.6],
+      "angle": 347,
+      "size": [1.9, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-5",
+      "kind": "rind",
+      "at": [364621, 5680807.2],
+      "angle": 68,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-6",
+      "kind": "rind",
+      "at": [364590.9, 5680775.3],
+      "angle": 39,
+      "size": [1.9, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-7",
+      "kind": "rind",
+      "at": [364620.9, 5680816.8],
+      "angle": 57,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-8",
+      "kind": "rind",
+      "at": [364611.7, 5680825],
+      "angle": 18,
+      "size": [1.5, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-9",
+      "kind": "rind",
+      "at": [364621.8, 5680850.3],
+      "angle": 106,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-10",
+      "kind": "rind",
+      "at": [364630.2, 5680796.6],
+      "angle": 18,
+      "size": [1.7, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-11",
+      "kind": "rind",
+      "at": [364627.5, 5680822],
+      "angle": 83,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-12",
+      "kind": "rind",
+      "at": [364609.1, 5680778.6],
+      "angle": 136,
+      "size": [1.9, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-13",
+      "kind": "rind",
+      "at": [364618.5, 5680831.2],
+      "angle": 337,
+      "size": [1.9, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-14",
+      "kind": "rind",
+      "at": [364594.5, 5680781.9],
+      "angle": 55,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-15",
+      "kind": "rind",
+      "at": [364628.4, 5680781.1],
+      "angle": 75,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-16",
+      "kind": "rind",
+      "at": [364600.3, 5680815.5],
+      "angle": 71,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-17",
+      "kind": "rind",
+      "at": [364594.5, 5680787.1],
+      "angle": 354,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-18",
+      "kind": "rind",
+      "at": [364648.9, 5680861.2],
+      "angle": 44,
+      "size": [1.7, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-19",
+      "kind": "rind",
+      "at": [364594.6, 5680769.5],
+      "angle": 114,
+      "size": [1.9, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-20",
+      "kind": "rind",
+      "at": [364627.6, 5680803.1],
+      "angle": 93,
+      "size": [1.7, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-21",
+      "kind": "rind",
+      "at": [364641.5, 5680843.5],
+      "angle": 357,
+      "size": [1.6, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-22",
+      "kind": "rind",
+      "at": [364626.4, 5680844.8],
+      "angle": 325,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "rind-23",
+      "kind": "rind",
+      "at": [364638.3, 5680869.7],
+      "angle": 22,
+      "size": [1.8, 0.65],
+      "height": 1.05
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "id": "hirte",
+      "kind": "hirte",
+      "at": [364599.1, 5680859.6],
+      "radius": 0.35,
+      "height": 1.6
+    }
+  ]
+}

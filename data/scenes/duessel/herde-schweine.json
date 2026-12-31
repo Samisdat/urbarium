@@ -1,0 +1,554 @@
+{
+  "id": "herde-schweine",
+  "name": "Schweine des Dorfs",
+  "kind": "herde",
+  "by": "los",
+  "reason": "41 Tiere. Der Hirte treibt sie zum Wald. Eicheln gibt es erst im Herbst, im August wühlen sie nach Wurzeln und Würmern. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen.",
+  "things": [
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-1",
+      "kind": "schwein",
+      "at": [364303.8, 5680964.6],
+      "angle": 50,
+      "size": [1.2, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-2",
+      "kind": "schwein",
+      "at": [364306, 5680945.6],
+      "angle": 131,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-3",
+      "kind": "schwein",
+      "at": [364308.3, 5680952.3],
+      "angle": 117,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-4",
+      "kind": "schwein",
+      "at": [364308.9, 5680966.2],
+      "angle": 123,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-5",
+      "kind": "schwein",
+      "at": [364289.5, 5680962.5],
+      "angle": 125,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-6",
+      "kind": "schwein",
+      "at": [364305.4, 5680958.8],
+      "angle": 150,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-7",
+      "kind": "schwein",
+      "at": [364305.3, 5680951.2],
+      "angle": 148,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-8",
+      "kind": "schwein",
+      "at": [364316.9, 5680958.1],
+      "angle": 58,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-9",
+      "kind": "schwein",
+      "at": [364315.2, 5680961.4],
+      "angle": 132,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-10",
+      "kind": "schwein",
+      "at": [364313.4, 5680956.9],
+      "angle": 79,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-11",
+      "kind": "schwein",
+      "at": [364319.2, 5680957.6],
+      "angle": 64,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-12",
+      "kind": "schwein",
+      "at": [364315.5, 5680948.2],
+      "angle": 165,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-13",
+      "kind": "schwein",
+      "at": [364298.1, 5680967.2],
+      "angle": 151,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-14",
+      "kind": "schwein",
+      "at": [364292.1, 5680963.3],
+      "angle": 171,
+      "size": [0.9, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-15",
+      "kind": "schwein",
+      "at": [364304, 5680966.9],
+      "angle": 166,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-16",
+      "kind": "schwein",
+      "at": [364321.2, 5680945.7],
+      "angle": 154,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-17",
+      "kind": "schwein",
+      "at": [364300.1, 5680956.2],
+      "angle": 201,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-18",
+      "kind": "schwein",
+      "at": [364317.7, 5680933.4],
+      "angle": 147,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-19",
+      "kind": "schwein",
+      "at": [364304.9, 5680970.2],
+      "angle": 65,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-20",
+      "kind": "schwein",
+      "at": [364300.2, 5680968.7],
+      "angle": 145,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-21",
+      "kind": "schwein",
+      "at": [364309.7, 5680947.4],
+      "angle": 209,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-22",
+      "kind": "schwein",
+      "at": [364309.9, 5680937.7],
+      "angle": 202,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-23",
+      "kind": "schwein",
+      "at": [364306.9, 5680956.6],
+      "angle": 109,
+      "size": [0.9, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-24",
+      "kind": "schwein",
+      "at": [364311.4, 5680958.7],
+      "angle": 169,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-25",
+      "kind": "schwein",
+      "at": [364306.1, 5680949],
+      "angle": 167,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-26",
+      "kind": "schwein",
+      "at": [364322.8, 5680943.3],
+      "angle": 157,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-27",
+      "kind": "schwein",
+      "at": [364302.6, 5680942.8],
+      "angle": 138,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-28",
+      "kind": "schwein",
+      "at": [364303.4, 5680956.5],
+      "angle": 88,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-29",
+      "kind": "schwein",
+      "at": [364293.7, 5680948.5],
+      "angle": 166,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-30",
+      "kind": "schwein",
+      "at": [364320.2, 5680934.9],
+      "angle": 97,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-31",
+      "kind": "schwein",
+      "at": [364309.7, 5680934.6],
+      "angle": 129,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-32",
+      "kind": "schwein",
+      "at": [364315.1, 5680942.7],
+      "angle": 132,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-33",
+      "kind": "schwein",
+      "at": [364301, 5680945.1],
+      "angle": 158,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-34",
+      "kind": "schwein",
+      "at": [364322.9, 5680937.5],
+      "angle": 142,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-35",
+      "kind": "schwein",
+      "at": [364305.3, 5680939.4],
+      "angle": 133,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-36",
+      "kind": "schwein",
+      "at": [364299.3, 5680963.9],
+      "angle": 166,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-37",
+      "kind": "schwein",
+      "at": [364316.2, 5680955.4],
+      "angle": 210,
+      "size": [1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-38",
+      "kind": "schwein",
+      "at": [364324, 5680950.1],
+      "angle": 140,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-39",
+      "kind": "schwein",
+      "at": [364308.8, 5680940.2],
+      "angle": 106,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-40",
+      "kind": "schwein",
+      "at": [364323.9, 5680934.8],
+      "angle": 167,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "schwein-41",
+      "kind": "schwein",
+      "at": [364318.5, 5680937.2],
+      "angle": 145,
+      "size": [1.1, 0.42],
+      "height": 0.7
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "id": "hirte",
+      "kind": "hirte",
+      "at": [364299.1, 5680937.9],
+      "radius": 0.35,
+      "height": 1.6
+    }
+  ]
+}

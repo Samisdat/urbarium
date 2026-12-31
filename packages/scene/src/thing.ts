@@ -46,6 +46,7 @@ export const TRIFLES = [
     'schaf',
     'kalkhaufen',
     'schlackenhaufen',
+    'hirte',
 ] as const;
 
 const KINDS = [
@@ -124,7 +125,7 @@ export type Rank = (typeof RANKS)[number];
 export const partSchema = z.strictObject({
     id,
     name: z.string().min(1),
-    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'gewerbe', 'umgebung']),
+    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'gewerbe', 'herde', 'umgebung']),
     /** Whether somebody set it or the script drew it by lot. Both stay as they are from then on. */
     by: z.enum(['hand', 'los']),
     /** The place in data/places it belongs to, if a source knows it. */
@@ -161,6 +162,21 @@ const siteSchema = z.strictObject({
 });
 export type Site = z.infer<typeof siteSchema>;
 
+/** Where the animals of the whole village graze together. How many there are follows from the farms. */
+const herdSchema = z.strictObject({
+    id,
+    name: z.string().min(1),
+    kind: z.enum(['rind', 'schaf', 'schwein']),
+    at: point,
+    /** Metres from the middle to the edge, along the way they walk and across. */
+    reach: z.tuple([z.number().positive(), z.number().positive()]),
+    /** Which way most of them walk while they graze, against the clock from the east. */
+    heading: z.number(),
+    season: z.strictObject({ from: z.string(), until: z.string() }),
+    reason: z.string().min(1),
+});
+export type Herd = z.infer<typeof herdSchema>;
+
 export const settlementSchema = z.strictObject({
     id,
     name: z.string().min(1),
@@ -171,12 +187,13 @@ export const settlementSchema = z.strictObject({
     bounds: z.strictObject({ west: z.number(), east: z.number(), south: z.number(), north: z.number() }),
     centre: point,
     farms: z.array(siteSchema),
+    herds: z.array(herdSchema).default([]),
     /** Where the shared fields lie. */
     zones: z.array(zoneSchema).default([]),
 });
 export type Settlement = z.infer<typeof settlementSchema>;
 
-export interface Scene extends Omit<Settlement, 'farms' | 'zones'> {
+export interface Scene extends Omit<Settlement, 'farms' | 'herds' | 'zones'> {
     parts: Part[];
     furlongs: Furlong[];
 }

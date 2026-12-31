@@ -141,6 +141,47 @@
       "alone": true
     }
   ],
+  "herds": [
+    {
+      "id": "herde-kuehe",
+      "name": "Kühe des Dorfs",
+      "kind": "rind",
+      "at": [364619, 5680818],
+      "reach": [62, 34],
+      "heading": 65,
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "reason": "Sie weiden nach der Heuernte auf der Wiese an der Düssel. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "herde-schafe",
+      "name": "Schafe des Dorfs",
+      "kind": "schaf",
+      "at": [364442, 5680985],
+      "reach": [26, 15],
+      "heading": 70,
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "reason": "Sie fressen das Unkraut auf der Brache und düngen sie dabei. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "herde-schweine",
+      "name": "Schweine des Dorfs",
+      "kind": "schwein",
+      "at": [364308, 5680952],
+      "reach": [24, 14],
+      "heading": 130,
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "reason": "Der Hirte treibt sie zum Wald. Eicheln gibt es erst im Herbst, im August wühlen sie nach Wurzeln und Würmern. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    }
+  ],
   "zones": [
     {
       "id": "nordfeld",

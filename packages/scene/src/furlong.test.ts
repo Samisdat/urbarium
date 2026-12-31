@@ -63,10 +63,11 @@ describe.each(settlementIds(DATA))('the fields around %s', id => {
         for (const { id: name, corners } of furlongs) expect(corners.length, name).toBeLessThanOrEqual(12);
     });
 
-    it('leave ways, water and houses alone', () => {
-        const taken = parts.flatMap(part => part.things.filter(({ kind }) => kind !== 'zaun'));
-        for (const { id: name, corners } of furlongs) {
-            const inWay = taken.filter(thing =>
+    it('leave ways, water and houses alone, and herds stay out of the standing corn', () => {
+        const standing = parts.filter(({ kind }) => kind !== 'herde');
+        const things = (list: typeof parts) => list.flatMap(part => part.things.filter(({ kind }) => kind !== 'zaun'));
+        for (const { id: name, field, corners } of furlongs) {
+            const inWay = things(field === 'sommerfeld' ? parts : standing).filter(thing =>
                 footprint(thing)
                     .flat()
                     .some(corner => isInside(corner, corners))

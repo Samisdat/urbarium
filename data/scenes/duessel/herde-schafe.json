@@ -1,0 +1,1191 @@
+{
+  "id": "herde-schafe",
+  "name": "Schafe des Dorfs",
+  "kind": "herde",
+  "by": "los",
+  "reason": "90 Tiere. Sie fressen das Unkraut auf der Brache und düngen sie dabei. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen.",
+  "things": [
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-1",
+      "kind": "schaf",
+      "at": [364453.4, 5680995.6],
+      "angle": 8,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-2",
+      "kind": "schaf",
+      "at": [364446.8, 5681002.6],
+      "angle": 34,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-3",
+      "kind": "schaf",
+      "at": [364439.1, 5680984.6],
+      "angle": 102,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-4",
+      "kind": "schaf",
+      "at": [364444.5, 5680974.3],
+      "angle": 15,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-5",
+      "kind": "schaf",
+      "at": [364441.8, 5680973.2],
+      "angle": 352,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-6",
+      "kind": "schaf",
+      "at": [364451.2, 5681001],
+      "angle": 86,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-7",
+      "kind": "schaf",
+      "at": [364437.8, 5680974.8],
+      "angle": 113,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-8",
+      "kind": "schaf",
+      "at": [364433.2, 5680999.2],
+      "angle": 110,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-9",
+      "kind": "schaf",
+      "at": [364427.6, 5680976.5],
+      "angle": 23,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-10",
+      "kind": "schaf",
+      "at": [364435.9, 5680992.3],
+      "angle": 39,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-11",
+      "kind": "schaf",
+      "at": [364434.9, 5680981.5],
+      "angle": 48,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-12",
+      "kind": "schaf",
+      "at": [364446.9, 5680982.4],
+      "angle": 84,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-13",
+      "kind": "schaf",
+      "at": [364429.3, 5680985],
+      "angle": 69,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-14",
+      "kind": "schaf",
+      "at": [364426.9, 5680981.8],
+      "angle": 49,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-15",
+      "kind": "schaf",
+      "at": [364439.3, 5680966],
+      "angle": 112,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-16",
+      "kind": "schaf",
+      "at": [364447, 5680998.3],
+      "angle": 51,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-17",
+      "kind": "schaf",
+      "at": [364442.5, 5680992.5],
+      "angle": 29,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-18",
+      "kind": "schaf",
+      "at": [364432.2, 5680990.5],
+      "angle": 13,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-19",
+      "kind": "schaf",
+      "at": [364448.7, 5681002.3],
+      "angle": 141,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-20",
+      "kind": "schaf",
+      "at": [364436.9, 5680972.1],
+      "angle": 357,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-21",
+      "kind": "schaf",
+      "at": [364429.2, 5680974.7],
+      "angle": 53,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-22",
+      "kind": "schaf",
+      "at": [364444.7, 5681002],
+      "angle": 169,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-23",
+      "kind": "schaf",
+      "at": [364433.1, 5680988.3],
+      "angle": 38,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-24",
+      "kind": "schaf",
+      "at": [364447.8, 5680987.1],
+      "angle": 86,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-25",
+      "kind": "schaf",
+      "at": [364434.2, 5680969.8],
+      "angle": 23,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-26",
+      "kind": "schaf",
+      "at": [364450, 5680999.1],
+      "angle": 124,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-27",
+      "kind": "schaf",
+      "at": [364440.8, 5680984.8],
+      "angle": 53,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-28",
+      "kind": "schaf",
+      "at": [364445.3, 5680982.9],
+      "angle": 147,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-29",
+      "kind": "schaf",
+      "at": [364444.7, 5680987.1],
+      "angle": 38,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-30",
+      "kind": "schaf",
+      "at": [364444.3, 5681008.1],
+      "angle": 57,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-31",
+      "kind": "schaf",
+      "at": [364435.1, 5680967.1],
+      "angle": 135,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-32",
+      "kind": "schaf",
+      "at": [364454, 5680999.1],
+      "angle": 52,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-33",
+      "kind": "schaf",
+      "at": [364433, 5680961.3],
+      "angle": 63,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-34",
+      "kind": "schaf",
+      "at": [364453.7, 5680988.3],
+      "angle": 113,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-35",
+      "kind": "schaf",
+      "at": [364442.8, 5680980.5],
+      "angle": 356,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-36",
+      "kind": "schaf",
+      "at": [364432.4, 5680963],
+      "angle": 83,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-37",
+      "kind": "schaf",
+      "at": [364433, 5680979.4],
+      "angle": 116,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-38",
+      "kind": "schaf",
+      "at": [364446.8, 5680970.8],
+      "angle": 27,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-39",
+      "kind": "schaf",
+      "at": [364453.8, 5680994],
+      "angle": 29,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-40",
+      "kind": "schaf",
+      "at": [364445.4, 5680980.7],
+      "angle": 95,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-41",
+      "kind": "schaf",
+      "at": [364434.3, 5680995.2],
+      "angle": 35,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-42",
+      "kind": "schaf",
+      "at": [364442.2, 5680990.8],
+      "angle": 47,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-43",
+      "kind": "schaf",
+      "at": [364443.2, 5680975.9],
+      "angle": 11,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-44",
+      "kind": "schaf",
+      "at": [364435.3, 5680996.9],
+      "angle": 109,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-45",
+      "kind": "schaf",
+      "at": [364452.8, 5680980.4],
+      "angle": 113,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-46",
+      "kind": "schaf",
+      "at": [364451, 5680981.3],
+      "angle": 354,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-47",
+      "kind": "schaf",
+      "at": [364439.9, 5680982.7],
+      "angle": 134,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-48",
+      "kind": "schaf",
+      "at": [364437, 5680978.4],
+      "angle": 18,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-49",
+      "kind": "schaf",
+      "at": [364437.1, 5680991.3],
+      "angle": 64,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-50",
+      "kind": "schaf",
+      "at": [364438, 5680988.3],
+      "angle": 49,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-51",
+      "kind": "schaf",
+      "at": [364440.5, 5680995],
+      "angle": 117,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-52",
+      "kind": "schaf",
+      "at": [364444.4, 5680990.4],
+      "angle": 143,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-53",
+      "kind": "schaf",
+      "at": [364440.9, 5680975],
+      "angle": 65,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-54",
+      "kind": "schaf",
+      "at": [364442.5, 5680988.3],
+      "angle": 339,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-55",
+      "kind": "schaf",
+      "at": [364435.4, 5680963.2],
+      "angle": 121,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-56",
+      "kind": "schaf",
+      "at": [364451.3, 5680991.6],
+      "angle": 39,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-57",
+      "kind": "schaf",
+      "at": [364435.6, 5680989.6],
+      "angle": 61,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-58",
+      "kind": "schaf",
+      "at": [364450.8, 5680977.2],
+      "angle": 92,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-59",
+      "kind": "schaf",
+      "at": [364446.6, 5680985.8],
+      "angle": 120,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-60",
+      "kind": "schaf",
+      "at": [364441.5, 5680978.2],
+      "angle": 101,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-61",
+      "kind": "schaf",
+      "at": [364439.3, 5680971.8],
+      "angle": 21,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-62",
+      "kind": "schaf",
+      "at": [364434.5, 5681000],
+      "angle": 124,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-63",
+      "kind": "schaf",
+      "at": [364451.4, 5681003.2],
+      "angle": 14,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-64",
+      "kind": "schaf",
+      "at": [364448.4, 5681007.1],
+      "angle": 66,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-65",
+      "kind": "schaf",
+      "at": [364441.5, 5680986.4],
+      "angle": 49,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-66",
+      "kind": "schaf",
+      "at": [364431.5, 5680969],
+      "angle": 360,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-67",
+      "kind": "schaf",
+      "at": [364439.6, 5681006.7],
+      "angle": 48,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-68",
+      "kind": "schaf",
+      "at": [364438.4, 5680973.2],
+      "angle": 33,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-69",
+      "kind": "schaf",
+      "at": [364445.2, 5680997.3],
+      "angle": 68,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-70",
+      "kind": "schaf",
+      "at": [364425.4, 5680977.2],
+      "angle": 105,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-71",
+      "kind": "schaf",
+      "at": [364453.6, 5680978.4],
+      "angle": 19,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-72",
+      "kind": "schaf",
+      "at": [364445.6, 5680975.4],
+      "angle": 6,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-73",
+      "kind": "schaf",
+      "at": [364439.1, 5680977.8],
+      "angle": 58,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-74",
+      "kind": "schaf",
+      "at": [364456.1, 5680989.3],
+      "angle": 11,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-75",
+      "kind": "schaf",
+      "at": [364449.7, 5681004.5],
+      "angle": 88,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-76",
+      "kind": "schaf",
+      "at": [364441.9, 5681003.2],
+      "angle": 60,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-77",
+      "kind": "schaf",
+      "at": [364448.8, 5680992.2],
+      "angle": 90,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-78",
+      "kind": "schaf",
+      "at": [364438.4, 5680962.5],
+      "angle": 22,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-79",
+      "kind": "schaf",
+      "at": [364447.7, 5680976.9],
+      "angle": 18,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-80",
+      "kind": "schaf",
+      "at": [364450.4, 5680996],
+      "angle": 106,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-81",
+      "kind": "schaf",
+      "at": [364443.9, 5680984.6],
+      "angle": 73,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-82",
+      "kind": "schaf",
+      "at": [364427.4, 5680985.6],
+      "angle": 60,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-83",
+      "kind": "schaf",
+      "at": [364456.9, 5680997.9],
+      "angle": 94,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-84",
+      "kind": "schaf",
+      "at": [364450.6, 5680986],
+      "angle": 33,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-85",
+      "kind": "schaf",
+      "at": [364434.4, 5680986],
+      "angle": 79,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-86",
+      "kind": "schaf",
+      "at": [364440, 5680963.2],
+      "angle": 133,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-87",
+      "kind": "schaf",
+      "at": [364430.8, 5680972.9],
+      "angle": 173,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-88",
+      "kind": "schaf",
+      "at": [364458.3, 5680994.8],
+      "angle": 111,
+      "size": [0.9, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-89",
+      "kind": "schaf",
+      "at": [364450.1, 5680969.7],
+      "angle": 151,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "schaf-90",
+      "kind": "schaf",
+      "at": [364438.7, 5681003.8],
+      "angle": 69,
+      "size": [1, 0.4],
+      "height": 0.62
+    },
+    {
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "id": "hirte",
+      "kind": "hirte",
+      "at": [364432.6, 5680956.6],
+      "radius": 0.35,
+      "height": 1.6
+    }
+  ]
+}

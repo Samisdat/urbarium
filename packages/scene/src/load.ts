@@ -38,6 +38,6 @@ export function loadFurlongs(root: string, id: string): Furlong[] {
 
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
-    const { farms: _, zones: __, ...settlement } = loadSettlement(root, id);
+    const { farms: _, herds: _h, zones: _z, ...settlement } = loadSettlement(root, id);
     return { ...settlement, parts: loadParts(root, id), furlongs: loadFurlongs(root, id) };
 }
