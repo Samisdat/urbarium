@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 import { readPosts } from './blog.ts';
+import { readDeliveries } from './delivery.ts';
 import { parseSaint } from './feast.ts';
 import { collectFindings, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parseFix, sourcesOfFix } from './fix.ts';
@@ -22,6 +23,7 @@ import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { BlogPost } from './blog.ts';
+import type { Delivery } from './delivery.ts';
 import type { Findings, Rule } from './finding.ts';
 import type { Fix } from './fix.ts';
 import type { Quarter } from './house.ts';
@@ -99,6 +101,8 @@ export interface Dataset {
     findings: Findings;
     /** What must have been there although no source names it (ADR 0020). */
     projections: Projection[];
+    /** Grain owed without a source for the amount (step 20). */
+    deliveries: Delivery[];
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
     /** Articles on how the map is made (ADR 0031). */
@@ -207,6 +211,8 @@ export function loadDataset(root: string, year?: number): Dataset {
     const { lords, people, families } = society;
     errors.push(...society.errors);
     errors.push(...misfitsOf(places, lords, placeExists));
+    const delivered = readDeliveries({ readAll, placeExists, lords });
+    errors.push(...delivered.errors);
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
     errors.push(...misfits);
@@ -251,6 +257,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
+        ...delivered.references,
         ...projections.flatMap(referencesOfProjection),
         ...fixes.flatMap(fix => sourcesOfFix(fix).map(source => ({ id: `fixes/${fix.id}`, source }))),
         ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
@@ -276,6 +283,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         farms,
         findings,
         projections,
+        deliveries: delivered.deliveries,
         lords,
         sources,
         methods,

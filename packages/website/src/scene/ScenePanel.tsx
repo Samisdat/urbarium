@@ -65,11 +65,21 @@ interface ScenePanelProps {
     hasFailed: boolean;
     witnesses: readonly Witness[];
     projections: readonly Projection[];
+    supplies: Record<string, readonly string[]>;
     sources: Record<string, Source>;
     onGo: (target: MapTarget) => void;
 }
 
-export function ScenePanel({ view, scene, hasFailed, witnesses, projections, sources, onGo }: ScenePanelProps) {
+export function ScenePanel({
+    view,
+    scene,
+    hasFailed,
+    witnesses,
+    projections,
+    supplies,
+    sources,
+    onGo,
+}: ScenePanelProps) {
     const { title, text } = TEXT[view];
     if (scene === undefined) {
         return <output>{hasFailed ? 'Die Szene lässt sich gerade nicht laden.' : 'Die Szene wird geladen.'}</output>;
@@ -102,6 +112,9 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, projections, sou
                         </button>
                         <small>{part.reason}</small>
                         {farmland[part.id] !== undefined && <small>{farmland[part.id]}</small>}
+                        {supplies[part.id]?.map(line => (
+                            <small key={line}>{line}</small>
+                        ))}
                         {view === 'plan' && <small>Dinge: {originsOf(part)}</small>}
                     </li>
                 ))}

@@ -1,0 +1,26 @@
+/** Start values of ours for a farm of each rank (steps 18 and 20). Bastian approved the hectares on 2026-12-29. */
+export const FARMS = {
+    koetter: { hectares: 2, people: 6, horses: 0 },
+    bauer: { hectares: 10, people: 6, horses: 2 },
+    'grosser-bauer': { hectares: 20, people: 6, horses: 4 },
+    fronhof: { hectares: 45, people: 15, horses: 6 },
+} as const;
+type Farm = keyof typeof FARMS;
+
+/** Tonnes for one hectare that is sown, for one person and for one horse a year. */
+const SEED = 0.15;
+const PERSON = 0.25;
+const HORSE = 0.4;
+/** Grains that one seed brings in a middling year. */
+const YIELD = 4;
+const TITHE = 0.1;
+const SOWN = 2 / 3;
+
+/** Tonnes of grain that are left of the harvest once the seed and the tithe are gone. */
+export const grainOf = (hectares: number): number => hectares * SOWN * SEED * (YIELD * (1 - TITHE) - 1);
+
+/** Tonnes of grain that the people and horses of a farm eat in a year. */
+export const needOf = (rank: Farm): number => FARMS[rank].people * PERSON + FARMS[rank].horses * HORSE;
+
+/** What a farm of this rank can give away without going hungry. */
+export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));

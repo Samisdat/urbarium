@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { id, text } from './words.ts';
 
 /** One link of the chain. Without sources it is an assumption of our own. */
-const linkSchema = z.strictObject({ reason: text, sources: z.array(id) });
+export const linkSchema = z.strictObject({ reason: text, sources: z.array(id) });
 
 const projectionSchema = z.strictObject({
     name: text,

@@ -83,6 +83,8 @@ interface MapAppProps {
     site: Site;
     witnesses: readonly Witness[];
     projections: readonly Projection[];
+    /** What every farm of the village grows, gets and gives, in words. */
+    supplies: Record<string, readonly string[]>;
     landUse: LandShares;
     places: Place[];
     lines: Line[];
@@ -131,6 +133,7 @@ export function MapApp(props: MapAppProps) {
                             hasFailed={hasFailed}
                             onGo={map.goTo}
                             projections={props.projections}
+                            supplies={props.supplies}
                             scene={scene}
                             sources={sources}
                             view={view}

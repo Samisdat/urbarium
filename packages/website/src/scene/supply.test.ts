@@ -1,0 +1,34 @@
+import { resolve } from 'node:path';
+
+import { loadDataset } from '@urbarium/data';
+import { loadScene } from '@urbarium/scene/load';
+import { describe, expect, it } from 'vitest';
+
+import { balancesOf, suppliesOf } from './supply.ts';
+
+const DATA = resolve(import.meta.dirname, '../../../../data');
+const scene = loadScene(DATA, 'duessel');
+const { deliveries } = loadDataset(DATA);
+const MANOR = 'hof-zu-duessel';
+
+describe('the grain of Düssel (step 20)', () => {
+    const manor = balancesOf(scene, deliveries).find(({ id }) => id === MANOR);
+    if (manor === undefined) throw new Error('no manor');
+
+    it('lets the manor give only what it has left or gets from others', () => {
+        expect(manor.given).toBeGreaterThan(0);
+        expect(manor.grown + manor.received - manor.needed).toBeGreaterThanOrEqual(manor.given);
+    });
+
+    it('needs the dues for that, the own fields only feed the manor', () => {
+        expect(manor.grown).toBeGreaterThan(manor.needed);
+        expect(manor.grown - manor.needed).toBeLessThan(manor.given);
+    });
+
+    it('says so in words', () => {
+        const lines = suppliesOf(scene, deliveries, { 'st-gereon': 'Stift St. Gereon in Köln' })[MANOR];
+        expect(lines).toHaveLength(3);
+        expect(lines?.[1]).toContain('aus Ober- und Unterdüssel');
+        expect(lines?.[2]).toContain('Stift St. Gereon in Köln');
+    });
+});

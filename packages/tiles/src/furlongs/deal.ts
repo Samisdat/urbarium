@@ -1,12 +1,10 @@
+import { FARMS } from '@urbarium/data';
 import { areaOf, stripArea } from '@urbarium/scene';
 
 import { noise } from '../random.ts';
 
 import type { Bundle } from './split.ts';
 import type { Rank } from '@urbarium/scene';
-
-/** Hectares that a farm of this rank should have (step 18). */
-const HECTARES: Record<Rank, number> = { koetter: 2, bauer: 10, 'grosser-bauer': 20, fronhof: 45 };
 
 export interface Holder {
     id: string;
@@ -18,9 +16,9 @@ export interface Holder {
  * and lies between the neighbours.
  */
 export function deal(bundles: readonly Bundle[], holders: readonly Holder[], seed: number): string[][] {
-    const whole = holders.reduce((sum, { rank }) => sum + HECTARES[rank], 0);
+    const whole = holders.reduce((sum, { rank }) => sum + FARMS[rank].hectares, 0);
     const total = bundles.reduce((sum, { corners }) => sum + areaOf(corners), 0);
-    const open = holders.map(({ id, rank }) => ({ id, left: (HECTARES[rank] / whole) * total, last: false }));
+    const open = holders.map(({ id, rank }) => ({ id, left: (FARMS[rank].hectares / whole) * total, last: false }));
     const start = new Map(open.map(({ id, left }) => [id, left]));
     let count = 0;
     return bundles.map(bundle =>

@@ -185,9 +185,10 @@ kam eher als Abgabe ins Dorf als von eigenen Äckern des Hofs.
 
 Im mittleren Jahr fehlen 8 t Korn oder rund 30 ha. Für die Menschen allein reicht es
 genau, die Lücke ist das Futter der Pferde. Die 123 ha nach Rang enthalten
-schon einen Überschuss. Offen ist, ob die Lücke durch Abgaben, einen kleineren Hof
-oder weniger Höfe im Dorf verschwindet. Die Urkunde von 1182 (Joerres 1893) ist noch
-nicht gelesen, sie könnte die abhängigen Höfe nennen.
+schon einen Überschuss. Abgaben an den Hof schließen die Lücke nicht, denn sie fehlt
+bei den Bauern und Köttern ([Schritt 20](20-pruefung.md#probe-von-hand-dorf-düssel)).
+Die Urkunde von 1182 (Joerres 1893) ist noch nicht gelesen, sie könnte die
+abhängigen Höfe nennen.
 
 ### Bäume im Feld
 

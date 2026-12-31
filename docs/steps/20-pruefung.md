@@ -211,6 +211,38 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 | Hafer je Pferd und Jahr | 400 kg | eigene Annahme | – |
 | Zehnt | ein Zehntel der Ernte | eigene Annahme zur Höhe | – |
 
+## Probe von Hand: Dorf Düssel
+
+Gerechnet am 31.12.2026 mit den Streifen aus `data/furlongs/duessel.json`, vierfacher
+Ernte und den Werten oben. Saat, Zehnt und Hafer für die Pferde sind abgezogen.
+
+| Hof | Acker | Ertrag | Bedarf | gedeckt |
+| --- | --- | --- | --- | --- |
+| Hof zu Düssel | 25,0 ha | 6,5 t | 6,2 t | 106 % |
+| Großer Hof an der Westgasse | 11,6 ha | 3,0 t | 3,1 t | 98 % |
+| Vier Bauern und der Pfarrer, je | 5,7 bis 6,4 ha | 1,5 bis 1,7 t | 2,3 t | 64 bis 72 % |
+| Vier Kötter, je | 1,7 bis 2,1 ha | 0,4 bis 0,6 t | 1,5 t | 29 bis 37 % |
+
+- **Der Hof überlebt mit eigenen Feldern, kann aber fast nichts abgeben.** Für eine Pacht
+  von rund 4 t an St. Gereon braucht er Korn von anderen.
+- **Das kommt von abhängigen Höfen.** Dass es sie gab, ist belegt, wo sie lagen und wie
+  viel sie gaben, nicht. Angenommen sind fünf Bauern und zwei große Bauern in Ober- und
+  Unterdüssel mit 90 ha. Sie haben 5,7 t übrig und geben 4,2 t.
+- **Den Bauern im Dorf hilft das nicht.** Ihnen und den Köttern fehlen weiter 7 bis 8 t.
+  Der Hof hat danach fast nichts übrig, um Tagelohn in Korn zu zahlen.
+
+Die Beziehungen stehen in `data/deliveries`:
+
+| Datei | Von | An | Menge |
+| --- | --- | --- | --- |
+| `hofesverband-duessel.md` | Ober- und Unterdüssel | Hof zu Düssel | 4,2 t |
+| `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 4,2 t |
+
+- Hierher gehört nur, was keine Quelle mit einer Menge nennt. Alles andere steht als
+  `dues` bei seinem Ort.
+- `pnpm check:data` lehnt eine Lieferung ab, wenn die Höfe dahinter sie nicht übrig
+  haben. Ein Test prüft dasselbe für den Hof zu Düssel mit seinen Streifen.
+
 ## Fertig, wenn
 
 - [ ] **Regel:** Kein Fehler ist offen.
@@ -226,7 +258,8 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 
 ## Was noch fehlt
 
-- Das Skript (#138)
+- Das Skript (#138). Bisher werden nur die Lieferungen in `data/deliveries` geprüft
+- Ober- und Unterdüssel als Orte auf der Karte. Bisher stehen sie nur in der Lieferung, die älteste bekannte Nennung ist 1363
 - Abgaben und Dienste stehen erst bei Hetterscheidt als Felder (`dues` und `services`, ADR 0018), bei allen anderen Orten nur im Text der Nennungen
 - `rights` kennt bisher nur `stadt`, `oberhof` und `gericht`. Markt, Münze, Fähre, Offenhaus und Schutz für Juden stehen nur im Text
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration

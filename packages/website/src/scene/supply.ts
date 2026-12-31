@@ -1,0 +1,70 @@
+import { grainOf, needOf } from '@urbarium/data';
+import { stripArea } from '@urbarium/scene';
+
+import type { Delivery } from '@urbarium/data';
+import type { Furlong, Scene } from '@urbarium/scene';
+
+interface Balance {
+    /** Tonnes of grain a year, in a middling year. */
+    grown: number;
+    needed: number;
+    received: number;
+    given: number;
+}
+
+const hectaresOf = (furlongs: readonly Furlong[], farm: string) =>
+    furlongs
+        .flatMap(furlong =>
+            (furlong.owners ?? []).map((owner, index) => (owner === farm ? stripArea(furlong, index) : 0))
+        )
+        .reduce((sum, metres) => sum + metres, 0) / 10_000;
+
+const sum = (deliveries: readonly Delivery[]) => deliveries.reduce((total, { tonnes }) => total + tonnes, 0);
+const isFrom = ({ from }: Delivery, place: string | undefined) => 'place' in from && from.place === place;
+
+/** Grain of every farm with strips in the shared fields (step 20). */
+export function balancesOf({ parts, furlongs }: Pick<Scene, 'parts' | 'furlongs'>, deliveries: readonly Delivery[]) {
+    return parts.flatMap(({ id, kind, rank, place }) => {
+        const hectares = hectaresOf(furlongs, id);
+        if (hectares === 0) return [];
+        const balance: Balance = {
+            grown: grainOf(hectares),
+            // The priest farms like everybody else.
+            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter')),
+            received: sum(deliveries.filter(({ to }) => to === place)),
+            given: sum(deliveries.filter(delivery => isFrom(delivery, place))),
+        };
+        return [{ id, place, ...balance }];
+    });
+}
+
+const tonnes = (value: number) => value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
+/** The same in words, for the list of the panel. The names say who else gives or takes. */
+export function suppliesOf(
+    scene: Pick<Scene, 'parts' | 'furlongs'>,
+    deliveries: readonly Delivery[],
+    names: Readonly<Record<string, string>>
+): Record<string, string[]> {
+    const nameOf = (id: string) => names[id] ?? id;
+    return Object.fromEntries(
+        balancesOf(scene, deliveries).map(({ id, place, grown, needed }) => [
+            id,
+            [
+                `Korn: Der eigene Acker deckt etwa ${Math.round((grown / needed) * 100)} % des Bedarfs. Gerechnet.`,
+                ...deliveries
+                    .filter(({ to }) => to === place)
+                    .map(
+                        ({ tonnes: amount, from }) =>
+                            `Bekommt im Jahr etwa ${tonnes(amount)} t Korn aus ${'place' in from ? nameOf(from.place) : from.settlement}. Angenommen.`
+                    ),
+                ...deliveries
+                    .filter(delivery => isFrom(delivery, place))
+                    .map(
+                        ({ tonnes: amount, to }) =>
+                            `Gibt im Jahr etwa ${tonnes(amount)} t Korn weiter: ${nameOf(to)}. Angenommen.`
+                    ),
+            ],
+        ])
+    );
+}

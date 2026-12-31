@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
-import { loadSettlement } from '@urbarium/scene/load';
+import { loadScene } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
+import { suppliesOf } from '../../scene/supply.ts';
 
 import type { LandShares } from '../../map/LandUseNote.tsx';
 import type { Witness } from '../../scene/ScenePanel.tsx';
@@ -27,8 +28,20 @@ const witnessesOf = (places: readonly Place[], sources: Record<string, Source>):
         );
 
 export default function MapPage() {
-    const { places, lines, trade, people, families, corrections, lords, sources, methods, projections, errors } =
-        loadDataset(DATA);
+    const {
+        places,
+        lines,
+        trade,
+        people,
+        families,
+        corrections,
+        lords,
+        sources,
+        methods,
+        projections,
+        deliveries,
+        errors,
+    } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
 
     // Written together with the tiles, so text and map always agree (ADR 0015).
@@ -41,13 +54,19 @@ export default function MapPage() {
         entries.toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
     const spots = Object.fromEntries(places.map(({ id, name, east, north }) => [id, { name, east, north }]));
     const nearby = lines.filter(({ points }) => points.some(([east, north]) => isCovered(east, north)));
-    const { id, name, centre, bounds } = loadSettlement(DATA, 'duessel');
+    const scene = loadScene(DATA, 'duessel');
+    const names = Object.fromEntries([
+        ...places.map(place => [place.id, place.name] as const),
+        ...Object.entries(lords).map(([lord, { name: title }]) => [lord, title] as const),
+    ]);
+    const { id, name, centre, bounds } = scene;
     return (
         <MapApp
             site={{ id, name, centre, bounds }}
             witnesses={witnessesOf(places, sources)}
             corrections={corrections}
             projections={projections}
+            supplies={suppliesOf(scene, deliveries, names)}
             families={byName(families)}
             landUse={landUse}
             lines={nearby}
