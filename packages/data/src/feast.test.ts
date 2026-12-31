@@ -50,9 +50,9 @@ describe('the feast of a church (ADR 0042)', () => {
         });
         expect(place?.fair).toMatchObject({
             day: '29. Mai',
-            year: 1300,
-            weekday: 'Sonntag',
-            afterEaster: 49,
+            year: 1303,
+            weekday: 'Mittwoch',
+            afterEaster: 52,
             statement: { probability: 30, references: [{ source: 'buch' }, { source: 'kalender' }] },
         });
         expect(place?.fair?.reason).toContain('Angenommen');

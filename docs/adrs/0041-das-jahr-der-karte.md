@@ -86,8 +86,7 @@ Angermund, Heinrich Flecke in Langel und Lank und den Streit um den Hof Kappel.
 
 ## Konsequenzen
 
-- **Dieses ADR ändert noch nichts an der Karte.** Umgestellt wird in einem eigenen
-  PR, wenn die offenen PRs gemergt sind.
+- **Umgestellt** in einem eigenen PR am 2026-12-31.
 - **Auf der Karte ändert sich fast nichts.** Probeweise für 1303 gerechnet, gleichen
   250 von 251 Orten der Karte von 1300 in Art, Grundherr, Inhaber und Sicherheit.
   Nur die Siedlung an der Silberkaule fällt weg, weil sie „nur im 13. Jahrhundert“
@@ -96,8 +95,9 @@ Angermund, Heinrich Flecke in Langel und Lank und den Streit um den Hof Kappel.
   `packages/data/src/period.ts`, die Regel aus ADR 0023, dass eine Annahme ohne
   `valid` für 1300 gilt, Texte der Website, Schritte und README. Rund 260 Dateien
   nennen 1300, viele davon zu Recht als „um 1300“.
-- **Von Hand zu prüfen:** wer 1301 den Besitzer wechselte, etwa der Zoll in
-  Kaiserswerth.
+- **Von Hand geprüft:** Der Zoll in Kaiserswerth ging nach dem Zollkrieg von 1301
+  an die Grafen von Jülich. Er hat jetzt eine eigene Nennung dafür. Andere Wechsel
+  zwischen 1300 und 1303 nennen die Daten nicht.
 
 ## Offen
 

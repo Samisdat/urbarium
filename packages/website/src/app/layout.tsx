@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
     title: 'urbarium',
-    description: 'Eine Karte des Jahres 1300 zwischen Köln, Düssel und Essen',
+    description: 'Eine Karte des Jahres 1303 zwischen Köln, Düssel und Essen',
 };
 
 const body = css`

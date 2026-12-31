@@ -50,7 +50,7 @@ Grabungsberichten.
 - **Ohne Nummer:** Die Person ist belegt, ihre Stelle ist unbekannt. Sie steht nur
   in der Liste, nie an einem ergänzten Haus.
 - **Immer mit Jahr.** Personen aus anderer Zeit sind erlaubt, das Jahr zeigt den
-  Abstand zu 1300.
+  Abstand zu 1303.
 - **Erfundene Bewohner** (ADR 0039) stehen nicht in dieser Liste.
 
 ### Probe: Dorf Düssel

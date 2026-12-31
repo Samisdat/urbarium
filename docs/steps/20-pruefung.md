@@ -26,17 +26,17 @@ Bevor ein Blatt gerendert wird, muss seine Landwirtschaft aufgehen: Sie ernährt
 
 ## Welcher Beleg zählt
 
-Belege haben ein Jahr, und die wenigsten stammen genau von 1300. Das gilt für Abgaben, Dienste und Rechte gleich:
+Belege haben ein Jahr, und die wenigsten stammen genau von 1303. Das gilt für Abgaben, Dienste und Rechte gleich:
 
 | Beleg | Gilt als | Fehlt das Nötige in der Szene |
 | --- | --- | --- |
-| Von 1250 bis 1350 | Beleg für 1300 | Fehler |
+| Von 1250 bis 1350 | Beleg für 1303 | Fehler |
 | Vor 1250 | Annahme, dass es weiter galt, solange nichts dagegen spricht | Warnung |
 | Nach 1350, ausdrücklich als alt bestätigt | wie ein Beleg vor 1250 | Warnung |
 | Nach 1350 sonst | Hinweis | nur eine Zeile im Bericht |
 
 - **Dagegen spricht** eine jüngere Quelle, nach der es endete, etwa ein Verkauf, eine Befreiung oder eine Zahlung in Geld. Dann zählt die jüngere Quelle.
-- **Bei einem Zeitraum gilt der ungünstigste Fall** (ADR 0025): Nur wenn er ganz zwischen 1250 und 1350 liegt, zählt er als Beleg für 1300. Reicht er darüber hinaus, zählt er wie ein Beleg vor 1250.
+- **Bei einem Zeitraum gilt der ungünstigste Fall** (ADR 0025): Nur wenn er ganz zwischen 1250 und 1350 liegt, zählt er als Beleg für 1303. Reicht er darüber hinaus, zählt er wie ein Beleg vor 1250.
 - **Beispiel für alt bestätigt:** Graf Engelbert III. bestätigt 1355 die alte Freiheit Wetter.
 - **Ohne ältere Belege ginge es nicht.** Alle zwölf Dienste, die am 29.12.2026 im Repo stehen, stammen von etwa 1150 oder 1225.
 
@@ -133,7 +133,7 @@ Beispiele aus dem Repo:
 | Essen | Gericht, Münze und die Juden bleiben der Äbtissin vorbehalten | 1292 | Gerichtsstätte, Münzstätte, jüdische Haushalte |
 | Köln | Stapelrecht | 1259 | Hafen, Lager und Verkaufsplätze |
 | Witten | Fähre über die Ruhr, geteilt unter zwei Brüdern | 1321 | Fähre mit Anlegestellen, das Gericht bekommt einer allein |
-| Oefte | Die Burg wird Offenhaus des Kölner Erzbischofs | 1377 | für 1300 kein Fehler, das Recht ist jünger |
+| Oefte | Die Burg wird Offenhaus des Kölner Erzbischofs | 1377 | für 1303 kein Fehler, das Recht ist jünger |
 
 ### 5. Wohin geht der Überschuss?
 

@@ -406,7 +406,7 @@ kind:
 
 - Möglich bei `kind`, bei `position`, `residents` und `churchyard` unter `statements` und in `properties` von Linien und Gelände.
 - `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
-- Ohne `valid` gilt die Angabe nur für die Karte von 1300.
+- Ohne `valid` gilt die Angabe nur für die Karte von 1303.
 - Endet ein Ort, bekommt seine letzte `kind` ein `until`.
 - Eine Burg, die zerstört wurde und deren Reste zu sehen blieben, wird ab diesem Jahr zur `ruine`.
 

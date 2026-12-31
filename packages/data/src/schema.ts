@@ -16,7 +16,7 @@ const boundary = z
     .transform(value => Number(String(value).replace('um ', '')))
     .pipe(z.number().min(500).max(2100));
 
-/** When an assumption holds. Without it, it only holds for the map of 1300 (ADR 0023). */
+/** When an assumption holds. Without it, it only holds for the map of 1303 (ADR 0041). */
 const validitySchema = z
     .strictObject({ from: boundary.optional(), until: boundary.optional(), reason: text })
     .refine(({ from, until }) => from !== undefined || until !== undefined, 'mindestens „from“ oder „until“ ist nötig')
@@ -140,7 +140,7 @@ const headSchema = z.strictObject({
     statements: statementsSchema,
     /** For every mention: how exact it is in time and space. */
     precision: precisionSchema,
-    /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
+    /** Ornament on the map instead of the usual houses, says nothing about the time of the map (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
 

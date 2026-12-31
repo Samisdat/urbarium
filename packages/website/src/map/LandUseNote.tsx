@@ -14,7 +14,7 @@ export function LandUseNote({ shares }: { shares: LandShares }) {
         <section>
             <h2>Wald und Feld</h2>
             <p>
-                Geschätzt für 1300: etwa {shares.wood} % Wald, {shares.arable} % Acker, {shares.meadow} % Wiese und{' '}
+                Geschätzt für 1303: etwa {shares.wood} % Wald, {shares.arable} % Acker, {shares.meadow} % Wiese und{' '}
                 {shares.pasture} % Weide und Heide. Beim Wald sind 15 bis 30 % plausibel.
             </p>
             <p>

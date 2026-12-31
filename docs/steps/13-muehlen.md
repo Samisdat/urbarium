@@ -20,7 +20,7 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 ## Ablauf
 
-1. Nennungen bis 1350 sammeln. Eine spätere Mühle ist kein Beleg für 1300, auch wenn das Gebäude alt wirkt.
+1. Nennungen bis 1350 sammeln. Eine spätere Mühle ist kein Beleg für 1303, auch wenn das Gebäude alt wirkt.
 2. Lage am Bach oder Fluss aus Schritt 3 und 4 bestimmen.
 3. Mühle mit Grundherr eintragen, denn oft bestand Mahlzwang.
 4. Windmühlen und Schiffsmühlen getrennt festhalten.

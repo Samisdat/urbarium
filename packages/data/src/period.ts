@@ -49,7 +49,7 @@ export interface Period {
 }
 
 /** The first map. Everything without a time was written down for it and says nothing about others. */
-const FIRST_YEAR = 1300;
+const FIRST_YEAR = 1303;
 
 export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
     const name = `periods/${year}.md`;

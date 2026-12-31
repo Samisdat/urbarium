@@ -1,6 +1,6 @@
 # urbarium
 
-Karte des Jahres 1300 zwischen Köln, Düssel und Essen. Entscheidungen stehen in `docs/adrs`, vor größeren Änderungen das passende ADR lesen.
+Karte des Jahres 1303 zwischen Köln, Düssel und Essen. Entscheidungen stehen in `docs/adrs`, vor größeren Änderungen das passende ADR lesen.
 
 ## Befehle
 

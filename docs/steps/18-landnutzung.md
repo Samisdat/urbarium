@@ -14,11 +14,11 @@ Jede Stelle ist Wald, Acker, Wiese, Weide oder Obstgarten. Hier entsteht der Wal
 - Waldhinweise aus Schritt 5
 - Orte und Höfe, auch die ergänzten
 - Boden, Gefälle, Wasser
-- Mengen aus `data/periods/1300.md`
+- Mengen aus `data/periods/1303.md`
 
 ## Ablauf
 
-1. Mengen prüfen: Anteil Wald, Acker je Hof. Sie sind Annahmen und stehen in `data/periods/1300.md`.
+1. Mengen prüfen: Anteil Wald, Acker je Hof. Sie sind Annahmen und stehen in `data/periods/1303.md`.
 2. Rechnen: `pnpm --filter @urbarium/tiles render`
 3. Ergebnis ansehen: Wo weicht es von den Waldhinweisen ab, und warum? Das Modell nennt den Grund je Zelle.
 4. An den Rändern einen Streifen der Nachbarblätter mitrechnen, damit keine Sprünge entstehen.

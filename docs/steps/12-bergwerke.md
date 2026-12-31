@@ -28,7 +28,7 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 ## Fertig, wenn
 
 - [ ] **Regel:** Jede Tätigkeit hat eine Regel.
-- [ ] **Regel:** Kein heutiger Tagebau steht als Bergwerk von 1300 in den Daten.
+- [ ] **Regel:** Kein heutiger Tagebau steht als Bergwerk von 1303 in den Daten.
 - [ ] **Stichprobe:** gezogen und geprüft, wie in der [Übersicht](README.md#stichprobe) beschrieben
 - [ ] `pnpm gate:push` ist grün
 - [ ] Das [Protokoll](README.md#protokoll) liegt vor

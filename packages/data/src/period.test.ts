@@ -20,8 +20,8 @@ beforeEach(() => {
     cpSync(new URL('../../../data', import.meta.url), root, { recursive: true });
     writeFileSync(
         join(root, 'periods/1840.md'),
-        read('periods/1300.md')
-            .replace('year: 1300', 'year: 1840')
+        read('periods/1303.md')
+            .replace('year: 1303', 'year: 1840')
             .replace('[1250, 1350]', '[1800, 1860]')
             .replace('lateAfter: 1500', 'lateAfter: 1900')
     );
@@ -33,7 +33,7 @@ const kindIn = (year: number) => loadDataset(root, year).places.find(({ id }) =>
 const since = (year: string) => `valid:\n      from: ${year}\n      reason: Test`;
 
 describe('periods (ADR 0023)', () => {
-    it('show nothing in another time that was only written down for 1300', () => {
+    it('show nothing in another time that was only written down for 1303', () => {
         const { places, lines, corrections, errors } = loadDataset(root, 1840);
         expect({ places, lines, corrections, errors }).toEqual({ places: [], lines: [], corrections: [], errors: [] });
     });
@@ -41,7 +41,7 @@ describe('periods (ADR 0023)', () => {
     it('read the same mention differently', () => {
         change(HAMLET, 'kind: weiler', `kind:\n  - value: weiler\n    ${since('um 1200')}`);
         change(HAMLET, '    ground: karte', `    ${since('1200')}\n    ground: karte`);
-        const [then, later] = [1300, 1840].map(year =>
+        const [then, later] = [1303, 1840].map(year =>
             loadDataset(root, year).places.find(({ id }) => id === 'hahnenfurth')
         );
         expect(then?.existence).toMatchObject({ whenChecked: 25, reason: 'Erst nach 1500 genannt.' });
@@ -53,9 +53,9 @@ describe('periods (ADR 0023)', () => {
         const kinds = (end: string) =>
             `kind:\n  - value: hof\n    valid: { until: 1400, reason: Test }\n  - value: weiler\n    valid: { from: 1400, ${end}reason: Test }`;
         change(HAMLET, 'kind: weiler', kinds(''));
-        expect([kindIn(1300), kindIn(1840)]).toEqual(['hof', 'weiler']);
+        expect([kindIn(1303), kindIn(1840)]).toEqual(['hof', 'weiler']);
         change(HAMLET, kinds(''), kinds('until: 1840, '));
-        expect([kindIn(1300), kindIn(1840)]).toEqual(['hof', undefined]);
+        expect([kindIn(1303), kindIn(1840)]).toEqual(['hof', undefined]);
     });
 
     it.each([

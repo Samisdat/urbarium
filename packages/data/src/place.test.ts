@@ -63,9 +63,9 @@ describe('towns (ADR 0026)', () => {
 describe('ruins (ADR 0026)', () => {
     it.each([
         [1288, 'ruine'],
-        [1300, 'ruine'],
-        [1301, 'burg'],
-    ])('a castle destroyed in %i is a %s on the map of 1300', (year, kind) => {
+        [1303, 'ruine'],
+        [1304, 'burg'],
+    ])('a castle destroyed in %i is a %s on the map of 1303', (year, kind) => {
         const kinds = `kind:
   - value: burg
     valid: { until: ${year}, reason: Test }
