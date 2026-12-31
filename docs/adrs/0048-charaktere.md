@@ -1,6 +1,6 @@
 # ADR 0048: Bewohner werden ausgewürfelt wie Spielfiguren
 
-Datum: 2027-01-01 · Status: Vorgeschlagen
+Datum: 2027-01-01 · Status: Akzeptiert
 
 ## Kontext
 

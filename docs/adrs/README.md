@@ -49,4 +49,4 @@
 | [0045](0045-almanach.md) | Alles in einer Szene ist antippbar und führt in einen Almanach | Akzeptiert |
 | [0046](0046-niederwald.md) | Niederwald in zwanzig Schlägen, Wald und Wiese als Flächen in den Daten | Akzeptiert |
 | [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Akzeptiert |
-| [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Vorgeschlagen |
+| [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Akzeptiert |
