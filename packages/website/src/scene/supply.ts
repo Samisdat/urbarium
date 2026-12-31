@@ -24,13 +24,13 @@ const isFrom = ({ from }: Delivery, place: string | undefined) => 'place' in fro
 
 /** Grain of every farm with strips in the shared fields (step 20). */
 export function balancesOf({ parts, furlongs }: Pick<Scene, 'parts' | 'furlongs'>, deliveries: readonly Delivery[]) {
-    return parts.flatMap(({ id, kind, rank, place }) => {
+    return parts.flatMap(({ id, kind, rank, place, team }) => {
         const hectares = hectaresOf(furlongs, id);
         if (hectares === 0) return [];
         const balance: Balance = {
             grown: grainOf(hectares),
             // The priest farms like everybody else.
-            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter')),
+            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter'), team && 1),
             received: sum(deliveries.filter(({ to }) => to === place)),
             given: sum(deliveries.filter(delivery => isFrom(delivery, place))),
         };
@@ -46,12 +46,16 @@ export function suppliesOf(
     deliveries: readonly Delivery[],
     names: Readonly<Record<string, string>>
 ): Record<string, string[]> {
-    const nameOf = (id: string) => names[id] ?? id;
+    const nameOf = (id: string) => names[id] ?? scene.parts.find(part => part.id === id)?.name ?? id;
+    const teamOf = (id: string) => scene.parts.find(part => part.id === id)?.team ?? [];
     return Object.fromEntries(
         balancesOf(scene, deliveries).map(({ id, place, grown, needed }) => [
             id,
             [
                 `Korn: Der eigene Acker deckt etwa ${Math.round((grown / needed) * 100)} % des Bedarfs. Gerechnet.`,
+                ...(teamOf(id).length === 0
+                    ? []
+                    : [`Hält ein Pferd und pflügt gemeinsam: ${teamOf(id).map(nameOf).join(' und ')}. Angenommen.`]),
                 ...deliveries
                     .filter(({ to }) => to === place)
                     .map(

@@ -214,29 +214,32 @@ Die Prozente je Rang sagen, wie viel vom eigenen Bedarf an Korn gedeckt ist.
 ## Probe von Hand: Dorf Düssel
 
 Gerechnet am 31.12.2026 mit den Streifen aus `data/furlongs/duessel.json`, vierfacher
-Ernte und den Werten oben. Saat, Zehnt und Hafer für die Pferde sind abgezogen.
+Ernte und den Werten oben. Saat, Zehnt und Hafer für die Pferde sind abgezogen. Neun
+Haushalte, die drei Höfe vom Rang Bauer halten je ein Pferd
+([ADR 0044](../adrs/0044-neun-haushalte.md)).
 
 | Hof | Acker | Ertrag | Bedarf | gedeckt |
 | --- | --- | --- | --- | --- |
-| Hof zu Düssel | 25,0 ha | 6,5 t | 6,2 t | 106 % |
-| Großer Hof an der Westgasse | 11,6 ha | 3,0 t | 3,1 t | 98 % |
-| Vier Bauern und der Pfarrer, je | 5,7 bis 6,4 ha | 1,5 bis 1,7 t | 2,3 t | 64 bis 72 % |
-| Vier Kötter, je | 1,7 bis 2,1 ha | 0,4 bis 0,6 t | 1,5 t | 29 bis 37 % |
+| Hof zu Düssel | 30,9 ha | 8,0 t | 6,2 t | 131 % |
+| Großer Hof an der Westgasse | 14,2 ha | 3,7 t | 3,1 t | 119 % |
+| Zwei Bauern und der Pfarrer, je | 7,0 bis 7,5 ha | 1,8 bis 1,9 t | 1,9 t | 96 bis 102 % |
+| Vier Kötter, je | 1,9 bis 2,1 ha | 0,5 t | 1,5 t | 33 bis 37 % |
+| Zusammen | 74,5 ha | 19,4 t | 21,0 t | 93 % |
 
-- **Der Hof überlebt mit eigenen Feldern, kann aber fast nichts abgeben.** Für eine Pacht
-  von rund 4 t an St. Gereon braucht er Korn von anderen.
+- **Der Hof überlebt mit eigenen Feldern und hat 1,9 t übrig.** Für eine Pacht von rund
+  5 t an St. Gereon braucht er trotzdem Korn von anderen.
 - **Das kommt von abhängigen Höfen.** Dass es sie gab, ist belegt, wo sie lagen und wie
   viel sie gaben, nicht. Angenommen sind fünf Bauern und zwei große Bauern in Ober- und
   Unterdüssel mit 90 ha. Sie haben 5,7 t übrig und geben 4,2 t.
-- **Den Bauern im Dorf hilft das nicht.** Ihnen und den Köttern fehlen weiter 7 bis 8 t.
-  Der Hof hat danach fast nichts übrig, um Tagelohn in Korn zu zahlen.
+- **Den Köttern fehlen 4,0 t.** Der Hof hat nach der Pacht noch 0,9 t für Lohn, der große
+  Bauer 0,6 t. Rund 2,5 t müssen aus Handwerk oder Arbeit außerhalb kommen.
 
 Die Beziehungen stehen in `data/deliveries`:
 
 | Datei | Von | An | Menge |
 | --- | --- | --- | --- |
 | `hofesverband-duessel.md` | Ober- und Unterdüssel | Hof zu Düssel | 4,2 t |
-| `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 4,2 t |
+| `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 5,2 t |
 
 - Hierher gehört nur, was keine Quelle mit einer Menge nennt. Alles andere steht als
   `dues` bei seinem Ort.

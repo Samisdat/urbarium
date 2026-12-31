@@ -57,6 +57,8 @@ allem mehr. Die Zahlen sind Startwerte und eigene Annahmen, Bastian hat sie am
   Tagelohn oder im Handwerk. Ihre Häuser stehen am Dorfrand oder auf schlechterem
   Boden. Das Wort ist erst ab dem 14. Jahrhundert belegt
   ([Wikipedia](https://de.wikipedia.org/wiki/Kossate), Auszug).
+- **Pferde:** Im Dorf Düssel halten die drei Höfe vom Rang Bauer nur eins und pflügen
+  gemeinsam ([ADR 0044](../adrs/0044-neun-haushalte.md)).
 - **Pflug und Wagen** gehören zum Rang, weil Dienste sie voraussetzen. Ihre Zahl hat
   Bastian noch nicht bestätigt, sie ist ein Vorschlag vom selben Tag.
 
@@ -153,6 +155,10 @@ so gewählt, dass die Leistung zu Walter of Henley passt (0,35 ha am Tag).
 - **Außerhalb:** Eigene Blöcke dort, wo das Modell Acker schätzt, mit geraden Kanten.
   Welchem Hof sie gehören, steht noch nirgends.
 - **Weide und Wald** sind gemeinsam und haben deshalb keine Grenzen je Hof.
+
+> Dieser Abschnitt beschreibt den Stand mit elf Höfen. Daraus wurde am 31.12.2026
+> [ADR 0044](../adrs/0044-neun-haushalte.md): neun Haushalte und ein gemeinsames
+> Gespann. Die neue Bilanz steht in [Schritt 20](20-pruefung.md#probe-von-hand-dorf-düssel).
 
 **Der Acker reicht nicht.** Nach dem Rang bräuchten die elf Höfe im Dorf rund 123 ha. Zwischen
 Bächen, Wald und Hang fanden sich 72 ha bis gut 1 km vom Dorf. Alle Höfe haben deshalb

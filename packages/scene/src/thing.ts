@@ -132,6 +132,8 @@ export const partSchema = z.strictObject({
     /** The file in data/projections, for what must have been there although no source names it (ADR 0020). */
     projection: id.optional(),
     rank: z.enum(RANKS).optional(),
+    /** Farms that plough with it, one horse each, because none of them can feed two (ADR 0044). */
+    team: z.array(id).min(1).optional(),
     landscape: z.string().optional(),
     reason: z.string().min(1),
     things: z.array(thingSchema),
@@ -151,6 +153,8 @@ const siteSchema = z.strictObject({
     fenced: z.boolean().default(true),
     /** Works its own land and has no strips in the fields of the village. */
     alone: z.boolean().default(false),
+    /** Farms that plough with it, one horse each, because none of them can feed two (ADR 0044). */
+    team: z.array(id).min(1).optional(),
     /** From the yard to the next way. */
     access: z.array(point).min(2),
     reason: z.string().min(1),

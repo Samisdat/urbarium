@@ -5,7 +5,8 @@
   "by": "los",
   "rank": "bauer",
   "landscape": "niederberg",
-  "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten.",
+  "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt.",
+  "team": ["hof-hintergasse", "pfarrhof"],
   "things": [
     {
       "id": "zugang",

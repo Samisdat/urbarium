@@ -126,6 +126,17 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
         }
     });
 
+    it('shares a team of horses in both directions', () => {
+        for (const { id: farm, team = [] } of parts) {
+            for (const other of team) {
+                const found = parts.find(part => part.id === other);
+                expect(found?.team?.toSorted(), `${farm} und ${other}`).toEqual(
+                    [farm, ...team].filter(name => name !== other).toSorted()
+                );
+            }
+        }
+    });
+
     it('marks every workshop as projected', () => {
         for (const { kind, projection, id: part } of parts) {
             if (kind === 'gewerbe') expect(projection, part).toBeDefined();

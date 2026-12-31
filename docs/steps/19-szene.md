@@ -85,6 +85,9 @@ Grabungsberichten.
 
 ### Probe: Dorf Düssel
 
+Die Probe zeigt den Stand vom 28.12.2026 mit elf Haushalten. Die Szene hat seit
+[ADR 0044](../adrs/0044-neun-haushalte.md) neun.
+
 ![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
 
 | Person | Jahr | Quelle | Gelesen |

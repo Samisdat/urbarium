@@ -4,6 +4,7 @@
   "kind": "pfarrhof",
   "by": "hand",
   "reason": "Der Liber valoris nennt um 1300 einen Pfarrer und einen Vikar. Wo sie wohnten, ist unbekannt.",
+  "team": ["hof-hintergasse", "hof-strasse"],
   "things": [
     {
       "id": "pfarrhaus",

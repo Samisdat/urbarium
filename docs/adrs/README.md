@@ -45,3 +45,4 @@
 | [0041](0041-das-jahr-der-karte.md) | Die Karte zeigt das Jahr 1303 | Akzeptiert |
 | [0042](0042-patron-und-kirchweih.md) | Patron und Kirchweih einer Kirche | Vorgeschlagen |
 | [0043](0043-tag-im-jahr.md) | Der 12. August und zehn Tage im Jahr | Akzeptiert |
+| [0044](0044-neun-haushalte.md) | Neun Haushalte im Dorf Düssel, Bauern teilen sich ein Gespann | Akzeptiert |

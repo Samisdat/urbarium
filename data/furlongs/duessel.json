@@ -12,13 +12,13 @@
     "angle": 22.7,
     "strips": 7,
     "owners": [
-      "kotten-ost-1",
-      "hof-nordwest",
       "kotten-sued",
+      "hof-strasse",
       "pfarrhof",
-      "kotten-bach",
+      "hof-nordwest",
+      "kotten-ost-2",
       "hof-hintergasse",
-      "kotten-ost-2"
+      "kotten-ost-1"
     ]
   },
   {
@@ -31,7 +31,7 @@
     ],
     "angle": 112.7,
     "strips": 6,
-    "owners": ["hof-zu-duessel", "hof-nord", "hof-sued", "hof-strasse", "hof-hintergasse", "hof-sued"]
+    "owners": ["hof-zu-duessel", "kotten-bach", "hof-hintergasse", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"]
   },
   {
     "id": "winterfeld-3",
@@ -44,7 +44,7 @@
     ],
     "angle": 106.4,
     "strips": 6,
-    "owners": ["hof-zu-duessel", "kotten-ost-2", "pfarrhof", "hof-strasse", "hof-zu-duessel", "hof-nord"]
+    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"]
   },
   {
     "id": "winterfeld-4",
@@ -59,13 +59,13 @@
     "angle": 22.7,
     "strips": 8,
     "owners": [
+      "kotten-ost-1",
       "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-zu-duessel",
+      "hof-strasse",
       "hof-hintergasse",
-      "hof-zu-duessel",
-      "hof-sued",
+      "pfarrhof",
       "hof-nordwest",
+      "kotten-ost-1",
       "hof-zu-duessel"
     ]
   },
@@ -83,16 +83,16 @@
     "angle": 112.7,
     "strips": 11,
     "owners": [
-      "hof-strasse",
       "hof-hintergasse",
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel",
       "pfarrhof",
-      "hof-nordwest",
-      "hof-zu-duessel",
-      "hof-nord",
-      "hof-zu-duessel",
-      "hof-sued",
+      "hof-strasse",
       "hof-zu-duessel",
       "hof-nordwest",
+      "hof-zu-duessel",
+      "kotten-ost-2",
       "hof-zu-duessel"
     ]
   },
@@ -107,7 +107,7 @@
     ],
     "angle": 112.7,
     "strips": 6,
-    "owners": ["kotten-ost-2", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-sued", "hof-zu-duessel"]
+    "owners": ["hof-strasse", "hof-zu-duessel", "hof-strasse", "hof-zu-duessel", "hof-nordwest", "pfarrhof"]
   },
   {
     "id": "winterfeld-7",
@@ -122,14 +122,14 @@
     "angle": 112.7,
     "strips": 8,
     "owners": [
-      "hof-strasse",
+      "hof-zu-duessel",
+      "hof-hintergasse",
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel",
-      "pfarrhof",
       "hof-hintergasse",
-      "kotten-bach",
-      "hof-zu-duessel"
+      "hof-zu-duessel",
+      "kotten-ost-2"
     ]
   },
   {
@@ -147,15 +147,15 @@
     "angle": 99.7,
     "strips": 9,
     "owners": [
+      "hof-zu-duessel",
+      "pfarrhof",
+      "hof-zu-duessel",
       "hof-strasse",
       "hof-zu-duessel",
-      "hof-nord",
+      "kotten-bach",
       "hof-nordwest",
-      "kotten-ost-2",
-      "hof-sued",
       "hof-zu-duessel",
-      "hof-strasse",
-      "hof-zu-duessel"
+      "hof-nordwest"
     ]
   },
   {
@@ -171,14 +171,14 @@
     "angle": 28.7,
     "strips": 9,
     "owners": [
-      "pfarrhof",
+      "hof-zu-duessel",
       "hof-hintergasse",
-      "pfarrhof",
+      "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel",
       "hof-hintergasse",
+      "hof-zu-duessel",
       "kotten-sued",
-      "hof-nord",
       "hof-zu-duessel"
     ]
   },
@@ -197,14 +197,14 @@
     "angle": 28.7,
     "strips": 9,
     "owners": [
-      "hof-nordwest",
+      "hof-strasse",
       "hof-zu-duessel",
-      "pfarrhof",
-      "hof-sued",
-      "hof-zu-duessel",
-      "hof-nordwest",
       "kotten-ost-1",
-      "hof-nord",
+      "pfarrhof",
+      "hof-nordwest",
+      "hof-hintergasse",
+      "hof-zu-duessel",
+      "hof-nordwest",
       "hof-zu-duessel"
     ]
   },
@@ -222,15 +222,15 @@
     "angle": 104,
     "strips": 9,
     "owners": [
-      "hof-strasse",
-      "hof-nord",
-      "pfarrhof",
       "hof-zu-duessel",
-      "kotten-ost-1",
-      "hof-sued",
       "hof-nordwest",
-      "kotten-ost-2",
-      "kotten-bach"
+      "pfarrhof",
+      "kotten-ost-1",
+      "kotten-sued",
+      "kotten-bach",
+      "hof-strasse",
+      "hof-hintergasse",
+      "kotten-ost-2"
     ]
   },
   {
@@ -247,15 +247,15 @@
     "angle": 104,
     "strips": 9,
     "owners": [
-      "kotten-sued",
-      "hof-hintergasse",
-      "hof-strasse",
+      "hof-nordwest",
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel",
-      "hof-nord",
+      "pfarrhof",
+      "hof-hintergasse",
+      "hof-strasse",
       "hof-zu-duessel",
-      "pfarrhof"
+      "hof-nordwest"
     ]
   },
   {
@@ -275,12 +275,12 @@
     "strips": 7,
     "owners": [
       "hof-zu-duessel",
+      "hof-strasse",
+      "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel",
-      "hof-sued",
       "hof-hintergasse",
-      "hof-zu-duessel",
-      "hof-strasse"
+      "hof-zu-duessel"
     ]
   },
   {
@@ -295,7 +295,15 @@
     ],
     "angle": 103.5,
     "strips": 7,
-    "owners": ["hof-zu-duessel", "hof-nord", "hof-nordwest", "hof-sued", "hof-zu-duessel", "hof-nordwest", "pfarrhof"]
+    "owners": [
+      "pfarrhof",
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel",
+      "hof-strasse"
+    ]
   },
   {
     "id": "sommerfeld-5",
@@ -312,13 +320,13 @@
     "strips": 8,
     "owners": [
       "hof-zu-duessel",
-      "hof-strasse",
+      "pfarrhof",
       "hof-zu-duessel",
       "hof-hintergasse",
       "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-sued",
-      "hof-zu-duessel"
+      "kotten-ost-1",
+      "hof-zu-duessel",
+      "hof-nordwest"
     ]
   },
   {
@@ -334,15 +342,15 @@
     "angle": 0,
     "strips": 10,
     "owners": [
-      "hof-nord",
-      "hof-zu-duessel",
-      "hof-hintergasse",
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel",
       "pfarrhof",
+      "hof-strasse",
       "hof-zu-duessel",
-      "hof-nord",
+      "hof-hintergasse",
+      "hof-zu-duessel",
+      "kotten-bach",
       "hof-nordwest"
     ]
   },
@@ -358,14 +366,14 @@
     "angle": 0,
     "strips": 8,
     "owners": [
-      "hof-strasse",
-      "pfarrhof",
+      "kotten-sued",
       "hof-zu-duessel",
-      "hof-strasse",
+      "kotten-ost-2",
       "hof-zu-duessel",
-      "hof-strasse",
-      "hof-sued",
-      "hof-zu-duessel"
+      "hof-zu-duessel",
+      "kotten-sued",
+      "hof-zu-duessel",
+      "hof-nordwest"
     ]
   },
   {
@@ -381,16 +389,16 @@
     "angle": 0,
     "strips": 10,
     "owners": [
-      "hof-nordwest",
+      "hof-zu-duessel",
+      "hof-strasse",
       "pfarrhof",
-      "kotten-ost-1",
+      "hof-zu-duessel",
       "hof-hintergasse",
       "hof-zu-duessel",
-      "hof-nord",
       "hof-nordwest",
       "hof-zu-duessel",
-      "hof-sued",
-      "kotten-ost-2"
+      "hof-strasse",
+      "hof-zu-duessel"
     ]
   },
   {
@@ -405,7 +413,7 @@
     ],
     "angle": 177.5,
     "strips": 6,
-    "owners": ["hof-zu-duessel", "hof-zu-duessel", "kotten-bach", "kotten-sued", "hof-strasse", "hof-nordwest"]
+    "owners": ["hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-zu-duessel", "hof-zu-duessel", "hof-zu-duessel"]
   },
   {
     "id": "brache-1",
@@ -423,7 +431,7 @@
     ],
     "angle": 78.7,
     "strips": 6,
-    "owners": ["pfarrhof", "hof-zu-duessel", "hof-nord", "hof-sued", "kotten-sued", "hof-hintergasse"]
+    "owners": ["kotten-ost-2", "kotten-ost-1", "hof-nordwest", "kotten-bach", "hof-hintergasse", "pfarrhof"]
   },
   {
     "id": "brache-2",
@@ -438,14 +446,14 @@
     "angle": -141.5,
     "strips": 10,
     "owners": [
+      "hof-zu-duessel",
       "hof-strasse",
+      "kotten-sued",
+      "hof-zu-duessel",
+      "hof-strasse",
+      "hof-zu-duessel",
       "hof-nordwest",
-      "kotten-ost-2",
-      "hof-strasse",
-      "kotten-ost-1",
-      "hof-zu-duessel",
-      "kotten-bach",
-      "hof-zu-duessel",
+      "pfarrhof",
       "hof-hintergasse",
       "hof-nordwest"
     ]
@@ -465,16 +473,16 @@
     "angle": -141.5,
     "strips": 10,
     "owners": [
+      "hof-zu-duessel",
       "hof-strasse",
       "hof-zu-duessel",
-      "pfarrhof",
       "hof-nordwest",
       "hof-zu-duessel",
-      "hof-nord",
-      "hof-sued",
+      "kotten-sued",
       "hof-zu-duessel",
-      "hof-sued",
-      "pfarrhof"
+      "pfarrhof",
+      "hof-hintergasse",
+      "hof-zu-duessel"
     ]
   },
   {
@@ -490,14 +498,14 @@
     "angle": 55.4,
     "strips": 8,
     "owners": [
-      "hof-nordwest",
-      "hof-zu-duessel",
-      "hof-nordwest",
       "hof-strasse",
-      "pfarrhof",
-      "hof-hintergasse",
       "hof-zu-duessel",
-      "kotten-ost-2"
+      "kotten-ost-2",
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel",
+      "hof-hintergasse",
+      "hof-zu-duessel"
     ]
   },
   {
@@ -514,18 +522,18 @@
     "angle": 22.8,
     "strips": 12,
     "owners": [
-      "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-sued",
+      "pfarrhof",
       "hof-zu-duessel",
       "hof-hintergasse",
-      "kotten-ost-2",
-      "hof-zu-duessel",
-      "hof-nord",
+      "hof-nordwest",
       "hof-zu-duessel",
       "pfarrhof",
+      "hof-strasse",
+      "hof-zu-duessel",
       "hof-nordwest",
-      "hof-strasse"
+      "hof-zu-duessel",
+      "hof-strasse",
+      "hof-zu-duessel"
     ]
   },
   {
@@ -539,12 +547,12 @@
     "angle": -118.8,
     "strips": 7,
     "owners": [
-      "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-zu-duessel",
       "hof-hintergasse",
       "hof-zu-duessel",
       "hof-nordwest",
+      "hof-zu-duessel",
+      "kotten-ost-1",
+      "kotten-bach",
       "hof-zu-duessel"
     ]
   },
@@ -563,12 +571,12 @@
     "angle": -118.8,
     "strips": 7,
     "owners": [
-      "kotten-sued",
+      "hof-hintergasse",
+      "hof-nordwest",
       "hof-zu-duessel",
-      "hof-sued",
-      "kotten-ost-1",
+      "pfarrhof",
       "hof-zu-duessel",
-      "hof-nord",
+      "hof-nordwest",
       "hof-zu-duessel"
     ]
   },
@@ -584,7 +592,7 @@
     ],
     "angle": 122.6,
     "strips": 5,
-    "owners": ["pfarrhof", "hof-zu-duessel", "hof-strasse", "hof-zu-duessel", "hof-hintergasse"]
+    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-strasse", "hof-hintergasse", "hof-zu-duessel"]
   },
   {
     "id": "brache-9",
@@ -600,14 +608,14 @@
     "angle": 125.3,
     "strips": 8,
     "owners": [
-      "hof-nordwest",
-      "hof-hintergasse",
-      "hof-nordwest",
-      "hof-hintergasse",
-      "hof-nordwest",
-      "hof-nord",
       "hof-zu-duessel",
-      "hof-strasse"
+      "hof-zu-duessel",
+      "pfarrhof",
+      "hof-zu-duessel",
+      "hof-hintergasse",
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel"
     ]
   },
   {
@@ -625,15 +633,15 @@
     "angle": 0,
     "strips": 9,
     "owners": [
-      "hof-zu-duessel",
+      "hof-strasse",
       "pfarrhof",
       "hof-zu-duessel",
-      "hof-sued",
-      "kotten-bach",
       "hof-nordwest",
       "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-zu-duessel"
+      "hof-zu-duessel",
+      "hof-hintergasse",
+      "hof-zu-duessel",
+      "hof-nordwest"
     ]
   },
   {
@@ -647,13 +655,13 @@
     "angle": 0,
     "strips": 9,
     "owners": [
-      "hof-nord",
+      "hof-zu-duessel",
+      "hof-zu-duessel",
+      "kotten-ost-2",
       "hof-strasse",
-      "hof-hintergasse",
+      "pfarrhof",
       "hof-zu-duessel",
-      "hof-zu-duessel",
-      "hof-nordwest",
-      "hof-zu-duessel",
+      "kotten-ost-1",
       "hof-zu-duessel",
       "hof-zu-duessel"
     ]

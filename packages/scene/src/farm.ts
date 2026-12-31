@@ -94,6 +94,6 @@ export function drawFarm(site: Site, landscape: string, around: readonly Thing[]
         const isWanted = lot() < (item.chance ?? 1);
         for (let index = 0; index < (item.count ?? 1); index++) if (isWanted) place(item);
     }
-    const { id, name, rank, reason } = site;
-    return { part: { id, name, kind: 'hof', by: 'los', rank, landscape, reason, things }, left };
+    const { id, name, rank, team, reason } = site;
+    return { part: { id, name, kind: 'hof', by: 'los', rank, landscape, reason, ...(team && { team }), things }, left };
 }
