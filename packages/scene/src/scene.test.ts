@@ -121,7 +121,7 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
             if (thing.kind === 'muehlrad') {
                 expect(Math.min(...waters.map(({ line: course }) => distanceToLine(thing.at, course)))).toBeLessThan(1);
             }
-            if (thing.kind !== 'schmiede' && thing.kind !== 'kalkofen') continue;
+            if (!['schmiede', 'kalkofen', 'meiler'].includes(thing.kind)) continue;
             const nearest = Math.min(...thatched.map(({ at }) => Math.hypot(at[0] - thing.at[0], at[1] - thing.at[1])));
             expect(nearest, thing.id).toBeGreaterThan(25);
         }

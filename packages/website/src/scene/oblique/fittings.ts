@@ -1,3 +1,5 @@
+import { charcoal, hut } from './burner.ts';
+
 import type { Colour } from './bag.ts';
 import type { Pen } from './pen.ts';
 import type { Line, Position } from '@urbarium/scene';
@@ -8,7 +10,7 @@ const STONE: Colour = [168, 160, 144];
 const STRAW: Colour = [204, 172, 112];
 const LIME: Colour = [226, 222, 210];
 
-type Draw = (pen: Pen, radius: number, height: number) => void;
+export type Draw = (pen: Pen, radius: number, height: number) => void;
 
 const well: Draw = (pen, radius, height) => {
     const stones = 14;
@@ -108,6 +110,10 @@ export const ROUND = {
     kalkofen: kiln,
     kalkhaufen: heap(LIME),
     schlackenhaufen: heap([66, 58, 54]),
+    meiler: charcoal,
+    koehlerhuette: hut,
+    holzkohle: heap([44, 42, 42]),
+    koehler: herdsman,
 } as const satisfies Record<string, Draw>;
 
 /** A cart with two wheels and a shaft. */

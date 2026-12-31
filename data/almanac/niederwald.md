@@ -29,7 +29,7 @@ sections:
     text: "Reste solcher Bauernwälder gibt es hier noch, erkennbar an mehrstämmigen Hainbuchen. Für Düssel ist um 1300 keiner belegt."
     sources: [kuladig-niederwald-niederflosbach]
   - title: "Auf dieser Karte"
-    text: "Das Dorf braucht gerechnet 63 t Brennholz im Jahr. Dafür reichen 20 Schläge mit zusammen rund 33 ha."
+    text: "Das Dorf braucht gerechnet 71 t Holz im Jahr: 63 t zum Heizen und Kochen, 8 t für die Kohle der Schmiede. Dafür reichen 20 Schläge mit zusammen rund 36 ha."
     sources: []
-related: [brennholz, kalk, schmiede, zaun]
+related: [brennholz, koehler, kalk, zaun]
 ---

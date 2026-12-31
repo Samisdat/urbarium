@@ -74,7 +74,7 @@ export function plotFacts({ age = 0, rings: [outer = []] }: Ground, year: number
         name: age === 0 ? 'Niederwald, frisch geschlagen' : `Niederwald, seit ${age} ${age === 1 ? 'Jahr' : 'Jahren'}`,
         looks: looksAt(age),
         cut: `Zuletzt im ${winter(year - 1 - age)}, wieder im ${winter(year - 1 - age + ROTATION)}.`,
-        wood: `${german(hectares, 1)} ha. Nach ${ROTATION} Jahren gibt das rund ${german(hectares * GROWTH * ROTATION)} t Holz, etwa so viel, wie das Dorf in einem Jahr verheizt.`,
+        wood: `${german(hectares, 1)} ha. Nach ${ROTATION} Jahren gibt das rund ${german(hectares * GROWTH * ROTATION)} t Holz, etwa so viel, wie das Dorf in einem Jahr braucht.`,
         animals:
             age < SAFE
                 ? 'Noch nicht. Sie würden die Triebe abfressen.'

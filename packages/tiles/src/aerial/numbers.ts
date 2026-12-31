@@ -28,6 +28,10 @@ const LUMPS: Partial<Record<ThingKind, number>> = {
     ferkel: 13,
     pferd: 14,
     hirte: 15,
+    koehler: 15,
+    meiler: 16,
+    koehlerhuette: 17,
+    holzkohle: 10,
 };
 /** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village, quarry. */
 const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8, quarry: 14 } as const;
@@ -149,7 +153,8 @@ function bridge(thing: Thing): number[] {
 
 /** Trodden grass around every house, so no wood grows into the village. */
 function green({ kind, things }: Part, seed: number): number[] {
-    if (kind === 'umgebung' || kind === 'herde') return [];
+    // A charcoal burner works among the stumps, there is no village green.
+    if (kind === 'umgebung' || kind === 'herde' || things.some(thing => thing.kind === 'meiler')) return [];
     const spots = things.flatMap(thing => (isLine(thing) ? [] : [thing.at]));
     const [xs, ys] = [spots.map(([x]) => x), spots.map(([, y]) => y)];
     const [west, east, south, north] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];

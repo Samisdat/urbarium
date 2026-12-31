@@ -894,6 +894,11 @@ static void build(int W, int H, D x0, D y0, D res, const F *dm, int dw, int dh, 
                     c = mx(c, rgb(104, 106, 76), sm(.6, .8, n) * .4f);
                 } else if (ty == 8) { // lime kiln: a ring of stones, filled with burnt lime
                     c = di < 1.1f ? mx(rgb(150, 138, 118), rgb(112, 98, 82), n) : mx(rgb(188, 182, 166), rgb(142, 134, 116), n);
+                } else if (ty == 16) { // charcoal kiln: earth over smouldering wood, pale ash around the vent
+                    c = mx(rgb(74, 62, 52), rgb(104, 88, 70), n);
+                    c = mx(c, rgb(168, 160, 150), sm(hw - .9f, hw - .2f, di) * .8f);
+                } else if (ty == 17) { // hut of poles and turf
+                    c = mx(rgb(98, 92, 62), rgb(124, 108, 80), n);
                 } else if (ty >= 11) {
                     c = ty == 12   ? mx(rgb(214, 206, 186), rgb(180, 170, 150), t)
                         : ty == 13 ? mx(rgb(150, 112, 92), rgb(104, 82, 70), t)

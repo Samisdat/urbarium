@@ -19,6 +19,11 @@ import type { Ground, Part, Position } from '@urbarium/scene';
 
 /** Tonnes of firewood a year (step 18). A priest burns as much as a farmer. */
 const FIREWOOD = { koetter: 4, bauer: 6, 'grosser-bauer': 9, fronhof: 20 } as const;
+/**
+ * Tonnes of wood a year for the charcoal of the smithy: one small kiln of 16 stacked cubic metres (KuLaDig), at half a
+ * tonne each (ADR 0047). Wood for lime is no yearly need and comes from the high wood.
+ */
+const CHARCOAL = 8;
 /** Tonnes that grow on one hectare in a year, and years until a plot is cut again (step 18). */
 const GROWTH = 2;
 const ROTATION = 20;
@@ -63,7 +68,8 @@ for (const id of settlementIds(DATA_DIR)) {
         part =>
             (part.kind === 'hof' || part.kind === 'pfarrhof') && farms.find(farm => farm.id === part.id)?.alone !== true
     );
-    const tonnes = homes.reduce((sum, { rank }) => sum + FIREWOOD[rank ?? 'bauer'], 0);
+    const hasSmithy = parts.some(({ id }) => id === 'schmiede');
+    const tonnes = homes.reduce<number>((sum, { rank }) => sum + FIREWOOD[rank ?? 'bauer'], hasSmithy ? CHARCOAL : 0);
     const far = farBounds(bounds);
     const area = {
         west: far.west - BEYOND,
@@ -118,6 +124,6 @@ for (const id of settlementIds(DATA_DIR)) {
     const hectares = (rings: readonly Position[][][]) =>
         (rings.reduce((sum, one) => sum + sizeOf(one), 0) / 10_000).toFixed(1);
     process.stdout.write(
-        `${id}: ${tonnes} t Brennholz im Jahr, ${plots.length} Schläge mit ${hectares(plots.map(ring => [ring]))} ha Niederwald, ${hectares(high)} ha Hochwald, beginnt bei ${start}\n`
+        `${id}: ${tonnes} t Holz im Jahr, ${plots.length} Schläge mit ${hectares(plots.map(ring => [ring]))} ha Niederwald, ${hectares(high)} ha Hochwald, beginnt bei ${start}\n`
     );
 }

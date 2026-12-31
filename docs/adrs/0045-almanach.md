@@ -1,6 +1,6 @@
 # ADR 0045: Alles in einer Szene ist antippbar und führt in einen Almanach
 
-Datum: 2026-12-31 · Status: Vorgeschlagen
+Datum: 2026-12-31 · Status: Akzeptiert
 
 ## Kontext
 

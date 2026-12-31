@@ -1,0 +1,70 @@
+{
+  "id": "koehler",
+  "name": "Köhler",
+  "kind": "gewerbe",
+  "by": "hand",
+  "projection": "koehler",
+  "landscape": "niederberg",
+  "reason": "Im Schlag vom letzten Winter, dort liegt das Holz schon. Bis zum Holzer Bach sind es rund 170 m. Dass er gerade am 12. August hier brennt, ist frei angenommen.",
+  "things": [
+    {
+      "id": "hofplatz-koehler",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [364190, 5681228],
+      "angle": 10,
+      "size": [26, 17]
+    },
+    {
+      "id": "meiler",
+      "kind": "meiler",
+      "origin": "ergaenzt",
+      "at": [364184, 5681228],
+      "radius": 3,
+      "height": 2.2
+    },
+    {
+      "id": "koehlerhuette",
+      "kind": "koehlerhuette",
+      "origin": "ergaenzt",
+      "at": [364197, 5681233],
+      "radius": 1.7,
+      "height": 2.6,
+      "angle": 200
+    },
+    {
+      "id": "koehler",
+      "kind": "koehler",
+      "origin": "ergaenzt",
+      "at": [364189.2, 5681230.5],
+      "radius": 0.35,
+      "height": 1.7
+    },
+    {
+      "id": "holzkohle",
+      "kind": "holzkohle",
+      "origin": "ergaenzt",
+      "at": [364190.5, 5681222.6],
+      "radius": 1.3,
+      "height": 0.6
+    },
+    {
+      "id": "holzstapel-koehler-1",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "at": [364197.5, 5681224],
+      "angle": 10,
+      "size": [5, 1],
+      "height": 1.3
+    },
+    {
+      "id": "holzstapel-koehler-2",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "at": [364197.8, 5681221.6],
+      "angle": 10,
+      "size": [5, 1],
+      "height": 1.3
+    }
+  ]
+}

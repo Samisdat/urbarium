@@ -48,6 +48,9 @@ export const TRIFLES = [
     'kalkhaufen',
     'schlackenhaufen',
     'hirte',
+    'koehlerhuette',
+    'holzkohle',
+    'koehler',
 ] as const;
 
 const KINDS = [
@@ -69,6 +72,7 @@ const KINDS = [
     'muehlrad',
     'steinbruch',
     'kalkofen',
+    'meiler',
     'baum',
     'obstbaum',
     'strauch',

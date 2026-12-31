@@ -1,6 +1,6 @@
 # ADR 0046: Niederwald in zwanzig Schlägen, Wald und Wiese als Flächen in den Daten
 
-Datum: 2026-12-31 · Status: Vorgeschlagen
+Datum: 2026-12-31 · Status: Akzeptiert
 
 ## Kontext
 
@@ -14,9 +14,10 @@ Wiese und Weide antippen können und den Niederwald sehen.
    schneidet sie aus der Schätzung (ADR 0015). Luftbild, Schrägsicht und Karten lesen
    dieselbe Datei. Was darin fehlt und kein Feld ist, gilt als Weide.
 2. **Der Bedarf bestimmt die Größe.** Neun Haushalte verheizen gerechnet 63 t im Jahr
-   ([Schritt 18](../steps/18-landnutzung.md)). Bei 2 t Zuwachs je Hektar sind das rund
-   32 ha.
-3. **Zwanzig Schläge, jedes Jahr einer.** Jeder ist rund 1,6 ha groß und deckt ein Jahr.
+   ([Schritt 18](../steps/18-landnutzung.md)). Dazu kommen 8 t für die Kohle der
+   Schmiede ([ADR 0047](0047-koehler-und-bienen.md)). Bei 2 t Zuwachs je Hektar sind
+   das rund 36 ha.
+3. **Zwanzig Schläge, jedes Jahr einer.** Jeder ist rund 1,8 ha groß und deckt ein Jahr.
 4. **Der nächste Wald wird Niederwald,** weil Holz schwer ist. Der Rest bleibt Hochwald
    mit alten Eichen und Buchen.
 5. **Nachbarn sind sieben Jahre auseinander.** So entsteht ein Flickenteppich. Keine
@@ -38,7 +39,7 @@ Wiese und Weide antippen können und den Niederwald sehen.
 
 - Die Szene reicht jetzt je 256 m weiter nach Norden und Süden, damit man mehrere
   Schläge nebeneinander sieht. Das Luftbild wächst von 4,0 auf 6,9 MB.
-- Holz für Kalkofen und Schmiede ist in den 63 t nicht enthalten.
+- Holz für den Kalkofen ist nicht enthalten (ADR 0047).
 - Nach Änderungen an Feldern oder Herden erst `furlongs`, dann `grounds`, dann `aerial`
   rechnen.
 - Im Luftbild ist jetzt jede Stelle antippbar. Alle Karten zu Wald, Wiese und Weide

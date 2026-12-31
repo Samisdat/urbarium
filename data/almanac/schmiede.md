@@ -13,5 +13,5 @@ sections:
   - title: "Wie sah sie aus?"
     text: "In Dorsten gehörte zu einem Hof aus dem 12. oder 13. Jahrhundert ein halb offener Nebenbau mit Schmiede."
     sources: [pfeffer-dorsten]
-related: [pflug, niederwald, pferde]
+related: [pflug, koehler, pferde]
 ---
