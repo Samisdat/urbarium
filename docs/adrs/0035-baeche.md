@@ -17,12 +17,14 @@ Geprüft wurden:
 
 ## Entscheidung
 
-- `pnpm --filter @urbarium/tiles streams` berechnet Vorschläge nach
-  `packages/tiles/download/baeche`. Der Lauf folgt den Höhen, ein Bach beginnt
+- `pnpm --filter @urbarium/tiles streams` berechnet die Bäche und schreibt sie
+  nach `data/lines`. Der Lauf folgt den Höhen, ein Bach beginnt
   auf einem Talboden mit mindestens 0,15 km² Einzugsgebiet.
-- Ein Mensch benennt sie, wirft falsche weg und legt den Rest nach
-  `data/lines`. Dort sind es Linien wie jede andere. Wird eine nach der
-  Uraufnahme berichtigt, bekommt sie `ground: tal` und verliert `method`.
+- Ein Mensch benennt sie, streicht falsche und berichtigt Läufe. Das steht als
+  Korrektur mit Begründung in `data/fixes` und übersteht jeden neuen Lauf
+  (ADR 0038). Wird ein Lauf nach der Uraufnahme berichtigt, bekommt die Linie
+  `ground: tal` und verliert `method`.
+- Findet eine Korrektur ihren Bach nicht mehr, bricht der Lauf ab und nennt sie.
 - Bis dahin gilt `ground: annahme`, das sind höchstens 30 %.
 - Linien dürfen mit `method` auf einen Artikel zeigen (ADR 0031). Daran erkennt
   das Skript auch, welche Bäche es selbst berechnet hat.

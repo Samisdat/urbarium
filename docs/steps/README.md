@@ -44,8 +44,8 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 2. **Belegtes vor Ergänztem.** Bis Schritt 15 ist alles belegt, erschlossen
    oder aus Messdaten berechnet. Lücken schließt erst Schritt 16.
 3. **Korrekturen liegen getrennt.** Berechnetes entsteht bei jedem Lauf neu.
-   Eine Korrektur von Hand steht mit Begründung in einer eigenen Datei und
-   wird danach angewendet.
+   Eine Korrektur von Hand steht mit Begründung in einer eigenen Datei in
+   `data/fixes` und wird danach angewendet.
 4. **Die Quellenliste ist die Grenze.** Eine neue Quelle bekommt eine neue
    Fassung der Liste und löst einen neuen Lauf aus.
 5. **Nichts selbst als geprüft markieren** (ADR 0010).
@@ -133,8 +133,8 @@ Lauf dasselbe noch einmal.
 ## Was für alle Schritte noch fehlt
 
 - Stichprobe für die Schritte 16, 18 und 19. Sie haben noch keine Einträge
-- Ablage und Anwendung von Korrekturen. Das Skript für die Bäche schreibt heute
-  nur Vorschläge, die ich von Hand übernehme
+- Korrekturen für andere Schritte als die Bäche. Das Format in `data/fixes` gilt
+  für alle, angewendet wird es bisher nur in Schritt 04
 - Weitere Blätter in `packages/grid/src/finished.json`, dazu fehlen feine Höhen
   (#85). Fein gerechnet wird bisher nur `COVERAGE`
 - Übergang von Wald und Äckern an der Grenze zweier Blätter

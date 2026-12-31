@@ -4,6 +4,7 @@ import { extname, join } from 'node:path';
 import { readPosts } from './blog.ts';
 import { parseSaint } from './feast.ts';
 import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { parseFix, sourcesOfFix } from './fix.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
 import { unknownMethods } from './method.ts';
@@ -21,6 +22,7 @@ import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { BlogPost } from './blog.ts';
 import type { Findings, Rule } from './finding.ts';
+import type { Fix } from './fix.ts';
 import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
@@ -89,6 +91,8 @@ export interface Dataset {
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
     corrections: Correction[];
+    /** Corrections by hand of what a step computes (ADR 0038). */
+    fixes: Fix[];
     /** What sources say about the use of the land (ADR 0016). */
     findings: Findings;
     lords: Record<string, Lord>;
@@ -214,6 +218,8 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
 
+    const fixes = readAll('fixes', '.md', parseFix);
+
     const farmLists = readAll('farms', '.geojson', parseFarms);
 
     const rules = readAll('rules', '.md', parseRule);
@@ -246,6 +252,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
+        ...fixes.flatMap(fix => sourcesOfFix(fix).map(source => ({ id: `fixes/${fix.id}`, source }))),
         ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
             entry.sources.map(source => ({ id: entry.id, source }))
         ),
@@ -265,6 +272,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         families,
         areas,
         corrections,
+        fixes,
         farms,
         findings,
         lords,

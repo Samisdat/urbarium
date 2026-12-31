@@ -15,6 +15,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
+| `fixes` | Korrekturen von Hand an dem, was ein Schritt berechnet (ADR 0038) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
@@ -22,6 +23,36 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
 | `model` | Annahmen für Einwohner und Berufe im großen Quadrat ([Erklärung](../docs/modell-einwohner-und-berufe.md)) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
+
+## Berechnetes korrigieren
+
+Bäche in `lines` mit `method: baeche` schreibt das Skript bei jedem Lauf neu. Wer einen ändern will, legt eine Datei in `fixes` an, zum Beispiel `fixes/bach-beispiel.md`:
+
+```md
+---
+step: 04-baeche
+at: [362301, 5677954]
+name: Bach am Beispiel
+---
+
+Warum das so sein muss. Der Text ist Pflicht.
+```
+
+- Der Dateiname wird zum Namen der Linie.
+- `at`: eine Stelle auf dem Bach, am besten in seiner Mitte. Es gilt der nächste berechnete Bach, höchstens 100 m entfernt. Gibt es dort keinen mehr, bricht der Lauf ab und schreibt nichts.
+- `drop: true` streicht den Bach. Sonst mindestens eins von `name`, `note` und `course`.
+- `name` gilt als Behelfsbezeichnung. Steht ein alter Name in einer Quelle, kommt `nameSource` mit ihrer Kennung dazu.
+- `note`: ein Satz, der auf der Karte steht.
+- `course` ersetzt den Lauf, etwa nach der Uraufnahme:
+
+```yaml
+course:
+  ground: tal
+  sources: [uraufnahme-1846]
+  points: [[362888, 5677538], [362613, 5677855]]
+```
+
+Danach `pnpm --filter @urbarium/tiles streams` und die Kacheln neu rendern.
 
 ## Eine Nutzung eintragen
 

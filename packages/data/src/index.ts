@@ -1,5 +1,6 @@
 export { loadDataset } from './load.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
+export type { Fix } from './fix.ts';
 export type { Kin, Person, Role } from './kinship.ts';
 export type { Level } from './level.ts';
 export type { Area, Correction, Dataset, Line } from './load.ts';

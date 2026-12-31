@@ -229,7 +229,7 @@ export const mentionSchema = z.strictObject({
     stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 
-const coordinate = z.tuple([
+export const coordinate = z.tuple([
     z.number().min(EXTENT.west).max(EXTENT.east),
     z.number().min(EXTENT.south).max(EXTENT.north),
 ]);
