@@ -73,8 +73,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 - ADR 0035 ändert sich: Ein von Hand berichtigter Bach wird eine Korrektur. Das
   Skript überspringt ihn nicht mehr.
 - Einige Schritte haben noch kein Skript. Jede Anleitung nennt, was fehlt.
-- Die Quellenlisten sind Fassung 1. Ich muss sie prüfen, bevor der erste Lauf
-  beginnt.
+- Die Quellenlisten in Fassung 1 sind seit dem 2026-12-31 freigegeben. Eine neue
+  Quelle heißt neue Fassung und neue Freigabe.
 
 ## Offen
 

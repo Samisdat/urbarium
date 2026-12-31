@@ -11,6 +11,8 @@ Gesammelt ist, was für oder gegen Wald spricht. Der Wald selbst entsteht erst i
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Waldflächen der Uraufnahme

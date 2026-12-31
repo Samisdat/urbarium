@@ -11,6 +11,8 @@ Eingetragen sind die Dörfer und Weiler mit Lage, Größe und Nennungen.
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Orte mit Pfarrkirche aus Schritt 9

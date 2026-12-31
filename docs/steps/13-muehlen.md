@@ -11,6 +11,8 @@ Eingetragen sind die Mühlen, die bis 1350 genannt werden.
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Lacomblet, Urkundenbuch, Sachregister Mühle

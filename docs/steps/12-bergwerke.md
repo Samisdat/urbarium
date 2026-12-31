@@ -11,6 +11,8 @@ Eingetragen ist, wo um 1300 Erz, Kalk, Stein oder Kohle gewonnen und verhüttet 
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Gechter 2012 (`gechter-2012-bergbau`)
