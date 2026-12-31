@@ -2,6 +2,7 @@ import { styled } from '@linaria/react';
 
 import { SourceLink } from '../map/Certainty.tsx';
 import { Credits } from '../map/Credits.tsx';
+import { farmlandOf } from './farmland.ts';
 import { middleOf, placesOf } from './labels.ts';
 
 import type { MapTarget } from '../map/MapView.tsx';
@@ -107,12 +108,17 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, sources, onGo }:
     if (scene === undefined) {
         return <output>{hasFailed ? 'Die Szene lässt sich gerade nicht laden.' : 'Die Szene wird geladen.'}</output>;
     }
+    const farmland = farmlandOf(scene.furlongs);
     return (
         <>
             <h2>{title}</h2>
             <p>{text}</p>
             <p>
                 {scene.name}, {scene.day} {scene.year}. Das Dorf ist bisher das einzige mit einer eigenen Szene.
+            </p>
+            <p>
+                Die Höfe im Dorf teilen sich drei Felder. Jeder hat eigene Streifen darin, alle halten sich an denselben
+                Plan. Weide und Wald nutzen sie gemeinsam.
             </p>
             <h2>Was hier steht</h2>
             <List>
@@ -128,6 +134,7 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, sources, onGo }:
                             {part.name}
                         </button>
                         <small>{part.reason}</small>
+                        {farmland[part.id] !== undefined && <small>{farmland[part.id]}</small>}
                         {view === 'plan' && <small>Dinge: {originsOf(part)}</small>}
                     </li>
                 ))}

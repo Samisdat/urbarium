@@ -166,7 +166,128 @@
         [364634, 5680676.5],
         [364634, 5680672]
       ],
-      "reason": "Hofstelle der Uraufnahme von 1846. Ob es sie 1303 schon gab, ist unbekannt."
+      "reason": "Hofstelle der Uraufnahme von 1846. Ob es sie 1303 schon gab, ist unbekannt.",
+      "alone": true
+    }
+  ],
+  "zones": [
+    {
+      "id": "nordfeld",
+      "field": "brache",
+      "corners": [
+        [364356, 5681246],
+        [364440, 5681224],
+        [364528, 5681224],
+        [364688, 5681268],
+        [364608, 5681152],
+        [364536, 5681016],
+        [364524, 5680928],
+        [364316, 5680928],
+        [364292, 5680976],
+        [364324, 5681136]
+      ],
+      "reason": "Rücken zwischen Holzer Bach und Düssel, gleich hinter den Höfen. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "ostrand-westfeld",
+      "field": "sommerfeld",
+      "corners": [
+        [363800, 5681326],
+        [363926, 5681384],
+        [363900, 5681316],
+        [363892, 5681196],
+        [363984, 5681096],
+        [364072, 5680992],
+        [364136, 5680856],
+        [364212, 5680776],
+        [364208, 5680672],
+        [364144, 5680630],
+        [363964, 5680568],
+        [363904, 5680808],
+        [363852, 5681024]
+      ],
+      "reason": "Hang östlich des alten Wegs, bis an die Wiese am Holzer Bach. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "westfeld",
+      "field": "winterfeld",
+      "corners": [
+        [363640, 5681286],
+        [363792, 5681340],
+        [363836, 5681016],
+        [363888, 5680804],
+        [363948, 5680562],
+        [363704, 5680460],
+        [363664, 5680596],
+        [363612, 5680736],
+        [363624, 5680856],
+        [363612, 5680904],
+        [363684, 5681076],
+        [363704, 5681128]
+      ],
+      "reason": "Rücken westlich des alten Wegs. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedwestfeld",
+      "field": "brache",
+      "corners": [
+        [363964, 5680540],
+        [364144, 5680604],
+        [364184, 5680536],
+        [364144, 5680444],
+        [364028, 5680392],
+        [363904, 5680292],
+        [363776, 5680248],
+        [363736, 5680392],
+        [363716, 5680436]
+      ],
+      "reason": "Südlich der Straße, bis an die Wiese an der Düssel. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld-ost",
+      "field": "brache",
+      "corners": [
+        [364352, 5680192],
+        [364496, 5680212],
+        [364512, 5680056],
+        [364612, 5680004],
+        [364732, 5679816],
+        [364732, 5679712],
+        [364512, 5679712],
+        [364452, 5679844],
+        [364468, 5680028]
+      ],
+      "reason": "Jenseits der Düssel, östlich des Wegs nach Süden. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld",
+      "field": "winterfeld",
+      "corners": [
+        [364276, 5680268],
+        [364316, 5680200],
+        [364420, 5680056],
+        [364412, 5679984],
+        [364138, 5679996],
+        [364088, 5680052],
+        [364088, 5680136],
+        [364152, 5680200]
+      ],
+      "reason": "Jenseits der Düssel, am Weg nach Süden. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld-hinten",
+      "field": "sommerfeld",
+      "corners": [
+        [364138, 5679996],
+        [364412, 5679984],
+        [364322, 5679928],
+        [364240, 5679816],
+        [364028, 5679720],
+        [363864, 5679720],
+        [363864, 5680024],
+        [364088, 5680052]
+      ],
+      "reason": "Flacher Rücken im Süden, der weiteste Weg vom Dorf. Lage angenommen, Form nach Bächen, Wegen und Wald."
     }
   ]
 }

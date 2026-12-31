@@ -1,9 +1,9 @@
-import { cornersOf, isBox, isLine, isRound } from '@urbarium/scene';
+import { cornersOf, isBox, isLine, isRound, stripsOf } from '@urbarium/scene';
 
 import type { Terrain } from '../heights.ts';
 import type { LandUse } from '../landuse.ts';
 import type { Bounds } from '@urbarium/grid';
-import type { Box, Line, Part, Round, Scene, Thing, ThingKind } from '@urbarium/scene';
+import type { Box, Field, Furlong, Line, Part, Round, Scene, Thing, ThingKind } from '@urbarium/scene';
 
 const radians = (degrees = 0) => (degrees * Math.PI) / 180;
 const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach';
@@ -146,6 +146,16 @@ function green({ kind, things }: Part, seed: number): number[] {
     ];
 }
 
+const FIELD: Record<Field, number> = { winterfeld: 0, sommerfeld: 1, brache: 2 };
+
+/** Direction, first strip, width of the strips, what grows there, whether the village shares it, then the corners. */
+function furlongNumbers(furlong: Furlong, seed: number): number[] {
+    const { from, width } = stripsOf(furlong);
+    const { angle, field, owners, corners } = furlong;
+    const isCommon = Number(owners !== undefined);
+    return [radians(angle), from, width, FIELD[field], isCommon, seed, corners.length, ...corners.flat()];
+}
+
 interface Ground {
     terrain: Terrain;
     land: LandUse;
@@ -165,6 +175,7 @@ export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain
         ...lines.filter(({ kind }) => kind === 'zaun' || kind === 'mauer').flatMap(walls),
         ...things.flatMap(bridge),
     ];
+    const furlongs = scene.furlongs.flatMap(furlongNumbers);
     const [west, north] = terrain.positionOf(0, 0);
     const [next] = terrain.positionOf(1, 0);
     const head = [
@@ -187,8 +198,9 @@ export function numbersFor(scene: Scene, area: Bounds, metres: number, { terrain
         houses.length / 10,
         trees.length / 5,
         barriers.length / 7,
+        furlongs.length,
     ];
-    const parts = [head, uses, terrain.heights, road, patches, houses, trees, barriers];
+    const parts = [head, uses, terrain.heights, road, patches, houses, trees, barriers, furlongs];
     const numbers = new Float64Array(parts.reduce((sum, part) => sum + part.length, 0));
     let offset = 0;
     for (const part of parts) {

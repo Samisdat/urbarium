@@ -29,8 +29,10 @@ describe('aerial view', () => {
         });
         const [width, height, , , metres] = numbers;
         expect([width, height, metres]).toEqual([128, 64, 0.5]);
-        const [roads = 0, patches = 0, houses = 0, trees = 0, walls = 0] = numbers.slice(14, 19);
-        expect(numbers).toHaveLength(19 + 16 + 6 + 7 * roads + 7 * patches + 10 * houses + 5 * trees + 7 * walls);
+        const [roads = 0, patches = 0, houses = 0, trees = 0, walls = 0, furlongs = 0] = numbers.slice(14, 20);
+        expect(numbers).toHaveLength(
+            20 + 16 + 6 + 7 * roads + 7 * patches + 10 * houses + 5 * trees + 7 * walls + furlongs
+        );
         expect(houses).toBeGreaterThan(30);
         expect(numbers.every(Number.isFinite)).toBe(true);
     });

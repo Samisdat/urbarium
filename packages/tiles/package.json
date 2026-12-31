@@ -10,6 +10,7 @@
   "scripts": {
     "aerial": "tsx scripts/aerial.ts",
     "download": "tsx scripts/download.ts",
+    "furlongs": "tsx scripts/furlongs.ts",
     "model": "tsx scripts/model.ts",
     "prototype": "tsx scripts/prototype.ts",
     "render": "tsx scripts/render.ts",
@@ -24,6 +25,7 @@
     "d3-array": "^3.2.4",
     "d3-contour": "^4.0.2",
     "d3-delaunay": "^6.0.4",
+    "polygon-clipping": "^0.15.7",
     "sharp": "^0.35.5"
   },
   "devDependencies": {

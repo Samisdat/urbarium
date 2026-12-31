@@ -104,7 +104,8 @@ kostet Mühe. Deshalb:
 
 #### Zehn Regeln
 
-Bastian hat sie am 31.12.2026 freigegeben. Das Luftbild hält sie noch nicht ein.
+Bastian hat sie am 31.12.2026 freigegeben, dazu drei gemeinsame Felder für das
+Dorf und eigene Äcker für die Einzelhöfe. Um Düssel hält das Luftbild sie ein.
 
 | Nr. | Regel | Stützt sich auf |
 | --- | --- | --- |
@@ -138,6 +139,38 @@ so gewählt, dass die Leistung zu Walter of Henley passt (0,35 ha am Tag).
 | Umgekehrtes S durch das Wenden mit Ochsen, in England | [Universität Nottingham](https://nottingham.ac.uk/manuscriptsandspecialcollections/learning/laxton/theme2/arablefarming.aspx) | Auszug |
 | Niederberg: Flurnamen deuten auf Hecken, vermutlich Kämpe mit Viehtriften | [LVR und LWL, Fachbeitrag Kulturlandschaft](https://www.lwl.org/walb-download/pdf/KuLEP/Teil3.pdf) | nur Suchtreffer |
 
+### Stand: die Felder um Düssel
+
+| Datei | Inhalt |
+| --- | --- |
+| `zones` in `data/scenes/duessel.json` | von Hand: wo die drei Felder des Dorfs liegen |
+| `data/furlongs/duessel.json` | gerechnet: Bündel mit Richtung, Zahl der Streifen und im Dorf dem Hof je Streifen |
+| `data/scenes/duessel/zaun-am-korn.json` | gerechnet: Zaun um das stehende Korn |
+
+- `pnpm --filter @urbarium/tiles furlongs` rechnet beides neu, danach `aerial`.
+- **Dorf:** Die Streifen werden reihum vergeben, nach dem Anteil je Rang. Jeder Hof
+  liegt so in allen drei Feldern zwischen den Nachbarn.
+- **Außerhalb:** Eigene Blöcke dort, wo das Modell Acker schätzt, mit geraden Kanten.
+  Welchem Hof sie gehören, steht noch nirgends.
+- **Weide und Wald** sind gemeinsam und haben deshalb keine Grenzen je Hof.
+
+**Der Acker reicht nicht.** Nach dem Rang bräuchten die elf Höfe im Dorf rund 123 ha. Zwischen
+Bächen, Wald und Hang fanden sich 72 ha bis gut 1 km vom Dorf. Alle Höfe haben deshalb
+nur etwa 60 % der Fläche aus der Tabelle oben. Entweder sind die Werte je Rang zu
+hoch, oder es lebten weniger Höfe im Dorf, oder der Fronhof hatte Land weiter weg.
+
+### Bäume im Feld
+
+Einzelne Bäume sind plausibel. Einen Beleg aus der Gegend gibt es noch nicht.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Bäume außerhalb des Waldes gab es in England auch dort, wo Dörfer offene Felder hatten. In Norfolk brachten sie 1255 bis 1327 regelmäßig Geld | [Rackham 1989](https://cdn.odi.org/media/documents/950.pdf), S. 14 | Auszug |
+| Grenzen in der Flur wurden im Mittelalter oft mit Bäumen markiert | [Neue Landschaft](https://neuelandschaft.de/artikel/welche-bedeutung-haben-alte-baeume-fuer-kulturgeschichte-und-historische-ereignisse-11936) | nur Suchtreffer |
+
+Ob Bäume auch mitten zwischen Streifen standen, sagt keine der beiden. Deshalb steht
+im Luftbild nur selten einer dort, die meisten stehen am Rand.
+
 ### Was dabei noch nicht aufgeht
 
 Gerechnet für das Blatt Düssel mit 431 Haushalten:
@@ -166,4 +199,5 @@ Gerechnet für das Blatt Düssel mit 431 Haushalten:
 - Die Höfe von 1846 zählen heute alle mit, ergänzte Höfe noch nicht
 - Das Modell gibt jedem Hof gleich viel Acker (`arablePerFarm`, 10 ha). Es muss
   nach Rang unterscheiden
-- Welcher Streifen welchem Hof gehört, steht noch nirgends
+- Die Felder gibt es erst um Düssel. Für das restliche Blatt fehlen die feinen Höhen
+- Welchem Einzelhof welcher Block gehört, steht noch nirgends

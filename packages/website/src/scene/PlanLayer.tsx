@@ -1,12 +1,12 @@
 import { styled } from '@linaria/react';
-import { cornersOf, GROUNDS, isBox, isLine, isRound, TRIFLES } from '@urbarium/scene';
+import { cornersOf, furrowAt, GROUNDS, isBox, isLine, isRound, stripsOf, TRIFLES, turner } from '@urbarium/scene';
 
 import { toWorld } from '../map/camera.ts';
 import { overlay } from '../map/overlay.ts';
 import { labelsOf, namesWithRoom } from './labels.ts';
 
 import type { Camera } from '../map/camera.ts';
-import type { Box, Position, Scene, Thing, ThingKind } from '@urbarium/scene';
+import type { Box, Furlong, Position, Scene, Thing, ThingKind } from '@urbarium/scene';
 
 /** The kind of line says how certain a thing is. Colour only helps (step 19). */
 export const PlanDrawing = styled.svg`
@@ -50,6 +50,12 @@ export const PlanDrawing = styled.svg`
 
     .post {
         fill: var(--ink-lapis);
+    }
+
+    .balk {
+        fill: none;
+        stroke: var(--ink-lapis);
+        stroke-width: 0.6;
     }
 
     .grid {
@@ -173,6 +179,37 @@ function Crosses({ scene: { bounds }, project }: { scene: Scene; project: Projec
     );
 }
 
+/** The boundaries between the strips of a bundle. */
+function balksOf(furlong: Furlong): [Position, Position][] {
+    const { from, width } = stripsOf(furlong);
+    const back = turner(-furlong.angle);
+    return Array.from({ length: furlong.strips - 1 }, (_, index) => from + (index + 1) * width).flatMap(v => {
+        const furrow = furrowAt(furlong, v);
+        return furrow === undefined ? [] : [[back([furrow[0], v]), back([furrow[1], v])]];
+    });
+}
+
+/** The three fields of the village, strip by strip. All of it is assumed. */
+function Fields({ furlongs, project }: { furlongs: readonly Furlong[]; project: Project }) {
+    return furlongs
+        .filter(({ owners }) => owners !== undefined)
+        .map(furlong => (
+            <g key={furlong.id}>
+                <path
+                    className="balk"
+                    d={balksOf(furlong)
+                        .map(line => pathOf(line, project, false))
+                        .join('')}
+                />
+                <path
+                    className="ergaenzt"
+                    d={pathOf(furlong.corners, project, true)}
+                    fill="none"
+                />
+            </g>
+        ));
+}
+
 const CERTAINTY = { ergaenzt: 0, erschlossen: 1, belegt: 2 } as const;
 
 /** A plan like in the report of an excavation, drawn from the same things as the aerial view. */
@@ -202,6 +239,10 @@ export function PlanLayer({ camera, scene }: { camera: Camera; scene: Scene }) {
                     scene={scene}
                 />
             )}
+            <Fields
+                furlongs={scene.furlongs}
+                project={project}
+            />
             {things.map(({ key, thing }) => (
                 <Shape
                     key={key}

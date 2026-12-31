@@ -47,8 +47,9 @@ Weg, Steinhäuser gibt es nur bei Kirche und Fronhof, Belegtes nennt seine Quell
 
 Noch nicht gemacht:
 
-- Felder, Wald und einzelne Bäume draußen legt noch das Luftbild selbst fest. Sie
-  stehen nicht als Dinge in der Szene, und der Plan zeigt sie nicht.
+- Wald und einzelne Bäume draußen legt noch das Luftbild selbst fest. Sie stehen
+  nicht als Dinge in der Szene, und der Plan zeigt sie nicht. Die Felder stehen in
+  `data/furlongs` ([Schritt 18](18-landnutzung.md)).
 - Das heutige Dorf blass im Plan. Dafür fehlen die Gebäudedaten des Landes.
 - Nummern an den belegten Personen. Sie stehen nur in der Liste.
 

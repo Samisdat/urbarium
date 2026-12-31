@@ -70,6 +70,9 @@ struct Env {
     D dx0, dy0, dc;
     vector<F> dr, rs, ro, rw, ds, sw, blk;
     vector<int> rid;
+    /** Which bundle of strips lies here, how far its edge is, and the strip in it. */
+    vector<int> fu, st;
+    vector<F> fe, fq, fend;
 };
 static F dem(const Env &e, D x, D y) {
     D u = (x - e.dx0) / e.dc - .5, v = (e.dy0 - y) / e.dc - .5;
@@ -104,6 +107,9 @@ static void uses(const Env &e, D x, D y, F *o) {
         o[k] = mix(mix(g[j * e.uc + i], g[j * e.uc + i + 1], a),
                    mix(g[(j + 1) * e.uc + i], g[(j + 1) * e.uc + i + 1], a), b);
     }
+    // The model only says where ploughland fits. Real fields are furlongs, what is left between them is grass.
+    o[3] = max(o[3], o[1]);
+    o[1] = 0;
 }
 static vector<D> TL;
 static void tree(Env &e, D x, D y, F R, F h, int kind, uint32_t id) {
@@ -155,47 +161,75 @@ static void tree(Env &e, D x, D y, F R, F h, int kind, uint32_t id) {
             e.alb[3 * k + 2] = q.b;
         }
 }
-/** Whether a cut strip with sheaves lies here. Repeats how the fields are laid out in build(). */
-static F stubble(const Env &e, D X, D Y) {
-    F u[4];
-    uses(e, X, Y, u);
-    if (u[1] <= max(u[0], max(u[2], u[3])))
-        return 0;
-    F n1 = fbm(X / 60, Y / 60, 11);
-    D S = 175;
-    D wx = (X + (n1 - .5) * 26) / S, wy = (Y + (fbm(X / 60, Y / 60, 14) - .5) * 26) / S;
-    F b1 = 9, b2 = 9;
-    int bi = 0, bj = 0;
-    for (int a = -1; a <= 1; a++)
-        for (int b = -1; b <= 1; b++) {
-            int ii = (int)floor(wx) + a, jj = (int)floor(wy) + b;
-            D px = ii + .12 + .76 * rnd(ii, jj, 51) - wx, py = jj + .12 + .76 * rnd(ii, jj, 52) - wy;
-            F d = sqrt(px * px + py * py);
-            if (d < b1) {
-                b2 = b1;
-                b1 = d;
-                bi = ii;
-                bj = jj;
-            } else if (d < b2)
-                b2 = d;
-        }
-    D gx = (bi + .5) * S, gy = (bj + .5) * S;
-    F zx = dem(e, gx + 40, gy) - dem(e, gx - 40, gy), zy = dem(e, gx, gy + 40) - dem(e, gx, gy - 40);
-    F an =
-        (fabsf(zx) + fabsf(zy) < 1.2f) ? rnd(bi, bj, 53) * 3.14159f : atan2f(zx, -zy) + (rnd(bi, bj, 54) - .5f) * .35f;
-    F ca = cosf(an), sa = sinf(an);
-    F U = (X - gx) * ca + (Y - gy) * sa, V = -(X - gx) * sa + (Y - gy) * ca;
-    V += 5 * sinf(U / 70 + rnd(bi, bj, 55) * 6) + (fbm(X / 25, Y / 25, 56, 2) - .5f) * 2.2f;
-    F w = 8 + 6 * rnd(bi, bj, 57);
-    F q = V / w;
-    q += .35f * sinf(q * 1.7f + bi) + .2f * sinf(q * .9f + bj);
-    int si = (int)floorf(q);
-    F fr = q - si;
-    uint32_t gs = hs(bi, bj, 58);
-    int k3 = (gs % 3);
-    if (rnd(si, gs & 0xffff, 59) < .13f)
-        k3 = (k3 + 1) % 3;
-    return k3 == 0 && fr > .25f && fr < .75f && (b2 - b1) * S > 5 && rnd(si, gs & 0xffff, 61) < .6f ? 1 : 0;
+/** A bundle of strips ploughed in one direction. */
+struct Furlong {
+    F ca, sa;
+    D from, width;
+    int field, common, seed;
+    vector<D> px, py;
+};
+static vector<Furlong> FU;
+enum { STUBBLE, SHEAVES, OATS, FALLOW };
+/** What a strip looks like on 12 August: rye is cut, oats are ripe, the fallow is ploughed twice (ADR 0043). */
+static int lookOf(const Furlong &f, int strip) {
+    F r = f.common ? rnd(strip, f.seed, 59) : rnd(1, f.seed, 59);
+    if (f.field == 2)
+        return FALLOW;
+    if (f.field == 0)
+        return r < .22f ? SHEAVES : STUBBLE;
+    return r < .16f ? SHEAVES : OATS;
+}
+/** Writes the bundles into the picture, once for all that ask later. */
+static void layFurlongs(Env &e) {
+    size_t N = (size_t)e.W * e.H;
+    e.fu.assign(N, -1);
+    e.st.assign(N, 0);
+    e.fe.assign(N, 0);
+    e.fq.assign(N, 0);
+    e.fend.assign(N, 0);
+    for (size_t q = 0; q < FU.size(); q++) {
+        const Furlong &f = FU[q];
+        size_t n = f.px.size();
+        D xa = *min_element(f.px.begin(), f.px.end()), xb = *max_element(f.px.begin(), f.px.end()),
+          ya = *min_element(f.py.begin(), f.py.end()), yb = *max_element(f.py.begin(), f.py.end());
+        int a = max(0, (int)((xa - e.x0) / e.res)), b = min(e.W - 1, (int)((xb - e.x0) / e.res)),
+            c = max(0, (int)((e.y0 - yb) / e.res)), d = min(e.H - 1, (int)((e.y0 - ya) / e.res));
+        for (int j = c; j <= d; j++)
+            for (int i = a; i <= b; i++) {
+                D X = e.x0 + (i + .5) * e.res, Y = e.y0 - (j + .5) * e.res;
+                // Nobody ploughs along a ruler
+                D wx = X + (fbm(X / 24, Y / 24, 921, 3) - .5) * 3.4, wy = Y + (fbm(X / 24, Y / 24, 922, 3) - .5) * 3.4;
+                bool in = false;
+                D edge = 1e9, u = wx * f.ca + wy * f.sa, v = wy * f.ca - wx * f.sa, lo = 1e9, hi = 1e9;
+                for (size_t m = 0, l = n - 1; m < n; l = m++) {
+                    D ax = f.px[l], ay = f.py[l], bx = f.px[m], by = f.py[m];
+                    if ((ay > wy) != (by > wy) && wx < ax + (wy - ay) / (by - ay) * (bx - ax))
+                        in = !in;
+                    D dx = bx - ax, dy = by - ay,
+                      t = min(1., max(0., ((wx - ax) * dx + (wy - ay) * dy) / (dx * dx + dy * dy + 1e-9)));
+                    edge = min(edge, hypot(wx - ax - t * dx, wy - ay - t * dy));
+                    // Where the furrow through this spot meets the edge of the field
+                    D av = ay * f.ca - ax * f.sa, bv = by * f.ca - bx * f.sa;
+                    if ((av > v) != (bv > v)) {
+                        D au = ax * f.ca + ay * f.sa, bu = bx * f.ca + by * f.sa;
+                        D cut = au + (v - av) / (bv - av) * (bu - au);
+                        if (cut <= u)
+                            lo = min(lo, u - cut);
+                        else
+                            hi = min(hi, cut - u);
+                    }
+                }
+                if (!in)
+                    continue;
+                size_t k = (size_t)j * e.W + i;
+                D s = (v - f.from) / f.width;
+                e.fu[k] = q;
+                e.st[k] = (int)floor(s);
+                e.fq[k] = s - floor(s);
+                e.fe[k] = edge;
+                e.fend[k] = min(lo, hi);
+            }
+    }
 }
 static void stook(Env &e, D x, D y, F R, uint32_t id) {
     TL.insert(TL.end(), {x, y, R, 1.4, 9});
@@ -291,6 +325,7 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 }
             }
     }
+    layFurlongs(e);
     // Ground
     for (int j = 0; j < H; j++)
         for (int i = 0; i < W; i++) {
@@ -308,6 +343,9 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
             F ds = e.ds[k];
             if (ds < 14 + 10 * vn(X / 40, Y / 40, 8) && m != 0)
                 m = 2;
+            int fi = e.fu[k];
+            if (fi >= 0)
+                m = 1;
             F n1 = fbm(X / 60, Y / 60, 11), n2 = fbm(X / 9, Y / 9, 12), n3 = fbm(X / 1.3, Y / 1.3, 13, 3);
             F fine = (n3 - .5f) * min(1., .5 / res + .3);
             // Pasture and heath as the base
@@ -362,66 +400,40 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 } else
                     c = mx(c, rgb(150, 140, 84), sm(.62, .75, n2) * .3f);
                 c = mx(c, rgb(80, 95, 57), sm(34, 3, ds) * .55f * (.5f + n2));
-            } else { // field strips in furlongs
-                D S = 175;
-                D wx = (X + (n1 - .5) * 26) / S, wy = (Y + (fbm(X / 60, Y / 60, 14) - .5) * 26) / S;
-                F b1 = 9, b2 = 9;
-                int bi = 0, bj = 0;
-                for (int a = -1; a <= 1; a++)
-                    for (int b = -1; b <= 1; b++) {
-                        int ii = (int)floor(wx) + a, jj = (int)floor(wy) + b;
-                        D px = ii + .12 + .76 * rnd(ii, jj, 51) - wx, py = jj + .12 + .76 * rnd(ii, jj, 52) - wy;
-                        F d = sqrt(px * px + py * py);
-                        if (d < b1) {
-                            b2 = b1;
-                            b1 = d;
-                            bi = ii;
-                            bj = jj;
-                        } else if (d < b2)
-                            b2 = d;
-                    }
-                D gx = (bi + .5) * S, gy = (bj + .5) * S;
-                F zx = dem(e, gx + 40, gy) - dem(e, gx - 40, gy), zy = dem(e, gx, gy + 40) - dem(e, gx, gy - 40);
-                F an = (fabsf(zx) + fabsf(zy) < 1.2f) ? rnd(bi, bj, 53) * 3.14159f
-                                                      : atan2f(zx, -zy) + (rnd(bi, bj, 54) - .5f) * .35f;
-                F ca = cosf(an), sa = sinf(an);
-                F U = (X - gx) * ca + (Y - gy) * sa, V = -(X - gx) * sa + (Y - gy) * ca;
-                V += 5 * sinf(U / 70 + rnd(bi, bj, 55) * 6) + (fbm(X / 25, Y / 25, 56, 2) - .5f) * 2.2f;
-                F w = 8 + 6 * rnd(bi, bj, 57);
-                F q = V / w;
-                q += .35f * sinf(q * 1.7f + bi) + .2f * sinf(q * .9f + bj);
-                int si = (int)floorf(q);
-                F fr = q - si;
-                uint32_t gs = hs(bi, bj, 58);
-                int k3 = (gs % 3);
-                if (rnd(si, gs & 0xffff, 59) < .13f)
-                    k3 = (k3 + 1) % 3;
-                F t = rnd(si, gs & 0xffff, 60);
+            } else { // strips in furlongs
+                const Furlong &fl = FU[fi];
+                int si = e.st[k], look = lookOf(fl, si);
+                F fr = e.fq[k], w = fl.width, t = rnd(si, fl.seed, 60);
+                D U = X * fl.ca + Y * fl.sa, V = Y * fl.ca - X * fl.sa;
+                // The headland is ploughed last, across the others
+                bool turn = e.fend[k] < 6;
+                if (turn)
+                    swap(U, V);
                 F along = fbm(U / 9., V / .55 + si * 7, 61, 3), big = fbm(X / 28, Y / 28, 62, 3);
                 C f;
-                if (k3 == 0) {
-                    f = mx(rgb(186, 168, 121), rgb(168, 154, 106), t);
-                    f = mx(f, rgb(149, 142, 96), sm(.4, .8, big) * .75f);
-                } else if (k3 == 1) {
-                    f = mx(rgb(132, 134, 86), rgb(160, 152, 104), t);
-                    f = mx(f, rgb(114, 121, 74), sm(.4, .75, big) * .6f);
+                if (look == STUBBLE || look == SHEAVES) {
+                    f = mx(rgb(190, 172, 122), rgb(174, 158, 108), t);
+                    f = mx(f, rgb(149, 142, 96), sm(.45, .85, big) * .6f);
+                } else if (look == OATS) {
+                    f = mx(rgb(186, 166, 108), rgb(172, 157, 104), t);
+                    f = mx(f, rgb(160, 152, 88), sm(.4, .75, big) * .55f);
                 } else {
-                    f = mx(rgb(134, 115, 90), rgb(150, 133, 106), t);
-                    f = mx(f, rgb(120, 119, 82), sm(.36, .68, big) * .8f);
+                    f = mx(rgb(134, 112, 86), rgb(148, 128, 100), t);
+                    f = mx(f, rgb(120, 119, 82), sm(.4, .72, big) * (.3f + .5f * rnd(si, fl.seed, 66)));
                 }
                 c = mu(f, .86f + .28f * mix(.5f, along, min(1., .6 / res + .3)));
                 F ed = min(fr, 1 - fr) * w;
                 C ba = mx(rgb(112, 122, 64), rgb(136, 132, 78), n2);
-                c = mx(c, ba,
-                       sm(.8, .2, ed + (n3 - .5f) * .7f) *
-                           (.15f + .65f * rnd(si, bi, 63) * rnd(si, bj, 64) + .15f * n2));
-                z = .28f * sinf(fr * 3.14159f) + (k3 == 1 ? .8f * sm(.3, .9, ed) : 0);
-                F hd2 = (b2 - b1) * S;
-                if (hd2 < 6) {
-                    F g = sm(5.5, 2., hd2 + (n2 - .5f) * 3) * .8f;
-                    c = mx(c, mx(ba, rgb(168, 150, 108), sm(.5, .6, n2) * .5f), g);
-                    z *= 1 - g;
-                }
+                // The furrow between two strips, a little weedy
+                if (!turn)
+                    c = mx(c, mx(ba, mu(f, .62f), .55f), sm(.75, .2, ed + (n3 - .5f) * .5f) * .75f);
+                z = turn ? .1f : .32f * sinf(fr * 3.14159f);
+                if (look == OATS)
+                    z += .85f * sm(.3, .8, turn ? 2.f : ed);
+                // Grass around the bundle, where people walk and carts turn
+                F g = sm(2.4, 1.2, e.fe[k] + (n2 - .5f) * 1.2f);
+                c = mx(c, mx(ba, rgb(150, 142, 96), sm(.5, .7, n2) * .5f), g * .95f);
+                z *= 1 - g;
             }
             {
                 F g1 = fbm(X / 3.4, Y / 3.4, 15, 4), g2 = fbm(X / 21, Y / 21, 16, 4);
@@ -688,8 +700,8 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 size_t k = (size_t)pj * W + pi;
                 if (e.blk[k] > .2f || e.ds[k] < 16)
                     continue;
-                F q = stubble(e, X, Y);
-                if (q <= 0)
+                int fi = e.fu[k];
+                if (fi < 0 || lookOf(FU[fi], e.st[k]) != SHEAVES || e.fe[k] < 5 || fabsf(e.fq[k] - .5f) > .3f)
                     continue;
                 stook(e, X, Y, .62f + .14f * rnd(i, j, 503), hs(i, j, 504) >> 4);
             }
@@ -714,6 +726,15 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 uses(e, X, Y, u);
                 F oth = max(u[1], max(u[2], u[3]));
                 F w = u[0] - oth;
+                int fi = e.fu[k];
+                if (fi >= 0) {
+                    // Single trees stay on the edge or between two strips, never in the way of the plough
+                    F gap = min(e.fe[k], min(e.fq[k], 1 - e.fq[k]) * (F)FU[fi].width);
+                    if (mode == 0 && gap < 1.6f && rnd(i, j, sd + 2) < (e.fe[k] < 1.6f ? .045f : .012f))
+                        tree(e, X, Y, 3.f + 2.6f * rnd(i, j, sd + 3), 8 + 7 * rnd(i, j, sd + 4), 0,
+                             hs(i, j, sd + 5) >> 4);
+                    continue;
+                }
                 F r = rnd(i, j, sd + 2), r2 = rnd(i, j, sd + 3), r3 = rnd(i, j, sd + 4);
                 uint32_t id = hs(i, j, sd + 5) >> 4;
                 F gl = fbm(X / 55, Y / 55, 101, 3);
@@ -793,6 +814,9 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 F u[4];
                 uses(e, X, Y, u);
                 if (u[3] < .5f)
+                    continue;
+                int pa = (X - x0) / res, pb = (y0 - Y) / res;
+                if (pa < 0 || pb < 0 || pa >= W || pb >= H || e.fu[(size_t)pb * W + pa] >= 0)
                     continue;
                 bool sh = vn(X / 200, Y / 200, 404) > .5f;
                 int cnt = sh ? 7 : 2;
@@ -1012,8 +1036,8 @@ int main(int argc, char **argv) {
     f.seekg(0);
     f.read((char *)d.data(), bytes);
     int W = d[0], H = d[1], uc = d[5], ur = d[6], dw = d[9], dh = d[10], ns = d[14], np = d[15], nb = d[16], nt = d[17],
-        nw = d[18];
-    const D *p = d.data() + 19;
+        nw = d[18], nf = d[19];
+    const D *p = d.data() + 20;
     vector<F> use(p, p + 4 * uc * ur);
     p += 4 * uc * ur;
     vector<F> dm(p, p + dw * dh);
@@ -1028,6 +1052,16 @@ int main(int argc, char **argv) {
     p += 5 * nt;
     const D *wal = p;
     p += 7 * nw;
+    for (const D *end = p + nf; p < end;) {
+        Furlong f{(F)cos(p[0]), (F)sin(p[0]), p[1], p[2], (int)p[3], (int)p[4], (int)p[5], {}, {}};
+        int n = p[6];
+        p += 7;
+        for (int i = 0; i < n; i++, p += 2) {
+            f.px.push_back(p[0]);
+            f.py.push_back(p[1]);
+        }
+        FU.push_back(f);
+    }
     if (p != d.data() + d.size()) {
         fprintf(stderr, "wrong number of numbers\n");
         return 1;

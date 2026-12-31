@@ -4,11 +4,21 @@ import { fileURLToPath } from 'node:url';
 
 import { DATA_DIR, fingerprint } from '../fingerprint.ts';
 
+import type { Bounds } from '@urbarium/grid';
+
 const local = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export const AERIAL_DIR = local('../../../website/public/aerial');
 export const RENDERER = local('./renderer.cpp');
 export const AERIAL_FINGERPRINT = `${AERIAL_DIR}/fingerprint.txt`;
+
+/** Land around the scene, so the oblique view has no edge: metres to every side of the middle, and per pixel. */
+export const FAR = { reach: 1280, metres: 2, heights: 16 } as const;
+
+export function farBounds({ west, east, south, north }: Bounds): Bounds {
+    const [x, y] = [(west + east) / 2, (south + north) / 2];
+    return { west: x - FAR.reach, east: x + FAR.reach, south: y - FAR.reach, north: y + FAR.reach };
+}
 
 /** Changes whenever something changes that the aerial view is made of. */
 export function aerialFingerprint(): string {
@@ -17,6 +27,8 @@ export function aerialFingerprint(): string {
         .filter(file => file.endsWith('.json'))
         .toSorted();
     for (const file of scenes) hash.update(file).update(readFileSync(`${DATA_DIR}/scenes/${file}`));
+    for (const file of readdirSync(`${DATA_DIR}/furlongs`).toSorted())
+        hash.update(file).update(readFileSync(`${DATA_DIR}/furlongs/${file}`));
     for (const file of [RENDERER, local('./numbers.ts')]) hash.update(readFileSync(file));
     return hash.digest('hex');
 }

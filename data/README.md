@@ -15,6 +15,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `scenes` | Dörfer mit allen Häusern, Zäunen und Wegen für Luftbild, Schrägsicht und Plan ([Schritt 19](../docs/steps/19-szene.md)) |
+| `furlongs` | Ackerbündel und Streifen, gerechnet ([Schritt 18](../docs/steps/18-landnutzung.md)) |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `fixes` | Korrekturen von Hand an dem, was ein Schritt berechnet (ADR 0038) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |

@@ -1,8 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { furlongSchema } from './furlong.ts';
 import { partSchema, settlementSchema } from './thing.ts';
 
+import type { Furlong } from './furlong.ts';
 import type { Part, Scene, Settlement } from './thing.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
@@ -28,8 +30,14 @@ export function loadParts(root: string, id: string): Part[] {
         });
 }
 
+/** The strips around a village. The script furlongs.ts draws them once from its zones. */
+export function loadFurlongs(root: string, id: string): Furlong[] {
+    const file = join(root, 'furlongs', `${id}.json`);
+    return existsSync(file) ? furlongSchema.array().parse(read(file)) : [];
+}
+
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
-    const { farms: _, ...settlement } = loadSettlement(root, id);
-    return { ...settlement, parts: loadParts(root, id) };
+    const { farms: _, zones: __, ...settlement } = loadSettlement(root, id);
+    return { ...settlement, parts: loadParts(root, id), furlongs: loadFurlongs(root, id) };
 }

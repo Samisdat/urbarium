@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
-const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
-const point = z.tuple([z.number(), z.number()]);
-/** East and north in metres (EPSG:25832). */
-export type Position = z.infer<typeof point>;
+import { id, point } from './basics.ts';
+import { zoneSchema } from './furlong.ts';
+
+import type { Furlong } from './furlong.ts';
+
+export type { Position } from './basics.ts';
 
 /** How we know of a thing. Only the plan shows it (ADR 0040). */
 const ORIGINS = ['belegt', 'erschlossen', 'ergaenzt'] as const;
@@ -137,6 +139,8 @@ const siteSchema = z.strictObject({
     mirror: z.boolean().default(false),
     /** Neighbours share one fence, which then belongs to the surroundings. */
     fenced: z.boolean().default(true),
+    /** Works its own land and has no strips in the fields of the village. */
+    alone: z.boolean().default(false),
     /** From the yard to the next way. */
     access: z.array(point).min(2),
     reason: z.string().min(1),
@@ -153,9 +157,12 @@ export const settlementSchema = z.strictObject({
     bounds: z.strictObject({ west: z.number(), east: z.number(), south: z.number(), north: z.number() }),
     centre: point,
     farms: z.array(siteSchema),
+    /** Where the shared fields lie. */
+    zones: z.array(zoneSchema).default([]),
 });
 export type Settlement = z.infer<typeof settlementSchema>;
 
-export interface Scene extends Omit<Settlement, 'farms'> {
+export interface Scene extends Omit<Settlement, 'farms' | 'zones'> {
     parts: Part[];
+    furlongs: Furlong[];
 }

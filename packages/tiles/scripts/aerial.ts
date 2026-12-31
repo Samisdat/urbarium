@@ -9,7 +9,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { blur2 } from 'd3-array';
 import sharp from 'sharp';
 
-import { AERIAL_DIR, AERIAL_FINGERPRINT, aerialFingerprint, RENDERER } from '../src/aerial/files.ts';
+import { AERIAL_DIR, AERIAL_FINGERPRINT, aerialFingerprint, FAR, farBounds, RENDERER } from '../src/aerial/files.ts';
 import { numbersFor } from '../src/aerial/numbers.ts';
 import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from '../src/fingerprint.ts';
 import { loadTerrain } from '../src/heights.ts';
@@ -29,8 +29,6 @@ const FINER = 2;
 const MARGIN = 36;
 /** Metres per pixel of the ground in the oblique view. */
 const GROUND = 0.5;
-/** Land around the scene, so the oblique view has no edge: metres to every side of the middle, and per pixel. */
-const FAR = { reach: 1280, metres: 2, heights: 16 } as const;
 
 const data = loadDataset(DATA_DIR);
 if (data.errors.length > 0) throw new Error(data.errors.join('\n'));
@@ -149,8 +147,7 @@ const { at: heightAt } = sampler(terrain);
 
 /** Coarse land and the heights around a scene. */
 async function saveSurroundings(scene: Scene) {
-    const [x, y] = [(scene.bounds.west + scene.bounds.east) / 2, (scene.bounds.south + scene.bounds.north) / 2];
-    const area = { west: x - FAR.reach, east: x + FAR.reach, south: y - FAR.reach, north: y + FAR.reach };
+    const area = farBounds(scene.bounds);
     const { view } = await renderBlock(scene, area, 1);
     const picture = await sharp(view)
         .resize((2 * FAR.reach) / FAR.metres)

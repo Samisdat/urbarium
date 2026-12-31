@@ -23,6 +23,22 @@ Die Lücken sind mit plausiblen Rekonstruktionen geschlossen. Alles davor ist be
 4. Platzieren lassen. Gleiche Daten ergeben immer dieselben Stellen.
 5. Keine Personen und keine Urkunden erfinden. Bewohner kommen erst danach (ADR 0039).
 
+## Was auf dem Urblatt zu erwarten ist
+
+Gerechnet mit den Raten aus `data/model/berufe.json` für 2.600 Menschen. Die Raten sind
+eigene Annahmen, die Spanne steht dort. In der Szene von Düssel gibt es davon bisher
+nur Bienenstände.
+
+| Sache | Erwartet | Belegt auf dem Blatt | Passt wohin |
+| --- | --- | --- | --- |
+| Mühle | etwa 5 | keine bis 1350. Die Aprather Mühle ist erst [1504](https://www.kuladig.de/Objektansicht/Drucken/BODEON-68641-15092016-254846) genannt | am Bach, mit Teich und Grundherr |
+| Schmied | etwa 5, die meisten im Nebenerwerb | keiner | am Rand der Dörfer |
+| Bienen | Körbe an vielen Höfen, dazu etwa 1 Imker | keiner | Garten, Waldrand |
+| Köhler | etwa 2 | keiner | Niederwald am Wasser |
+| Steinbruch, Kalkofen | etwa 1 oder mehr | Kalk aus Wülfrath im Steinspeicher von Huckingen, spätes 12. Jh. ([Schritt 19](19-szene.md)) | Kalkzug bei Wülfrath |
+| Eisenschmelze | 0 bis 2 | keine | Wald mit Erz und Wasser |
+| Bergwerk | 1 | Schächte bei Rützkausen, 1012 bis 1180 (`bergwerk-silberberg`) | steht schon in den Daten |
+
 ## Fertig, wenn
 
 - [ ] **Regel:** Jeder ergänzte Eintrag trägt den Vermerk.
