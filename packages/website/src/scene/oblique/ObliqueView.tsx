@@ -1,15 +1,18 @@
 import { styled } from '@linaria/react';
+import { stripAt } from '@urbarium/scene';
 import { useEffect, useMemo, useRef } from 'react';
 
+import { cornersOfStrip, idOf, siblingsOf, stripOf } from '../field.ts';
 import { labelsOf } from '../labels.ts';
 import { SceneLabel } from '../SceneLabels.tsx';
 import { ObliqueControls, TURN, ZOOM } from './ObliqueControls.tsx';
 import { useStage } from './useStage.ts';
 
+import type { Selection } from '../../map/InfoCard.tsx';
 import type { MapTarget } from '../../map/MapView.tsx';
 import type { Look } from './stage.ts';
 import type { Scene } from '@urbarium/scene';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, PointerEvent } from 'react';
 
 const Canvas = styled.canvas`
     display: block;
@@ -58,8 +61,18 @@ const SHIFTED: typeof KEYS = {
     ArrowDown: look => ({ tilt: look.tilt + TURN }),
 };
 
+/** Pixels that a finger may slip and still taps. */
+const SLIP = 8;
+
+interface ObliqueViewProps {
+    scene: Scene;
+    target: MapTarget | undefined;
+    selected: Selection | undefined;
+    onSelect: (selection: Selection) => void;
+}
+
 /** The village from above and from the side. You move it like the map (ADR 0006). */
-export function ObliqueView({ scene, target }: { scene: Scene; target: MapTarget | undefined }) {
+export function ObliqueView({ scene, target, selected, onSelect }: ObliqueViewProps) {
     const labels = useMemo(() => labelsOf(scene), [scene]);
     const { canvas, names, stage, state } = useStage(scene, labels);
 
@@ -68,6 +81,29 @@ export function ObliqueView({ scene, target }: { scene: Scene; target: MapTarget
         if (target === undefined || target === oldTarget.current) return;
         stage.current?.lookAt({ x: target.east - scene.centre[0], y: target.north - scene.centre[1], distance: 160 });
     }, [scene, stage, target]);
+
+    const field = selected?.kind === 'field' ? selected.id : undefined;
+    useEffect(() => {
+        const strip = field === undefined ? undefined : stripOf(scene, field);
+        const rings = strip === undefined ? [] : [strip, ...siblingsOf(scene, strip)].map(cornersOfStrip);
+        const [east, north] = scene.centre;
+        stage.current?.mark(rings.map(ring => ring.map(([x, y]) => [x - east, y - north])));
+    }, [field, scene, stage, state]);
+
+    const pressed = useRef<{ x: number; y: number }>(undefined);
+    const onPointerDown = ({ clientX, clientY, isPrimary }: PointerEvent) => {
+        // A second finger turns or zooms, so that is no tap.
+        pressed.current = isPrimary ? { x: clientX, y: clientY } : undefined;
+    };
+    const onPointerUp = ({ clientX, clientY, currentTarget }: PointerEvent) => {
+        const from = pressed.current;
+        pressed.current = undefined;
+        if (from === undefined || Math.hypot(clientX - from.x, clientY - from.y) > SLIP) return;
+        const { left, top } = currentTarget.getBoundingClientRect();
+        const spot = stage.current?.pick(clientX - left, clientY - top);
+        const strip = spot && stripAt(scene.furlongs, [spot[0] + scene.centre[0], spot[1] + scene.centre[1]]);
+        if (strip !== undefined) onSelect({ kind: 'field', id: idOf(strip) });
+    };
 
     const change = (move: (look: Look) => Partial<Look>) => {
         const open = stage.current;
@@ -85,8 +121,10 @@ export function ObliqueView({ scene, target }: { scene: Scene; target: MapTarget
         <>
             <Canvas
                 ref={canvas}
-                aria-label="Schrägsicht. Pfeiltasten verschieben, mit Umschalttaste drehen und kippen, Plus und Minus zoomen. Alle Orte stehen auch in der Liste."
+                aria-label="Schrägsicht. Pfeiltasten verschieben, mit Umschalttaste drehen und kippen, Plus und Minus zoomen. Alle Orte und Felder stehen auch in der Liste."
                 onKeyDown={onKeyDown}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
                 role="application"
                 tabIndex={0}
             />

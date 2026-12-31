@@ -1,10 +1,12 @@
 import { SourceLink } from '../map/Certainty.tsx';
 import { Credits } from '../map/Credits.tsx';
 import { farmlandOf } from './farmland.ts';
+import { Fields } from './Fields.tsx';
 import { middleOf, placesOf } from './labels.ts';
 import { List } from './List.ts';
 import { Projected } from './Projected.tsx';
 
+import type { Selection } from '../map/InfoCard.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
 import type { ViewId } from './views.ts';
 import type { Projection, Source } from '@urbarium/data';
@@ -68,6 +70,7 @@ interface ScenePanelProps {
     supplies: Record<string, readonly string[]>;
     sources: Record<string, Source>;
     onGo: (target: MapTarget) => void;
+    onSelect: (selection: Selection) => void;
 }
 
 export function ScenePanel({
@@ -79,6 +82,7 @@ export function ScenePanel({
     supplies,
     sources,
     onGo,
+    onSelect,
 }: ScenePanelProps) {
     const { title, text } = TEXT[view];
     if (scene === undefined) {
@@ -119,6 +123,11 @@ export function ScenePanel({
                     </li>
                 ))}
             </List>
+            <Fields
+                onGo={onGo}
+                onSelect={onSelect}
+                scene={scene}
+            />
             <Projected
                 onGo={onGo}
                 projections={projections}

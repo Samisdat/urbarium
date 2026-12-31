@@ -6,7 +6,7 @@ import { Initial } from './Initial.tsx';
 import type { KeyboardEvent, ReactNode } from 'react';
 
 export interface Selection {
-    kind: 'place' | 'line' | 'person' | 'family';
+    kind: 'place' | 'line' | 'person' | 'family' | 'field';
     id: string;
 }
 

@@ -16,6 +16,7 @@ import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { emptyBatch } from './bag.ts';
 import { build } from './build.ts';
 import { heightsAt, loadPicture, makeLand } from './land.ts';
+import { groundAt, marker } from './mark.ts';
 import { meshesOf, plant } from './meshes.ts';
 
 import type { Area, Heights } from './land.ts';
@@ -46,6 +47,10 @@ export interface Stage {
     lookAt: (look: Partial<Look>) => void;
     /** Pixels on the screen, or undefined if the spot lies behind the camera. */
     project: (x: number, y: number, lift: number) => { left: number; top: number } | undefined;
+    /** The spot on the ground under a pixel, or undefined if there is only sky. */
+    pick: (left: number, top: number) => Position | undefined;
+    /** Draws an edge around pieces of ground, the first one strongest. */
+    mark: (rings: readonly Position[][]) => void;
     resize: (width: number, height: number) => void;
     dispose: () => void;
 }
@@ -178,8 +183,14 @@ export async function openStage(canvas: HTMLCanvasElement, scene: Scene, onDraw:
         tilt: controls.getPolarAngle(),
         turn: controls.getAzimuthalAngle(),
     });
+    const markOn = marker(world, height);
     return {
         look,
+        pick: (left, top) => groundAt(camera, (left / size.width) * 2 - 1, 1 - (top / size.height) * 2, height),
+        mark: rings => {
+            markOn(rings);
+            wake();
+        },
         lookAt: change => {
             const { x, y, distance, tilt, turn } = { ...look(), ...change };
             controls.target.set(x, height(x, y), -y);

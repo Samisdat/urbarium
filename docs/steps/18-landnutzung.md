@@ -150,6 +150,13 @@ so gewählt, dass die Leistung zu Walter of Henley passt (0,35 ha am Tag).
 | `data/scenes/duessel/zaun-am-korn.json` | gerechnet: Zaun um das stehende Korn |
 
 - `pnpm --filter @urbarium/tiles furlongs` rechnet beides neu, danach `aerial`.
+- **Zustand je Streifen** (`states`): Stoppeln, Garben, reif, Unkraut oder gepflügt. Er
+  gilt für den Tag der Szene, das Bild und die Karte eines Streifens lesen denselben Wert.
+- **Brache:** In jedem Bündel ist ein Teil noch grün, von der anderen Seite her wird
+  gepflügt. Die Schafe stehen nur im Grünen, das prüft ein Test. Wie weit das Pflügen
+  am 12. August war, ist angenommen.
+- **Antippen:** Jeder Streifen öffnet eine Karte mit Frucht, Hof, Grundherr, Größe,
+  Ernte, Zehnt und Fruchtfolge.
 - **Dorf:** Die Streifen werden reihum vergeben, nach dem Anteil je Rang. Jeder Hof
   liegt so in allen drei Feldern zwischen den Nachbarn.
 - **Außerhalb:** Eigene Blöcke dort, wo das Modell Acker schätzt, mit geraden Kanten.

@@ -19,7 +19,8 @@
       "kotten-ost-2",
       "hof-hintergasse",
       "kotten-ost-1"
-    ]
+    ],
+    "states": ["stoppeln", "garben", "stoppeln", "garben", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "winterfeld-2",
@@ -31,7 +32,8 @@
     ],
     "angle": 112.7,
     "strips": 6,
-    "owners": ["hof-zu-duessel", "kotten-bach", "hof-hintergasse", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"]
+    "owners": ["hof-zu-duessel", "kotten-bach", "hof-hintergasse", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "garben", "stoppeln", "stoppeln"]
   },
   {
     "id": "winterfeld-3",
@@ -44,7 +46,8 @@
     ],
     "angle": 106.4,
     "strips": 6,
-    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"]
+    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-nordwest", "hof-zu-duessel"],
+    "states": ["stoppeln", "garben", "garben", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "winterfeld-4",
@@ -67,7 +70,8 @@
       "hof-nordwest",
       "kotten-ost-1",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "garben"]
   },
   {
     "id": "winterfeld-5",
@@ -94,6 +98,19 @@
       "hof-zu-duessel",
       "kotten-ost-2",
       "hof-zu-duessel"
+    ],
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "garben"
     ]
   },
   {
@@ -107,7 +124,8 @@
     ],
     "angle": 112.7,
     "strips": 6,
-    "owners": ["hof-strasse", "hof-zu-duessel", "hof-strasse", "hof-zu-duessel", "hof-nordwest", "pfarrhof"]
+    "owners": ["hof-strasse", "hof-zu-duessel", "hof-strasse", "hof-zu-duessel", "hof-nordwest", "pfarrhof"],
+    "states": ["garben", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "garben"]
   },
   {
     "id": "winterfeld-7",
@@ -130,7 +148,8 @@
       "hof-hintergasse",
       "hof-zu-duessel",
       "kotten-ost-2"
-    ]
+    ],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "winterfeld-8",
@@ -156,7 +175,8 @@
       "hof-nordwest",
       "hof-zu-duessel",
       "hof-nordwest"
-    ]
+    ],
+    "states": ["stoppeln", "stoppeln", "garben", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "winterfeld-9",
@@ -180,6 +200,17 @@
       "hof-zu-duessel",
       "kotten-sued",
       "hof-zu-duessel"
+    ],
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
     ]
   },
   {
@@ -206,7 +237,8 @@
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["garben", "garben", "stoppeln", "garben", "stoppeln", "garben", "stoppeln", "garben", "stoppeln"]
   },
   {
     "id": "sommerfeld-1",
@@ -231,7 +263,8 @@
       "hof-strasse",
       "hof-hintergasse",
       "kotten-ost-2"
-    ]
+    ],
+    "states": ["reif", "reif", "reif", "reif", "reif", "garben", "reif", "reif", "garben"]
   },
   {
     "id": "sommerfeld-2",
@@ -256,7 +289,8 @@
       "hof-strasse",
       "hof-zu-duessel",
       "hof-nordwest"
-    ]
+    ],
+    "states": ["reif", "reif", "garben", "reif", "garben", "reif", "reif", "reif", "garben"]
   },
   {
     "id": "sommerfeld-3",
@@ -281,7 +315,8 @@
       "hof-zu-duessel",
       "hof-hintergasse",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["reif", "reif", "reif", "reif", "garben", "reif", "garben"]
   },
   {
     "id": "sommerfeld-4",
@@ -303,7 +338,8 @@
       "hof-nordwest",
       "hof-zu-duessel",
       "hof-strasse"
-    ]
+    ],
+    "states": ["reif", "reif", "reif", "reif", "reif", "garben", "reif"]
   },
   {
     "id": "sommerfeld-5",
@@ -327,7 +363,8 @@
       "kotten-ost-1",
       "hof-zu-duessel",
       "hof-nordwest"
-    ]
+    ],
+    "states": ["reif", "reif", "reif", "garben", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "sommerfeld-6",
@@ -352,7 +389,8 @@
       "hof-zu-duessel",
       "kotten-bach",
       "hof-nordwest"
-    ]
+    ],
+    "states": ["garben", "garben", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "sommerfeld-7",
@@ -374,7 +412,8 @@
       "kotten-sued",
       "hof-zu-duessel",
       "hof-nordwest"
-    ]
+    ],
+    "states": ["reif", "garben", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "sommerfeld-8",
@@ -399,7 +438,8 @@
       "hof-zu-duessel",
       "hof-strasse",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["reif", "reif", "reif", "garben", "reif", "garben", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "sommerfeld-9",
@@ -413,7 +453,15 @@
     ],
     "angle": 177.5,
     "strips": 6,
-    "owners": ["hof-zu-duessel", "hof-nordwest", "hof-zu-duessel", "hof-zu-duessel", "hof-zu-duessel", "hof-zu-duessel"]
+    "owners": [
+      "hof-zu-duessel",
+      "hof-nordwest",
+      "hof-zu-duessel",
+      "hof-zu-duessel",
+      "hof-zu-duessel",
+      "hof-zu-duessel"
+    ],
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "brache-1",
@@ -431,7 +479,8 @@
     ],
     "angle": 78.7,
     "strips": 6,
-    "owners": ["kotten-ost-2", "kotten-ost-1", "hof-nordwest", "kotten-bach", "hof-hintergasse", "pfarrhof"]
+    "owners": ["kotten-ost-2", "kotten-ost-1", "hof-nordwest", "kotten-bach", "hof-hintergasse", "pfarrhof"],
+    "states": ["unkraut", "unkraut", "unkraut", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "brache-2",
@@ -456,6 +505,18 @@
       "pfarrhof",
       "hof-hintergasse",
       "hof-nordwest"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
     ]
   },
   {
@@ -483,6 +544,18 @@
       "pfarrhof",
       "hof-hintergasse",
       "hof-zu-duessel"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
     ]
   },
   {
@@ -506,7 +579,8 @@
       "hof-zu-duessel",
       "hof-hintergasse",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "brache-5",
@@ -534,6 +608,20 @@
       "hof-zu-duessel",
       "hof-strasse",
       "hof-zu-duessel"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
     ]
   },
   {
@@ -554,7 +642,8 @@
       "kotten-ost-1",
       "kotten-bach",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "brache-7",
@@ -578,7 +667,8 @@
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "brache-8",
@@ -592,7 +682,8 @@
     ],
     "angle": 122.6,
     "strips": 5,
-    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-strasse", "hof-hintergasse", "hof-zu-duessel"]
+    "owners": ["hof-nordwest", "hof-zu-duessel", "hof-strasse", "hof-hintergasse", "hof-zu-duessel"],
+    "states": ["unkraut", "unkraut", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "brache-9",
@@ -616,7 +707,8 @@
       "hof-zu-duessel",
       "hof-nordwest",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["gepfluegt", "gepfluegt", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "brache-10",
@@ -642,6 +734,17 @@
       "hof-hintergasse",
       "hof-zu-duessel",
       "hof-nordwest"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
     ]
   },
   {
@@ -664,7 +767,8 @@
       "kotten-ost-1",
       "hof-zu-duessel",
       "hof-zu-duessel"
-    ]
+    ],
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "eigen-1",
@@ -676,7 +780,8 @@
       [364667.2, 5682088]
     ],
     "angle": 96.9,
-    "strips": 6
+    "strips": 6,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben"]
   },
   {
     "id": "eigen-2",
@@ -690,7 +795,20 @@
       [363160.7, 5681257.4]
     ],
     "angle": 152.5,
-    "strips": 11
+    "strips": 11,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
   },
   {
     "id": "eigen-3",
@@ -704,7 +822,8 @@
       [363203.6, 5681367.8]
     ],
     "angle": 30.3,
-    "strips": 9
+    "strips": 9,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-4",
@@ -716,7 +835,19 @@
       [363227.9, 5681530.2]
     ],
     "angle": 120.3,
-    "strips": 10
+    "strips": 10,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
   },
   {
     "id": "eigen-5",
@@ -728,7 +859,8 @@
       [363161.1, 5681500.8]
     ],
     "angle": 89.9,
-    "strips": 3
+    "strips": 3,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "eigen-6",
@@ -742,7 +874,8 @@
       [363161.3, 5681640]
     ],
     "angle": 86.9,
-    "strips": 4
+    "strips": 4,
+    "states": ["reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-7",
@@ -755,7 +888,20 @@
       [364773.7, 5681041.7]
     ],
     "angle": 62,
-    "strips": 11
+    "strips": 11,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
   },
   {
     "id": "eigen-8",
@@ -768,7 +914,8 @@
       [364846.6, 5680837.6]
     ],
     "angle": 36.8,
-    "strips": 4
+    "strips": 4,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "eigen-9",
@@ -786,7 +933,8 @@
       [364776, 5681046]
     ],
     "angle": 137.9,
-    "strips": 11
+    "strips": 11,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-10",
@@ -799,7 +947,8 @@
       [363176, 5680959.2]
     ],
     "angle": 87.3,
-    "strips": 7
+    "strips": 7,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-11",
@@ -812,7 +961,22 @@
       [363493.9, 5681816.4]
     ],
     "angle": 144.3,
-    "strips": 13
+    "strips": 13,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
   },
   {
     "id": "eigen-12",
@@ -830,7 +994,8 @@
       [363525.2, 5681864]
     ],
     "angle": 28.7,
-    "strips": 13
+    "strips": 13,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-13",
@@ -844,7 +1009,19 @@
       [363464, 5682133.3]
     ],
     "angle": 116.8,
-    "strips": 10
+    "strips": 10,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
   },
   {
     "id": "eigen-14",
@@ -862,7 +1039,8 @@
       [363869.5, 5681528.9]
     ],
     "angle": 69.7,
-    "strips": 8
+    "strips": 8,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "eigen-15",
@@ -879,7 +1057,8 @@
       [363901, 5681640]
     ],
     "angle": -130.5,
-    "strips": 9
+    "strips": 9,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-16",
@@ -893,7 +1072,18 @@
       [364042.1, 5681805.6]
     ],
     "angle": 115.5,
-    "strips": 9
+    "strips": 9,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
   },
   {
     "id": "eigen-17",
@@ -906,7 +1096,8 @@
       [363819.7, 5681979.8]
     ],
     "angle": 118.7,
-    "strips": 7
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "eigen-18",
@@ -919,7 +1110,8 @@
       [363812.5, 5681974.6]
     ],
     "angle": 118.7,
-    "strips": 7
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-19",
@@ -932,7 +1124,8 @@
       [363720, 5682120.4]
     ],
     "angle": 125.3,
-    "strips": 8
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-20",
@@ -945,7 +1138,20 @@
       [363639.3, 5681475.6]
     ],
     "angle": 19.6,
-    "strips": 11
+    "strips": 11,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
   },
   {
     "id": "eigen-21",
@@ -959,7 +1165,8 @@
       [363656, 5681516.9]
     ],
     "angle": 159.7,
-    "strips": 10
+    "strips": 10,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-22",
@@ -972,7 +1179,8 @@
       [364028, 5680392]
     ],
     "angle": 37.9,
-    "strips": 2
+    "strips": 2,
+    "states": ["stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-23",
@@ -988,7 +1196,19 @@
       [363328.5, 5680322.9]
     ],
     "angle": 72.4,
-    "strips": 10
+    "strips": 10,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
   },
   {
     "id": "eigen-24",
@@ -1002,7 +1222,8 @@
       [363403.7, 5680560.2]
     ],
     "angle": 72.4,
-    "strips": 11
+    "strips": 11,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-25",
@@ -1016,7 +1237,8 @@
       [363287, 5680264]
     ],
     "angle": 72.4,
-    "strips": 6
+    "strips": 6,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-26",
@@ -1030,7 +1252,20 @@
       [363272, 5680601.9]
     ],
     "angle": 72.4,
-    "strips": 11
+    "strips": 11,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
   },
   {
     "id": "eigen-27",
@@ -1045,7 +1280,8 @@
       [363187.1, 5679848]
     ],
     "angle": 101,
-    "strips": 7
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-28",
@@ -1058,7 +1294,8 @@
       [363560, 5679750.3]
     ],
     "angle": 91.5,
-    "strips": 8
+    "strips": 8,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben"]
   },
   {
     "id": "eigen-29",
@@ -1071,7 +1308,8 @@
       [363400, 5679746.4]
     ],
     "angle": 91.5,
-    "strips": 8
+    "strips": 8,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "eigen-30",
@@ -1086,7 +1324,8 @@
       [363864, 5679740]
     ],
     "angle": 91.5,
-    "strips": 8
+    "strips": 8,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben"]
   },
   {
     "id": "eigen-31",
@@ -1099,7 +1338,8 @@
       [363712.9, 5679855.8]
     ],
     "angle": 91.5,
-    "strips": 8
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-32",
@@ -1112,7 +1352,8 @@
       [363748, 5679880]
     ],
     "angle": 142.5,
-    "strips": 7
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "eigen-33",
@@ -1126,7 +1367,8 @@
       [363880, 5680052.3]
     ],
     "angle": 52.5,
-    "strips": 5
+    "strips": 5,
+    "states": ["reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-34",
@@ -1140,7 +1382,8 @@
       [364008, 5680067.4]
     ],
     "angle": 7.1,
-    "strips": 4
+    "strips": 4,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-35",
@@ -1152,7 +1395,8 @@
       [364025.7, 5679720]
     ],
     "angle": 72.1,
-    "strips": 7
+    "strips": 7,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
   },
   {
     "id": "eigen-36",
@@ -1166,7 +1410,21 @@
       [364732, 5679712]
     ],
     "angle": 0,
-    "strips": 12
+    "strips": 12,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
   },
   {
     "id": "eigen-37",
@@ -1182,7 +1440,8 @@
       [365012.1, 5679855.9]
     ],
     "angle": 162.3,
-    "strips": 9
+    "strips": 9,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben"]
   },
   {
     "id": "eigen-38",
@@ -1194,7 +1453,18 @@
       [365015, 5679687.4]
     ],
     "angle": 162.3,
-    "strips": 9
+    "strips": 9,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
   },
   {
     "id": "eigen-39",
@@ -1206,7 +1476,8 @@
       [364759.9, 5680034.6]
     ],
     "angle": 91.3,
-    "strips": 7
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-40",
@@ -1222,7 +1493,18 @@
       [364648, 5680032.5]
     ],
     "angle": 32.5,
-    "strips": 9
+    "strips": 9,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
   },
   {
     "id": "eigen-41",
@@ -1234,7 +1516,8 @@
       [365006.1, 5680116]
     ],
     "angle": 91.3,
-    "strips": 7
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   },
   {
     "id": "eigen-42",
@@ -1246,7 +1529,8 @@
       [364882.1, 5680113.1]
     ],
     "angle": 91.3,
-    "strips": 7
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
   },
   {
     "id": "eigen-43",
@@ -1258,7 +1542,8 @@
       [364821.2, 5680328]
     ],
     "angle": 59.6,
-    "strips": 8
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
   },
   {
     "id": "eigen-44",
@@ -1270,6 +1555,7 @@
       [365000, 5680376]
     ],
     "angle": 91.3,
-    "strips": 9
+    "strips": 9,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
   }
 ]

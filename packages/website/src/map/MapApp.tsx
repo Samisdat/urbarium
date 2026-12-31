@@ -132,6 +132,7 @@ export function MapApp(props: MapAppProps) {
                         <ScenePanel
                             hasFailed={hasFailed}
                             onGo={map.goTo}
+                            onSelect={map.open}
                             projections={props.projections}
                             supplies={props.supplies}
                             scene={scene}
@@ -172,6 +173,8 @@ export function MapApp(props: MapAppProps) {
                     {...props}
                     directory={directory}
                     onClose={close}
+                    onGo={map.goTo}
+                    scene={scene}
                     selected={selected}
                 />
             </Side>

@@ -3,7 +3,7 @@ import { cornersOf, isBox, isLine, isRound, stripsOf } from '@urbarium/scene';
 import type { Terrain } from '../heights.ts';
 import type { LandUse } from '../landuse.ts';
 import type { Bounds } from '@urbarium/grid';
-import type { Box, Field, Furlong, Line, Part, Round, Scene, Thing, ThingKind } from '@urbarium/scene';
+import type { Box, Furlong, Line, Part, Round, Scene, StripState, Thing, ThingKind } from '@urbarium/scene';
 
 const radians = (degrees = 0) => (degrees * Math.PI) / 180;
 const isWater = (kind: ThingKind) => kind === 'fluss' || kind === 'bach' || kind === 'muehlgraben';
@@ -165,14 +165,15 @@ function green({ kind, things }: Part, seed: number): number[] {
     ];
 }
 
-const FIELD: Record<Field, number> = { winterfeld: 0, sommerfeld: 1, brache: 2 };
+/** Numbers that renderer.cpp knows the strips by. */
+const STATE: Record<StripState, number> = { stoppeln: 0, garben: 1, reif: 2, gepfluegt: 3, unkraut: 4 };
 
-/** Direction, first strip, width of the strips, what grows there, whether the village shares it, then the corners. */
+/** Direction, first strip, width of the strips and a seed, then the corners and what every strip looks like. */
 function furlongNumbers(furlong: Furlong, seed: number): number[] {
     const { from, width } = stripsOf(furlong);
-    const { angle, field, owners, corners } = furlong;
-    const isCommon = Number(owners !== undefined);
-    return [radians(angle), from, width, FIELD[field], isCommon, seed, corners.length, ...corners.flat()];
+    const { angle, states, corners } = furlong;
+    const looks = states.map(state => STATE[state]);
+    return [radians(angle), from, width, seed, corners.length, looks.length, ...corners.flat(), ...looks];
 }
 
 interface Ground {

@@ -1,10 +1,12 @@
 import { styled } from '@linaria/react';
+import { stripAt } from '@urbarium/scene';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { idOf } from '../scene/field.ts';
 import { MissingNote } from '../scene/MissingNote.tsx';
 import { PlanLegend } from '../scene/PlanLegend.tsx';
 import { isOnSite } from '../scene/views.ts';
-import { middleOf } from './camera.ts';
+import { middleOf, visibleBounds } from './camera.ts';
 import { MapLayers } from './MapLayers.tsx';
 import { startOn, CLOSEST } from './start.ts';
 import { useCamera } from './useCamera.ts';
@@ -139,7 +141,7 @@ const onKeys = (actions: Actions) => (event: KeyboardEvent) => {
 };
 
 export function MapView(props: MapViewProps) {
-    const { view, site, target, onSelect } = props;
+    const { view, site, scene, target, onSelect } = props;
     const [surface, setSurface] = useState<HTMLElement | null>(null);
     const isMap = view === 'karte';
     const options = useMemo(() => (isMap ? {} : { most: CLOSEST, start: startOn(site) }), [isMap, site]);
@@ -170,7 +172,18 @@ export function MapView(props: MapViewProps) {
         }
         const { left, top } = event.currentTarget.getBoundingClientRect();
         const offset = { x: event.clientX - left - size.width / 2, y: event.clientY - top - size.height / 2 };
-        pendingClick.current = window.setTimeout(() => actions.panBy(offset.x, offset.y), DOUBLE_CLICK_MS);
+        const { west, north } = visibleBounds(camera, size);
+        const strip =
+            isMap || scene === undefined
+                ? undefined
+                : stripAt(scene.furlongs, [
+                      west + (event.clientX - left) / camera.scale,
+                      north - (event.clientY - top) / camera.scale,
+                  ]);
+        pendingClick.current = window.setTimeout(() => {
+            actions.panBy(offset.x, offset.y);
+            if (strip !== undefined) onSelect({ kind: 'field', id: idOf(strip) });
+        }, DOUBLE_CLICK_MS);
     };
 
     return (

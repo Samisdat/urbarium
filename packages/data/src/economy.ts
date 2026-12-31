@@ -19,6 +19,12 @@ const SOWN = 2 / 3;
 /** Tonnes of grain that are left of the harvest once the seed and the tithe are gone. */
 export const grainOf = (hectares: number): number => hectares * SOWN * SEED * (YIELD * (1 - TITHE) - 1);
 
+/** Kilograms of one hectare that bears grain this year: what is cut, and what of it is seed and tithe. */
+export const harvestOf = (hectares: number) => {
+    const cut = hectares * SEED * YIELD * 1000;
+    return { cut, seed: hectares * SEED * 1000, tithe: cut * TITHE };
+};
+
 /** Tonnes of grain that the people and horses of a farm eat in a year. Farms that share a team keep fewer horses. */
 export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number =>
     FARMS[rank].people * PERSON + horses * HORSE;

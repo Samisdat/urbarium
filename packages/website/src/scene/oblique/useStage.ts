@@ -13,6 +13,7 @@ const LIFT = 13;
 /** From here on only church and manor keep their names. */
 const FAR = 520;
 const REST_MS = 250;
+const AROUND = Array.from({ length: 8 }, (_, index) => (index * Math.PI) / 4);
 
 /** Opens the village in a canvas, keeps the names in place and writes the position into the address. */
 export function useStage(scene: Scene, labels: readonly Label[]) {
@@ -29,12 +30,16 @@ export function useStage(scene: Scene, labels: readonly Label[]) {
         let writing = 0;
         const [east, north] = scene.centre;
 
+        const spotOf = ({ at, reach, isWide }: Label, { project }: Stage) => {
+            const [x, y] = [at[0] - east, at[1] - north];
+            if (!isWide) return project(x, y, LIFT);
+            const middle = project(x, y, 0);
+            const edge = AROUND.map(turn => project(x + reach * Math.cos(turn), y + reach * Math.sin(turn), 0)?.top);
+            return middle && { left: middle.left, top: Math.max(middle.top, ...edge.map(top => top ?? 0)) };
+        };
         const placeNames = () => {
             if (opened === undefined) return;
-            const spots = labels.map(({ name, at }) => ({
-                name,
-                spot: opened?.project(at[0] - east, at[1] - north, LIFT),
-            }));
+            const spots = labels.map(label => ({ name: label.name, spot: opened && spotOf(label, opened) }));
             const hasRoom = namesWithRoom(spots, opened.look().distance > FAR);
             for (const [index, { spot }] of spots.entries()) {
                 const tag = names.current?.children[index];

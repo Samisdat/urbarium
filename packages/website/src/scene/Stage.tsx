@@ -53,7 +53,9 @@ export function Stage({ view, onChangeView, ...map }: StageProps) {
                         waiting
                     ) : (
                         <ObliqueView
+                            onSelect={map.onSelect}
                             scene={map.scene}
+                            selected={map.selected}
                             target={map.target}
                         />
                     )}

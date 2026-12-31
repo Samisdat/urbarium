@@ -76,3 +76,18 @@ test('the oblique view turns and comes closer with buttons', async ({ page }) =>
     await page.getByRole('button', { name: 'Kippen' }).click();
     await page.getByRole('button', { name: 'Nach links drehen' }).click();
 });
+
+test('a tap on a field opens its card, and the keyboard reaches the fields too', async ({ page }) => {
+    await page.goto('/karte?ansicht=luftbild#364442,5680985,0.50');
+    const map = page.getByRole('application');
+    await expect(page.getByRole('heading', { name: 'Felder' })).toBeVisible();
+    await map.click();
+    await expect(page.getByRole('heading', { name: /^Brachfeld, Streifen \d+ von 10$/ })).toBeVisible();
+    await expect(page.getByText('Grün von Unkraut')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Schließen' }).click();
+    await page.getByRole('button', { name: 'Haferfeld' }).press('Enter');
+    await expect(page.getByRole('heading', { name: /^Haferfeld, Streifen 1 von/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Nächstes Feldstück' }).press('Enter');
+    await expect(page.getByRole('heading', { name: /^Haferfeld, Streifen 2 von/ })).toBeVisible();
+});

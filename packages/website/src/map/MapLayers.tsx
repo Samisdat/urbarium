@@ -1,4 +1,5 @@
 import { AerialLayer } from '../scene/AerialLayer.tsx';
+import { FieldMark } from '../scene/FieldMark.tsx';
 import { PlanLayer } from '../scene/PlanLayer.tsx';
 import { SceneLabels } from '../scene/SceneLabels.tsx';
 import { FrameLayer } from './FrameLayer.tsx';
@@ -31,14 +32,24 @@ interface MapLayersProps extends MapContent {
     size: Size;
 }
 
-function SceneLayers({ view, site, scene, camera, size }: MapLayersProps) {
+function SceneLayers({ view, site, scene, selected, camera, size }: MapLayersProps) {
+    const mark = scene && selected?.kind === 'field' && (
+        <FieldMark
+            camera={camera}
+            id={selected.id}
+            scene={scene}
+        />
+    );
     if (view === 'plan') {
         return (
             scene && (
-                <PlanLayer
-                    camera={camera}
-                    scene={scene}
-                />
+                <>
+                    {mark}
+                    <PlanLayer
+                        camera={camera}
+                        scene={scene}
+                    />
+                </>
             )
         );
     }
@@ -49,6 +60,7 @@ function SceneLayers({ view, site, scene, camera, size }: MapLayersProps) {
                 site={site}
                 size={size}
             />
+            {mark}
             {scene && (
                 <SceneLabels
                     camera={camera}

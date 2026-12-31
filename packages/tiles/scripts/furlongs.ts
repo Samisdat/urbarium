@@ -11,6 +11,7 @@ import { deal } from '../src/furlongs/deal.ts';
 import { fencesOf } from '../src/furlongs/fence.ts';
 import { bandsOf, ploughland, without } from '../src/furlongs/ground.ts';
 import { divide } from '../src/furlongs/split.ts';
+import { statesOf } from '../src/furlongs/state.ts';
 import { loadTerrain } from '../src/heights.ts';
 import { estimateLandUse, sampler } from '../src/landuse.ts';
 import { loadSoil } from '../src/soil-hints.ts';
@@ -74,13 +75,20 @@ function takenBy(parts: readonly Part[]): Position[][] {
 const near = (rings: readonly Position[][], [x, y]: Position, reach: number) =>
     rings.filter(ring => ring.some(([east, north]) => Math.hypot(east - x, north - y) < reach));
 
-const toFurlong = (id: string, field: Furlong['field'], { corners, angle, strips }: Bundle, owners?: string[]) => ({
+const toFurlong = (
+    id: string,
+    field: Furlong['field'],
+    { corners, angle, strips }: Bundle,
+    seed: number,
+    owners?: string[]
+): Furlong => ({
     id,
     field,
     corners: corners.map(([x, y]): Position => [round(x), round(y)]),
     angle: round(angle),
     strips,
     ...(owners !== undefined && { owners }),
+    states: statesOf(field, strips, seed, owners !== undefined),
 });
 
 mkdirSync(`${DATA_DIR}/furlongs`, { recursive: true });
@@ -103,13 +111,15 @@ for (const id of settlementIds(DATA_DIR)) {
             .filter(zone => zone.field === field)
             .flatMap(zone => without(zone.corners, taken).flatMap(ring => divide(ring, slope)));
         const owners = deal(bundles, holders, seed);
-        return bundles.map((bundle, index) => toFurlong(`${field}-${index + 1}`, field, bundle, owners[index]));
+        return bundles.map((bundle, index) =>
+            toFurlong(`${field}-${index + 1}`, field, bundle, index * 3 + seed, owners[index])
+        );
     });
     const reserved = [...taken, ...zones.map(({ corners }) => corners)];
     const own = ploughland(land, farBounds(bounds))
         .flatMap(ring => without(ring, reserved).flatMap(piece => divide(piece, slope)))
         // Neighbouring blocks bear different things, and all three kinds are equally common.
-        .map((bundle, index) => toFurlong(`eigen-${index + 1}`, FIELDS[(index * 2) % 3] ?? 'brache', bundle));
+        .map((bundle, index) => toFurlong(`eigen-${index + 1}`, FIELDS[(index * 2) % 3] ?? 'brache', bundle, index));
     writeFileSync(`${DATA_DIR}/furlongs/${id}.json`, toText([...common, ...own]));
     const ways = parts.flatMap(({ things }) => things.filter(isLine)).filter(({ kind }) => kind === 'weg');
     const corn = [common, own].flatMap(list =>

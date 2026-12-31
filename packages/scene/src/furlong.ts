@@ -16,6 +16,13 @@ export const zoneSchema = z.strictObject({
     reason: z.string().min(1),
 });
 
+/**
+ * What a strip looks like on the day of the scene: rye is cut and partly still stands in sheaves, oats are ripe, and the
+ * fallow is green with weeds until the plough comes again.
+ */
+const STATES = ['stoppeln', 'garben', 'reif', 'unkraut', 'gepfluegt'] as const;
+export type StripState = (typeof STATES)[number];
+
 /** A bundle of strips ploughed in the same direction. */
 export const furlongSchema = z.strictObject({
     id,
@@ -26,6 +33,8 @@ export const furlongSchema = z.strictObject({
     strips: z.number().int().positive(),
     /** Whose strips these are, from the right of the furrow to the left. Missing on the land of a single farm. */
     owners: z.array(id).optional(),
+    /** One for each strip, in the same order. */
+    states: z.array(z.enum(STATES)),
 });
 export type Furlong = z.infer<typeof furlongSchema>;
 
@@ -69,4 +78,39 @@ export function stripArea(bundle: Pick<Furlong, 'corners' | 'angle' | 'strips'>,
     const { from, width } = stripsOf(bundle);
     const furrow = furrowAt(bundle, from + (index + 0.5) * width);
     return furrow === undefined ? 0 : (furrow[1] - furrow[0]) * width;
+}
+
+/** The part of the bundle that lies in one strip. */
+export function stripCorners(bundle: Pick<Furlong, 'corners' | 'angle' | 'strips'>, index: number): Position[] {
+    const { from, width } = stripsOf(bundle);
+    const back = turner(-bundle.angle);
+    const keep = (ring: Position[], limit: number, side: 1 | -1) =>
+        ring.flatMap(([bu, bv], corner) => {
+            const [au, av] = ring.at(corner - 1) ?? [bu, bv];
+            const [wasIn, isIn] = [(av - limit) * side >= 0, (bv - limit) * side >= 0];
+            const cut: Position = [au + ((limit - av) / (bv - av || 1)) * (bu - au), limit];
+            return [...(wasIn === isIn ? [] : [cut]), ...(isIn ? [[bu, bv] satisfies Position] : [])];
+        });
+    const turned = bundle.corners.map(turner(bundle.angle));
+    return keep(keep(turned, from + index * width, 1), from + (index + 1) * width, -1).map(back);
+}
+
+const isInside = ([x, y]: Position, corners: readonly Position[]) =>
+    corners.reduce((isIn, [bx, by], index) => {
+        const [ax, ay] = corners.at(index - 1) ?? [bx, by];
+        return ay > y !== by > y && x < ax + ((y - ay) / (by - ay)) * (bx - ax) ? !isIn : isIn;
+    }, false);
+
+export interface Strip {
+    furlong: Furlong;
+    index: number;
+}
+
+/** The strip that somebody points at. */
+export function stripAt(furlongs: readonly Furlong[], spot: Position): Strip | undefined {
+    const furlong = furlongs.find(({ corners }) => isInside(spot, corners));
+    if (furlong === undefined) return undefined;
+    const { from, width } = stripsOf(furlong);
+    const [, v] = turner(furlong.angle)(spot);
+    return { furlong, index: Math.min(furlong.strips - 1, Math.max(0, Math.floor((v - from) / width))) };
 }

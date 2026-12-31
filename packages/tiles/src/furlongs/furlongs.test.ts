@@ -77,6 +77,7 @@ describe('the fence around standing corn', () => {
         corners: field(200, 100).map(([x, y]): Position => [x + from, y]),
         angle: 0,
         strips: 6,
+        states: [],
     });
     const lengthOf = (fences: readonly Line[]) =>
         total(fences.map(({ line: [a = [0, 0], b = a] }) => Math.hypot(b[0] - a[0], b[1] - a[1])));

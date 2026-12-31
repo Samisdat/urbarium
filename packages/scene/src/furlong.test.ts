@@ -2,9 +2,10 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { areaOf, furrowAt, stripsOf, turner } from './furlong.ts';
+import { areaOf, furrowAt, stripAt, stripCorners, stripsOf, turner } from './furlong.ts';
 import { loadScene, settlementIds } from './load.ts';
 import { footprint } from './shape.ts';
+import { isLine } from './thing.ts';
 
 import type { Position } from './basics.ts';
 
@@ -76,6 +77,26 @@ describe.each(settlementIds(DATA))('the fields around %s', id => {
                 inWay.map(thing => thing.id),
                 name
             ).toEqual([]);
+        }
+    });
+
+    it('say for every strip how it looks, and sheep stand where weeds grow', () => {
+        for (const { id: name, strips, states } of furlongs) expect(states.length, name).toBe(strips);
+        const sheep = parts.flatMap(part =>
+            part.things.filter(({ kind }) => part.kind === 'herde' && kind === 'schaf')
+        );
+        const grounds = sheep.map(thing => {
+            const strip = isLine(thing) ? undefined : stripAt(furlongs, thing.at);
+            return strip?.furlong.states[strip.index];
+        });
+        expect(new Set(grounds)).toEqual(new Set(['unkraut']));
+    });
+
+    it('are cut into strips that fill them, and every strip is found again', () => {
+        for (const furlong of common) {
+            const strips = Array.from({ length: furlong.strips }, (_, index) => stripCorners(furlong, index));
+            const whole = strips.reduce((sum, corners) => sum + areaOf(corners), 0);
+            expect(whole, furlong.id).toBeCloseTo(areaOf(furlong.corners), 0);
         }
     });
 

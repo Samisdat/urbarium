@@ -17,6 +17,7 @@ describe('farmlandOf', () => {
             ],
             angle: 0,
             strips: 2,
+            states: [],
         };
         const shared = { ...alone, owners: ['hof-a', 'hof-b'] };
         const land = farmlandOf([shared, shared, alone]);

@@ -165,20 +165,14 @@ static void tree(Env &e, D x, D y, F R, F h, int kind, uint32_t id) {
 struct Furlong {
     F ca, sa;
     D from, width;
-    int field, common, seed;
+    int seed;
+    vector<int> looks;
     vector<D> px, py;
 };
 static vector<Furlong> FU;
-enum { STUBBLE, SHEAVES, OATS, FALLOW };
-/** What a strip looks like on 12 August: rye is cut, oats are ripe, the fallow is ploughed twice (ADR 0043). */
-static int lookOf(const Furlong &f, int strip) {
-    F r = f.common ? rnd(strip, f.seed, 59) : rnd(1, f.seed, 59);
-    if (f.field == 2)
-        return FALLOW;
-    if (f.field == 0)
-        return r < .22f ? SHEAVES : STUBBLE;
-    return r < .16f ? SHEAVES : OATS;
-}
+enum { STUBBLE, SHEAVES, OATS, FALLOW, WEEDS };
+/** What a strip looks like on the day of the scene. The data say it, so the card of the strip says the same. */
+static int lookOf(const Furlong &f, int strip) { return f.looks[max(0, min((int)f.looks.size() - 1, strip))]; }
 /** Writes the bundles into the picture, once for all that ask later. */
 static void layFurlongs(Env &e) {
     size_t N = (size_t)e.W * e.H;
@@ -417,6 +411,11 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 } else if (look == OATS) {
                     f = mx(rgb(186, 166, 108), rgb(172, 157, 104), t);
                     f = mx(f, rgb(160, 152, 88), sm(.4, .75, big) * .55f);
+                } else if (look == WEEDS) {
+                    // Not touched since the early summer: thistles, grass, bare spots where the sheep were
+                    f = mx(rgb(112, 118, 68), rgb(134, 130, 80), t);
+                    f = mx(f, rgb(92, 106, 56), sm(.5, .72, n2) * .6f);
+                    f = mx(f, rgb(140, 120, 92), sm(.6, .8, fbm(X / 6, Y / 6, 63, 4)) * .55f);
                 } else {
                     f = mx(rgb(134, 112, 86), rgb(148, 128, 100), t);
                     f = mx(f, rgb(120, 119, 82), sm(.4, .72, big) * (.3f + .5f * rnd(si, fl.seed, 66)));
@@ -428,6 +427,8 @@ static void build(int W, int H, D x0, D y0, D res, const F *use, int uc, int ur,
                 if (!turn)
                     c = mx(c, mx(ba, mu(f, .62f), .55f), sm(.75, .2, ed + (n3 - .5f) * .5f) * .75f);
                 z = turn ? .1f : .32f * sinf(fr * 3.14159f);
+                if (look == WEEDS)
+                    z += .22f * n3;
                 if (look == OATS)
                     z += .85f * sm(.3, .8, turn ? 2.f : ed);
                 // Grass around the bundle, where people walk and carts turn
@@ -1026,13 +1027,15 @@ int main(int argc, char **argv) {
     const D *wal = p;
     p += 7 * nw;
     for (const D *end = p + nf; p < end;) {
-        Furlong f{(F)cos(p[0]), (F)sin(p[0]), p[1], p[2], (int)p[3], (int)p[4], (int)p[5], {}, {}};
-        int n = p[6];
-        p += 7;
+        Furlong f{(F)cos(p[0]), (F)sin(p[0]), p[1], p[2], (int)p[3], {}, {}, {}};
+        int n = p[4], strips = p[5];
+        p += 6;
         for (int i = 0; i < n; i++, p += 2) {
             f.px.push_back(p[0]);
             f.py.push_back(p[1]);
         }
+        f.looks.assign(p, p + strips);
+        p += strips;
         FU.push_back(f);
     }
     if (p != d.data() + d.size()) {

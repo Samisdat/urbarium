@@ -6,6 +6,8 @@ export interface Label {
     at: Position;
     /** Metres from there to the southern edge, so a name can stand below. */
     reach: number;
+    /** A herd is as wide as its name, so the name stays below it from every side. */
+    isWide: boolean;
 }
 
 export interface Spot {
@@ -41,7 +43,7 @@ export const nameOf = ({ name, projection }: Part): string =>
 export const labelsOf = (scene: Scene): Label[] =>
     placesOf(scene).map(part => {
         const at = middleOf(part);
-        return { id: part.id, name: nameOf(part), at, reach: reachOf(part, at) };
+        return { id: part.id, name: nameOf(part), isWide: part.kind === 'herde', at, reach: reachOf(part, at) };
     });
 
 /** Pixels, a little more than the letters really take. */
