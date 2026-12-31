@@ -25,7 +25,8 @@ for (const view of ['', '?ansicht=luftbild', '?ansicht=plan']) {
         await page.goto(`/karte${view}#364385,5680760,0.50`);
         await expect(application(page)).toBeVisible();
         await expect(title(page)).toBeHidden();
-        expect(await height(page)).toBeGreaterThan((page.viewportSize()?.height ?? 0) - 60);
+        // The styles may arrive after the map.
+        await expect.poll(() => height(page)).toBeGreaterThan((page.viewportSize()?.height ?? 0) - 60);
         expect(await violations(page)).toEqual([]);
     });
 }
