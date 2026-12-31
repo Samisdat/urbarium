@@ -17,6 +17,8 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `scenes` | Dörfer mit allen Häusern, Zäunen und Wegen für Luftbild, Schrägsicht und Plan ([Schritt 19](../docs/steps/19-szene.md)) |
 | `furlongs` | Ackerbündel und Streifen, gerechnet ([Schritt 18](../docs/steps/18-landnutzung.md)) |
 | `deliveries` | Wer wem Korn schuldete, wenn keine Quelle die Menge nennt. Der Zahler muss sie übrig haben ([Schritt 20](../docs/steps/20-pruefung.md)) |
+| `almanac` | Wozu etwas gut war und was heute anders ist, je Absatz mit Quellen ([ADR 0045](../docs/adrs/0045-almanach.md)) |
+| `villages` | Wer in einem Dorf mit eigener Szene etwas zu sagen hatte (ADR 0045) |
 | `projections` | Was es gegeben haben muss, obwohl keine Quelle es nennt, mit Belegkette (ADR 0020) |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
 | `fixes` | Korrekturen von Hand an dem, was ein Schritt berechnet (ADR 0038) |

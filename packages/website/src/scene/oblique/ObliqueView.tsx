@@ -1,10 +1,9 @@
 import { styled } from '@linaria/react';
-import { stripAt } from '@urbarium/scene';
 import { useEffect, useMemo, useRef } from 'react';
 
-import { cornersOfStrip, idOf, siblingsOf, stripOf } from '../field.ts';
 import { labelsOf } from '../labels.ts';
 import { SceneLabel } from '../SceneLabels.tsx';
+import { ringsOf, selectionAt } from '../things.ts';
 import { ObliqueControls, TURN, ZOOM } from './ObliqueControls.tsx';
 import { useStage } from './useStage.ts';
 
@@ -64,6 +63,12 @@ const SHIFTED: typeof KEYS = {
 /** Pixels that a finger may slip and still taps. */
 const SLIP = 8;
 
+/** The names let every gesture through to the canvas, so a tap has to look for them. */
+function isOn(name: Element | undefined, x: number, y: number): boolean {
+    const box = name?.getBoundingClientRect();
+    return box !== undefined && x > box.left && x < box.right && y > box.top && y < box.bottom;
+}
+
 interface ObliqueViewProps {
     scene: Scene;
     target: MapTarget | undefined;
@@ -82,13 +87,10 @@ export function ObliqueView({ scene, target, selected, onSelect }: ObliqueViewPr
         stage.current?.lookAt({ x: target.east - scene.centre[0], y: target.north - scene.centre[1], distance: 160 });
     }, [scene, stage, target]);
 
-    const field = selected?.kind === 'field' ? selected.id : undefined;
     useEffect(() => {
-        const strip = field === undefined ? undefined : stripOf(scene, field);
-        const rings = strip === undefined ? [] : [strip, ...siblingsOf(scene, strip)].map(cornersOfStrip);
         const [east, north] = scene.centre;
-        stage.current?.mark(rings.map(ring => ring.map(([x, y]) => [x - east, y - north])));
-    }, [field, scene, stage, state]);
+        stage.current?.mark(ringsOf(scene, selected).map(ring => ring.map(([x, y]) => [x - east, y - north])));
+    }, [selected, scene, stage, state]);
 
     const pressed = useRef<{ x: number; y: number }>(undefined);
     const onPointerDown = ({ clientX, clientY, isPrimary }: PointerEvent) => {
@@ -100,9 +102,10 @@ export function ObliqueView({ scene, target, selected, onSelect }: ObliqueViewPr
         pressed.current = undefined;
         if (from === undefined || Math.hypot(clientX - from.x, clientY - from.y) > SLIP) return;
         const { left, top } = currentTarget.getBoundingClientRect();
-        const spot = stage.current?.pick(clientX - left, clientY - top);
-        const strip = spot && stripAt(scene.furlongs, [spot[0] + scene.centre[0], spot[1] + scene.centre[1]]);
-        if (strip !== undefined) onSelect({ kind: 'field', id: idOf(strip) });
+        const label = labels.find((_, index) => isOn(names.current?.children[index], clientX, clientY));
+        const picked = stage.current?.pick(clientX - left, clientY - top);
+        const found = label ? { kind: 'part' as const, id: label.id } : picked && selectionAt(scene, ...picked);
+        if (found !== undefined) onSelect(found);
     };
 
     const change = (move: (look: Look) => Partial<Look>) => {

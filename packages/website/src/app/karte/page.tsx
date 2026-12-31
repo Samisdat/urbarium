@@ -40,6 +40,8 @@ export default function MapPage() {
         methods,
         projections,
         deliveries,
+        almanac,
+        villages,
         errors,
     } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
@@ -66,6 +68,8 @@ export default function MapPage() {
             witnesses={witnessesOf(places, sources)}
             corrections={corrections}
             projections={projections}
+            almanac={almanac}
+            villages={villages}
             supplies={suppliesOf(scene, deliveries, names)}
             families={byName(families)}
             landUse={landUse}

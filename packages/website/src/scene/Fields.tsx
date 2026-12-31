@@ -40,7 +40,6 @@ export function Fields({ scene, onGo, onSelect }: FieldsProps) {
     return (
         <>
             <h2>Felder</h2>
-            <p>Tippe auf ein Feld, dann steht hier, was darauf wächst und wer es bewirtschaftet.</p>
             <List>
                 {ENTRIES.map(({ name, text, isHere }) => {
                     const first = strips.find(isHere);

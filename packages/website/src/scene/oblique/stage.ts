@@ -1,3 +1,4 @@
+import { roofsOf } from '@urbarium/scene';
 import {
     Color,
     DirectionalLight,
@@ -47,8 +48,8 @@ export interface Stage {
     lookAt: (look: Partial<Look>) => void;
     /** Pixels on the screen, or undefined if the spot lies behind the camera. */
     project: (x: number, y: number, lift: number) => { left: number; top: number } | undefined;
-    /** The spot on the ground under a pixel, or undefined if there is only sky. */
-    pick: (left: number, top: number) => Position | undefined;
+    /** What lies under a pixel, on the ground of the scene, and the metres that a pixel covers there. Undefined in the sky. */
+    pick: (left: number, top: number) => [spot: Position, metresPerPixel: number] | undefined;
     /** Draws an edge around pieces of ground, the first one strongest. */
     mark: (rings: readonly Position[][]) => void;
     resize: (width: number, height: number) => void;
@@ -121,6 +122,21 @@ function free(world: World) {
     });
 }
 
+/** Finds what lies under a pixel, houses included. */
+function picker(scene: Scene, height: (x: number, y: number) => number, camera: PerspectiveCamera): Picker {
+    const { centre, parts } = scene;
+    const toScene = ([x, y]: Position): Position => [x + centre[0], y + centre[1]];
+    const roofs = roofsOf(parts);
+    const surface = (x: number, y: number) => height(x, y) + roofs(toScene([x, y]));
+    return (left, top, { width, height: tall }) => {
+        const spot = groundAt(camera, (left / width) * 2 - 1, 1 - (top / tall) * 2, surface);
+        if (spot === undefined) return undefined;
+        const away = camera.position.distanceTo(new Vector3(spot[0], height(...spot), -spot[1]));
+        return [toScene(spot), (2 * away * Math.tan((FIELD_OF_VIEW * Math.PI) / 360)) / tall];
+    };
+}
+type Picker = (left: number, top: number, size: { width: number; height: number }) => ReturnType<Stage['pick']>;
+
 /** Loads everything and shows it. `onDraw` runs after every picture, so names can follow. */
 export async function openStage(canvas: HTMLCanvasElement, scene: Scene, onDraw: () => void): Promise<Stage> {
     const folder = `/aerial/${scene.id}`;
@@ -184,9 +200,10 @@ export async function openStage(canvas: HTMLCanvasElement, scene: Scene, onDraw:
         turn: controls.getAzimuthalAngle(),
     });
     const markOn = marker(world, height);
+    const pickOn = picker(scene, height, camera);
     return {
         look,
-        pick: (left, top) => groundAt(camera, (left / size.width) * 2 - 1, 1 - (top / size.height) * 2, height),
+        pick: (left, top) => pickOn(left, top, size),
         mark: rings => {
             markOn(rings);
             wake();

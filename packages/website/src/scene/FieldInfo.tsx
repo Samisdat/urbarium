@@ -2,14 +2,11 @@ import { styled } from '@linaria/react';
 
 import { SourceLink } from '../map/Certainty.tsx';
 import { InfoCard } from '../map/InfoCard.tsx';
-import { allStrips, factsOf, idOf, middleOfStrip, siblingsOf, stripOf } from './field.ts';
-import { middleOf } from './labels.ts';
-import { List } from './List.ts';
+import { LinkButton, Links } from './cardParts.tsx';
+import { allStrips, factsOf, idOf, middleOfStrip, siblingsOf } from './field.ts';
 
-import type { Selection } from '../map/InfoCard.tsx';
-import type { MapTarget } from '../map/MapView.tsx';
-import type { Source } from '@urbarium/data';
-import type { Scene, Strip } from '@urbarium/scene';
+import type { CardWorld } from './cardParts.tsx';
+import type { Strip } from '@urbarium/scene';
 
 const Steps = styled.div`
     display: flex;
@@ -40,16 +37,19 @@ const MANOR = 'hof-zu-duessel';
 /** Where the tithe of the village is attested for 1324. */
 const TITHE_SOURCE = 'denkmalsatzung-duessel';
 
+/** Entries of the almanac that explain a strip, by its field. */
+const EXPLAINED = {
+    winterfeld: ['roggen', 'pflug', 'zehnt', 'brache'],
+    sommerfeld: ['hafer', 'pflug', 'zehnt', 'brache'],
+    brache: ['brache', 'pflug', 'schafe', 'zehnt'],
+} as const;
+
 interface FieldInfoProps {
-    scene: Scene;
     strip: Strip;
-    sources: Record<string, Source>;
-    onClose: () => void;
-    onOpen: (selection: Selection) => void;
-    onGo: (target: MapTarget) => void;
+    world: CardWorld;
 }
 
-function Holder({ scene, strip, onGo }: Pick<FieldInfoProps, 'scene' | 'strip' | 'onGo'>) {
+function Holder({ strip, world: { scene, onOpen } }: FieldInfoProps) {
     const { furlong, index } = strip;
     const owner = scene.parts.find(({ id }) => id === furlong.owners?.[index]);
     if (owner === undefined) {
@@ -58,24 +58,25 @@ function Holder({ scene, strip, onGo }: Pick<FieldInfoProps, 'scene' | 'strip' |
     const others = siblingsOf(scene, strip).length;
     return (
         <dd>
-            <List as="div">
-                <button
-                    onClick={() => {
-                        const [east, north] = middleOf(owner);
-                        onGo({ east, north });
-                    }}
-                    type="button"
-                >
-                    {owner.name}
-                </button>
-            </List>
-            {others > 0 && `${others} weitere Streifen gehören zum selben Hof. Sie sind blasser markiert.`}
+            <LinkButton
+                onClick={() => onOpen({ kind: 'part', id: owner.id })}
+                type="button"
+            >
+                {owner.name}
+            </LinkButton>
+            {others > 0 && (
+                <>
+                    <br />
+                    {others} weitere Streifen gehören zum selben Hof. Sie sind blasser markiert.
+                </>
+            )}
         </dd>
     );
 }
 
 /** What grows on a strip, who works it and what it brings (step 18). */
-function FieldInfo({ scene, strip, sources, onClose, onOpen, onGo }: FieldInfoProps) {
+export function FieldInfo({ strip, world }: FieldInfoProps) {
+    const { scene, sources, onClose, onOpen, onGo } = world;
     const facts = factsOf(strip);
     const strips = allStrips(scene);
     const here = strips.findIndex(({ furlong, index }) => furlong === strip.furlong && index === strip.index);
@@ -104,11 +105,7 @@ function FieldInfo({ scene, strip, sources, onClose, onOpen, onGo }: FieldInfoPr
                 </dt>
                 <dd>{facts.today}</dd>
                 <dt>Bewirtschaftet von</dt>
-                <Holder
-                    onGo={onGo}
-                    scene={scene}
-                    strip={strip}
-                />
+                <Holder {...{ strip, world }} />
                 <dt>Grundherr</dt>
                 <dd>
                     {isManor
@@ -153,25 +150,10 @@ function FieldInfo({ scene, strip, sources, onClose, onOpen, onGo }: FieldInfoPr
                     Nächstes Feldstück
                 </button>
             </Steps>
+            <Links
+                ids={EXPLAINED[strip.furlong.field]}
+                world={world}
+            />
         </InfoCard>
-    );
-}
-
-interface FieldCardProps extends Omit<FieldInfoProps, 'scene' | 'strip'> {
-    scene: Scene | undefined;
-    selected: Selection | undefined;
-}
-
-/** The card of a strip, if one is chosen. */
-export function FieldCard({ scene, selected, ...rest }: FieldCardProps) {
-    const strip = scene && selected?.kind === 'field' ? stripOf(scene, selected.id) : undefined;
-    if (scene === undefined || strip === undefined) return null;
-    return (
-        <FieldInfo
-            {...rest}
-            key={selected?.id}
-            scene={scene}
-            strip={strip}
-        />
     );
 }

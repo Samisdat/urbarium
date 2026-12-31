@@ -78,7 +78,7 @@ test('the oblique view turns and comes closer with buttons', async ({ page }) =>
 });
 
 test('a tap on a field opens its card, and the keyboard reaches the fields too', async ({ page }) => {
-    await page.goto('/karte?ansicht=luftbild#364442,5680985,0.50');
+    await page.goto('/karte?ansicht=luftbild#364473,5681029,0.50');
     const map = page.getByRole('application');
     await expect(page.getByRole('heading', { name: 'Felder' })).toBeVisible();
     await map.click();
@@ -90,4 +90,36 @@ test('a tap on a field opens its card, and the keyboard reaches the fields too',
     await expect(page.getByRole('heading', { name: /^Haferfeld, Streifen 1 von/ })).toBeVisible();
     await page.getByRole('button', { name: 'Nächstes Feldstück' }).press('Enter');
     await expect(page.getByRole('heading', { name: /^Haferfeld, Streifen 2 von/ })).toBeVisible();
+});
+
+test('a hen leads to its farm, the farm to the village and the village to its lord', async ({ page }) => {
+    await page.goto('/karte?ansicht=luftbild#364345,5680716,0.12');
+    await expect(page.getByRole('heading', { name: 'Almanach' })).toBeVisible();
+    await page.getByRole('application').click();
+    const card = page.getByRole('dialog');
+    await expect(card.getByRole('heading', { name: '6 Hühner' })).toBeVisible();
+    await expect(card.getByText('Fleisch und Eier')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Hof an der Straße' }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Was hier steht' })).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Düssel', exact: true }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Wer hatte hier etwas zu sagen?' })).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Graf Wilhelm I. von Berg' }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Wilhelm I. von Berg' })).toBeVisible();
+    await expect(page).toHaveURL(/ansicht=luftbild#3643\d\d,56807\d\d/);
+    await card.getByRole('button', { name: 'Zurück' }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Düssel', exact: true })).toBeVisible();
+});
+
+test('the almanac opens from the list and leads from one entry to the next', async ({ page }) => {
+    await page.goto(`/karte?ansicht=plan${VILLAGE}`);
+    await page.getByText(/^Wald \(\d+\)$/).click();
+    await page.getByRole('button', { name: 'Niederwald' }).press('Enter');
+    const card = page.getByRole('dialog');
+    await expect(card.getByText('Was ist das?')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Kalk', exact: true }).press('Enter');
+    await expect(card.getByText('Wofür braucht man Kalk?')).toBeVisible();
 });

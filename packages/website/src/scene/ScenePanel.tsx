@@ -1,15 +1,14 @@
 import { SourceLink } from '../map/Certainty.tsx';
 import { Credits } from '../map/Credits.tsx';
-import { farmlandOf } from './farmland.ts';
+import { AlmanacList } from './AlmanacList.tsx';
 import { Fields } from './Fields.tsx';
-import { middleOf, placesOf } from './labels.ts';
+import { middleOf, nameOf, placesOf } from './labels.ts';
 import { List } from './List.ts';
-import { Projected } from './Projected.tsx';
 
 import type { Selection } from '../map/InfoCard.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
 import type { ViewId } from './views.ts';
-import type { Projection, Source } from '@urbarium/data';
+import type { AlmanacEntry, Source } from '@urbarium/data';
 import type { Origin, Part, Scene } from '@urbarium/scene';
 
 /** Somebody a source names, with the place it connects them to. */
@@ -66,59 +65,54 @@ interface ScenePanelProps {
     scene: Scene | undefined;
     hasFailed: boolean;
     witnesses: readonly Witness[];
-    projections: readonly Projection[];
-    supplies: Record<string, readonly string[]>;
+    almanac: readonly AlmanacEntry[];
     sources: Record<string, Source>;
     onGo: (target: MapTarget) => void;
     onSelect: (selection: Selection) => void;
 }
 
-export function ScenePanel({
-    view,
-    scene,
-    hasFailed,
-    witnesses,
-    projections,
-    supplies,
-    sources,
-    onGo,
-    onSelect,
-}: ScenePanelProps) {
+export function ScenePanel({ view, scene, hasFailed, witnesses, almanac, sources, onGo, onSelect }: ScenePanelProps) {
     const { title, text } = TEXT[view];
     if (scene === undefined) {
         return <output>{hasFailed ? 'Die Szene lässt sich gerade nicht laden.' : 'Die Szene wird geladen.'}</output>;
     }
-    const places = placesOf(scene).filter(({ projection }) => projection === undefined);
-    const farmland = farmlandOf(scene.furlongs);
     return (
         <>
             <h2>{title}</h2>
             <p>{text}</p>
             <p>
-                {scene.name}, {scene.day} {scene.year}. Das Dorf ist bisher das einzige mit einer eigenen Szene.
+                {scene.name}, {scene.day} {scene.year}. Tippe an, was du siehst: ein Huhn, ein Haus, ein Feld. Von dort
+                geht es weiter zum Hof, zum Dorf und zu den Herren.
             </p>
             <p>
                 Die Höfe im Dorf teilen sich drei Felder. Jeder hat eigene Streifen darin, alle halten sich an denselben
                 Plan. Weide und Wald nutzen sie gemeinsam.
             </p>
             <h2>Was hier steht</h2>
+            <p>„Hochgerechnet“ heißt: Keine Quelle nennt es hier, aber in der Gegend muss es das gegeben haben.</p>
             <List>
-                {places.map(part => (
+                <li>
+                    <button
+                        onClick={() => onSelect({ kind: 'village', id: scene.id })}
+                        type="button"
+                    >
+                        Das ganze Dorf
+                    </button>
+                    <small>Wer hier lebte und wer etwas zu sagen hatte. Dazu Wege und Bäche.</small>
+                </li>
+                {placesOf(scene).map(part => (
                     <li key={part.id}>
                         <button
                             onClick={() => {
                                 const [east, north] = middleOf(part);
+                                onSelect({ kind: 'part', id: part.id });
                                 onGo({ east, north });
                             }}
                             type="button"
                         >
-                            {part.name}
+                            {nameOf(part)}
                         </button>
                         <small>{part.reason}</small>
-                        {farmland[part.id] !== undefined && <small>{farmland[part.id]}</small>}
-                        {supplies[part.id]?.map(line => (
-                            <small key={line}>{line}</small>
-                        ))}
                         {view === 'plan' && <small>Dinge: {originsOf(part)}</small>}
                     </li>
                 ))}
@@ -128,11 +122,9 @@ export function ScenePanel({
                 onSelect={onSelect}
                 scene={scene}
             />
-            <Projected
-                onGo={onGo}
-                projections={projections}
-                scene={scene}
-                sources={sources}
+            <AlmanacList
+                almanac={almanac}
+                onSelect={onSelect}
             />
             {view === 'plan' && (
                 <>

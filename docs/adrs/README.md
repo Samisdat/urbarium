@@ -46,3 +46,4 @@
 | [0042](0042-patron-und-kirchweih.md) | Patron und Kirchweih einer Kirche | Vorgeschlagen |
 | [0043](0043-tag-im-jahr.md) | Der 12. August und zehn Tage im Jahr | Akzeptiert |
 | [0044](0044-neun-haushalte.md) | Neun Haushalte im Dorf Düssel, Bauern teilen sich ein Gespann | Akzeptiert |
+| [0045](0045-almanach.md) | Alles in einer Szene ist antippbar und führt in einen Almanach | Vorgeschlagen |

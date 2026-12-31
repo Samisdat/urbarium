@@ -1,5 +1,6 @@
 export { FARMS, grainOf, needOf } from './economy.ts';
 export { loadDataset } from './load.ts';
+export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Delivery } from './delivery.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
 export type { Fix } from './fix.ts';

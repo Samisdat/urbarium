@@ -258,6 +258,7 @@ export function PlanLayer({ camera, scene }: { camera: Camera; scene: Scene }) {
                 .map(({ id, name, spot: { left, top } }) => (
                     <text
                         key={id}
+                        data-part={id}
                         x={left}
                         y={top}
                     >

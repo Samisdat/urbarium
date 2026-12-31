@@ -78,6 +78,8 @@ export type ThingKind = (typeof KINDS)[number];
 const common = {
     id,
     kind: z.enum(KINDS),
+    /** Its own name, for brooks and roads. */
+    name: z.string().min(1).optional(),
     origin: z.enum(ORIGINS),
     /** Why it is here, for things that rest on a source. */
     reason: z.string().min(1).optional(),

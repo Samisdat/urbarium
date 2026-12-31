@@ -1,10 +1,9 @@
 import { styled } from '@linaria/react';
-import { stripAt } from '@urbarium/scene';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { idOf } from '../scene/field.ts';
 import { MissingNote } from '../scene/MissingNote.tsx';
 import { PlanLegend } from '../scene/PlanLegend.tsx';
+import { selectionAt } from '../scene/things.ts';
 import { isOnSite } from '../scene/views.ts';
 import { middleOf, visibleBounds } from './camera.ts';
 import { MapLayers } from './MapLayers.tsx';
@@ -12,6 +11,7 @@ import { startOn, CLOSEST } from './start.ts';
 import { useCamera } from './useCamera.ts';
 
 import type { MapContent } from './MapLayers.tsx';
+import type { Position } from '@urbarium/scene';
 import type { KeyboardEvent, MouseEvent } from 'react';
 
 const DOUBLE_CLICK_MS = 280;
@@ -169,20 +169,23 @@ export function MapView(props: MapViewProps) {
                 onSelect({ kind: 'line', id: line });
                 return;
             }
+            const part = event.target.closest('[data-part]')?.getAttribute('data-part');
+            if (part != null) {
+                onSelect({ kind: 'part', id: part });
+                return;
+            }
         }
         const { left, top } = event.currentTarget.getBoundingClientRect();
         const offset = { x: event.clientX - left - size.width / 2, y: event.clientY - top - size.height / 2 };
         const { west, north } = visibleBounds(camera, size);
-        const strip =
-            isMap || scene === undefined
-                ? undefined
-                : stripAt(scene.furlongs, [
-                      west + (event.clientX - left) / camera.scale,
-                      north - (event.clientY - top) / camera.scale,
-                  ]);
+        const spot: Position = [
+            west + (event.clientX - left) / camera.scale,
+            north - (event.clientY - top) / camera.scale,
+        ];
+        const found = isMap || scene === undefined ? undefined : selectionAt(scene, spot, 1 / camera.scale);
         pendingClick.current = window.setTimeout(() => {
             actions.panBy(offset.x, offset.y);
-            if (strip !== undefined) onSelect({ kind: 'field', id: idOf(strip) });
+            if (found !== undefined) onSelect(found);
         }, DOUBLE_CLICK_MS);
     };
 

@@ -13,6 +13,15 @@ const SIGHT = 1500;
 
 const RED_BAND = new MeshBasicMaterial({ color: RED, side: DoubleSide });
 
+/** Metres: a field needs a broad edge to be seen, around a hen it would hide the hen. */
+function bandOf(ring: readonly Position[]): number {
+    const around = ring.reduce((sum, [x, y], index) => {
+        const [ax, ay] = ring.at(index - 1) ?? [x, y];
+        return sum + Math.hypot(x - ax, y - ay);
+    }, 0);
+    return Math.min(2.4, Math.max(0.45, around / 90));
+}
+
 /** A band along the edge of a piece of ground. Lines in WebGL are only a pixel wide. */
 function makeMark(ring: readonly Position[], width: number, height: Height): Mesh {
     const positions: number[] = [];
@@ -38,7 +47,7 @@ function makeMark(ring: readonly Position[], width: number, height: Height): Mes
     return new Mesh(geometry, RED_BAND);
 }
 
-/** Draws an edge around pieces of ground instead of the ones before. The first one is the chosen one. */
+/** Draws an edge around things and pieces of ground instead of the ones before. The first one is the chosen one. */
 export function marker(world: World, height: Height) {
     let marks: Mesh[] = [];
     return (rings: readonly Position[][]) => {
@@ -46,7 +55,7 @@ export function marker(world: World, height: Height) {
             world.remove(old);
             old.geometry.dispose();
         }
-        marks = rings.map((ring, index) => makeMark(ring, index === 0 ? 2.4 : 0.8, height));
+        marks = rings.map((ring, index) => makeMark(ring, bandOf(ring) / (index === 0 ? 1 : 3), height));
         if (marks.length > 0) world.add(...marks);
     };
 }

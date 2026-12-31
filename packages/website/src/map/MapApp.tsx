@@ -11,6 +11,7 @@ import { AttestedSwitch } from './AttestedSwitch.tsx';
 import { EmbroideryDefs } from './Embroidery.tsx';
 import { Entries } from './Entries.tsx';
 import { Frieze } from './Frieze.tsx';
+import { BackContext } from './InfoCard.tsx';
 import { LayerSwitches } from './LayerSwitches.tsx';
 import { Notes } from './Notes.tsx';
 import { SelectedCard } from './SelectedCard.tsx';
@@ -20,7 +21,20 @@ import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
 import type { LandShares } from './LandUseNote.tsx';
-import type { Correction, Family, Line, Lord, Method, Person, Place, Projection, Source, Trade } from '@urbarium/data';
+import type {
+    AlmanacEntry,
+    Correction,
+    Family,
+    Line,
+    Lord,
+    Method,
+    Person,
+    Place,
+    Projection,
+    Source,
+    Trade,
+    Village,
+} from '@urbarium/data';
 
 const Layout = styled.main`
     display: grid;
@@ -83,6 +97,8 @@ interface MapAppProps {
     site: Site;
     witnesses: readonly Witness[];
     projections: readonly Projection[];
+    almanac: readonly AlmanacEntry[];
+    villages: readonly Village[];
     /** What every farm of the village grows, gets and gives, in words. */
     supplies: Record<string, readonly string[]>;
     landUse: LandShares;
@@ -103,9 +119,10 @@ export function MapApp(props: MapAppProps) {
     const { landUse, places, lines, corrections, sources, people, families, spots, methods } = props;
     const map = useSelection(places, lines, people);
     const { view, changeView } = useView();
-    const { scene, hasFailed } = useScene(view === 'karte' ? undefined : props.site.id);
+    const isMap = view === 'karte';
+    const { scene, hasFailed } = useScene(isMap ? undefined : props.site.id);
     const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
-    const directory: Directory = { people, families, spots, shown, sources, open: map.show };
+    const directory: Directory = { people, families, spots, shown, sources, open: isMap ? map.show : map.open };
     const { selected, close } = map;
 
     return (
@@ -128,20 +145,19 @@ export function MapApp(props: MapAppProps) {
                 <Panel inert={selected !== undefined}>
                     <h1>urbarium</h1>
                     <p>Wie es 1303 gewesen sein könnte, mit Belegen von 1250 bis 1350.</p>
-                    {view !== 'karte' && (
+                    {!isMap && (
                         <ScenePanel
                             hasFailed={hasFailed}
                             onGo={map.goTo}
                             onSelect={map.open}
-                            projections={props.projections}
-                            supplies={props.supplies}
+                            almanac={props.almanac}
                             scene={scene}
                             sources={sources}
                             view={view}
                             witnesses={props.witnesses}
                         />
                     )}
-                    {view === 'karte' && (
+                    {isMap && (
                         <>
                             <Entries
                                 directory={directory}
@@ -169,14 +185,16 @@ export function MapApp(props: MapAppProps) {
                         </>
                     )}
                 </Panel>
-                <SelectedCard
-                    {...props}
-                    directory={directory}
-                    onClose={close}
-                    onGo={map.goTo}
-                    scene={scene}
-                    selected={selected}
-                />
+                <BackContext value={map.back}>
+                    <SelectedCard
+                        {...props}
+                        directory={directory}
+                        onClose={close}
+                        onGo={map.goTo}
+                        scene={scene}
+                        selected={selected}
+                    />
+                </BackContext>
             </Side>
             <Frieze id="frieze-bottom" />
         </Layout>

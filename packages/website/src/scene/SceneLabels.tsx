@@ -18,6 +18,11 @@ export const SceneLabel = styled.span`
     line-height: 1.5;
     white-space: nowrap;
     pointer-events: none;
+
+    &[data-part] {
+        cursor: pointer;
+        pointer-events: auto;
+    }
 `;
 
 /** Names over the aerial view. The panel holds the same ones for keyboard and screen reader. */
@@ -35,6 +40,7 @@ export function SceneLabels({ camera, scene }: { camera: Camera; scene: Scene })
                 .map(({ id, name, spot: { left, top } }) => (
                     <SceneLabel
                         key={id}
+                        data-part={id}
                         style={{ transform: `translate(${left}px, ${top}px) translateX(-50%)` }}
                     >
                         {name}

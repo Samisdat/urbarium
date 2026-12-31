@@ -9,6 +9,7 @@
     {
       "id": "duessel",
       "kind": "fluss",
+      "name": "Düssel",
       "origin": "erschlossen",
       "line": [
         [364839, 5681298],
@@ -71,6 +72,7 @@
     {
       "id": "holzer-bach",
       "kind": "bach",
+      "name": "Holzer Bach",
       "origin": "erschlossen",
       "line": [
         [364022, 5681178],
@@ -149,6 +151,7 @@
     {
       "id": "hauptstrasse",
       "kind": "weg",
+      "name": "Straße durch Düssel",
       "origin": "erschlossen",
       "line": [
         [364283.6, 5680670],
@@ -203,6 +206,7 @@
     {
       "id": "weg-schoellersheide",
       "kind": "weg",
+      "name": "Weg zur Schöllersheide",
       "origin": "erschlossen",
       "line": [
         [364283.6, 5680670],
@@ -229,6 +233,7 @@
     {
       "id": "weg-sued",
       "kind": "weg",
+      "name": "Weg nach Süden",
       "origin": "erschlossen",
       "line": [
         [364283.6, 5680670],
@@ -259,6 +264,7 @@
     {
       "id": "kirchgasse",
       "kind": "weg",
+      "name": "Kirchgasse",
       "origin": "erschlossen",
       "line": [
         [364387.1, 5680715.7],
@@ -301,6 +307,7 @@
     {
       "id": "westgasse",
       "kind": "weg",
+      "name": "Westgasse",
       "origin": "erschlossen",
       "line": [
         [364230, 5680812.9],
@@ -323,6 +330,7 @@
     {
       "id": "hintergasse",
       "kind": "weg",
+      "name": "Hintergasse",
       "origin": "erschlossen",
       "line": [
         [364342.5, 5680759.3],
@@ -349,6 +357,7 @@
     {
       "id": "feldweg-nord",
       "kind": "weg",
+      "name": "Feldweg nach Norden",
       "origin": "ergaenzt",
       "line": [
         [364392.5, 5680920],
@@ -374,6 +383,7 @@
     {
       "id": "feldweg-hinten",
       "kind": "weg",
+      "name": "Feldweg zum Wald",
       "origin": "ergaenzt",
       "line": [
         [364343.6, 5680920],
@@ -395,6 +405,7 @@
     {
       "id": "feldweg-west",
       "kind": "weg",
+      "name": "Feldweg nach Westen",
       "origin": "ergaenzt",
       "line": [
         [364230, 5680813],
@@ -420,6 +431,7 @@
     {
       "id": "weg-zur-kirche",
       "kind": "weg",
+      "name": "Weg zur Kirche",
       "origin": "ergaenzt",
       "line": [
         [364377.5, 5680724],
@@ -432,6 +444,7 @@
     {
       "id": "weg-zum-hof",
       "kind": "weg",
+      "name": "Weg zum Hof zu Düssel",
       "origin": "ergaenzt",
       "line": [
         [364414, 5680794],
@@ -651,6 +664,7 @@
     {
       "id": "kalkweg",
       "kind": "weg",
+      "name": "Kalkweg",
       "origin": "ergaenzt",
       "line": [
         [364722, 5680781],
@@ -668,6 +682,7 @@
     {
       "id": "zulauf",
       "kind": "muehlgraben",
+      "name": "Zulauf zum Burggraben",
       "origin": "ergaenzt",
       "line": [
         [364549, 5680857],

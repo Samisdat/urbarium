@@ -1,14 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
+import { assumptionErrors } from './assumption.ts';
 import { readPosts } from './blog.ts';
-import { readDeliveries } from './delivery.ts';
+import { readDailyLife } from './daily.ts';
 import { parseSaint } from './feast.ts';
 import { collectFindings, contradictions, parseFinding, parseRule } from './finding.ts';
 import { parseFix, sourcesOfFix } from './fix.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
-import { unknownMethods } from './method.ts';
 import { misfitsOf } from './misfit.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
@@ -22,9 +22,10 @@ import { quotesOutOfBounds, readSources } from './source.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
+import type { AlmanacEntry, Village } from './almanac.ts';
 import type { BlogPost } from './blog.ts';
 import type { Delivery } from './delivery.ts';
-import type { Findings, Rule } from './finding.ts';
+import type { Findings } from './finding.ts';
 import type { Fix } from './fix.ts';
 import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
@@ -103,6 +104,9 @@ export interface Dataset {
     projections: Projection[];
     /** Grain owed without a source for the amount (step 20). */
     deliveries: Delivery[];
+    /** What things were for, and who had a say in the villages with a scene. */
+    almanac: AlmanacEntry[];
+    villages: Village[];
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
     /** Articles on how the map is made (ADR 0031). */
@@ -161,24 +165,6 @@ function parseFarms(id: string, json: string) {
     return { id, sources: properties.sources, points: geometry.coordinates };
 }
 
-/** Every assumption names an article that explains it (ADR 0031). */
-const assumptionErrors = (
-    period: Period,
-    places: readonly Place[],
-    rules: readonly Rule[],
-    lines: readonly Line[],
-    methods: readonly Method[]
-) =>
-    unknownMethods(
-        [
-            { id: `periods/${period.year}`, method: period.method },
-            ...places.map(({ id, residents }) => ({ id: `places/${id}`, method: residents?.statement.method })),
-            ...rules.map(({ id, method }) => ({ id: `rules/${id}`, method })),
-            ...lines.map(({ id, course }) => ({ id: `lines/${id}`, method: course.method })),
-        ],
-        methods
-    );
-
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string, year?: number): Dataset {
     const period = readPeriod(root, year);
@@ -211,8 +197,8 @@ export function loadDataset(root: string, year?: number): Dataset {
     const { lords, people, families } = society;
     errors.push(...society.errors);
     errors.push(...misfitsOf(places, lords, placeExists));
-    const delivered = readDeliveries({ readAll, placeExists, lords });
-    errors.push(...delivered.errors);
+    const daily = readDailyLife({ readAll, placeExists, lords });
+    errors.push(...daily.errors);
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
     errors.push(...misfits);
@@ -257,7 +243,7 @@ export function loadDataset(root: string, year?: number): Dataset {
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
-        ...delivered.references,
+        ...daily.references,
         ...projections.flatMap(referencesOfProjection),
         ...fixes.flatMap(fix => sourcesOfFix(fix).map(source => ({ id: `fixes/${fix.id}`, source }))),
         ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
@@ -283,7 +269,7 @@ export function loadDataset(root: string, year?: number): Dataset {
         farms,
         findings,
         projections,
-        deliveries: delivered.deliveries,
+        ...daily.entries,
         lords,
         sources,
         methods,
