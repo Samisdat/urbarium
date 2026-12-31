@@ -45,7 +45,7 @@ pnpm --filter @urbarium/tiles download
 pnpm --filter @urbarium/tiles download blatt 360-5680
 ```
 
-- Holt Höhen und Uraufnahme für ein Blatt mit 2 km Rand auf jeder Seite. Was
+- Holt Höhen und Uraufnahme für ein Blatt mit 3 km Rand auf jeder Seite. Was
   schon in `download` liegt, wird nicht noch einmal geholt.
 - Ergebnis: `download/blatt-360-5680.tar.gz` mit den Höhen im Raster 10 m als
   ein Bild (16 Bit, Dezimeter, 0 heißt unbekannt), der Uraufnahme und den

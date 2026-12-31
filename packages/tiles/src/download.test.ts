@@ -55,16 +55,16 @@ describe('jobs', () => {
 });
 
 describe('sheets', () => {
-    it('come with 2 km around them, but not beyond the square', () => {
+    it('come with 3 km around them, but not beyond the square', () => {
         const area = sheetArea('360-5680');
-        expect(area).toEqual({ west: 358_000, east: 372_000, south: 5_678_000, north: 5_692_000 });
-        expect(sheetArea('390-5700')).toEqual({ west: 388_000, east: 395_000, south: 5_698_000, north: 5_703_000 });
+        expect(area).toEqual({ west: 357_000, east: 373_000, south: 5_677_000, north: 5_693_000 });
+        expect(sheetArea('390-5700')).toEqual({ west: 387_000, east: 395_000, south: 5_697_000, north: 5_703_000 });
         for (const name of ['364-5680', '500-5680', 'duessel', '']) expect(() => sheetArea(name)).toThrow('kein Blatt');
     });
 
     it('need only the blocks that reach into them', () => {
         const { heights, maps } = sheetBlocks(sheetArea('360-5680'));
-        expect([heights.length, maps.length]).toEqual([64, 12]);
+        expect([heights.length, maps.length]).toEqual([64, 16]);
     });
 });
 

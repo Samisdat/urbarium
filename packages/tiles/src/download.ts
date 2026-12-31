@@ -71,7 +71,7 @@ export const allJobs = (layer: string): { heights: Job[]; maps: Job[] } => ({
 
 const SHEET = 10_000;
 /** Brooks and contour lines need the land around a sheet. Düssel also lies only 750 m from the edge of its own. */
-const SHEET_MARGIN = 2000;
+const SHEET_MARGIN = 3000;
 
 /** "360-5680" with a margin on every side, as far as the square reaches. */
 export function sheetArea(name: string): Bounds {
