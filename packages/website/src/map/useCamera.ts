@@ -4,7 +4,7 @@ import { select } from 'd3-selection';
 import { zoom, zoomIdentity, zoomTransform } from 'd3-zoom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { cameraAt, fromHash, SCALE, toHash, WORLD } from './camera.ts';
+import { cameraAt, fromHash, middleOf, SCALE, toHash, WORLD } from './camera.ts';
 
 import type { Camera, Size } from './camera.ts';
 import type { ZoomBehavior } from 'd3-zoom';
@@ -36,6 +36,11 @@ export interface CameraOptions {
     /** Changes where the map begins, for example because a view exists only in one village. */
     start?: (camera: Camera, size: Size) => Camera;
 }
+interface Aim {
+    east: number;
+    north: number;
+    scale: number;
+}
 const NO_OPTIONS: CameraOptions = {};
 
 /** Pan and zoom with d3-zoom. The camera is React state and is mirrored into the URL when the map comes to rest. */
@@ -44,6 +49,9 @@ export function useCamera(element: HTMLElement | null, { most = SCALE.max, start
     const [camera, setCamera] = useState<Camera>();
     const behavior = useRef<ZoomBehavior<HTMLElement, unknown>>(null);
     const measured = size !== undefined;
+    /** Where a movement under way will end. */
+    const aim = useRef<Aim>(undefined);
+    const oldSize = useRef<Size>(undefined);
 
     useEffect(() => {
         if (element === null || !measured) return undefined;
@@ -61,6 +69,7 @@ export function useCamera(element: HTMLElement | null, { most = SCALE.max, start
             .clickDistance(6)
             .on('zoom', ({ transform }) => setCamera({ x: transform.x, y: transform.y, scale: transform.k }))
             .on('end', ({ transform }) => {
+                aim.current = undefined;
                 const hash = toHash({ x: transform.x, y: transform.y, scale: transform.k }, sizeOf(element));
                 history.replaceState(null, '', hash);
             });
@@ -84,18 +93,38 @@ export function useCamera(element: HTMLElement | null, { most = SCALE.max, start
         [element]
     );
 
+    // The card takes room from the map, but what was in the middle stays there.
+    useEffect(() => {
+        const before = oldSize.current;
+        oldSize.current = size;
+        const isSame = before?.width === size?.width && before?.height === size?.height;
+        if (element === null || size === undefined || before === undefined || isSame) return;
+        const goal = aim.current;
+        const { x, y, k } = zoomTransform(element);
+        const { east, north, scale } = goal ?? { ...middleOf({ x, y, scale: k }, before), scale: k };
+        const next = toTransform(cameraAt(east, north, scale, size));
+        if (goal === undefined) behavior.current?.transform(select(element), next);
+        else behavior.current?.transform(transitionOf(element), next);
+        aim.current = goal;
+    }, [element, size]);
+
     const actions = useMemo(
         () => ({
             zoomBy: (factor: number) => animate((zoomer, target) => zoomer.scaleBy(target, factor)),
             panBy: (x: number, y: number) =>
                 animate((zoomer, target) => {
-                    const { k } = zoomTransformOf(element);
+                    const { x: left, y: top, k } = zoomTransformOf(element);
+                    if (element !== null) {
+                        const camera = { x: left - x, y: top - y, scale: k };
+                        aim.current = { ...middleOf(camera, sizeOf(element)), scale: k };
+                    }
                     zoomer.translateBy(target, -x / k, -y / k);
                 }),
             showPoint: (east: number, north: number) =>
                 animate((zoomer, target) => {
                     if (element === null) return;
                     const scale = Math.max(SCALE.place, zoomTransformOf(element).k);
+                    aim.current = { east, north, scale };
                     zoomer.transform(target, toTransform(cameraAt(east, north, scale, sizeOf(element))));
                 }),
         }),

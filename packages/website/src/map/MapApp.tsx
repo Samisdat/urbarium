@@ -1,19 +1,17 @@
 'use client';
 
 import { styled } from '@linaria/react';
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import { ScenePanel } from '../scene/ScenePanel.tsx';
 import { Stage } from '../scene/Stage.tsx';
 import { useScene } from '../scene/useScene.ts';
 import { useView } from '../scene/useView.ts';
-import { AttestedSwitch } from './AttestedSwitch.tsx';
+import { LIST_BUTTON } from '../scene/ViewSwitch.tsx';
+import { Contents } from './Contents.tsx';
 import { EmbroideryDefs } from './Embroidery.tsx';
-import { Entries } from './Entries.tsx';
 import { Frieze } from './Frieze.tsx';
-import { BackContext } from './InfoCard.tsx';
-import { LayerSwitches } from './LayerSwitches.tsx';
-import { Notes } from './Notes.tsx';
+import { BackContext, Close } from './InfoCard.tsx';
 import { SelectedCard } from './SelectedCard.tsx';
 import { useSelection } from './useSelection.ts';
 
@@ -40,12 +38,22 @@ import type {
 
 const Layout = styled.main`
     display: grid;
-    grid-template-rows: auto minmax(0, 3fr) minmax(0, 2fr) auto;
+
+    /* On a phone the map has everything until somebody chooses something or asks for the list. */
+    grid-template-rows: auto minmax(0, 1fr) auto;
     height: 100dvh;
+
+    &[data-open='true'] {
+        grid-template-rows: auto minmax(0, 11fr) minmax(0, 9fr) auto;
+    }
 
     @media (width >= 800px) {
         grid-template-columns: minmax(0, 1fr) 27rem;
-        grid-template-rows: auto minmax(0, 1fr) auto;
+
+        &,
+        &[data-open='true'] {
+            grid-template-rows: auto minmax(0, 1fr) auto;
+        }
 
         > svg {
             grid-column: 1 / -1;
@@ -58,7 +66,7 @@ const Side = styled.div`
     position: relative;
     min-height: 0;
     border: solid var(--yarn-gilt);
-    border-width: 7px 0 0;
+    border-width: 4px 0 0;
     outline: 2.5px solid var(--yarn-iron-gall);
     background: var(--surface-card);
     box-shadow: inset 0 2.5px 0 var(--yarn-iron-gall);
@@ -67,6 +75,23 @@ const Side = styled.div`
         border-width: 0 0 0 7px;
         box-shadow: inset 2.5px 0 0 var(--yarn-iron-gall);
     }
+
+    @media (width < 800px) {
+        &[data-open='false'] {
+            display: none;
+        }
+    }
+`;
+
+/** Only a phone can close the list, elsewhere it stands beside the map. */
+const ListHead = styled.div`
+    position: sticky;
+    top: 0;
+    float: right;
+
+    @media (width >= 800px) {
+        display: none;
+    }
 `;
 
 const Panel = styled.div`
@@ -74,6 +99,10 @@ const Panel = styled.div`
     box-sizing: border-box;
     overflow-y: auto;
     padding: 1rem;
+
+    &:focus {
+        outline: none;
+    }
 
     h1 {
         margin: 0;
@@ -94,7 +123,7 @@ const Panel = styled.div`
     }
 `;
 
-interface MapAppProps {
+export interface MapAppProps {
     /** The village with a finished scene. */
     site: Site;
     witnesses: readonly Witness[];
@@ -120,7 +149,7 @@ interface MapAppProps {
 }
 
 export function MapApp(props: MapAppProps) {
-    const { landUse, places, lines, corrections, sources, people, families, spots, methods } = props;
+    const { places, lines, sources, people, families, spots } = props;
     const map = useSelection(places, lines, people);
     const { view, changeView } = useView();
     const isMap = view === 'karte';
@@ -136,13 +165,32 @@ export function MapApp(props: MapAppProps) {
     };
     const directory: Directory = { people, families, spots, shown, sources, open: isMap ? show : map.open };
     const { selected, close } = map;
+    const [isListOpen, setListOpen] = useState(false);
+    const panel = useRef<HTMLDivElement>(null);
+    const isOpen = isListOpen || selected !== undefined;
+    const closeList = () => {
+        flushSync(() => setListOpen(false));
+        document.getElementById(LIST_BUTTON)?.focus();
+    };
+    const toggleList = () => {
+        if (isListOpen && selected === undefined) {
+            closeList();
+            return;
+        }
+        // Whoever asks for the list while a card lies over it wants the card gone.
+        flushSync(() => setListOpen(true));
+        close();
+        panel.current?.focus();
+    };
 
     return (
-        <Layout>
+        <Layout data-open={isOpen}>
             <EmbroideryDefs />
             <Frieze id="frieze" />
             <Stage
+                isListOpen={isListOpen}
                 lines={map.shownLines}
+                onToggleList={toggleList}
                 onChangeView={changeView}
                 onSelect={map.open}
                 places={map.shownPlaces}
@@ -153,52 +201,32 @@ export function MapApp(props: MapAppProps) {
                 target={map.target}
                 view={view}
             />
-            <Side>
-                <Panel inert={selected !== undefined}>
-                    <h1>urbarium</h1>
-                    <p>Wie es 1303 gewesen sein könnte, mit Belegen von 1250 bis 1350.</p>
-                    {!isMap && (
-                        <ScenePanel
-                            hasFailed={hasFailed}
-                            onGo={map.goTo}
-                            onSelect={map.open}
-                            almanac={props.almanac}
-                            scene={scene}
-                            sources={sources}
-                            attestedOnly={map.attestedOnly}
-                            onToggleAttested={map.toggleAttested}
-                            view={view}
-                            witnesses={props.witnesses}
-                        />
-                    )}
-                    {isMap && (
-                        <>
-                            <Entries
-                                directory={directory}
-                                lines={lines}
-                                places={places}
-                                residents={map.attestedOnly ? [] : props.residents}
-                            >
-                                <LayerSwitches
-                                    hidden={map.hidden}
-                                    lines={lines}
-                                    onToggle={map.toggleLayer}
-                                />
-                                <AttestedSwitch
-                                    checked={map.attestedOnly}
-                                    lines={lines}
-                                    onToggle={map.toggleAttested}
-                                    places={places}
-                                />
-                            </Entries>
-                            <Notes
-                                corrections={corrections}
-                                methods={methods}
-                                landUse={landUse}
-                                sources={sources}
-                            />
-                        </>
-                    )}
+            <Side data-open={isOpen}>
+                <Panel
+                    ref={panel}
+                    inert={selected !== undefined}
+                    onKeyDown={event => {
+                        if (event.key === 'Escape') closeList();
+                    }}
+                    tabIndex={-1}
+                >
+                    <ListHead>
+                        <Close
+                            aria-label="Liste schließen"
+                            onClick={closeList}
+                            type="button"
+                        >
+                            ×
+                        </Close>
+                    </ListHead>
+                    <Contents
+                        {...props}
+                        directory={directory}
+                        hasFailed={hasFailed}
+                        map={map}
+                        scene={scene}
+                        view={view}
+                    />
                 </Panel>
                 <BackContext value={map.back}>
                     <SelectedCard

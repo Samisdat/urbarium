@@ -5,12 +5,26 @@ import { Motif } from './Embroidery.tsx';
 
 const REPEATS = 12;
 const HEIGHT = 46;
+/** Half as high on a phone, where the map needs the room. */
+const NARROW = HEIGHT / 2;
 
 const Strip = styled.svg`
     display: block;
     width: 100%;
     height: ${HEIGHT}px;
     background: var(--surface-map);
+
+    > g {
+        transform: scale(${HEIGHT / FRIEZE.height});
+    }
+
+    @media (width < 800px) {
+        height: ${NARROW}px;
+
+        > g {
+            transform: scale(${NARROW / FRIEZE.height});
+        }
+    }
 `;
 
 /** Lions and birds between slanted bars, as along the edges of the Bayeux embroidery. */
@@ -20,7 +34,7 @@ export function Frieze({ id }: { id: string }) {
             aria-hidden="true"
             preserveAspectRatio="xMidYMid slice"
         >
-            <g transform={`scale(${HEIGHT / FRIEZE.height})`}>
+            <g>
                 <Motif
                     id={id}
                     markup={frieze}

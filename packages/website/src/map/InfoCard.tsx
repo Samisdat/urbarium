@@ -92,7 +92,7 @@ const Card = styled.dialog`
     }
 `;
 
-const Close = styled.button`
+export const Close = styled.button`
     flex: none;
     width: 44px;
     height: 44px;

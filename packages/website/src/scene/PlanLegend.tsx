@@ -1,4 +1,5 @@
 import { styled } from '@linaria/react';
+import { useState } from 'react';
 
 import { PlanDrawing } from './PlanLayer.tsx';
 
@@ -32,8 +33,45 @@ const Box = styled.aside`
         gap: 0.5rem;
     }
 
-    @media (width < 40rem) {
+    button {
+        display: none;
+    }
+
+    /* Folded on a phone. That it is a reconstruction and how long a metre is always stay. */
+    @media (width < 800px) {
+        padding: 0.15rem 0.6rem 0.4rem;
+        border-width: 1.5px;
         font-size: 0.85rem;
+
+        p {
+            margin: 0;
+        }
+
+        p span {
+            display: none;
+        }
+
+        button {
+            display: block;
+            min-height: 32px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--text-link);
+            font: inherit;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--ink-lapis);
+            outline-offset: 2px;
+        }
+
+        &:not([data-open='true']) ul {
+            display: none;
+        }
 
         ul {
             display: flex;
@@ -70,11 +108,23 @@ const barOf = (scale: number) => [100, 50, 20, 10, 5].find(metres => metres * sc
 /** The plan never shows without it (step 19). North is always up. */
 export function PlanLegend({ scale }: { scale: number }) {
     const metres = barOf(scale);
+    const [isOpen, setOpen] = useState(false);
     return (
-        <Box aria-label="Legende">
+        <Box
+            aria-label="Legende"
+            data-open={isOpen}
+        >
             <p>
-                <strong>Rekonstruktion, kein Grabungsplan.</strong> Norden ist oben.
+                <strong>Rekonstruktion, kein Grabungsplan.</strong>
+                <span> Norden ist oben.</span>
             </p>
+            <button
+                aria-expanded={isOpen}
+                onClick={() => setOpen(!isOpen)}
+                type="button"
+            >
+                {isOpen ? 'Linien ausblenden' : 'Was die Linien heißen'}
+            </button>
             <ul>
                 {LINES.map(({ id, text }) => (
                     <li key={id}>

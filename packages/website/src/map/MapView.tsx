@@ -7,6 +7,7 @@ import { selectionAt } from '../scene/things.ts';
 import { isOnSite } from '../scene/views.ts';
 import { middleOf, visibleBounds } from './camera.ts';
 import { MapLayers } from './MapLayers.tsx';
+import { pill } from './pill.ts';
 import { startOn, CLOSEST } from './start.ts';
 import { useCamera } from './useCamera.ts';
 
@@ -69,26 +70,29 @@ const Zoom = styled.div`
     right: 12px;
     bottom: 12px;
     display: grid;
-    gap: 8px;
 
-    button {
-        width: 44px;
-        height: 44px;
-        border: 2.5px solid var(--yarn-iron-gall);
-        border-radius: 6px;
-        background: var(--surface-card);
-        box-shadow: inset 0 0 0 2.5px var(--yarn-gilt);
-        color: var(--ink-madder);
-        font:
-            700 26px/1 Almendra,
-            Georgia,
-            serif;
-        cursor: pointer;
-    }
+    @media (width >= 800px) {
+        gap: 8px;
 
-    button:focus-visible {
-        outline: 3px solid var(--ink-lapis);
-        outline-offset: 2px;
+        button {
+            width: 44px;
+            height: 44px;
+            border: 2.5px solid var(--yarn-iron-gall);
+            border-radius: 6px;
+            background: var(--surface-card);
+            box-shadow: inset 0 0 0 2.5px var(--yarn-gilt);
+            color: var(--ink-madder);
+            font:
+                700 26px/1 Almendra,
+                Georgia,
+                serif;
+            cursor: pointer;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--ink-lapis);
+            outline-offset: 2px;
+        }
     }
 `;
 
@@ -104,7 +108,7 @@ interface MapViewProps extends MapContent {
 
 function ZoomButtons({ onZoom }: { onZoom: (factor: number) => void }) {
     return (
-        <Zoom>
+        <Zoom className={pill}>
             <button
                 aria-label="Vergrößern"
                 onClick={() => onZoom(ZOOM_STEP)}

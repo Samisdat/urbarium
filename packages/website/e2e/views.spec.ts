@@ -1,10 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { openList, openViews } from './phone.ts';
+
 import type { Page } from '@playwright/test';
 
 const VILLAGE = '#364385,5680760,0.50';
-const switchTo = (page: Page, name: string) => page.getByRole('radio', { name, exact: true }).check({ force: true });
+async function switchTo(page: Page, name: string) {
+    await openViews(page);
+    await page.getByRole('radio', { name, exact: true }).check({ force: true });
+}
 const panelButton = (page: Page) => page.getByRole('button', { name: 'Hof zu Düssel', exact: true });
 
 async function violations(page: Page) {
@@ -25,6 +30,7 @@ for (const [id, title] of [
 ] as const) {
     test(`${title}: a link opens it, without detectable WCAG A or AA violations`, async ({ page }) => {
         await page.goto(`/karte?ansicht=${id}${VILLAGE}`);
+        await openList(page);
         await expect(page.getByRole('heading', { name: title })).toBeVisible();
         await expect(panelButton(page)).toBeVisible();
         expect(await violations(page)).toEqual([]);
@@ -44,6 +50,7 @@ test('the switch keeps the place and writes the view into the address', async ({
 
 test('the arrow keys change the view', async ({ page }) => {
     await page.goto(`/karte${VILLAGE}`);
+    await openViews(page);
     await page.getByRole('radio', { name: 'Karte', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('radio', { name: 'Luftbild', exact: true })).toBeChecked();
@@ -57,6 +64,7 @@ test('from far away the aerial view begins in the village', async ({ page }) => 
 
 test('the plan says in words what is attested', async ({ page }) => {
     await page.goto(`/karte?ansicht=plan${VILLAGE}`);
+    await openList(page);
     const church = page
         .getByRole('listitem')
         .filter({ has: page.getByRole('button', { name: 'St. Maximin', exact: true }) });
@@ -79,13 +87,14 @@ test('the oblique view turns and comes closer with buttons', async ({ page }) =>
 
 test('a tap on a field opens its card, and the keyboard reaches the fields too', async ({ page }) => {
     await page.goto('/karte?ansicht=luftbild#364473,5681029,0.50');
+    await openList(page);
     const map = page.getByRole('application');
     await expect(page.getByRole('heading', { name: 'Felder' })).toBeVisible();
     await map.click();
     await expect(page.getByRole('heading', { name: /^Brachfeld, Streifen \d+ von 10$/ })).toBeVisible();
     await expect(page.getByText('Grün von Unkraut')).toBeVisible();
     expect(await violations(page)).toEqual([]);
-    await page.getByRole('button', { name: 'Schließen' }).click();
+    await page.getByRole('button', { name: 'Schließen', exact: true }).click();
     await page.getByRole('button', { name: 'Haferfeld' }).press('Enter');
     await expect(page.getByRole('heading', { name: /^Haferfeld, Streifen 1 von/ })).toBeVisible();
     await page.getByRole('button', { name: 'Nächstes Feldstück' }).press('Enter');
@@ -94,6 +103,7 @@ test('a tap on a field opens its card, and the keyboard reaches the fields too',
 
 test('a hen leads to its farm, the farm to the village and the village to its lord', async ({ page }) => {
     await page.goto('/karte?ansicht=luftbild#364345,5680716,0.12');
+    await openList(page);
     await expect(page.getByRole('heading', { name: 'Almanach' })).toBeVisible();
     await page.getByRole('application').click();
     const card = page.getByRole('dialog');
@@ -115,6 +125,7 @@ test('a hen leads to its farm, the farm to the village and the village to its lo
 
 test('the almanac opens from the list and leads from one entry to the next', async ({ page }) => {
     await page.goto(`/karte?ansicht=plan${VILLAGE}`);
+    await openList(page);
     await page.getByText(/^Wald \(\d+\)$/).click();
     await page.getByRole('button', { name: 'Niederwald', exact: true }).press('Enter');
     const card = page.getByRole('dialog');
@@ -126,6 +137,7 @@ test('the almanac opens from the list and leads from one entry to the next', asy
 
 test('the coppice opens from the list and leafs from plot to plot', async ({ page }) => {
     await page.goto(`/karte?ansicht=luftbild${VILLAGE}`);
+    await openList(page);
     await page.getByRole('button', { name: 'Niederwald am Dorf' }).press('Enter');
     const card = page.getByRole('dialog');
     await expect(card.getByRole('heading', { name: 'Niederwald, frisch geschlagen' })).toBeVisible();
@@ -137,6 +149,7 @@ test('the coppice opens from the list and leafs from plot to plot', async ({ pag
 
 test('a farm leads to its people, one person to the next, and the switch hides them all', async ({ page }) => {
     await page.goto(`/karte?ansicht=luftbild${VILLAGE}`);
+    await openList(page);
     await page.getByRole('button', { name: 'Hof an der Straße' }).first().press('Enter');
     const card = page.getByRole('dialog');
     await card.getByRole('button', { name: 'Friedrich von der Straße' }).press('Enter');
@@ -155,6 +168,7 @@ test('a farm leads to its people, one person to the next, and the switch hides t
 
 test('the search finds invented people, says so and opens them in the village', async ({ page }) => {
     await page.goto('/karte');
+    await openList(page);
     await page.getByRole('searchbox').fill('Heidenreich');
     await expect(page.getByRole('heading', { name: 'Bewohner von Düssel, erfunden' })).toBeVisible();
     await page.getByRole('button', { name: 'Heidenreich der Schmied' }).press('Enter');

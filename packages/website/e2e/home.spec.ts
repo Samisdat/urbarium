@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { openList } from './phone.ts';
+
 import type { Page } from '@playwright/test';
 
 const map = (page: Page) => page.getByRole('application', { name: /^Karte/ });
@@ -21,6 +23,7 @@ async function openAt(page: Page, path: string) {
     await page.goto('about:blank');
     await page.goto(path);
     await expect(map(page).locator('img').first()).toBeVisible();
+    await openList(page);
 }
 
 test.beforeEach(async ({ page }) => {

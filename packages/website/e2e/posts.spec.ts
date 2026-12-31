@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { openList } from './phone.ts';
+
 import type { Page } from '@playwright/test';
 
 async function violations(page: Page) {
@@ -16,6 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('an own assumption links to the article that explains it', async ({ page }) => {
     await page.goto('/karte#363700,5680000,6');
+    await openList(page);
     await page.getByRole('button', { name: /^Hof zu Düssel/ }).click();
     const card = page.getByRole('dialog', { name: 'Hof zu Düssel' });
     await expect(card).toContainText('Eigene Annahme');

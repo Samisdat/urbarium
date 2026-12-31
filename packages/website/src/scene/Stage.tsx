@@ -40,10 +40,12 @@ interface StageProps {
     showGround: boolean;
     target: MapTarget | undefined;
     onSelect: (selection: Selection) => void;
+    isListOpen: boolean;
+    onToggleList: () => void;
 }
 
 /** One place, four views of it (ADR 0040). */
-export function Stage({ view, onChangeView, ...map }: StageProps) {
+export function Stage({ view, onChangeView, isListOpen, onToggleList, ...map }: StageProps) {
     const waiting = <Waiting>Die Schrägsicht wird geladen.</Waiting>;
     return (
         <Frame>
@@ -68,7 +70,9 @@ export function Stage({ view, onChangeView, ...map }: StageProps) {
                 />
             )}
             <ViewSwitch
+                isListOpen={isListOpen}
                 onChange={onChangeView}
+                onToggleList={onToggleList}
                 view={view}
             />
         </Frame>
