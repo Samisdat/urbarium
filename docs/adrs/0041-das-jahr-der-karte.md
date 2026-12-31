@@ -1,6 +1,6 @@
 # ADR 0041: Die Karte zeigt das Jahr 1303
 
-Datum: 2026-12-29 · Status: Vorgeschlagen
+Datum: 2026-12-29 · Status: Akzeptiert (2026-12-31)
 
 ## Kontext
 
