@@ -8,6 +8,7 @@
     "./embroidery": "./src/embroidery/index.ts"
   },
   "scripts": {
+    "aerial": "tsx scripts/aerial.ts",
     "download": "tsx scripts/download.ts",
     "model": "tsx scripts/model.ts",
     "prototype": "tsx scripts/prototype.ts",
@@ -18,6 +19,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@urbarium/data": "workspace:*",
     "@urbarium/grid": "workspace:*",
+    "@urbarium/scene": "workspace:*",
     "culori": "^4.0.2",
     "d3-array": "^3.2.4",
     "d3-contour": "^4.0.2",

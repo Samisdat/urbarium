@@ -1,0 +1,172 @@
+{
+  "id": "duessel",
+  "name": "Düssel",
+  "year": 1303,
+  "day": "12. August",
+  "landscape": "niederberg",
+  "bounds": {
+    "west": 363928,
+    "east": 364696,
+    "south": 5680472,
+    "north": 5681240
+  },
+  "centre": [364385, 5680760],
+  "farms": [
+    {
+      "id": "hof-nordwest",
+      "name": "Großer Hof an der Westgasse",
+      "at": [364311, 5680802],
+      "angle": -28,
+      "rank": "grosser-bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364300, 5680774.6],
+        [364303.6, 5680781.2],
+        [364306.2, 5680786.1],
+        [364310.1, 5680795.7]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "hof-hintergasse",
+      "name": "Hof an der Hintergasse",
+      "at": [364383, 5680827],
+      "angle": 7,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364408, 5680816],
+        [364399.5, 5680816],
+        [364389, 5680817.5],
+        [364384.5, 5680823]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "hof-nord",
+      "name": "Hof im Norden",
+      "at": [364376, 5680866],
+      "angle": 8,
+      "rank": "bauer",
+      "mirror": true,
+      "fenced": false,
+      "access": [
+        [364357.6, 5680853.6],
+        [364365, 5680854.6],
+        [364374, 5680857.5]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "kotten-ost-1",
+      "name": "Kotten an der Kirchgasse",
+      "at": [364424.5, 5680826],
+      "angle": -8,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364404.6, 5680828],
+        [364411, 5680828],
+        [364419, 5680828.6]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "kotten-ost-2",
+      "name": "Kotten im Osten",
+      "at": [364421, 5680844],
+      "angle": -8,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364399.4, 5680847],
+        [364407, 5680847],
+        [364415, 5680847.4]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "hof-strasse",
+      "name": "Hof an der Straße",
+      "at": [364340, 5680714],
+      "angle": 137,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364357, 5680744],
+        [364348.7, 5680727.7],
+        [364345, 5680723.7],
+        [364341.9, 5680720.4]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "kotten-bach",
+      "name": "Kotten am Bach",
+      "at": [364268, 5680694],
+      "angle": 65,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364293, 5680693],
+        [364278.8, 5680691.2],
+        [364273.8, 5680693.5]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "kotten-sued",
+      "name": "Kotten im Süden",
+      "at": [364433, 5680680],
+      "angle": 172,
+      "rank": "koetter",
+      "mirror": true,
+      "fenced": true,
+      "access": [
+        [364436, 5680699.6],
+        [364436.5, 5680690.6],
+        [364435.7, 5680685.2]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "hof-sued",
+      "name": "Hof im Süden",
+      "at": [364303, 5680650],
+      "angle": 242,
+      "rank": "bauer",
+      "mirror": true,
+      "fenced": true,
+      "access": [
+        [364277.5, 5680658],
+        [364290.3, 5680660.2],
+        [364295.1, 5680657.6],
+        [364299.1, 5680655.5]
+      ],
+      "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten."
+    },
+    {
+      "id": "hof-duesselaue",
+      "name": "Hof östlich der Düssel",
+      "at": [364637, 5680666],
+      "angle": 180,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364641, 5680740],
+        [364636, 5680712],
+        [364634, 5680682],
+        [364634, 5680676.5],
+        [364634, 5680672]
+      ],
+      "reason": "Hofstelle der Uraufnahme von 1846. Ob es sie 1303 schon gab, ist unbekannt."
+    }
+  ]
+}

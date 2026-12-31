@@ -6,10 +6,13 @@ import type { Bounds } from './extent.ts';
 export const TILE_SIZE = 1024;
 
 /** Metres per pixel for every zoom level (ADR 0007). */
-const RESOLUTIONS = [64, 32, 16, 8, 4, 2, 1] as const;
+const RESOLUTIONS = [64, 32, 16, 8, 4, 2, 1, 0.5, 0.25] as const;
 
-/** Levels that exist as image tiles. */
+/** Levels of the embroidered map. */
 export const TILE_LEVELS = { min: 0, max: 6 } as const;
+
+/** Levels of the aerial view. It exists only where a scene is finished (ADR 0040). */
+export const AERIAL_LEVELS = { min: 6, max: 8 } as const;
 
 /** The finest level of the overview. Finer ones exist only where farms are known (ADR 0007). */
 export const OVERVIEW_LEVEL = 4;

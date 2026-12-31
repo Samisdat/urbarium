@@ -1,0 +1,35 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { partSchema, settlementSchema } from './thing.ts';
+
+import type { Part, Scene, Settlement } from './thing.ts';
+
+const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
+
+export const settlementIds = (root: string): string[] =>
+    readdirSync(join(root, 'scenes'))
+        .filter(file => file.endsWith('.json'))
+        .map(file => file.slice(0, -5))
+        .toSorted();
+
+export const loadSettlement = (root: string, id: string): Settlement =>
+    settlementSchema.parse(read(join(root, `scenes/${id}.json`)));
+
+export function loadParts(root: string, id: string): Part[] {
+    const folder = join(root, 'scenes', id);
+    if (!existsSync(folder)) return [];
+    return readdirSync(folder)
+        .toSorted()
+        .map(file => {
+            const part = partSchema.parse(read(join(folder, file)));
+            if (`${part.id}.json` !== file) throw new Error(`scenes/${id}/${file}: „id“ ist ${part.id}`);
+            return part;
+        });
+}
+
+/** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
+export function loadScene(root: string, id: string): Scene {
+    const { farms: _, ...settlement } = loadSettlement(root, id);
+    return { ...settlement, parts: loadParts(root, id) };
+}

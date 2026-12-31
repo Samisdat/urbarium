@@ -1,0 +1,123 @@
+{
+  "id": "kotten-ost-2",
+  "name": "Kotten im Osten",
+  "kind": "hof",
+  "by": "los",
+  "rank": "koetter",
+  "landscape": "niederberg",
+  "reason": "Stelle frei angenommen. Mit elf Haushalten passt das Dorf zu den 9 bis 13 in den Daten.",
+  "things": [
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364399.4, 5680847],
+        [364407, 5680847],
+        [364415, 5680847.4]
+      ],
+      "width": 1.2
+    },
+    {
+      "id": "wohnstallhaus-1",
+      "kind": "wohnstallhaus",
+      "origin": "ergaenzt",
+      "height": 1.8,
+      "at": [364422.5, 5680847.2],
+      "angle": 352,
+      "size": [10.5, 5.8],
+      "ridge": 5.6,
+      "hip": 0.6,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "hofplatz-1",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [364422.6, 5680841.3],
+      "angle": 352,
+      "size": [9, 5]
+    },
+    {
+      "id": "garten-1",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [364414.9, 5680840.8],
+      "angle": 352,
+      "size": [6, 5.4]
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "height": 4.5,
+      "at": [364427.3, 5680838],
+      "radius": 1.8,
+      "angle": 352
+    },
+    {
+      "id": "misthaufen-1",
+      "kind": "misthaufen",
+      "origin": "ergaenzt",
+      "height": 0.63,
+      "at": [364428.8, 5680843.3],
+      "radius": 0.9,
+      "angle": 352
+    },
+    {
+      "id": "holzstapel-1",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "height": 1.1,
+      "at": [364415.2, 5680850.3],
+      "angle": 82,
+      "size": [3, 1]
+    },
+    {
+      "id": "huhn-1",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364424.8, 5680837.5],
+      "radius": 0.2,
+      "angle": 215.3
+    },
+    {
+      "id": "huhn-2",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364421.6, 5680839.6],
+      "radius": 0.2,
+      "angle": 120.2
+    },
+    {
+      "id": "huhn-3",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364421.6, 5680842.5],
+      "radius": 0.2,
+      "angle": 5.4
+    },
+    {
+      "id": "huhn-4",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364423.8, 5680839.7],
+      "radius": 0.2,
+      "angle": 40
+    },
+    {
+      "id": "schaf-1",
+      "kind": "schaf",
+      "origin": "ergaenzt",
+      "height": 0.8,
+      "at": [364424.6, 5680836.8],
+      "angle": 164.6,
+      "size": [1, 0.36]
+    }
+  ]
+}

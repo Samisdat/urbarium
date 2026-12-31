@@ -7,7 +7,8 @@ Aus den Daten wird eine Liste von Dingen mit Ort, Maßen und Herkunft. Luftbild,
 | Art | Rechnen. Gleiche Eingaben ergeben gleiche Dateien. |
 | Gebiet | Je Blatt von 10 × 10 km |
 | Braucht | alle Schritte von [01](01-gelaende.md) bis [18](18-landnutzung.md) |
-| Ergebnis | Eine Teilszene je Hof, Burg, Kirche und Dorf. Das Format ist noch offen. |
+| Ergebnis | Eine Teilszene je Hof, Burg, Kirche und Dorf in `data/scenes` |
+| Stand | Fertig für das Dorf Düssel. Der Rest des Urblatts fehlt. |
 
 ## Was in der Szene steht
 
@@ -23,6 +24,33 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 
 Nur der Plan zeigt bei Gebäuden, was belegt und was erfunden ist. Luftbild und
 Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
+
+## Stand: Düssel
+
+| Datei | Inhalt |
+| --- | --- |
+| `data/scenes/duessel.json` | Name, Mitte, Rand, Tag und die Stellen der Höfe |
+| `data/scenes/duessel/*.json` | je Teil eine Datei mit allen Dingen, ihrer Herkunft und dem Grund |
+
+- **Von Hand** (`by: hand`): Kirche, Hof zu Düssel, Pfarrhof, Wege und Bäche.
+- **Nach Regeln gewürfelt** (`by: los`): die übrigen zehn Höfe. Das Los hängt nur
+  am Namen des Hofs, ein neuer Nachbar ändert also keinen anderen.
+- `pnpm --filter @urbarium/scene draw` zeichnet Höfe, die noch keine Datei haben.
+  Mit einem Namen dahinter wird genau dieser Hof neu gezeichnet.
+- `pnpm --filter @urbarium/tiles aerial` rechnet daraus das Luftbild. Es braucht
+  einen C++-Compiler. Ein Test wird rot, wenn Bild und Szene nicht zusammenpassen.
+- Schrägsicht und Plan entstehen erst im Browser aus derselben Szene. Der Boden der
+  Schrägsicht ist das Luftbild ohne Häuser und Bäume, so zeigen beide dieselben Felder.
+
+Die Tests prüfen: Nichts liegt auf etwas anderem, jeder Hof hat einen Zugang zum
+Weg, Steinhäuser gibt es nur bei Kirche und Fronhof, Belegtes nennt seine Quelle.
+
+Noch nicht gemacht:
+
+- Felder, Wald und einzelne Bäume draußen legt noch das Luftbild selbst fest. Sie
+  stehen nicht als Dinge in der Szene, und der Plan zeigt sie nicht.
+- Das heutige Dorf blass im Plan. Dafür fehlen die Gebäudedaten des Landes.
+- Nummern an den belegten Personen. Sie stehen nur in der Liste.
 
 ## Der Plan
 
@@ -79,7 +107,8 @@ Grabungsberichten.
 - **Bäche und Wege** sind von heute abgelesen (TopPlusOpen).
 - **Kein heutiges Dorf im Bild,** weil Kartenbilder von TopPlusOpen nicht ins Repo
   gehören. Dafür braucht es die Gebäudedaten des Landes.
-- **Von Hand gezeichnet:** Die Probe kommt noch nicht aus der Szene.
+- **Von Hand gezeichnet:** Die Probe war die Vorlage. Der Plan auf der Website kommt
+  aus der Szene.
 
 ## Regeln
 

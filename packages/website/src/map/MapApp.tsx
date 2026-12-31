@@ -3,16 +3,21 @@
 import { styled } from '@linaria/react';
 import { useMemo } from 'react';
 
+import { ScenePanel } from '../scene/ScenePanel.tsx';
+import { Stage } from '../scene/Stage.tsx';
+import { useScene } from '../scene/useScene.ts';
+import { useView } from '../scene/useView.ts';
 import { AttestedSwitch } from './AttestedSwitch.tsx';
 import { EmbroideryDefs } from './Embroidery.tsx';
 import { Entries } from './Entries.tsx';
 import { Frieze } from './Frieze.tsx';
 import { LayerSwitches } from './LayerSwitches.tsx';
-import { MapView } from './MapView.tsx';
 import { Notes } from './Notes.tsx';
 import { SelectedCard } from './SelectedCard.tsx';
 import { useSelection } from './useSelection.ts';
 
+import type { Witness } from '../scene/ScenePanel.tsx';
+import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
 import type { LandShares } from './LandUseNote.tsx';
 import type { Correction, Family, Line, Lord, Method, Person, Place, Source, Trade } from '@urbarium/data';
@@ -74,6 +79,9 @@ const Panel = styled.div`
 `;
 
 interface MapAppProps {
+    /** The village with a finished scene. */
+    site: Site;
+    witnesses: readonly Witness[];
     landUse: LandShares;
     places: Place[];
     lines: Line[];
@@ -91,6 +99,8 @@ interface MapAppProps {
 export function MapApp(props: MapAppProps) {
     const { landUse, places, lines, corrections, sources, people, families, spots, methods } = props;
     const map = useSelection(places, lines, people);
+    const { view, changeView } = useView();
+    const { scene, hasFailed } = useScene(view === 'karte' ? undefined : props.site.id);
     const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
     const directory: Directory = { people, families, spots, shown, sources, open: map.show };
     const { selected, close } = map;
@@ -99,41 +109,59 @@ export function MapApp(props: MapAppProps) {
         <Layout>
             <EmbroideryDefs />
             <Frieze id="frieze" />
-            <MapView
+            <Stage
                 lines={map.shownLines}
+                onChangeView={changeView}
                 onSelect={map.open}
                 places={map.shownPlaces}
                 selected={selected}
+                scene={scene}
                 showGround={!map.attestedOnly}
+                site={props.site}
                 target={map.target}
+                view={view}
             />
             <Side>
                 <Panel inert={selected !== undefined}>
                     <h1>urbarium</h1>
                     <p>Wie es 1303 gewesen sein könnte, mit Belegen von 1250 bis 1350.</p>
-                    <Entries
-                        directory={directory}
-                        lines={lines}
-                        places={places}
-                    >
-                        <LayerSwitches
-                            hidden={map.hidden}
-                            lines={lines}
-                            onToggle={map.toggleLayer}
+                    {view !== 'karte' && (
+                        <ScenePanel
+                            hasFailed={hasFailed}
+                            onGo={map.goTo}
+                            scene={scene}
+                            sources={sources}
+                            view={view}
+                            witnesses={props.witnesses}
                         />
-                        <AttestedSwitch
-                            checked={map.attestedOnly}
-                            lines={lines}
-                            onToggle={map.toggleAttested}
-                            places={places}
-                        />
-                    </Entries>
-                    <Notes
-                        corrections={corrections}
-                        methods={methods}
-                        landUse={landUse}
-                        sources={sources}
-                    />
+                    )}
+                    {view === 'karte' && (
+                        <>
+                            <Entries
+                                directory={directory}
+                                lines={lines}
+                                places={places}
+                            >
+                                <LayerSwitches
+                                    hidden={map.hidden}
+                                    lines={lines}
+                                    onToggle={map.toggleLayer}
+                                />
+                                <AttestedSwitch
+                                    checked={map.attestedOnly}
+                                    lines={lines}
+                                    onToggle={map.toggleAttested}
+                                    places={places}
+                                />
+                            </Entries>
+                            <Notes
+                                corrections={corrections}
+                                methods={methods}
+                                landUse={landUse}
+                                sources={sources}
+                            />
+                        </>
+                    )}
                 </Panel>
                 <SelectedCard
                     {...props}

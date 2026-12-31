@@ -51,6 +51,12 @@ Liste.
 - **An der Grenze zweier Gebiete ist ein Schnitt zu sehen,** denn Wald und Äcker
   werden je Gebiet geschätzt. Das ist noch offen.
 
+### Luftbild
+
+Das Luftbild (ADR 0040) nutzt dasselbe Raster mit den Stufen 6 bis 8, also bis 0,25 m
+pro Pixel. Es gibt es nur für Orte mit fertiger Szene, zuerst Düssel. Seine Kacheln
+liegen getrennt unter `/aerial`.
+
 ## Stop-Gate
 
 Der Prototyp aus ADR 0005 umfasst Schieben, Pinch-Zoom, Tastatur und eine

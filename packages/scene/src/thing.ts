@@ -1,0 +1,161 @@
+import { z } from 'zod';
+
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
+const point = z.tuple([z.number(), z.number()]);
+/** East and north in metres (EPSG:25832). */
+export type Position = z.infer<typeof point>;
+
+/** How we know of a thing. Only the plan shows it (ADR 0040). */
+const ORIGINS = ['belegt', 'erschlossen', 'ergaenzt'] as const;
+export type Origin = (typeof ORIGINS)[number];
+
+/** What stands on a box of its own. */
+export const BUILDINGS = [
+    'langhaus',
+    'turm',
+    'wohnstallhaus',
+    'pfarrhaus',
+    'herrenhaus',
+    'scheune',
+    'stall',
+    'speicher',
+    'steinspeicher',
+    'schuppen',
+] as const;
+/** Open ground. It lies under everything else and never takes the place of a thing. */
+export const GROUNDS = ['hofplatz', 'kirchhof'] as const;
+/** Small things that no source names. They never appear in the plan (step 19). */
+export const TRIFLES = [
+    'brunnen',
+    'misthaufen',
+    'backofen',
+    'bienenstand',
+    'karren',
+    'holzstapel',
+    'garbenhaufen',
+    'huhn',
+    'gans',
+    'rind',
+    'pferd',
+    'schwein',
+    'ferkel',
+    'schaf',
+] as const;
+
+const KINDS = [
+    ...BUILDINGS,
+    ...GROUNDS,
+    ...TRIFLES,
+    'apsis',
+    'garten',
+    'graben',
+    'bruecke',
+    'furt',
+    'zaun',
+    'mauer',
+    'weg',
+    'zugang',
+    'bach',
+    'fluss',
+    'baum',
+    'obstbaum',
+    'strauch',
+    'grab',
+] as const;
+export type ThingKind = (typeof KINDS)[number];
+
+const common = {
+    id,
+    kind: z.enum(KINDS),
+    origin: z.enum(ORIGINS),
+    /** Why it is here, for things that rest on a source. */
+    reason: z.string().min(1).optional(),
+    sources: z.array(id).optional(),
+    /** The part of the year in which it is there. Without it, it is there all year (ADR 0043). */
+    season: z.strictObject({ from: z.string(), until: z.string() }).optional(),
+    /** Metres above the ground: the eaves of a house, the top of everything else. */
+    height: z.number().optional(),
+};
+
+/** Length and width around a middle, turned against the clock in degrees. */
+const boxSchema = z.strictObject({
+    ...common,
+    at: point,
+    angle: z.number(),
+    size: z.tuple([z.number().positive(), z.number().positive()]),
+    ridge: z.number().optional(),
+    /** 0 is a gable, 1 a hipped roof. */
+    hip: z.number().min(0).max(1).optional(),
+    roof: z.enum(['stroh', 'schiefer', 'schindel']).optional(),
+    wall: z.enum(['lehm', 'holz', 'stein']).optional(),
+});
+const lineSchema = z.strictObject({ ...common, line: z.array(point).min(2), width: z.number().positive() });
+const roundSchema = z.strictObject({
+    ...common,
+    at: point,
+    radius: z.number().positive(),
+    angle: z.number().optional(),
+});
+
+export const thingSchema = z.union([boxSchema, lineSchema, roundSchema]);
+export type Box = z.infer<typeof boxSchema>;
+export type Line = z.infer<typeof lineSchema>;
+export type Round = z.infer<typeof roundSchema>;
+export type Thing = Box | Line | Round;
+
+export const isBox = (thing: Thing): thing is Box => 'size' in thing;
+export const isLine = (thing: Thing): thing is Line => 'line' in thing;
+export const isRound = (thing: Thing): thing is Round => 'radius' in thing;
+
+const RANKS = ['koetter', 'bauer', 'grosser-bauer', 'fronhof'] as const;
+export type Rank = (typeof RANKS)[number];
+
+/** A church, a farm or the ways of a village. Each one is a scene of its own, so a change stays small (ADR 0038). */
+export const partSchema = z.strictObject({
+    id,
+    name: z.string().min(1),
+    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'umgebung']),
+    /** Whether somebody set it or the script drew it by lot. Both stay as they are from then on. */
+    by: z.enum(['hand', 'los']),
+    /** The place in data/places it belongs to, if a source knows it. */
+    place: id.optional(),
+    rank: z.enum(RANKS).optional(),
+    landscape: z.string().optional(),
+    reason: z.string().min(1),
+    things: z.array(thingSchema),
+});
+export type Part = z.infer<typeof partSchema>;
+
+/** Where the script puts a farm. */
+const siteSchema = z.strictObject({
+    id,
+    name: z.string().min(1),
+    at: point,
+    angle: z.number(),
+    rank: z.enum(RANKS),
+    /** Mirrored, so neighbours do not look the same. */
+    mirror: z.boolean().default(false),
+    /** Neighbours share one fence, which then belongs to the surroundings. */
+    fenced: z.boolean().default(true),
+    /** From the yard to the next way. */
+    access: z.array(point).min(2),
+    reason: z.string().min(1),
+});
+export type Site = z.infer<typeof siteSchema>;
+
+export const settlementSchema = z.strictObject({
+    id,
+    name: z.string().min(1),
+    /** Year and day the scene shows (ADR 0041, ADR 0043). */
+    year: z.number().int(),
+    day: z.string(),
+    landscape: z.string(),
+    bounds: z.strictObject({ west: z.number(), east: z.number(), south: z.number(), north: z.number() }),
+    centre: point,
+    farms: z.array(siteSchema),
+});
+export type Settlement = z.infer<typeof settlementSchema>;
+
+export interface Scene extends Omit<Settlement, 'farms'> {
+    parts: Part[];
+}

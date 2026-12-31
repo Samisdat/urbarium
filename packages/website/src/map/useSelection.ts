@@ -93,6 +93,8 @@ export function useSelection(places: readonly Place[], lines: readonly Line[], p
         shownLines,
         shownPlaces,
         open,
+        /** Moves the map and opens nothing. */
+        goTo: setTarget,
         close,
         show,
         toggleLayer,

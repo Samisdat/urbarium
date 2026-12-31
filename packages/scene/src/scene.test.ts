@@ -1,0 +1,153 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { drawFarm } from './farm.ts';
+import { loadScene, loadSettlement, settlementIds } from './load.ts';
+import { collisions, roomAmong } from './rules.ts';
+import { distanceToLine, footprint, overlaps, placer } from './shape.ts';
+import { toText } from './text.ts';
+import { GROUNDS, isBox, isLine, isRound, TRIFLES } from './thing.ts';
+
+import type { Position, Thing, ThingKind } from './thing.ts';
+
+const DATA = resolve(import.meta.dirname, '../../../data');
+const OPTIONAL = new Set<ThingKind>([...TRIFLES]);
+
+const box = (kind: ThingKind, at: Position, size: Position = [10, 6]): Thing => ({
+    id: 'haus',
+    kind,
+    origin: 'ergaenzt',
+    at,
+    angle: 30,
+    size,
+});
+const line = (kind: ThingKind, points: Position[], width = 2): Thing => ({
+    id: 'linie',
+    kind,
+    origin: 'ergaenzt',
+    line: points,
+    width,
+});
+
+describe('shapes', () => {
+    it('share ground only if they really cover each other', () => {
+        const [a = []] = footprint(box('scheune', [0, 0]));
+        const [b = []] = footprint(box('scheune', [4, 4]));
+        const [c = []] = footprint(box('scheune', [20, 0]));
+        expect(overlaps(a, b)).toBe(true);
+        expect(overlaps(a, c)).toBe(false);
+    });
+
+    it('turn against the clock and mirror to the other side', () => {
+        const [x, y] = placer([100, 200], 90)(5, 0);
+        expect([x, y].map(Math.round)).toEqual([100, 205]);
+        expect(placer([0, 0], 0, true)(5, 1)).toEqual([-5, 1]);
+    });
+});
+
+describe('one piece of ground holds one thing (step 19)', () => {
+    const brook = line('bach', [
+        [0, -20],
+        [0, 20],
+    ]);
+    const way = line('weg', [
+        [-20, 0],
+        [20, 0],
+    ]);
+
+    it('refuses a house in a brook, also for kinds without a rule of their own', () => {
+        expect(collisions([brook, box('scheune', [0, 0])])).toHaveLength(1);
+        expect(collisions([way, box('garten', [0, 0])])).toHaveLength(1);
+        expect(roomAmong([brook]).fits(box('schuppen', [0, 5]))).toBe(false);
+        expect(roomAmong([brook]).fits(box('schuppen', [30, 5]))).toBe(true);
+    });
+
+    it('lets a way through the water only at a ford', () => {
+        expect(collisions([brook, way])).toHaveLength(1);
+        expect(collisions([brook, way, box('furt', [0, 0], [8, 8])])).toEqual([]);
+    });
+
+    it('lets open ground lie under everything', () => {
+        expect(collisions([box('hofplatz', [0, 0]), box('scheune', [0, 0])])).toEqual([]);
+    });
+});
+
+describe.each(settlementIds(DATA))('the scene of %s', id => {
+    const settlement = loadSettlement(DATA, id);
+    const { parts, bounds } = loadScene(DATA, id);
+    const all = parts.flatMap(part => part.things.map(thing => ({ ...thing, id: `${part.id}/${thing.id}` })));
+    const farms = parts.filter(({ kind }) => kind === 'hof');
+
+    it('has nothing that lies on something else', () => {
+        expect(collisions(all).map(([a, b]) => `${a.id} auf ${b.id}`)).toEqual([]);
+    });
+
+    it('gives every farm a landscape, a rank and a yard that a way leads to', () => {
+        const ways = all.filter(isLine).filter(({ kind }) => kind === 'weg');
+        for (const { id: farm, rank, landscape, things } of farms) {
+            expect([rank, landscape], farm).not.toContain(undefined);
+            const access = things.filter(isLine).find(({ kind }) => kind === 'zugang');
+            const [start] = access?.line ?? [];
+            const nearest = Math.min(
+                ...ways.map(way => (start === undefined ? Infinity : distanceToLine(start, way.line) - way.width / 2))
+            );
+            expect(nearest, `${farm}: Weg`).toBeLessThan(2.5);
+        }
+    });
+
+    it('keeps stone houses for manors and the church', () => {
+        for (const { kind, rank, things } of parts) {
+            const hasStone = things.some(thing => isBox(thing) && thing.wall === 'stein');
+            if (hasStone) expect(kind === 'kirche' || rank === 'fronhof').toBe(true);
+        }
+    });
+
+    it('says where every thing comes from, and calls nothing attested without a source', () => {
+        for (const thing of all) {
+            if (thing.origin !== 'ergaenzt') expect(thing.reason, thing.id).toBeDefined();
+            if (thing.origin === 'belegt') expect(thing.sources?.length, thing.id).toBeGreaterThan(0);
+            if (OPTIONAL.has(thing.kind)) expect(thing.origin, thing.id).toBe('ergaenzt');
+        }
+    });
+
+    it('stands inside its bounds and names every thing once', () => {
+        expect(new Set(all.map(thing => thing.id)).size).toBe(all.length);
+        for (const thing of all) {
+            // Ways, brooks and what crosses them go on beyond the edge.
+            if (isLine(thing) || thing.kind === 'furt') continue;
+            const [east, north] = thing.at;
+            expect(east > bounds.west && east < bounds.east && north > bounds.south && north < bounds.north).toBe(true);
+        }
+    });
+
+    it('is written like the script writes it', () => {
+        for (const file of readdirSync(`${DATA}/scenes/${id}`)) {
+            const text = readFileSync(`${DATA}/scenes/${id}/${file}`, 'utf8');
+            expect(text, file).toBe(toText(JSON.parse(text)));
+        }
+    });
+
+    it('draws a farm from its own name only, so a new neighbour changes nobody', () => {
+        const [site] = settlement.farms;
+        if (site === undefined) throw new Error('no farm');
+        const far = box('scheune', [bounds.west + 5, bounds.south + 5]);
+        const alone = drawFarm(site, settlement.landscape, []);
+        expect(drawFarm(site, settlement.landscape, [far])).toEqual(alone);
+        const other = drawFarm({ ...site, id: 'anderer-hof' }, settlement.landscape, []);
+        expect(other.part.things).not.toEqual(alone.part.things);
+    });
+
+    it('reports what finds no room instead of squeezing it in', () => {
+        const [site] = settlement.farms;
+        if (site === undefined) throw new Error('no farm');
+        const { part, left } = drawFarm(site, settlement.landscape, [box('scheune', site.at, [60, 60])]);
+        expect(left).toContain('wohnstallhaus');
+        expect(
+            part.things.every(
+                thing => isLine(thing) || (GROUNDS as readonly string[]).includes(thing.kind) || isRound(thing)
+            )
+        ).toBe(true);
+    });
+});

@@ -1,0 +1,347 @@
+{
+  "id": "hof-zu-duessel",
+  "name": "Hof zu Düssel",
+  "kind": "hof",
+  "by": "hand",
+  "place": "hof-duessel",
+  "rank": "fronhof",
+  "landscape": "niederberg",
+  "reason": "Oberhof des Stifts St. Gereon. Um 1303 ein Hof mit Graben, noch keine Burg. Dass er hier lag, ist erschlossen, Graben und Bauten sind angenommen.",
+  "things": [
+    {
+      "id": "graben",
+      "kind": "graben",
+      "origin": "ergaenzt",
+      "line": [
+        [364418.6, 5680726],
+        [364472.1, 5680718.5],
+        [364479.4, 5680770],
+        [364425.9, 5680777.5],
+        [364418.6, 5680726]
+      ],
+      "width": 6,
+      "reason": "Der Graben ist angenommen. Vorbild sind Höfe wie Weitmar, wo er im 12. Jahrhundert belegt ist. KuLaDig setzt die Burg Ende des 13. oder ins 14. Jahrhundert."
+    },
+    {
+      "id": "bruecke",
+      "kind": "bruecke",
+      "origin": "ergaenzt",
+      "at": [364443.7, 5680775],
+      "angle": 82,
+      "size": [9, 3.6],
+      "height": 0.4,
+      "reason": "Brücke im Norden wie bei der späteren Wasserburg.",
+      "sources": ["kuladig-haus-duessel"]
+    },
+    {
+      "id": "haupthaus",
+      "kind": "herrenhaus",
+      "origin": "ergaenzt",
+      "at": [364459, 5680761.7],
+      "angle": -8,
+      "size": [22, 9],
+      "height": 2.6,
+      "ridge": 8.4,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "scheune",
+      "kind": "scheune",
+      "origin": "ergaenzt",
+      "at": [364465.4, 5680740.6],
+      "angle": 82,
+      "size": [22, 8],
+      "height": 2.4,
+      "ridge": 7.2,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "stall",
+      "kind": "stall",
+      "origin": "ergaenzt",
+      "at": [364448.6, 5680730.9],
+      "angle": -8,
+      "size": [13, 6.5],
+      "height": 2.2,
+      "ridge": 6,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "steinspeicher",
+      "kind": "steinspeicher",
+      "origin": "ergaenzt",
+      "at": [364430.4, 5680735.1],
+      "angle": -8,
+      "size": [7.5, 7.5],
+      "height": 7,
+      "ridge": 11,
+      "hip": 1,
+      "roof": "schindel",
+      "wall": "stein",
+      "reason": "Speicher aus Stein, wo später die Herreninsel abgetrennt wurde. Vorbild ist der Speicher in Huckingen mit etwa 7 × 7 m."
+    },
+    {
+      "id": "hofplatz",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [364449.9, 5680746.9],
+      "angle": -8,
+      "size": [27, 24]
+    },
+    {
+      "id": "zaun-1",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "line": [
+        [364440.7, 5680771.4],
+        [364429.5, 5680773],
+        [364423.4, 5680729.4],
+        [364468.5, 5680723],
+        [364474.6, 5680766.6],
+        [364445.6, 5680770.7]
+      ],
+      "width": 0.3,
+      "height": 1.5
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364444.3, 5680779],
+        [364443, 5680770],
+        [364444.2, 5680756.8],
+        [364447.6, 5680752.2]
+      ],
+      "width": 2.6
+    },
+    {
+      "id": "garten",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [364432.5, 5680752.8],
+      "angle": -8,
+      "size": [8, 11]
+    },
+    {
+      "id": "misthaufen",
+      "kind": "misthaufen",
+      "origin": "ergaenzt",
+      "at": [364457.9, 5680736.1],
+      "radius": 1.6,
+      "height": 1.1
+    },
+    {
+      "id": "brunnen",
+      "kind": "brunnen",
+      "origin": "ergaenzt",
+      "at": [364442.1, 5680749],
+      "radius": 0.9,
+      "height": 0.8
+    },
+    {
+      "id": "backofen",
+      "kind": "backofen",
+      "origin": "ergaenzt",
+      "at": [364439.3, 5680736.2],
+      "radius": 1.2,
+      "height": 1.3
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [364431.8, 5680769.1],
+      "radius": 1.9,
+      "height": 4.6
+    },
+    {
+      "id": "obstbaum-2",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [364436.2, 5680768.8],
+      "radius": 1.8,
+      "height": 4.4
+    },
+    {
+      "id": "obstbaum-3",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [364431.1, 5680764.3],
+      "radius": 1.9,
+      "height": 4.5
+    },
+    {
+      "id": "linde",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "at": [364436.2, 5680761.4],
+      "radius": 4,
+      "height": 12
+    },
+    {
+      "id": "karren-1",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [364448.7, 5680738.9],
+      "angle": 44,
+      "size": [3, 1.7],
+      "height": 1.2
+    },
+    {
+      "id": "karren-2",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [364454, 5680740.2],
+      "angle": 12,
+      "size": [3, 1.7],
+      "height": 1.2
+    },
+    {
+      "id": "holzstapel",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "at": [364454.2, 5680756.2],
+      "angle": -8,
+      "size": [4, 1],
+      "height": 1.1
+    },
+    {
+      "id": "pferd-1",
+      "kind": "pferd",
+      "origin": "ergaenzt",
+      "at": [364445.3, 5680743.5],
+      "angle": 102,
+      "size": [2.1, 0.7],
+      "height": 1.5
+    },
+    {
+      "id": "pferd-2",
+      "kind": "pferd",
+      "origin": "ergaenzt",
+      "at": [364458.5, 5680750.7],
+      "angle": 192,
+      "size": [2.1, 0.7],
+      "height": 1.5
+    },
+    {
+      "id": "rind-1",
+      "kind": "rind",
+      "origin": "ergaenzt",
+      "at": [364459.9, 5680746.5],
+      "angle": 242,
+      "size": [1.9, 0.7],
+      "height": 1.3
+    },
+    {
+      "id": "huhn-1",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364454.5, 5680753.2],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-2",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364453.8, 5680751.7],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-3",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364450.9, 5680748.7],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-4",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364448.6, 5680749.8],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-5",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364453.9, 5680750.5],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-6",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364453.3, 5680752.9],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-7",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364449.5, 5680750.1],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-8",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [364454, 5680748.4],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "gans-1",
+      "kind": "gans",
+      "origin": "ergaenzt",
+      "at": [364438.5, 5680759.6],
+      "radius": 0.3,
+      "height": 0.6
+    },
+    {
+      "id": "gans-2",
+      "kind": "gans",
+      "origin": "ergaenzt",
+      "at": [364439.5, 5680760.2],
+      "radius": 0.3,
+      "height": 0.6
+    },
+    {
+      "id": "gans-3",
+      "kind": "gans",
+      "origin": "ergaenzt",
+      "at": [364440.3, 5680759.5],
+      "radius": 0.3,
+      "height": 0.6
+    },
+    {
+      "id": "gans-4",
+      "kind": "gans",
+      "origin": "ergaenzt",
+      "at": [364441.3, 5680759.9],
+      "radius": 0.3,
+      "height": 0.6
+    },
+    {
+      "id": "gans-5",
+      "kind": "gans",
+      "origin": "ergaenzt",
+      "at": [364442.1, 5680759.5],
+      "radius": 0.3,
+      "height": 0.6
+    }
+  ]
+}

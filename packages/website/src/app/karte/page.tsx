@@ -2,13 +2,29 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
+import { loadSettlement } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
 
 import type { LandShares } from '../../map/LandUseNote.tsx';
+import type { Witness } from '../../scene/ScenePanel.tsx';
+import type { Place, Source } from '@urbarium/data';
 
 const DATA = resolve(process.cwd(), '../../data');
+
+/** Everybody a source names at the places of the village, with the year. */
+const VILLAGE = ['hof-duessel', 'kirche-duessel', 'duessel'];
+const witnessesOf = (places: readonly Place[], sources: Record<string, Source>): Witness[] =>
+    places
+        .filter(({ id }) => VILLAGE.includes(id))
+        .flatMap(({ name: place, mentions }) =>
+            mentions.flatMap(({ holder, title, source, page, link }) => {
+                const book = sources[source];
+                if (holder === undefined || book === undefined) return [];
+                return [{ name: holder, place, when: title, source: book.title, page, link: link ?? book.link }];
+            })
+        );
 
 export default function MapPage() {
     const { places, lines, trade, people, families, corrections, lords, sources, methods, errors } = loadDataset(DATA);
@@ -24,8 +40,11 @@ export default function MapPage() {
         entries.toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
     const spots = Object.fromEntries(places.map(({ id, name, east, north }) => [id, { name, east, north }]));
     const nearby = lines.filter(({ points }) => points.some(([east, north]) => isCovered(east, north)));
+    const { id, name, centre, bounds } = loadSettlement(DATA, 'duessel');
     return (
         <MapApp
+            site={{ id, name, centre, bounds }}
+            witnesses={witnessesOf(places, sources)}
             corrections={corrections}
             families={byName(families)}
             landUse={landUse}

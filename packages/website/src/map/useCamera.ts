@@ -30,8 +30,16 @@ function useSize(element: HTMLElement | null): Size | undefined {
     return size;
 }
 
+export interface CameraOptions {
+    /** Pixels per metre at the closest zoom. */
+    most?: number;
+    /** Changes where the map begins, for example because a view exists only in one village. */
+    start?: (camera: Camera, size: Size) => Camera;
+}
+const NO_OPTIONS: CameraOptions = {};
+
 /** Pan and zoom with d3-zoom. The camera is React state and is mirrored into the URL when the map comes to rest. */
-export function useCamera(element: HTMLElement | null) {
+export function useCamera(element: HTMLElement | null, { most = SCALE.max, start }: CameraOptions = NO_OPTIONS) {
     const size = useSize(element);
     const [camera, setCamera] = useState<Camera>();
     const behavior = useRef<ZoomBehavior<HTMLElement, unknown>>(null);
@@ -41,7 +49,7 @@ export function useCamera(element: HTMLElement | null) {
         if (element === null || !measured) return undefined;
 
         const zoomer = zoom<HTMLElement, unknown>()
-            .scaleExtent([SCALE.min, SCALE.max])
+            .scaleExtent([SCALE.min, most])
             .translateExtent([
                 [-WORLD.width / 4, -WORLD.height / 4],
                 [WORLD.width * 1.25, WORLD.height * 1.25],
@@ -60,13 +68,14 @@ export function useCamera(element: HTMLElement | null) {
 
         const selection = select(element);
         selection.call(zoomer);
-        const initial =
-            fromHash(location.hash, sizeOf(element)) ?? cameraAt(START.east, START.north, START.scale, sizeOf(element));
-        zoomer.transform(selection, toTransform(initial));
+        const asked =
+            fromHash(location.hash, sizeOf(element), most) ??
+            cameraAt(START.east, START.north, START.scale, sizeOf(element));
+        zoomer.transform(selection, toTransform(start?.(asked, sizeOf(element)) ?? asked));
         return () => {
             selection.interrupt().on('.zoom', null);
         };
-    }, [element, measured]);
+    }, [element, measured, most, start]);
 
     const animate = useCallback(
         (move: (zoomer: ZoomBehavior<HTMLElement, unknown>, target: ReturnType<typeof transitionOf>) => void) => {
