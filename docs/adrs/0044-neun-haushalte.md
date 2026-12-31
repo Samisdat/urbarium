@@ -60,9 +60,17 @@ Höfe. Deshalb teilen sich alle drei die drei Pferde, und je zwei ziehen den Pfl
 - Die Zahl der Haushalte folgt hier aus dem Acker. Das ist eine Rechnung mit eigenen
   Annahmen und **kein Beleg**. In `data/places/duessel.md` bleibt 9 bis 13.
 - Neun ist das untere Ende der Spanne. Ein Beleg für mehr Höfe oder mehr Acker geht vor.
-- Dass sich Bauern um 1300 Gespanne teilten, ist angenommen. Eine Quelle aus der Gegend
-  fehlt noch.
+- Dass sich Bauern in Düssel Gespanne teilten, bleibt angenommen. Belegt ist es nur
+  anderswo, siehe unten.
 - Bekommt ein Dorf eine Szene, wird zuerst der Acker gerechnet und danach die Zahl der
   Höfe gesetzt.
-- Der Plan in Schritt 19 und das Schema im Blogbeitrag zum Pflügen zeigen noch den
-  Stand davor.
+
+## Belege für geteilte Gespanne
+
+| Beleg | Spricht | Quelle | Gelesen |
+| --- | --- | --- | --- |
+| In Ostwestfalen-Lippe stellte der Egetkötter beim Pflugdienst ein Pferd und spannte mit einem anderen zusammen. Der Dreispänner stellte mit zwei anderen ein volles Gespann | dafür, aber ohne Jahr, wohl jünger, und für Dienste beim Herrn | [NHV Ahnenforschung](http://nhv-ahnenforschung.de/Quellen/status2.htm) | Auszug |
+| England: Wer kein eigenes Gespann hatte, durfte sich zum Pflugdienst mit bis zu sieben anderen zusammentun | dafür | [Technology, labour and productivity](https://www.researchgate.net/publication/322733065_Technology_labour_and_productivity_potential_in_peasant_agriculture_England_c1000_to_1348) | Auszug |
+| Cuxham in England, 1288/89: kaum gemeinsames Pflügen erkennbar | dagegen | [Langdon 1982](https://www.bahs.org.uk/AGHR/ARTICLES/30n1a3.pdf) | Auszug |
+
+Zu dritt mit je einem Pferd kommt also vor. Wie üblich das im Alltag war, ist offen.

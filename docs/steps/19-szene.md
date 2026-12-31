@@ -85,10 +85,7 @@ Grabungsberichten.
 
 ### Probe: Dorf Düssel
 
-Die Probe zeigt den Stand vom 28.12.2026 mit elf Haushalten. Die Szene hat seit
-[ADR 0044](../adrs/0044-neun-haushalte.md) neun.
-
-![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
+![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Sieben angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Eine Mühle an der Düssel und eine Schmiede am Holzer Bach sind hochgerechnet. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
 
 | Person | Jahr | Quelle | Gelesen |
 | --- | --- | --- | --- |
@@ -98,8 +95,9 @@ Die Probe zeigt den Stand vom 28.12.2026 mit elf Haushalten. Die Szene hat seit
 | Gerhard „aufm Eigen“, gibt vier Malter Getreide an den Hof Kalkofen | Nachtrag im Urbar des 12. Jh. | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 9. Den Ort Düssel hat Buhlmann ergänzt | Übersetzung |
 | Pfarrer und Vikar, ohne Namen | um 1300 | Liber valoris, siehe `data/places/duessel.md` | im Repo |
 
-- **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind elf
-  Haushalte, passend zu den 9 bis 13 in den Daten.
+- **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind neun
+  Haushalte, weil der Acker kaum mehr ernährt
+  ([ADR 0044](../adrs/0044-neun-haushalte.md)). In den Daten stehen 9 bis 13.
 - **Hof zu Düssel um 1300:** ein Hof mit Graben, noch keine Burg (Entscheidung vom
   29.12.2026, #96). Der Speicher aus Stein steht in der Südwestecke, wo später die
   Herreninsel abgetrennt wurde. [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-262070)
@@ -113,7 +111,8 @@ Die Probe zeigt den Stand vom 28.12.2026 mit elf Haushalten. Die Szene hat seit
 - **Kein heutiges Dorf im Bild,** weil Kartenbilder von TopPlusOpen nicht ins Repo
   gehören. Dafür braucht es die Gebäudedaten des Landes.
 - **Von Hand gezeichnet:** Die Probe war die Vorlage. Der Plan auf der Website kommt
-  aus der Szene.
+  aus der Szene. Am 31.12.2026 ist die Probe an die Szene angeglichen, der Kalkofen liegt
+  außerhalb des Ausschnitts.
 
 ## Regeln
 
