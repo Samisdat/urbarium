@@ -1,0 +1,107 @@
+{
+  "id": "kotten-ost-2",
+  "byname": "der Hirte",
+  "trade": "hirte",
+  "away": [
+    {
+      "id": "kotten-ost-2-4",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"]
+    }
+  ],
+  "dead": [
+    {
+      "id": "kotten-ost-2-5",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1288,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "died": 1288
+    },
+    {
+      "id": "kotten-ost-2-6",
+      "name": "Gripswalt",
+      "sex": "mann",
+      "born": 1292,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "died": 1302
+    }
+  ],
+  "married": 1283,
+  "residents": [
+    {
+      "id": "kotten-ost-2-1",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1258,
+      "parents": ["kotten-ost-2-3"],
+      "role": "mann",
+      "spouse": "kotten-ost-2-2",
+      "treasure": "wuerfel",
+      "joy": "enkel",
+      "worry": "streit"
+    },
+    {
+      "id": "kotten-ost-2-2",
+      "name": "Berta",
+      "sex": "frau",
+      "born": 1263,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-ost-2-1",
+      "origin": "Schöller",
+      "treasure": "brosche",
+      "joy": "hochzeit",
+      "worry": "geburt"
+    },
+    {
+      "id": "kotten-ost-2-3",
+      "name": "Heinrich",
+      "sex": "mann",
+      "born": 1232,
+      "parents": [],
+      "role": "alt",
+      "treasure": "guertel",
+      "joy": "messe",
+      "worry": "zaehne"
+    },
+    {
+      "id": "kotten-ost-2-7",
+      "name": "Pilgrim",
+      "sex": "mann",
+      "born": 1296,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-g1",
+      "treasure": "tonfigur",
+      "joy": "garben",
+      "worry": "gaensehut"
+    },
+    {
+      "id": "kotten-ost-2-8",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "kind",
+      "godparent": "hof-duesselaue-2",
+      "treasure": "stoffpuppe",
+      "joy": "schoss",
+      "worry": "dunkel"
+    },
+    {
+      "id": "kotten-ost-2-9",
+      "name": "Georg",
+      "sex": "mann",
+      "born": 1303,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g3",
+      "treasure": "tuch",
+      "joy": "schoss",
+      "worry": "zahn"
+    }
+  ]
+}

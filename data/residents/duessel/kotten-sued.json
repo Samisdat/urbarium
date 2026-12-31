@@ -1,0 +1,99 @@
+{
+  "id": "kotten-sued",
+  "byname": "der Müller",
+  "trade": "mueller",
+  "away": [],
+  "dead": [
+    {
+      "id": "kotten-sued-4",
+      "name": "Hildeburg",
+      "sex": "frau",
+      "born": 1291,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "died": 1295
+    },
+    {
+      "id": "kotten-sued-7",
+      "name": "Walburga",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "died": 1299
+    }
+  ],
+  "married": 1290,
+  "residents": [
+    {
+      "id": "kotten-sued-1",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1265,
+      "parents": ["kotten-sued-3"],
+      "role": "mann",
+      "spouse": "kotten-sued-2",
+      "treasure": "wuerfel",
+      "joy": "pferd",
+      "worry": "zins"
+    },
+    {
+      "id": "kotten-sued-2",
+      "name": "Goda",
+      "sex": "frau",
+      "born": 1269,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-sued-1",
+      "sibling": "hof-strasse-1",
+      "treasure": "spindel",
+      "joy": "brot",
+      "worry": "geburt"
+    },
+    {
+      "id": "kotten-sued-3",
+      "name": "Thomas",
+      "sex": "mann",
+      "born": 1244,
+      "parents": [],
+      "role": "alt",
+      "treasure": "floete",
+      "joy": "kegeln",
+      "worry": "zaehne"
+    },
+    {
+      "id": "kotten-sued-5",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "role": "kind",
+      "godparent": "hof-hintergasse-1",
+      "treasure": "kreisel",
+      "joy": "kirschen",
+      "worry": "dienst"
+    },
+    {
+      "id": "kotten-sued-6",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1295,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "role": "kind",
+      "godparent": "kotten-ost-2-2",
+      "treasure": "toepfchen",
+      "joy": "lamm",
+      "worry": "gaensehut"
+    },
+    {
+      "id": "kotten-sued-8",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1301,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g8",
+      "treasure": "stoffpuppe",
+      "joy": "kueken",
+      "worry": "husten"
+    }
+  ]
+}

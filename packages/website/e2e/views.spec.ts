@@ -134,3 +134,30 @@ test('the coppice opens from the list and leafs from plot to plot', async ({ pag
     await card.getByRole('button', { name: 'Älterer Schlag' }).press('Enter');
     await expect(card.getByRole('heading', { name: 'Niederwald, seit 1 Jahr' })).toBeVisible();
 });
+
+test('a farm leads to its people, one person to the next, and the switch hides them all', async ({ page }) => {
+    await page.goto(`/karte?ansicht=luftbild${VILLAGE}`);
+    await page.getByRole('button', { name: 'Hof an der Straße' }).first().press('Enter');
+    const card = page.getByRole('dialog');
+    await card.getByRole('button', { name: 'Friedrich von der Straße' }).press('Enter');
+    await expect(card.getByText('Erfunden.', { exact: true }).first()).toBeVisible();
+    await expect(card.getByText(/Seit \d+ ist er mit Gertrud verheiratet/)).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await card.getByRole('button', { name: 'Gertrud', exact: true }).press('Enter');
+    await expect(card.getByRole('heading', { name: 'Gertrud' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.getByRole('checkbox', { name: 'Nur Belegtes zeigen' }).check();
+    await expect(page.getByText('Hof an der Straße (6)')).toBeHidden();
+    await page.getByRole('button', { name: 'Hof an der Straße' }).first().press('Enter');
+    await expect(card.getByText('Die erfundenen Bewohner sind ausgeblendet.')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+});
+
+test('the search finds invented people, says so and opens them in the village', async ({ page }) => {
+    await page.goto('/karte');
+    await page.getByRole('searchbox').fill('Heidenreich');
+    await expect(page.getByRole('heading', { name: 'Bewohner von Düssel, erfunden' })).toBeVisible();
+    await page.getByRole('button', { name: 'Heidenreich der Schmied' }).press('Enter');
+    await expect(page).toHaveURL(/ansicht=luftbild/);
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Heidenreich der Schmied' })).toBeVisible();
+});

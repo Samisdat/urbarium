@@ -1,6 +1,6 @@
 # ADR 0047: Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker
 
-Datum: 2026-12-31 · Status: Vorgeschlagen
+Datum: 2026-12-31 · Status: Akzeptiert
 
 ## Kontext
 

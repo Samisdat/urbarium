@@ -1,0 +1,106 @@
+{
+  "id": "hof-nordwest",
+  "byname": "von der Westgasse",
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-nordwest-4",
+      "name": "Segard",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1293
+    },
+    {
+      "id": "hof-nordwest-5",
+      "name": "Daniel",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1300
+    },
+    {
+      "id": "hof-nordwest-7",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1302
+    }
+  ],
+  "married": 1292,
+  "residents": [
+    {
+      "id": "hof-nordwest-1",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1266,
+      "parents": ["hof-nordwest-3"],
+      "role": "mann",
+      "spouse": "hof-nordwest-2",
+      "treasure": "schnuerschuhe",
+      "joy": "kegeln",
+      "worry": "ruecken"
+    },
+    {
+      "id": "hof-nordwest-2",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1272,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-nordwest-1",
+      "origin": "Mettmann",
+      "treasure": "festkleid",
+      "joy": "hochzeit",
+      "worry": "geburt"
+    },
+    {
+      "id": "hof-nordwest-3",
+      "name": "Hadwig",
+      "sex": "frau",
+      "born": 1238,
+      "parents": [],
+      "role": "alt",
+      "treasure": "truhe",
+      "joy": "bier",
+      "worry": "augen"
+    },
+    {
+      "id": "hof-nordwest-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-g1",
+      "treasure": "kreisel",
+      "joy": "laufen",
+      "worry": "husten"
+    },
+    {
+      "id": "hof-nordwest-g1",
+      "name": "Engelbert",
+      "sex": "mann",
+      "born": 1286,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "treasure": "schnuerschuhe",
+      "joy": "pferd",
+      "worry": "heimweh"
+    },
+    {
+      "id": "hof-nordwest-g2",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1264,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "treasure": "brosche",
+      "joy": "erzaehlen",
+      "worry": "lohn"
+    }
+  ]
+}

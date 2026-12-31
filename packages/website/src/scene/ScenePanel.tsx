@@ -4,6 +4,7 @@ import { AlmanacList } from './AlmanacList.tsx';
 import { Fields } from './Fields.tsx';
 import { middleOf, nameOf, placesOf } from './labels.ts';
 import { List } from './List.ts';
+import { Residents } from './Residents.tsx';
 
 import type { Selection } from '../map/InfoCard.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
@@ -67,11 +68,15 @@ interface ScenePanelProps {
     witnesses: readonly Witness[];
     almanac: readonly AlmanacEntry[];
     sources: Record<string, Source>;
+    /** Hides everybody invented. */
+    attestedOnly: boolean;
+    onToggleAttested: () => void;
     onGo: (target: MapTarget) => void;
     onSelect: (selection: Selection) => void;
 }
 
-export function ScenePanel({ view, scene, hasFailed, witnesses, almanac, sources, onGo, onSelect }: ScenePanelProps) {
+export function ScenePanel(props: ScenePanelProps) {
+    const { view, scene, hasFailed, witnesses, almanac, sources, onGo, onSelect } = props;
     const { title, text } = TEXT[view];
     if (scene === undefined) {
         return <output>{hasFailed ? 'Die Szene lässt sich gerade nicht laden.' : 'Die Szene wird geladen.'}</output>;
@@ -117,6 +122,12 @@ export function ScenePanel({ view, scene, hasFailed, witnesses, almanac, sources
                     </li>
                 ))}
             </List>
+            <Residents
+                attestedOnly={props.attestedOnly}
+                onSelect={onSelect}
+                onToggle={props.onToggleAttested}
+                scene={scene}
+            />
             <Fields
                 onGo={onGo}
                 onSelect={onSelect}

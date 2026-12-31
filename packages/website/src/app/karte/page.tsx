@@ -6,6 +6,8 @@ import { loadScene } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
+import { fullName } from '../../scene/residents.ts';
+import { noteOf } from '../../scene/story.ts';
 import { suppliesOf } from '../../scene/supply.ts';
 
 import type { LandShares } from '../../map/LandUseNote.tsx';
@@ -70,6 +72,13 @@ export default function MapPage() {
             projections={projections}
             almanac={almanac}
             villages={villages}
+            residents={scene.households.flatMap(house =>
+                house.residents.map(person => ({
+                    id: person.id,
+                    name: fullName({ person, house }),
+                    note: `erfunden, ${noteOf({ person, house }, scene.year)}`,
+                }))
+            )}
             supplies={suppliesOf(scene, deliveries, names)}
             families={byName(families)}
             landUse={landUse}

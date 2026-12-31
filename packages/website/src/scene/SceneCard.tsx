@@ -4,6 +4,8 @@ import { stripOf } from './field.ts';
 import { FieldInfo } from './FieldInfo.tsx';
 import { LandCard } from './LandCard.tsx';
 import { PartCard } from './PartCard.tsx';
+import { ResidentCard } from './ResidentCard.tsx';
+import { residentOf } from './residents.ts';
 import { ThingCard } from './ThingCard.tsx';
 import { hitOf } from './things.ts';
 import { VillageCard } from './VillageCard.tsx';
@@ -31,6 +33,11 @@ function EntryCard({ id, world }: { id: string; world: CardWorld }) {
     );
 }
 
+function Neighbour({ id, world }: { id: string; world: CardWorld }) {
+    const neighbour = world.attestedOnly ? undefined : residentOf(world.scene, id);
+    return neighbour && <ResidentCard {...{ neighbour, world }} />;
+}
+
 interface SceneCardProps extends Omit<CardWorld, 'scene' | 'village'> {
     selected: Selection | undefined;
     /** Undefined on the map, which has no scene. */
@@ -48,6 +55,7 @@ export function SceneCard({ selected, scene, villages, ...rest }: SceneCardProps
     if (kind === 'entry') return <EntryCard {...{ key, id, world }} />;
     if (kind === 'land') return <LandCard {...{ key, id, world }} />;
     if (kind === 'village') return <VillageCard {...{ key, world }} />;
+    if (kind === 'resident') return <Neighbour {...{ key, id, world }} />;
     if (kind === 'field') {
         const strip = stripOf(world.scene, id);
         return strip && <FieldInfo {...{ key, strip, world }} />;

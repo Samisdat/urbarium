@@ -1,0 +1,75 @@
+{
+  "id": "pfarrhof",
+  "away": [],
+  "dead": [],
+  "residents": [
+    {
+      "id": "pfarrhof-1",
+      "name": "Rudolf",
+      "sex": "mann",
+      "born": 1257,
+      "parents": [],
+      "role": "pfarrer",
+      "treasure": "messbuch",
+      "joy": "messe",
+      "worry": "sterbende"
+    },
+    {
+      "id": "pfarrhof-2",
+      "name": "Daniel",
+      "sex": "mann",
+      "born": 1271,
+      "parents": [],
+      "role": "vikar",
+      "treasure": "messbuch",
+      "joy": "wuerfelspiel",
+      "worry": "feuer"
+    },
+    {
+      "id": "pfarrhof-3",
+      "name": "Wolbero",
+      "sex": "mann",
+      "born": 1249,
+      "parents": [],
+      "role": "gloeckner",
+      "treasure": "messer",
+      "joy": "wuerfelspiel",
+      "worry": "augen"
+    },
+    {
+      "id": "pfarrhof-4",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1250,
+      "parents": [],
+      "role": "haushaelterin",
+      "treasure": "brosche",
+      "joy": "singen",
+      "worry": "augen"
+    },
+    {
+      "id": "pfarrhof-g1",
+      "name": "Anton",
+      "sex": "mann",
+      "born": 1273,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Schöller",
+      "treasure": "guertel",
+      "joy": "tanz",
+      "worry": "lohn"
+    },
+    {
+      "id": "pfarrhof-g2",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1264,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "treasure": "kamm",
+      "joy": "freundin",
+      "worry": "ruecken"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "hof-zu-duessel",
+  "byname": "der Meier",
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-zu-duessel-4",
+      "name": "Ida",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "died": 1301
+    }
+  ],
+  "married": 1295,
+  "residents": [
+    {
+      "id": "hof-zu-duessel-1",
+      "name": "Eberhard",
+      "sex": "mann",
+      "born": 1267,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-zu-duessel-2",
+      "treasure": "wuerfel",
+      "joy": "erzaehlen",
+      "worry": "verantwortung"
+    },
+    {
+      "id": "hof-zu-duessel-2",
+      "name": "Walburga",
+      "sex": "frau",
+      "born": 1276,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-zu-duessel-1",
+      "origin": "Schöller",
+      "treasure": "kamm",
+      "joy": "freundin",
+      "worry": "narbe"
+    },
+    {
+      "id": "hof-zu-duessel-3",
+      "name": "Alverad",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-2",
+      "treasure": "stoffpuppe",
+      "joy": "kirschen",
+      "worry": "dunkel"
+    },
+    {
+      "id": "hof-zu-duessel-5",
+      "name": "Matthias",
+      "sex": "mann",
+      "born": 1301,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-3",
+      "treasure": "tuch",
+      "joy": "kueken",
+      "worry": "zahn"
+    },
+    {
+      "id": "hof-zu-duessel-6",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-hintergasse-2",
+      "treasure": "tuch",
+      "joy": "schoss",
+      "worry": "zahn"
+    },
+    {
+      "id": "hof-zu-duessel-g1",
+      "name": "Pilgrim",
+      "sex": "mann",
+      "born": 1281,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "treasure": "kegelkugeln",
+      "joy": "tanz",
+      "worry": "lohn"
+    },
+    {
+      "id": "hof-zu-duessel-g2",
+      "name": "Jakob",
+      "sex": "mann",
+      "born": 1268,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Wülfrath",
+      "treasure": "guertel",
+      "joy": "kegeln",
+      "worry": "ruecken"
+    },
+    {
+      "id": "hof-zu-duessel-g3",
+      "name": "Rutger",
+      "sex": "mann",
+      "born": 1261,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "treasure": "messer",
+      "joy": "nachbarn",
+      "worry": "lohn"
+    },
+    {
+      "id": "hof-zu-duessel-g4",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1285,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Wülfrath",
+      "treasure": "floete",
+      "joy": "verliebt",
+      "worry": "heimweh"
+    },
+    {
+      "id": "hof-zu-duessel-g5",
+      "name": "Herbord",
+      "sex": "mann",
+      "born": 1260,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "treasure": "schnuerschuhe",
+      "joy": "singen",
+      "worry": "feuer"
+    },
+    {
+      "id": "hof-zu-duessel-g6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1288,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Schöller",
+      "treasure": "kegelkugeln",
+      "joy": "lamm",
+      "worry": "arbeit"
+    },
+    {
+      "id": "hof-zu-duessel-g7",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1270,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "treasure": "festkleid",
+      "joy": "garten",
+      "worry": "narbe"
+    },
+    {
+      "id": "hof-zu-duessel-g8",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1262,
+      "parents": [],
+      "role": "magd",
+      "origin": "Schöller",
+      "treasure": "spindel",
+      "joy": "bier",
+      "worry": "heu"
+    },
+    {
+      "id": "hof-zu-duessel-g9",
+      "name": "Berta",
+      "sex": "frau",
+      "born": 1263,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "treasure": "truhe",
+      "joy": "erzaehlen",
+      "worry": "ruecken"
+    },
+    {
+      "id": "hof-zu-duessel-g10",
+      "name": "Delye",
+      "sex": "frau",
+      "born": 1268,
+      "parents": [],
+      "role": "magd",
+      "origin": "Mettmann",
+      "treasure": "spindel",
+      "joy": "garten",
+      "worry": "narbe"
+    }
+  ]
+}

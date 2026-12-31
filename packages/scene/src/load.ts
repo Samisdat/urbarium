@@ -3,10 +3,12 @@ import { join } from 'node:path';
 
 import { furlongSchema } from './furlong.ts';
 import { groundSchema } from './ground.ts';
+import { everydaySchema, householdSchema } from './people.ts';
 import { partSchema, settlementSchema } from './thing.ts';
 
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
+import type { Everyday, Household } from './people.ts';
 import type { Part, Scene, Settlement } from './thing.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
@@ -44,6 +46,17 @@ function loadGrounds(root: string, id: string): Ground[] {
     return existsSync(file) ? groundSchema.array().parse(read(file)) : [];
 }
 
+/** Invented people by the farm they live on, drawn once by the script people.ts. */
+export function loadHouseholds(root: string, id: string): Household[] {
+    const folder = join(root, 'residents', id);
+    if (!existsSync(folder)) return [];
+    return readdirSync(folder)
+        .toSorted()
+        .map(file => householdSchema.parse(read(join(folder, file))));
+}
+
+export const loadEveryday = (root: string): Everyday => everydaySchema.parse(read(join(root, 'everyday.json')));
+
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
     const { farms: _, herds: _h, zones: _z, ...settlement } = loadSettlement(root, id);
@@ -52,5 +65,7 @@ export function loadScene(root: string, id: string): Scene {
         parts: loadParts(root, id),
         furlongs: loadFurlongs(root, id),
         grounds: loadGrounds(root, id),
+        households: loadHouseholds(root, id),
+        everyday: loadEveryday(root),
     };
 }

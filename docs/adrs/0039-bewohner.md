@@ -131,6 +131,30 @@ Was vor 1250 belegt ist, gilt um 1300 als Annahme, solange nichts dagegen sprich
 - Der Prototyp prüft auch die Regeln zum Alltag. Dafür braucht er einen
   Festkalender für das Kirchspiel und eine Liste von Dingen je Stand.
 
+## Stand des Prototyps
+
+Seit dem 31.12.2026 haben alle 69 Menschen in der Szene von Düssel Namen und Biografie
+(#123). Gewürfelt hat sie einmal das Skript `people.ts`, danach werden sie nur gelesen.
+
+| Regel | Wert | Grundlage |
+| --- | --- | --- |
+| Haushalt | 6 Menschen, auf dem Hof zu Düssel 15 | Startwert aus Schritt 18, Annahme |
+| Heirat | Männer mit 23 bis 29, Frauen mit 17 bis 23 | Annahme. Für die Zeit vor 1348 gelten verlässliche Zahlen als kaum möglich (Campop, Cambridge) |
+| Geburten | alle 2 bis 4 Jahre, bis die Mutter 42 ist | Annahme |
+| Tod vor dem 14. Geburtstag | 40 % | Annahme zwischen den genannten 29 bis 38 % aus Gräbern und den oft behaupteten 50 % |
+| Kinder verlassen das Haus | bei Köttern mit 13, sonst mit 17 | Annahme |
+| Frau aus dem Dorf selbst | 60 %, sonst aus Wülfrath, Gruiten, Schöller oder Mettmann | Annahme |
+
+- **Verbunden** sind die Häuser durch Geschwister, Paten und Kinder, die auf einem
+  anderen Hof dienen.
+- **Vier Kötter haben ein Handwerk:** Schmied, Müller, Kalkbrenner und Hirte. Es sind die
+  Häuser, die am nächsten an der Werkstatt liegen, beim Kalkofen und Hirten frei gewählt.
+- **Johann, Gerhard, Hermann und Ludwig heißt niemand,** weil Quellen Männer mit diesen
+  Namen schon mit Düssel verbinden. Johann war um 1300 häufig und fehlt deshalb.
+- **Belegte Personen** haben noch keine erfundenen Verwandten. Für Düssel kennen wir um
+  1303 niemanden mit Rufnamen, der hier wohnte.
+- **Der Köhler** hat noch keinen Namen, er gehört zu keinem Haushalt.
+
 ## Offen
 
 - Quellen für Haushaltsgröße, Heiratsalter und Kindersterblichkeit um 1300. Aus

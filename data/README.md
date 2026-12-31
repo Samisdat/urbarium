@@ -16,6 +16,8 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
 | `scenes` | Dörfer mit allen Häusern, Zäunen und Wegen für Luftbild, Schrägsicht und Plan ([Schritt 19](../docs/steps/19-szene.md)) |
 | `furlongs` | Ackerbündel und Streifen, gerechnet ([Schritt 18](../docs/steps/18-landnutzung.md)) |
+| `residents` | Erfundene Bewohner je Hof, einmal gewürfelt ([ADR 0039](../docs/adrs/0039-bewohner.md)) |
+| `names.json`, `everyday.json` | Namen um 1300 und was Menschen besaßen, mochten und fürchteten (ADR 0039) |
 | `grounds` | Wald, Schläge im Niederwald und Wiesen um ein Dorf, gerechnet ([ADR 0046](../docs/adrs/0046-niederwald.md)) |
 | `deliveries` | Wer wem Korn schuldete, wenn keine Quelle die Menge nennt. Der Zahler muss sie übrig haben ([Schritt 20](../docs/steps/20-pruefung.md)) |
 | `almanac` | Wozu etwas gut war und was heute anders ist, je Absatz mit Quellen ([ADR 0045](../docs/adrs/0045-almanach.md)) |

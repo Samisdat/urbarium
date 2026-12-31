@@ -20,6 +20,8 @@ import { useSelection } from './useSelection.ts';
 import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
+import type { Found } from './Entries.tsx';
+import type { Selection } from './InfoCard.tsx';
 import type { LandShares } from './LandUseNote.tsx';
 import type {
     AlmanacEntry,
@@ -101,6 +103,8 @@ interface MapAppProps {
     villages: readonly Village[];
     /** What every farm of the village grows, gets and gives, in words. */
     supplies: Record<string, readonly string[]>;
+    /** Invented people of the village, only to find them. */
+    residents: readonly Found[];
     landUse: LandShares;
     places: Place[];
     lines: Line[];
@@ -122,7 +126,15 @@ export function MapApp(props: MapAppProps) {
     const isMap = view === 'karte';
     const { scene, hasFailed } = useScene(isMap ? undefined : props.site.id);
     const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
-    const directory: Directory = { people, families, spots, shown, sources, open: isMap ? map.show : map.open };
+    /** People of a village only live in its scene. */
+    const show = (selection: Selection) => {
+        if (selection.kind !== 'resident') map.show(selection);
+        else {
+            changeView('luftbild');
+            map.open(selection);
+        }
+    };
+    const directory: Directory = { people, families, spots, shown, sources, open: isMap ? show : map.open };
     const { selected, close } = map;
 
     return (
@@ -153,6 +165,8 @@ export function MapApp(props: MapAppProps) {
                             almanac={props.almanac}
                             scene={scene}
                             sources={sources}
+                            attestedOnly={map.attestedOnly}
+                            onToggleAttested={map.toggleAttested}
                             view={view}
                             witnesses={props.witnesses}
                         />
@@ -163,6 +177,7 @@ export function MapApp(props: MapAppProps) {
                                 directory={directory}
                                 lines={lines}
                                 places={places}
+                                residents={map.attestedOnly ? [] : props.residents}
                             >
                                 <LayerSwitches
                                     hidden={map.hidden}
@@ -188,6 +203,7 @@ export function MapApp(props: MapAppProps) {
                 <BackContext value={map.back}>
                     <SelectedCard
                         {...props}
+                        attestedOnly={map.attestedOnly}
                         directory={directory}
                         onClose={close}
                         onGo={map.goTo}

@@ -9,7 +9,8 @@
     "./load": "./src/load.ts"
   },
   "scripts": {
-    "draw": "tsx scripts/draw.ts"
+    "draw": "tsx scripts/draw.ts",
+    "people": "tsx scripts/people.ts"
   },
   "dependencies": {
     "zod": "catalog:"

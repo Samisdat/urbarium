@@ -4,16 +4,24 @@ import { farmlandOf } from './farmland.ts';
 import { allStrips, idOf, middleOfStrip } from './field.ts';
 import { nameOf } from './labels.ts';
 import { List } from './List.ts';
+import { PeopleList } from './PeopleList.tsx';
+import { fullName, isHead } from './residents.ts';
 import { contentsOf, idOfThing } from './things.ts';
 
 import type { CardWorld } from './cardParts.tsx';
-import type { Part, Rank } from '@urbarium/scene';
+import type { Part, Rank, Trade } from '@urbarium/scene';
 
 const RANKS: Record<Rank, string> = {
     koetter: 'Ein Kötter: kleines Haus, Garten und wenig Acker.',
     bauer: 'Ein Bauer mit eigenem Hof und Vieh.',
     'grosser-bauer': 'Ein großer Bauer mit mehr Land, Vieh und Gebäuden als die anderen.',
     fronhof: 'Der Hof des Grundherrn, der größte im Dorf.',
+};
+const WORKPLACES: Record<Trade, string | undefined> = {
+    schmied: 'schmiede',
+    mueller: 'muehle',
+    kalkbrenner: 'kalkofen',
+    hirte: undefined,
 };
 const CHAIN = [
     { key: 'occurrence', title: 'Gab es das hier?' },
@@ -62,6 +70,44 @@ function Owners({ part, world: { scene, onOpen } }: { part: Part; world: CardWor
                     ))}
             </List>
         </>
+    );
+}
+
+/** Invented, so they go when somebody only wants to see what is attested. */
+function People({ part, world: { scene, attestedOnly, onOpen } }: { part: Part; world: CardWorld }) {
+    const house = scene.households.find(({ id }) => id === part.id);
+    if (house === undefined) return null;
+    return (
+        <>
+            <h3>Wer wohnte hier?</h3>
+            {attestedOnly ? (
+                <p>Kein Name ist belegt. Die erfundenen Bewohner sind ausgeblendet.</p>
+            ) : (
+                <>
+                    <p>Diese Menschen sind erfunden.</p>
+                    <PeopleList
+                        house={house}
+                        onOpen={onOpen}
+                        year={scene.year}
+                    />
+                </>
+            )}
+        </>
+    );
+}
+
+/** Who works at the smithy, the mill or the lime kiln. */
+function Worker({ part, world: { scene, attestedOnly, onOpen } }: { part: Part; world: CardWorld }) {
+    const house = scene.households.find(({ trade }) => trade !== undefined && WORKPLACES[trade] === part.id);
+    const person = house?.residents.find(isHead);
+    if (house === undefined || person === undefined || attestedOnly) return null;
+    return (
+        <Up
+            onOpen={onOpen}
+            title="Hier arbeitet"
+            to={{ kind: 'resident', id: person.id }}
+            toName={`${fullName({ person, house })}, erfunden`}
+        />
     );
 }
 
@@ -120,6 +166,8 @@ export function PartCard({ part, world }: { part: Part; world: CardWorld }) {
                     </LinkButton>
                 </p>
             )}
+            <Worker {...{ part, world }} />
+            <People {...{ part, world }} />
             <Owners {...{ part, world }} />
             <Chain {...{ part, world }} />
             <h3>Was hier steht</h3>

@@ -11,9 +11,17 @@ import type { Selection } from './InfoCard.tsx';
 import type { Line, Person, Place } from '@urbarium/data';
 import type { ReactNode } from 'react';
 
+/** What the list says about somebody. */
+export interface Found {
+    id: string;
+    name: string;
+    note: string;
+}
+
 interface EntriesProps {
     places: readonly Place[];
     lines: readonly Line[];
+    residents: readonly Found[];
     directory: Directory;
     /** Stands between the search and the lists and gives way to the hits. */
     children: ReactNode;
@@ -26,7 +34,7 @@ const spellings = ({ name, aliases, mentions }: Person) => [
 ];
 
 /** Everything one can open, to search and to browse, for keyboard and screen reader (ADR 0013). */
-export function Entries({ places, lines, directory, children }: EntriesProps) {
+export function Entries({ places, lines, residents, directory, children }: EntriesProps) {
     const [query, setQuery] = useState('');
     const groups: { title: string; kind: Selection['kind']; entries: Entry[] }[] = [
         {
@@ -51,6 +59,11 @@ export function Entries({ places, lines, directory, children }: EntriesProps) {
                 note: '',
                 names: [family.name, ...family.aliases],
             })),
+        },
+        {
+            title: 'Bewohner von Düssel, erfunden',
+            kind: 'resident',
+            entries: residents.map(resident => ({ ...resident, names: [resident.name] })),
         },
         {
             title: 'Gewässer und Straßen',
@@ -83,9 +96,6 @@ export function Entries({ places, lines, directory, children }: EntriesProps) {
     );
 }
 
-interface Entry {
-    id: string;
-    name: string;
-    note: string;
+interface Entry extends Found {
     names: string[];
 }

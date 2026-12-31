@@ -1,0 +1,108 @@
+{
+  "id": "kotten-ost-1",
+  "byname": "der Kalkbrenner",
+  "trade": "kalkbrenner",
+  "away": [],
+  "dead": [
+    {
+      "id": "kotten-ost-1-3",
+      "name": "Goda",
+      "sex": "frau",
+      "born": 1282,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1282
+    },
+    {
+      "id": "kotten-ost-1-4",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1286,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1286
+    },
+    {
+      "id": "kotten-ost-1-5",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1289,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1289
+    }
+  ],
+  "married": 1281,
+  "residents": [
+    {
+      "id": "kotten-ost-1-1",
+      "name": "Gottschalk",
+      "sex": "mann",
+      "born": 1253,
+      "parents": [],
+      "role": "mann",
+      "spouse": "kotten-ost-1-2",
+      "treasure": "gebetsschnur",
+      "joy": "enkel",
+      "worry": "augen"
+    },
+    {
+      "id": "kotten-ost-1-2",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1261,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-ost-1-1",
+      "origin": "Schöller",
+      "treasure": "kamm",
+      "joy": "nachbarn",
+      "worry": "korn"
+    },
+    {
+      "id": "kotten-ost-1-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "treasure": "tonfigur",
+      "joy": "pferd",
+      "worry": "dienst"
+    },
+    {
+      "id": "kotten-ost-1-7",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "treasure": "steckenpferd",
+      "joy": "lamm",
+      "worry": "gaensehut"
+    },
+    {
+      "id": "kotten-ost-1-8",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-ost-2-1",
+      "treasure": "kreisel",
+      "joy": "bach",
+      "worry": "husten"
+    },
+    {
+      "id": "kotten-ost-1-9",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-g2",
+      "treasure": "holzloeffel",
+      "joy": "laufen",
+      "worry": "zahn"
+    }
+  ]
+}

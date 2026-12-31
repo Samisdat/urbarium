@@ -1,0 +1,82 @@
+{
+  "id": "kotten-bach",
+  "byname": "der Schmied",
+  "trade": "schmied",
+  "away": [],
+  "dead": [],
+  "married": 1295,
+  "residents": [
+    {
+      "id": "kotten-bach-1",
+      "name": "Heidenreich",
+      "sex": "mann",
+      "born": 1266,
+      "parents": ["kotten-bach-3"],
+      "role": "mann",
+      "spouse": "kotten-bach-2",
+      "treasure": "messer",
+      "joy": "hochzeit",
+      "worry": "korn"
+    },
+    {
+      "id": "kotten-bach-2",
+      "name": "Mechthild",
+      "sex": "frau",
+      "born": 1276,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-bach-1",
+      "sibling": "hof-nordwest-1",
+      "treasure": "festkleid",
+      "joy": "bier",
+      "worry": "zins"
+    },
+    {
+      "id": "kotten-bach-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1246,
+      "parents": [],
+      "role": "alt",
+      "treasure": "gebetsschnur",
+      "joy": "messe",
+      "worry": "zaehne"
+    },
+    {
+      "id": "kotten-bach-4",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["kotten-bach-1", "kotten-bach-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-2",
+      "treasure": "toepfchen",
+      "joy": "garben",
+      "worry": "husten"
+    },
+    {
+      "id": "kotten-bach-5",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["kotten-bach-1", "kotten-bach-2"],
+      "role": "kind",
+      "godparent": "hof-duesselaue-2",
+      "treasure": "toepfchen",
+      "joy": "kueken",
+      "worry": "dunkel"
+    },
+    {
+      "id": "kotten-bach-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1302,
+      "parents": ["kotten-bach-1", "kotten-bach-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-1",
+      "treasure": "holzloeffel",
+      "joy": "laufen",
+      "worry": "husten"
+    }
+  ]
+}

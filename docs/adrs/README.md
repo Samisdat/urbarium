@@ -48,4 +48,4 @@
 | [0044](0044-neun-haushalte.md) | Neun Haushalte im Dorf Düssel, Bauern teilen sich ein Gespann | Akzeptiert |
 | [0045](0045-almanach.md) | Alles in einer Szene ist antippbar und führt in einen Almanach | Akzeptiert |
 | [0046](0046-niederwald.md) | Niederwald in zwanzig Schlägen, Wald und Wiese als Flächen in den Daten | Akzeptiert |
-| [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Vorgeschlagen |
+| [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Akzeptiert |

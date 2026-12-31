@@ -1,0 +1,89 @@
+import { drawName } from './household.ts';
+import { lotOf } from './lot.ts';
+
+import type { DraftHousehold } from './household.ts';
+import type { Household, Life, Names } from './people.ts';
+
+/** Parishes around that are attested around 1300. */
+const NEARBY = ['Wülfrath', 'Gruiten', 'Schöller', 'Mettmann'] as const;
+/** Share of wives from the village itself. Assumed. */
+const FROM_HERE = 0.6;
+
+type Known = Pick<Household, 'id' | 'residents' | 'away'> | DraftHousehold;
+
+/** Everybody has a number of their own for every choice, and the highest wins. Whoever is new changes nothing else. */
+function highest<T extends { id: string }>(chooser: string, candidates: readonly T[]): T | undefined {
+    const numbers = candidates.map(candidate => ({ candidate, number: lotOf(`${chooser} ${candidate.id}`)() }));
+    return numbers.toSorted((a, b) => b.number - a.number)[0]?.candidate;
+}
+
+const isBetween = (value: number, from: number, to: number) => value >= from && value <= to;
+
+/** Children who left one farm serve on another. For the rest somebody comes from a parish nearby. */
+function hire(house: DraftHousehold, others: readonly Known[], names: Names, year: number) {
+    const taken = new Set(others.flatMap(({ residents }) => residents.map(({ id }) => id)));
+    for (const [index, sex] of house.open.entries()) {
+        const leaving = others
+            .flatMap(({ away }) => away)
+            .filter(child => child.sex === sex && !taken.has(child.id) && year - child.born <= 26);
+        const role = sex === 'mann' ? 'knecht' : 'magd';
+        const found = highest(`${house.id} servant ${index}`, leaving);
+        if (found !== undefined) {
+            taken.add(found.id);
+            house.residents.push({ ...found, role });
+            continue;
+        }
+        const lot = lotOf(`${house.id} stranger ${index}`);
+        const born = year - 15 - Math.floor(lot() * 30);
+        const used = new Set(house.residents.map(({ name }) => name));
+        const name = drawName(lot, names, sex, born, used);
+        const origin = NEARBY[Math.floor(lot() * NEARBY.length)] ?? NEARBY[0];
+        house.residents.push({ id: `${house.id}-g${index + 1}`, name, sex, born, parents: [], role, origin });
+    }
+}
+
+/** A wife is the sister of somebody on another farm, or she comes from a parish nearby. */
+function marryIn(house: DraftHousehold, all: readonly Known[]) {
+    const wife = house.residents.find(({ role }) => role === 'frau');
+    if (wife === undefined) return;
+    const lot = lotOf(`${house.id} wife`);
+    const pairs = all.flatMap(({ id, residents }) =>
+        residents.flatMap(({ id: person, sibling }) => (sibling === undefined ? [] : [{ house: id, person, sibling }]))
+    );
+    const busy = new Set(pairs.flatMap(({ person, sibling }) => [person, sibling]));
+    const candidates = all
+        .filter(({ id }) => id !== house.id)
+        .flatMap(({ residents }) => residents.map(person => ({ ...person, elders: residents })))
+        .filter(({ id, role, born, parents, elders }) => {
+            const old = elders.find(elder => elder.id === parents[0]);
+            const fits = old === undefined || isBetween(wife.born - old.born, 17, old.sex === 'frau' ? 42 : 55);
+            return role === 'mann' && !busy.has(id) && isBetween(Math.abs(wife.born - born), 1, 14) && fits;
+        });
+    const brother = lot() < FROM_HERE ? highest(wife.id, candidates) : undefined;
+    if (brother === undefined) wife.origin = NEARBY[Math.floor(lot() * NEARBY.length)] ?? NEARBY[0];
+    else wife.sibling = brother.id;
+}
+
+/** Every child has a godparent from another house. */
+function baptise(house: DraftHousehold, all: readonly Known[]) {
+    const adults = all
+        .filter(({ id }) => id !== house.id && id !== 'pfarrhof')
+        .flatMap(({ residents }) => residents)
+        .filter(({ role }) => role !== 'kind');
+    for (const child of house.residents) {
+        if (child.role !== 'kind') continue;
+        const fitting = adults.filter(({ sex, born }: Life) => sex === child.sex && child.born - born >= 16);
+        const godparent = highest(child.id, fitting);
+        if (godparent !== undefined) child.godparent = godparent.id;
+    }
+}
+
+/** Ties the new households to each other and to the recorded ones, which stay as they are (ADR 0039). */
+export function tie(fresh: DraftHousehold[], recorded: readonly Household[], names: Names, year: number) {
+    for (const house of fresh) {
+        hire(house, [...recorded, ...fresh.filter(({ id }) => id !== house.id)], names, year);
+    }
+    const all = [...recorded, ...fresh];
+    for (const house of fresh) marryIn(house, all);
+    for (const house of fresh) baptise(house, all);
+}

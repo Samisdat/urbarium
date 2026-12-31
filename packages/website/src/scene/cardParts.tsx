@@ -17,6 +17,8 @@ export interface CardWorld {
     /** What every farm grows, gets and gives, in words. */
     supplies: Record<string, readonly string[]>;
     sources: Record<string, Source>;
+    /** Hides everybody invented. */
+    attestedOnly: boolean;
     onOpen: (selection: Selection) => void;
     onGo: (target: MapTarget) => void;
     onClose: () => void;

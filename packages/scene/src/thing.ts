@@ -5,6 +5,7 @@ import { zoneSchema } from './furlong.ts';
 
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
+import type { Everyday, Household } from './people.ts';
 
 export type { Position } from './basics.ts';
 
@@ -204,4 +205,6 @@ export interface Scene extends Omit<Settlement, 'farms' | 'herds' | 'zones'> {
     parts: Part[];
     furlongs: Furlong[];
     grounds: Ground[];
+    households: Household[];
+    everyday: Everyday;
 }

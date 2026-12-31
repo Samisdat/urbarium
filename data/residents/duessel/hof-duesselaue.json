@@ -1,0 +1,90 @@
+{
+  "id": "hof-duesselaue",
+  "byname": "jenseits der Düssel",
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-duesselaue-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1292,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "died": 1292
+    }
+  ],
+  "married": 1291,
+  "residents": [
+    {
+      "id": "hof-duesselaue-1",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1262,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-duesselaue-2",
+      "treasure": "messer",
+      "joy": "brot",
+      "worry": "streit"
+    },
+    {
+      "id": "hof-duesselaue-2",
+      "name": "Adelheid",
+      "sex": "frau",
+      "born": 1274,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-duesselaue-1",
+      "sibling": "kotten-bach-1",
+      "treasure": "spindel",
+      "joy": "freundin",
+      "worry": "feuer"
+    },
+    {
+      "id": "hof-duesselaue-4",
+      "name": "Thomas",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g5",
+      "treasure": "tonfigur",
+      "joy": "garben",
+      "worry": "gaensehut"
+    },
+    {
+      "id": "hof-duesselaue-5",
+      "name": "Anton",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-1",
+      "treasure": "steckenpferd",
+      "joy": "kueken",
+      "worry": "dunkel"
+    },
+    {
+      "id": "hof-duesselaue-6",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-2",
+      "treasure": "holzloeffel",
+      "joy": "schoss",
+      "worry": "zahn"
+    },
+    {
+      "id": "kotten-ost-2-4",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "knecht",
+      "treasure": "guertel",
+      "joy": "singen",
+      "worry": "narbe"
+    }
+  ]
+}

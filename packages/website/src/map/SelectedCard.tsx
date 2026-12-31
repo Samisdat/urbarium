@@ -25,13 +25,14 @@ interface SelectedCardProps {
     almanac: readonly AlmanacEntry[];
     projections: readonly Projection[];
     supplies: Record<string, readonly string[]>;
+    attestedOnly: boolean;
     onGo: (target: MapTarget) => void;
 }
 
 /** The card of whatever is open, be it a place, a line, a person or a family. */
 export function SelectedCard(props: SelectedCardProps) {
     const { selected, onClose, directory, places, lines, lords, trade, scene, onGo } = props;
-    const { almanac, villages, projections, supplies } = props;
+    const { almanac, villages, projections, supplies, attestedOnly } = props;
     const { people, families } = directory;
     const place = selected?.kind === 'place' ? places.find(({ id }) => id === selected.id) : undefined;
     const person = selected?.kind === 'person' ? people.find(({ id }) => id === selected.id) : undefined;
@@ -40,7 +41,7 @@ export function SelectedCard(props: SelectedCardProps) {
     return (
         <>
             <SceneCard
-                {...{ selected, scene, villages, almanac, projections, supplies, onGo, onClose }}
+                {...{ selected, scene, villages, almanac, projections, supplies, attestedOnly, onGo, onClose }}
                 onOpen={directory.open}
                 sources={directory.sources}
             />
