@@ -68,7 +68,29 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 Zur Einordnung: Sind 60 geprüfte Einträge ohne Fehler, liegt die wahre
 Fehlerquote mit 95 % Sicherheit unter 5 %. Bei 20 sind es unter 14 %.
 
-Die Grenze von 3 Fehlern und die Stufen 40, 30 und 20 sind Vorschläge.
+Die Grenze von 3 Fehlern und die Stufen 40, 30 und 20 sind Vorschläge. Beim
+Bau des Skripts kamen drei Auslegungen dazu, auch sie sind Vorschläge:
+
+- **Kleinere Stichproben:** Es gilt derselbe Anteil, abgerundet. Bei 40 sind
+  2 Fehler erlaubt, bei 30 und 20 je einer, unter 20 keiner.
+- **Jede Stufe** braucht zwei weitere bestandene Blätter hintereinander.
+- **Ein neuer Lauf auf demselben Blatt** zieht neu. Sonst würde nur geprüft, was
+  beim ersten Mal schon berichtigt wurde. Er ist erst möglich, wenn das Ergebnis
+  des letzten eingetragen ist.
+
+### Ziehen
+
+```sh
+pnpm --filter @urbarium/data sample 04 360-5680   # je Blatt
+pnpm --filter @urbarium/data sample 07            # ganzes Gebiet
+```
+
+Das Skript legt in `docs/steps/runs` das Protokoll und die Liste für
+solarsteinn an und nennt den Befehl zum Prüfen. Als geprüft markiert es nichts.
+Ein Eintrag ist ein Ort, eine Hofstelle, eine Straße, ein Befund, ein Bach, ein
+Weg oder eine Waldfläche. GeoJSON kann solarsteinn nicht lesen. Was dort liegt,
+steht als Karten in einer eigenen Datei `…-stichprobe.md`. Eine Linie gehört zu dem Blatt,
+in dem ihre Mitte liegt.
 
 ## Referenzgebiete
 
@@ -85,18 +107,22 @@ Ergebnis von Kaiserswerth dient nur zum Messen, nicht zum Anpassen.
 ## Protokoll
 
 Jeder Lauf bekommt eine Datei in `docs/steps/runs`, zum Beispiel
-`04-baeche-360-5680.md`:
+`04-baeche-360-5680.md`. Das Skript für die Stichprobe legt sie an:
 
 ```md
 # Schritt 04, Blatt 360-5680
 
+- Lauf: Nummer unter allen Läufen des Schritts
+- Gebiet: 360-5680 oder gesamt
 - Datum:
 - Commit:
 - Rohdaten: Datum des Abrufs
 - Quellenliste: Fassung
 - Eingetragen, geändert, verworfen:
 - Treffer in Düssel und in Kaiserswerth:
-- Stichprobe: Startwert, geprüft, Fehler
+- Stichprobe: Startwert, gezogen
+- Geprüft: Anzahl
+- Fehler: Anzahl
 - Gesucht und nicht gefunden:
 - Offene Fragen:
 ```
@@ -106,7 +132,7 @@ Lauf dasselbe noch einmal.
 
 ## Was für alle Schritte noch fehlt
 
-- Skript, das die Stichprobe zieht
+- Stichprobe für die Schritte 16, 18 und 19. Sie haben noch keine Einträge
 - Ablage und Anwendung von Korrekturen. Das Skript für die Bäche schreibt heute
   nur Vorschläge, die ich von Hand übernehme
 - Weitere Blätter in `packages/grid/src/finished.json`, dazu fehlen feine Höhen
