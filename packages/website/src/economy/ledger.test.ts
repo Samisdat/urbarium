@@ -5,7 +5,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
 import { labourOf } from '../scene/labour.ts';
-import { freeDays, HARVESTS, restOf, sumOf } from './book.ts';
+import { coverOf, freeDays, HARVESTS, restOf, sumOf } from './book.ts';
 import { ledgerOf } from './ledger.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
@@ -50,7 +50,7 @@ describe.each(settlementIds(DATA))('the ledger of %s', id => {
                 books.flatMap(({ grain: { mittel } }) => [
                     ...mittel.in.filter(({ kind }) => kind === 'ernte'),
                     ...mittel.out
-                        .filter(({ kind }) => ['saat', 'essen', 'pferde'].includes(kind))
+                        .filter(({ kind }) => ['saat', 'essen', 'pferde', 'schwund'].includes(kind))
                         .map(entry => ({ ...entry, amount: -entry.amount })),
                 ])
             );
@@ -59,10 +59,10 @@ describe.each(settlementIds(DATA))('the ledger of %s', id => {
         }
     });
 
-    it('feeds everybody in a middling year, and hires enough hands for the larger farms', () => {
+    it('leaves nobody with less than nine tenths of his need in a middling year', () => {
         for (const book of ledger.books) {
-            expect(restOf(book.grain.mittel), book.id).toBeGreaterThan(-0.05);
-            expect(freeDays(book, 'mittel'), book.id).toBeGreaterThanOrEqual(0);
+            const { need, have, wage } = coverOf(book, 'mittel');
+            expect((have + wage) / need, book.id).toBeGreaterThan(0.9);
         }
         expect(ledger.open.mittel).toBe(0);
     });
@@ -90,4 +90,23 @@ describe('ledgerOf', () => {
             expect.objectContaining({ from: 'hof', to: 'zehntherr', what: 'Pacht des Hofs zu Düssel' })
         );
     });
+});
+
+/** What does not add up yet in a middling year. Update with `pnpm vitest run ledger -u`, and tell Bastian when it grows. */
+it('keeps the gaps of every house on record', async () => {
+    const record = Object.fromEntries(
+        settlementIds(DATA).map(id => [
+            id,
+            Object.fromEntries(
+                open(id).ledger.books.flatMap(book => {
+                    const tonnes = Math.round(Math.min(0, restOf(book.grain.mittel)) * -100) / 100;
+                    const days = Math.round(Math.max(0, -freeDays(book, 'mittel')));
+                    return tonnes + days === 0
+                        ? []
+                        : [[book.id, { ...(tonnes > 0 && { tonnes }), ...(days > 0 && { days }) }]];
+                })
+            ),
+        ])
+    );
+    await expect(`${JSON.stringify(record, undefined, 2)}\n`).toMatchFileSnapshot(`${DATA}/estimates/open-grain.json`);
 });

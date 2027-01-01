@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react';
 
-import { freeDays, grainOfKind, restOf } from './book.ts';
+import { freeDays, grainOfKind, NEED, restOf } from './book.ts';
 import { useEconomy } from './useEconomy.ts';
 
 import type { Book, Harvest, Till } from './book.ts';
@@ -89,7 +89,7 @@ const COLUMNS: readonly Column[] = [
     grain('+ Tagelohn', 'lohn'),
     grain('− Pacht, Lohn', 'abgabe'),
     grain('− Gewerke', 'zahlung'),
-    grain('− Verbrauch', 'essen', 'pferde'),
+    grain('− Verbrauch', ...NEED),
     { title: '= Rest Korn', digits: 2, of: (book, harvest) => restOf(book.grain[harvest]) },
     { title: 'Zins in Pf', digits: 0, of: ({ rent }) => rent },
     { title: 'Tage frei', digits: 0, of: freeDays },

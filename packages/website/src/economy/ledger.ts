@@ -1,4 +1,4 @@
-import { harvestIn, PERSON, WAGE, WORKDAYS } from '@urbarium/data';
+import { harvestIn, PERSON, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
 import { LIVESTOCK } from '@urbarium/scene';
 
 import { nameOf } from '../scene/labels.ts';
@@ -73,7 +73,8 @@ function grainsOf(scene: Scene, { deliveries, crafts }: Records, grains: number)
                         ...given.flatMap(({ name, tonnes }) => entry('abgabe', name, tonnes)),
                         ...entry('zahlung', 'Gewerke', total(paid)),
                         ...entry('essen', 'Essen', eaten),
-                        ...entry('pferde', 'Pferde', needed - eaten),
+                        ...entry('pferde', 'Pferde', needed * (1 - SPOILT) - eaten),
+                        ...entry('schwund', 'im Speicher verdorben', needed * SPOILT),
                         ...entry('abgabe', WAGES, wages.find(wage => wage.id === id)?.tonnes ?? 0),
                     ],
                 },

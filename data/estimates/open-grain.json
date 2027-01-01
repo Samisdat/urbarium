@@ -1,0 +1,21 @@
+{
+  "duessel": {
+    "hof-duesselaue": {
+      "tonnes": 0.11
+    },
+    "kotten-bach": {
+      "days": 12
+    },
+    "kotten-ost-2": {
+      "days": 2
+    },
+    "haus-duessel": {
+      "tonnes": 0.35
+    }
+  },
+  "schoeller": {
+    "schoeller-hang": {
+      "days": 25
+    }
+  }
+}

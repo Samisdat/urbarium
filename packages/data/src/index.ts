@@ -1,4 +1,15 @@
-export { FARMS, grainOf, harvestIn, MOUNTS, needOf, needOfKnights, PERSON, WAGE } from './economy.ts';
+export {
+    FARMS,
+    grainOf,
+    harvestIn,
+    MOUNTS,
+    needOf,
+    needOfKnights,
+    OATS_IN_STORE,
+    PERSON,
+    SPOILT,
+    WAGE,
+} from './economy.ts';
 export { loadDataset } from './load.ts';
 export { WORKDAYS } from './means.ts';
 export { previewOf } from './profile.ts';

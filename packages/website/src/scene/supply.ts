@@ -1,4 +1,4 @@
-import { FARMS, grainOf, MOUNTS, needOf, needOfKnights } from '@urbarium/data';
+import { FARMS, grainOf, MOUNTS, needOf, needOfKnights, OATS_IN_STORE } from '@urbarium/data';
 import { PEOPLE, stripArea } from '@urbarium/scene';
 
 import type { Delivery } from '@urbarium/data';
@@ -40,7 +40,7 @@ function needIn(part: Part, isNoble: boolean): number {
     if (kind === 'rittersitz') return needOfKnights(PEOPLE.rittersitz);
     // The priest farms like everybody else.
     const need = needOf(landRank(part), team && 1);
-    return isNoble ? need + MOUNTS.oats : need;
+    return isNoble ? need + OATS_IN_STORE : need;
 }
 
 /** Grain of every farm and of the knights (step 20). A seed brings so many grains. */

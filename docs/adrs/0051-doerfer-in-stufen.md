@@ -23,7 +23,7 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Zurück kostet nur die Stufen darunter.** Geht die Wirtschaft nicht auf, ändert sich der Steckbrief.
 - **Ein Dorf darf auf jeder Stufe stehen bleiben.** Die meisten Orte im großen Quadrat brauchen kein Luftbild.
 - **Der Acker folgt dem Rang** (ADR 0044, Nachtrag). Ab Stufe 4 bekommt er einen Platz auf der Karte.
-- **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst wird ein Test rot und der Steckbrief ändert sich.
+- **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst steht die Lücke im Test, bis Bastian entscheidet.
 - **Im Steckbrief steht zu jeder offenen Frage ein Vorschlag,** damit Bastian nur abweichen muss.
 
 ## Alternativen

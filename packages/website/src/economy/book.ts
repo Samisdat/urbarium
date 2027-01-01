@@ -21,7 +21,8 @@ export type GrainKind =
     | 'abgabe'
     | 'zahlung'
     | 'essen'
-    | 'pferde';
+    | 'pferde'
+    | 'schwund';
 export interface GrainEntry extends Entry {
     kind: GrainKind;
 }
@@ -112,19 +113,21 @@ export const paidDays = ({ grain }: Book, harvest: Harvest) => grainOfKind(grain
 export const freeDays = (book: Book, harvest: Harvest) =>
     book.work.all + book.work.hired[harvest] - sumOf(book.work.days) - paidDays(book, harvest);
 
+/** What a house needs in store for itself. */
+export const NEED: readonly GrainKind[] = ['essen', 'pferde', 'schwund'];
 const IN: readonly GrainKind[] = ['ernte', 'lieferung', 'gewerk', 'lohn'];
 /** Tonnes of one or more kinds, whatever side they stand on. */
 export const grainOfKind = (flow: Flow<GrainEntry>, ...kinds: readonly GrainKind[]) =>
     sumOf([...flow.in, ...flow.out].filter(({ kind }) => kinds.includes(kind)));
 
-/** What people and horses need, what is there for it, and what paid work in the village adds. */
+/** What people and horses need with the tenth that spoils, what is there for it, and what paid work in the village adds. */
 export function coverOf({ grain }: Book, harvest: Harvest) {
     const flow = grain[harvest];
-    const need = grainOfKind(flow, 'essen', 'pferde');
+    const need = grainOfKind(flow, ...NEED);
     const wage = grainOfKind(flow, 'lohn');
     const have =
         grainOfKind(flow, ...IN.filter(kind => kind !== 'lohn')) -
-        sumOf(flow.out.filter(({ kind, name }) => !['essen', 'pferde'].includes(kind) && name !== WAGES));
+        sumOf(flow.out.filter(({ kind, name }) => !NEED.includes(kind) && name !== WAGES));
     return { need, have: Math.max(0, have), wage };
 }
 /** Comes last, because nobody pays wages from grain he needs himself. */

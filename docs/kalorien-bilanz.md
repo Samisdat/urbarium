@@ -100,8 +100,8 @@ Alle Nahrung gegen den Bedarf aller Menschen, umgerechnet in Korn:
   Dass Kötter kleinere Familien hatten, ist plausibel, hier aber nicht belegt.
 - **Ertrag:** Das Modell rechnet mit dem Vierfachen der Saat. Ein Wert vom Niederrhein um 1300 ist nicht gefunden.
 
-Für Wülfrath galten hier noch vier Bauern und sechs Kötter. Im Steckbrief sind es jetzt je fünf, damit auch dieses
-Dorf alle ernährt.
+Für Wülfrath galten hier noch vier Bauern und sechs Kötter. Im Steckbrief sind es jetzt je fünf, und trotzdem fehlt
+dort 1,0 t, seit das Modell auch zählt, was im Speicher verdirbt.
 
 In Düssel sind 1,0 t Abgaben abgezogen, die mehr hinaus- als hineingehen, in Schöller der Hafer der Ritterpferde.
 Der Zehnt der 37 Häuser in Sonnborn fehlt.

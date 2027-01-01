@@ -11,6 +11,10 @@ type Farm = keyof typeof FARMS;
 const SEED = 0.15;
 export const PERSON = 0.25;
 const HORSE = 0.4;
+/** Share of the grain in store that spoils before somebody eats it (`docs/kalorien-bilanz.md`). */
+export const SPOILT = 0.1;
+/** Tonnes that have to be in store, so that so many can be eaten. What leaves the house after the harvest is not counted. */
+const inStore = (eaten: number) => eaten / (1 - SPOILT);
 /** Grains that one seed brings in a middling year. */
 const YIELD = 4;
 const TITHE = 0.1;
@@ -34,9 +38,9 @@ export const harvestOf = (hectares: number) => {
     return { cut, seed: hectares * SEED * 1000, tithe: cut * TITHE };
 };
 
-/** Tonnes of grain that the people and horses of a farm eat in a year. Farms that share a team keep fewer horses. */
+/** Tonnes of grain that a farm needs in store for its people and horses for a year. Farms that share a team keep fewer horses. */
 export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number =>
-    FARMS[rank].people * PERSON + horses * HORSE;
+    inStore(FARMS[rank].people * PERSON + horses * HORSE);
 
 /**
  * Tonnes of oats a year for the three horses of a knight: a warhorse, a horse to ride and one for the baggage. Royal stables
@@ -44,11 +48,15 @@ export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number 
  */
 export const MOUNTS = { horses: 3, oats: 1 + 2 * HORSE } as const;
 
-/** Tonnes of grain for knights who have a house, but no fields of their own. */
-export const needOfKnights = (people: number): number => people * PERSON + MOUNTS.oats;
+/** Tonnes of grain in store for knights who have a house, but no fields of their own. */
+export const needOfKnights = (people: number): number => inStore(people * PERSON + MOUNTS.oats);
+
+/** Tonnes of oats in store for the horses of a knight who farms himself. */
+export const OATS_IN_STORE = inStore(MOUNTS.oats);
 
 /** Tonnes of grain for a day of work. Assumed, a family of five with 1.2 ha had to work about 130 days in 1299 (step 20). */
 export const WAGE = 0.005;
 
-/** What a farm of this rank can give away without going hungry. */
-export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));
+/** What a farm of this rank can give away without going hungry. Small farmers share a team, so each keeps one horse (ADR 0044). */
+export const surplusOf = (rank: Farm): number =>
+    Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank, rank === 'bauer' ? 1 : undefined));

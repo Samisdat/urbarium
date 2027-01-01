@@ -152,8 +152,8 @@ export function VillageRows({ onOpen, selected }: VillageRowsProps) {
         <>
             <h2>Wer satt wird</h2>
             <p>
-                Der Strich ist der Bedarf von Menschen und Pferden, der Balken das Korn dafür. Saat und Abgaben sind
-                schon weg. Gestreift ist der Tagelohn im Dorf.
+                Der Strich ist der Bedarf von Menschen und Pferden, der Balken das Korn dafür. Ein Zehntel verdirbt im
+                Speicher und zählt zum Bedarf. Saat und Abgaben sind schon weg. Gestreift ist der Tagelohn im Dorf.
             </p>
             <Rows>
                 {books.map(book => (

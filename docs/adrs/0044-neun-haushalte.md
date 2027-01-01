@@ -58,6 +58,9 @@ gezeichneten Acker ging das nicht auf ([Kalorienbilanz](../kalorien-bilanz.md)).
 - **Was nicht gezeichnet ist, liegt weiter draußen** und steht so auf der Karteikarte. Es bekommt später einen Platz.
 - **Die neun Haushalte bleiben.** Die Tabelle oben gilt nur noch für den gezeichneten Acker.
 - **Der Hof östlich der Düssel** hat damit auch eine Bilanz.
+- **Ein Zehntel des Korns verdirbt im Speicher,** und die Pacht des Hofs zu Düssel steigt mit dem Acker auf 7,7 t. Damit
+  sind die Höfe nicht mehr zu reich. Was seitdem fehlt, steht in `data/estimates/open-grain.json` und wird nicht mit
+  angepassten Werten verdeckt.
 
 ## Verworfen
 

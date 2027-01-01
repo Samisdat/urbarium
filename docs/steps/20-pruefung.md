@@ -230,7 +230,7 @@ Haushalte, die drei Höfe vom Rang Bauer halten je ein Pferd
   5 t an St. Gereon braucht er trotzdem Korn von anderen.
 - **Das kommt von abhängigen Höfen.** Dass es sie gab, ist belegt, wo sie lagen und wie
   viel sie gaben, nicht. Angenommen sind fünf Bauern und zwei große Bauern in Ober- und
-  Unterdüssel mit 90 ha. Sie haben 5,7 t übrig und geben 4,2 t.
+  Unterdüssel mit 90 ha. Sie haben 6,0 t übrig und geben 4,2 t, wenn die Bauern wie in Düssel je ein Pferd halten.
 - **Den Köttern fehlen 4,0 t.** Der Hof hat nach der Pacht noch 0,9 t für Lohn, der große
   Bauer 0,6 t. Rund 2,5 t müssen aus Handwerk oder Arbeit außerhalb kommen.
 
@@ -239,7 +239,7 @@ Die Beziehungen stehen in `data/deliveries`:
 | Datei | Von | An | Menge |
 | --- | --- | --- | --- |
 | `hofesverband-duessel.md` | Ober- und Unterdüssel | Hof zu Düssel | 4,2 t |
-| `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 5,2 t |
+| `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 7,7 t |
 | `dienstlehen-duessel.md` | zwei Höfe des Grafen von Berg | Herren von Düssel | 3,5 t |
 
 - Hierher gehört nur, was keine Quelle mit einer Menge nennt. Alles andere steht als
@@ -254,13 +254,20 @@ Seit dem 1.1.2027 zählt für jeden Hof der Acker nach seinem Rang: 10, 20 und 4
 
 | Was nach Abgaben, Gewerken und Lohn übrig ist | schlechte Ernte | mittlere | gute |
 | --- | --- | --- | --- |
-| Düssel, alle Haushalte | −4,6 t | +5,6 t | +15,7 t |
-| Schöller, alle Haushalte | −4,3 t | +2,8 t | +9,9 t |
+| Düssel, alle Haushalte | −10,1 t | +0,1 t | +10,3 t |
+| Schöller, alle Haushalte | −6,1 t | +1,0 t | +8,1 t |
 
-- **Im mittleren Jahr wird jeder satt.** Die Kötter decken ihren Bedarf mit Gewerk und Lohn zu 100 %, die Bauern
-  zu etwa 128 %, der Hof zu Düssel zu 171 %. Ein Test wird rot, wenn das in einem Dorf nicht mehr stimmt.
+- **Ein Zehntel verdirbt im Speicher.** Der Anteil steht in der [Kalorienbilanz](../kalorien-bilanz.md). Gezählt wird
+  er für das, was ein Haushalt selbst isst und verfüttert. Was er nach der Ernte weitergibt, lagert er nicht.
+- **Die Pacht des Hofs zu Düssel** folgt dem vollen Acker: 170 kg je Hektar, bei 45 ha 7,7 t.
+- **Im mittleren Jahr reicht das Korn gerade so.** Die Kötter kommen mit Gewerk und Lohn auf 100 %, die meisten
+  Bauern auf 115 %, der Hof zu Düssel auf 118 %, der große Hof an der Westgasse auf 142 %. Die Prozente zählen vor
+  dem Lohn, den sie an die Kötter zahlen.
+- **Was noch nicht aufgeht,** steht in `data/estimates/open-grain.json`: Den Herren von Düssel fehlen 0,35 t, dem Hof
+  östlich der Düssel 0,11 t, und drei Kötter müssten 2 bis 25 Tage mehr arbeiten, als sie haben. Das bleibt sichtbar.
+- **Wülfrath** fehlt als Steckbrief 1,0 t. Auch das hält ein Test fest, bis es entschieden ist.
 - **Im schlechten Jahr** fehlt überall Korn. Große Höfe stellen dann niemanden ein, und die Kötter kommen nur auf
-  16 bis 63 %.
+  14 bis 52 %.
 - **Der größere Acker braucht fremde Hände.** Gerechnet sind rund 20 Tage je Hektar. Was ein großer Hof selbst
   nicht schafft, machen die Kötter, und die brauchen den Lohn.
 - **Wo der nicht gezeichnete Acker lag, ist offen.** In Düssel sind es rund 28 ha, in Schöller rund 19 ha.
@@ -282,8 +289,8 @@ Belegt ist, dass es solche Löhne gab, meist für spätere Zeit. Mengen und Tage
   eine Familie von fünf mit drei Acres, rund 1,2 ha, 130 Tage im Lohn arbeiten musste
   ([Horrell, Humphries und Weisdorf 2022](https://eprints.lse.ac.uk/110503/3/Horrell_beyond_the_male_breadwinner_published.pdf), Auszug).
   Mit unseren Werten wären es dort rund 190 Tage, unser Lohn ist also eher zu niedrig.
-- **Die offene Forderung:** Die vier Kötter in Düssel brauchen rund 470 Tage Lohnarbeit. Im mittleren Jahr gibt es
-  sie im Dorf, im schlechten fehlt für rund 550 Tage ein Arbeitgeber.
+- **Die offene Forderung:** Die vier Kötter in Düssel brauchen rund 600 Tage Lohnarbeit. Im mittleren Jahr gibt es
+  sie im Dorf, im schlechten fehlt für rund 750 Tage ein Arbeitgeber.
 - **Die Zahl steht je Dorf in `data/estimates/open-work.json`.** Kommt ein Hof oder ein Dorf dazu,
   das Arbeit gibt, ändert sie sich und ein Test wird rot, bis sie neu festgehalten ist.
 
