@@ -2,7 +2,7 @@
 title: Satt bis August
 summary: In allen Dörfern meiner Karte fehlte Korn, gleich tonnenweise. Entweder hat hier 1303 jeder gehungert, oder ich habe mich verrechnet. Also zähle ich Kalorien.
 date: '2027-01-01'
-sources: [schofield-2023, husbandry-anonym, hls-subsistenzwirtschaft, zuechtungskunde-schwein, bauch-2020-duerren]
+sources: [schofield-2023, husbandry-anonym, hls-subsistenzwirtschaft, zuechtungskunde-schwein, bauch-2020-duerren, buentgen-2011]
 ---
 
 # Satt bis August
@@ -84,11 +84,24 @@ hin.
 Das muss auch so sein. Von diesem Viertel leben der Grundherr, das Stift in
 Köln und die Städte. Und für das nächste schlechte Jahr bleibt auch etwas.
 
+## War 1303 überhaupt normal?
+
+Geschrieben hat darüber nördlich der Alpen offenbar niemand, jedenfalls hat
+die Klimaforschung für den Sommer nichts gefunden (`bauch-2020-duerren`).
+Gefragt habe ich deshalb die Bäume. In einem guten Jahr wächst ein breiter
+Ring, in einem schlechten ein schmaler.
+
+Ich habe 99 Jahre verglichen, von 1254 bis 1352 (`buentgen-2011`). Beim Regen
+im Frühjahr liegt 1303 auf Platz 40, also im Mittelfeld. Der Sommer war kühl,
+Platz neun von unten. Kein gutes Jahr, aber auch keine Katastrophe. Wie die
+aussieht, zeigen dieselben Bäume: 1315 und 1316 waren die beiden nassesten
+Jahre von allen. Da begann die große Hungersnot.
+
 ## Was ich nicht weiß
 
-Ob 1303 überhaupt ein normales Jahr war. Für den Sommer nördlich der Alpen
-hat die Klimaforschung keine Nachricht gefunden, weder gut noch schlecht. Die
-große Trockenheit begann hier erst 1304 (`bauch-2020-duerren`).
+Bäume sind kein Korn. Sie sagen mir, wie das Wetter war, nicht, was in der
+Scheune lag. Und der Winter davor war hart, sogar der Rhein fror zu. Ob das
+der Wintersaat geschadet hat, zeigen sie nicht.
 
 Fast alle Zahlen kommen aus England, und das Lehrbuch nennt, was eine Kuh
 geben sollte, nicht, was sie gab. Garten, Obst, Nüsse und Fisch habe ich

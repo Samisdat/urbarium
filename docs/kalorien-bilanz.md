@@ -70,14 +70,15 @@ Der Kötter isst also gut die Hälfte des Jahres von dem, was er verdient.
 | Annahme | Urteil | Beleg |
 | --- | --- | --- |
 | In einem normalen Jahr hungert ein normaler Bauer nicht | gestützt | Mittlere Höfe konnten ihre Familie in normalen Zeiten selbst versorgen ([HLS, Subsistenzwirtschaft](https://hls-dhs-dss.ch/de/articles/013835/)). Für ärmere Leute in England um 1300 gilt die Lage dagegen als dauernd unsicher (Schofield 2023) |
-| 1303 war ein normales Jahr | möglich, nicht belegt | siehe unten |
+| 1303 war ein normales Jahr | durch Baumringe gestützt | siehe unten |
 | Ein Bauer holt kaum Kalorien von außen | gestützt | Mittlere Höfe kauften wenig, vor allem Salz und Metall. Kleinbauern kauften Nahrung oder bekamen sie als Lohn (HLS) |
 | Im Dorf reicht es für alle, auch wenn es ungleich verteilt ist | Ziel des Modells, kein Beleg | Große Höfe hatten hohe Überschüsse (HLS). Hungersnöte trafen zuerst, wer Korn kaufen musste ([HLS, Hungersnöte](https://hls-dhs-dss.ch/de/articles/016226/2011-02-16/)) |
 
-**Zu 1303:** Bauch u. a. 2020 finden für den Sommer 1303 nördlich der Alpen keine Nachricht, weder gut noch
-schlecht. Die heißen und trockenen Sommer begannen dort 1304. Die Baumringe nahe Düssel zeigen für 1303 −2,3, also
-Trockenheit ([ADR 0041](adrs/0041-das-jahr-der-karte.md)). Trockene Jahre schadeten dem Korn in Westeuropa selten.
-Eine Ernte vom Niederrhein ist nicht gefunden, eine Hungersnot auch nicht.
+**Zu 1303:** Baumringe zeigen ein kühles, eher trockenes Jahr mit normalem Regen im Frühjahr. Unter 99 Jahren
+liegt der Regen auf Platz 40, die Sommerwärme auf Platz 9 von unten. Die Hungerjahre 1315 und 1316 sind in
+derselben Reihe deutlich zu erkennen, 1303 ist weit davon weg ([ADR 0041](adrs/0041-das-jahr-der-karte.md)).
+Berichte zum Sommer 1303 fehlen nördlich der Alpen (Bauch u. a. 2020). Eine Ernte vom Niederrhein ist nicht
+gefunden, eine Hungersnot auch nicht.
 
 ## Was heißt das für die Dörfer?
 

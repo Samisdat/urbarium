@@ -64,6 +64,24 @@ normal, −4 eine extreme Dürre. Sie sind am Diagramm abgelesen, also ungefähr
 - Alle Berichte stammen vom Oberrhein, vom Mittelrhein oder von weiter südlich.
   Für unsere Gegend gibt es nur die Baumringe.
 
+### War 1303 ein normales Jahr? (Nachtrag vom 1.1.2027)
+
+Ja, soweit Baumringe das zeigen können: kühl, eher trocken, mit ungefähr normaler Ernte. Verglichen sind die
+99 Jahre von 1254 bis 1352, also je 49 davor und danach.
+
+| | 1303 | Mittel | Platz |
+| --- | --- | --- | --- |
+| Regen April bis Juni, Eichen in Mitteleuropa | 182 mm | 192 mm | 40. trockenstes |
+| Sommerwärme, Hölzer der Alpen | −1,9 °C zu 1901–2000 | −0,9 °C | 9. kältestes |
+| Bodenfeuchte im Sommer bei Düssel | etwa −2,4 | | trocken, am Diagramm abgelesen |
+
+- **Zur Probe:** 1315 und 1316, zu Beginn der großen Hungersnot, sind die beiden nassesten der 99 Jahre, mit 259
+  und 280 mm. Ein Katastrophenjahr wäre also zu sehen.
+- **Ertrag:** In England kostete ein Grad weniger beim Roggen knapp 5 %, beim Hafer fast nichts. Trockene Sommer
+  waren dort selten schädlich. Zusammen sind das wohl höchstens ein paar Prozent, geschätzt.
+- **Unsicher:** Die Werte schwanken um ±39 mm und ±0,7 °C. Den strengen Winter zeigen sie nicht, er könnte der
+  Wintersaat geschadet haben. Für Roggen am Niederrhein ist um 1303 nichts gefunden.
+
 ### Ereignisse
 
 | Wann | Was | Grundlage |
@@ -108,6 +126,9 @@ Angermund, Heinrich Flecke in Langel und Lank und den Streit um den Hof Kappel.
 
 ## Quellen
 
+- [Büntgen u. a. 2011](https://www.ncei.noaa.gov/pub/data/paleo/treering/reconstructions/europe/buentgen2011europe.txt),
+  Jahreswerte bei der NOAA
+- [Campbell und Ó Gráda 2010](https://www.ucd.ie/t4cms/wp10_14.pdf), zum Ertrag, als Zusammenfassung
 - [Old World Drought Atlas](https://drought.memphis.edu/OWDA/), Cook u. a. 2015
 - [Pfister 1985](https://gh.copernicus.org/articles/40/186/1985/gh-40-186-1985.pdf),
   Tabelle 2, am Scan gelesen
