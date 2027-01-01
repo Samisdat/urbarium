@@ -181,6 +181,7 @@ function LabourOf({ book }: { book: Book }) {
             flow={{
                 in: [
                     { name: 'Alle Hände zusammen', amount: work.all },
+                    ...(work.service < 1 ? [] : [{ name: 'Dienste der Hufen', amount: work.service }]),
                     ...(hired < 1 ? [] : [{ name: 'Tagelöhner', amount: hired }]),
                 ],
                 out: [...work.days, ...(paid < 1 ? [] : [{ name: 'Lohnarbeit', amount: paid }])],

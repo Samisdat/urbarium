@@ -1,12 +1,19 @@
 import { FARMS, MOUNTS, PERSON, WAGE } from '@urbarium/data';
 import { LIVESTOCK, PEOPLE } from '@urbarium/scene';
 
+import { tithesIn } from './barn.ts';
 import { balancesOf } from './supply.ts';
 
+import type { Barn } from './barn.ts';
 import type { Craft, Delivery } from '@urbarium/data';
 import type { Part, Scene } from '@urbarium/scene';
 
-export type World = Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'manor'>;
+export interface World extends Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'manor'> {
+    /** One herd for the village, also where no fields are drawn that say who belongs to it. */
+    hasCommonHerd?: boolean;
+    /** Only where the manor gathers the tithe. */
+    barn?: Barn;
+}
 
 interface Pay {
     craft: string;
@@ -44,7 +51,7 @@ function costOf({ pay }: Craft, part: Part, world: World, isAlone: boolean): num
 export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
     const homes = world.parts.filter(isHome);
     const holderOf = ({ trade }: Craft) => world.homes.find(home => home.trade === trade)?.id;
-    const isAlone = (id: string) => !world.furlongs.some(({ owners }) => owners?.includes(id));
+    const isAlone = (id: string) => !world.hasCommonHerd && !world.furlongs.some(({ owners }) => owners?.includes(id));
     const costs = crafts.map(craft => ({
         craft,
         holder: holderOf(craft),
@@ -68,9 +75,21 @@ export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
     }));
 }
 
+/** The tithe of everybody but the manor, if it gathers it. */
+export function barnOf(world: World, deliveries: readonly Delivery[], grains?: number) {
+    if (world.barn === undefined) return;
+    const fields = balancesOf(world, deliveries).filter(({ id }) => id !== world.manor?.id);
+    return tithesIn(
+        world.barn,
+        fields.map(({ hectares }) => hectares),
+        grains
+    );
+}
+
 /** Days of paid work that the cottagers need, what the village can pay for, and what is still without an employer. */
 export function labourOf(world: World, deliveries: readonly Delivery[], crafts: readonly Craft[], grains?: number) {
     const shares = sharesOf(world, crafts);
+    const barn = barnOf(world, deliveries, grains);
     const houses = balancesOf(world, deliveries, grains).map(({ id, grown, needed, received, given }) => {
         const { paid = [], earned = [] } = shares.find(share => share.id === id) ?? {};
         const part = world.parts.find(other => other.id === id);
@@ -78,7 +97,14 @@ export function labourOf(world: World, deliveries: readonly Delivery[], crafts: 
             id,
             isCottage: part?.rank === 'koetter',
             canPay: part?.kind !== 'rittersitz',
-            left: grown + received + total(earned) - needed - given - total(paid),
+            left:
+                grown +
+                received +
+                total(earned) -
+                needed -
+                given -
+                total(paid) +
+                (barn && id === world.manor?.id ? barn.village + barn.others - barn.given : 0),
         };
     });
     const cottages = houses.filter(({ isCottage }) => isCottage);

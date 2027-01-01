@@ -171,7 +171,11 @@ function NodeBox({ node: { id, name, note, isOpen }, plan, onOpen }: NodeBoxProp
 export function Tills({ onOpen }: { onOpen: (id: string) => void }) {
     const { ledger, harvest, setLevel } = useEconomy();
     const { nodes, streams, open, village } = ledger;
-    const plan = planOf(nodes);
+    /** Whoever gives and gets nothing this year stays away. */
+    const shown = nodes.filter(({ id }) =>
+        streams.some(({ from, to, amount }) => [from, to].includes(id) && amount[harvest] >= 0.05)
+    );
+    const plan = planOf(shown);
     const arrows = arrowsOf(streams, harvest, plan);
     const opens = ({ id, book }: Node) => {
         if (id === 'dorf') return () => setLevel('dorf');
@@ -193,7 +197,7 @@ export function Tills({ onOpen }: { onOpen: (id: string) => void }) {
                     arrows={arrows}
                     height={plan.height}
                 />
-                {nodes.map(node => (
+                {shown.map(node => (
                     <NodeBox
                         key={node.id}
                         plan={plan}

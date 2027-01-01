@@ -57,12 +57,12 @@ export interface Book {
     why?: Reason;
     /** Pence for the lord of the land. */
     rent: number;
-    /** Days of all hands, what they go to, and the days of cottagers that the house pays for. */
-    work: { all: number; days: readonly Entry[]; hired: Record<Harvest, number> };
+    /** Days of all hands, what they go to, the days of cottagers that the house pays for and those it may ask for. */
+    work: { all: number; days: readonly Entry[]; hired: Record<Harvest, number>; service: number };
 }
 
 export type Good = 'korn' | 'vieh' | 'geld' | 'arbeit';
-export type NodeId = 'zehntherr' | 'hoefe' | 'graf' | 'hof' | 'ritter' | 'dorf' | 'grundherr' | 'aussen';
+export type NodeId = 'zehntherr' | 'hoefe' | 'graf' | 'hof' | 'ritter' | 'dorf' | 'grundherr' | 'weitere' | 'aussen';
 
 export interface Node {
     id: NodeId;
@@ -117,7 +117,7 @@ export const WAGE = 0.005;
 export const paidDays = ({ grain }: Book, harvest: Harvest) => grainOfKind(grain[harvest], 'lohn') / WAGE;
 /** Days that are left, with the help of those who are paid and without the work for others. */
 export const freeDays = (book: Book, harvest: Harvest) =>
-    book.work.all + book.work.hired[harvest] - sumOf(book.work.days) - paidDays(book, harvest);
+    book.work.all + book.work.service + book.work.hired[harvest] - sumOf(book.work.days) - paidDays(book, harvest);
 
 /** What a house needs in store for itself. */
 export const NEED: readonly GrainKind[] = ['essen', 'pferde', 'schwund'];
@@ -136,5 +136,7 @@ export function coverOf({ grain }: Book, harvest: Harvest) {
         sumOf(flow.out.filter(({ kind, name }) => !NEED.includes(kind) && name !== WAGES));
     return { need, have: Math.max(0, have), wage };
 }
+/** The part of the tithe that a manor passes on. */
+export const TITHE_ON = 'Zehnt für das Stift';
 /** Comes last, because nobody pays wages from grain he needs himself. */
 export const WAGES = 'Lohn für Kötter';

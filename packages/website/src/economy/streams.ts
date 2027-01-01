@@ -1,10 +1,11 @@
 import { WAGE } from '@urbarium/data';
 
-import { labourOf, sharesOf } from '../scene/labour.ts';
-import { HARVESTS, sumOf } from './book.ts';
+import { barnOf, labourOf, sharesOf } from '../scene/labour.ts';
+import { HARVESTS, sumOf, TITHE_ON } from './book.ts';
+import { duesOf, lordsOf } from './dues.ts';
 
 import type { Book, Harvest, Node, NodeId, Stream, Till } from './book.ts';
-import type { Hamlet, Records } from './ledger.ts';
+import type { Hamlet, Outline, Records } from './ledger.ts';
 import type { Village } from '@urbarium/data';
 
 interface World {
@@ -12,8 +13,10 @@ interface World {
     records: Records;
     village: Village | undefined;
     books: readonly Book[];
-    /** Whoever owns all the land, if the profile knows him. */
-    landlord: string | undefined;
+    /** Names by house, as far as a profile knows them. */
+    landlords: Outline['landlords'];
+    /** Only where a manor gathers everything for its lord. */
+    estate: Outline['estate'];
     title: string;
 }
 
@@ -27,16 +30,38 @@ const TILLS: readonly Till[] = ['dorf', 'hof', 'ritter'];
 const inTill = (books: readonly Book[], till: Till) => books.filter(book => book.till === till);
 
 /** Seed stays at home, but the tenth part goes to somebody, known or not. */
-const tithes = ({ books }: World): Stream[] =>
-    TILLS.map(till => ({
+function tithes({ books, scene, records }: World): Stream[] {
+    const barn = (grains: number) => barnOf(scene, records.deliveries, grains);
+    const passed: Stream[] =
+        scene.barn === undefined
+            ? []
+            : [
+                  {
+                      from: 'hoefe',
+                      to: 'hof',
+                      good: 'korn',
+                      what: 'Zehnt aus dem Umland',
+                      amount: perHarvest((_, grains) => barn(grains)?.others ?? 0),
+                  },
+                  {
+                      from: 'hof',
+                      to: 'zehntherr',
+                      good: 'korn',
+                      what: TITHE_ON,
+                      amount: perHarvest((_, grains) => barn(grains)?.given ?? 0),
+                  },
+              ];
+    const own = TILLS.map((till): Stream => ({
         from: till,
-        to: 'zehntherr',
+        to: till === 'dorf' && scene.barn ? 'hof' : 'zehntherr',
         good: 'korn',
         what: 'Zehnt',
         amount: perHarvest(harvest =>
             sumOf(inTill(books, till).flatMap(({ grain }) => grain[harvest].out.filter(({ kind }) => kind === 'zehnt')))
         ),
     }));
+    return [...own, ...passed];
+}
 
 function deliveries({ scene, records, books }: World): Stream[] {
     const tillAt = (place: string): Till | undefined => {
@@ -144,34 +169,13 @@ function labour({ scene, records, books }: World): Stream[] {
     ];
 }
 
-function dues({ scene, records, books, landlord }: World): Stream[] {
+/** Silver of the count for the knights, and their days for him. */
+function pay({ scene, records, books }: World): Stream[] {
     const purse = records.purses.find(({ family }) => scene.homes.some(({ estate }) => estate?.family === family));
     const service = books
         .find(({ till }) => till === 'ritter')
         ?.work.days.find(({ name }) => name.startsWith('Dienst auf'));
     return [
-        {
-            from: 'dorf',
-            to: 'grundherr',
-            good: 'geld',
-            what: 'Zins',
-            amount: always(inTill(books, 'dorf').reduce((sum, { rent }) => sum + rent, 0)),
-            isOpen: landlord === undefined,
-        },
-        {
-            from: 'dorf',
-            to: 'grundherr',
-            good: 'arbeit',
-            what: 'Dienste für den Grundherrn',
-            amount: always(
-                sumOf(
-                    inTill(books, 'dorf').flatMap(({ work }) =>
-                        work.days.filter(({ name }) => name.startsWith('Dienste'))
-                    )
-                )
-            ),
-            isOpen: landlord === undefined,
-        },
         ...(purse === undefined
             ? []
             : [
@@ -199,17 +203,22 @@ function dues({ scene, records, books, landlord }: World): Stream[] {
 
 /** Everything that crosses the border of a till in at least one kind of year. */
 export const streamsOf = (world: World): Stream[] =>
-    [...tithes(world), ...deliveries(world), ...crafts(world), ...labour(world), ...dues(world)].filter(({ amount }) =>
-        Object.values(amount).some(value => value > 0.005)
-    );
+    [
+        ...tithes(world),
+        ...deliveries(world),
+        ...crafts(world),
+        ...labour(world),
+        ...duesOf(world),
+        ...pay(world),
+    ].filter(({ amount }) => Object.values(amount).some(value => value > 0.005));
 
 const people = (books: readonly Book[]) => `${books.reduce((sum, book) => sum + book.people, 0)} Menschen`;
 const nameOfRole = (village: Village | undefined, wanted: string) =>
     village?.powers.find(({ role }) => role === wanted)?.name;
 
 /** Somebody outside is only shown if something flows, so an empty name never gets on the page. */
-function outsiders({ scene, records, village, landlord: owner }: World): Node[] {
-    const tithe = nameOfRole(village, 'Zehntherr');
+function outsiders({ scene, records, village, estate, landlords }: World): Node[] {
+    const tithe = estate?.lord ?? nameOfRole(village, 'Zehntherr');
     const landlord = nameOfRole(village, 'Grundherr des größten Hofs');
     // One box for both, as long as both are the same.
     if (landlord !== undefined && landlord !== tithe) {
@@ -224,9 +233,9 @@ function outsiders({ scene, records, village, landlord: owner }: World): Node[] 
         .map(({ income: { from } }) => records.lords[from]?.name ?? from);
     return [
         { id: 'zehntherr', name: tithe ?? 'Zehntherr', note: tithe ? '' : 'offen', isOpen: !tithe },
-        { id: 'hoefe', name: farms.join(', '), note: 'Höfe', isOpen: false },
+        { id: 'hoefe', name: estate?.farms ?? farms.join(', '), note: 'Höfe', isOpen: false },
         { id: 'graf', name: counts.join(', '), note: '', isOpen: false },
-        { id: 'grundherr', name: owner ?? 'Grundherr', note: owner ? 'Grundherr' : 'offen', isOpen: !owner },
+        ...lordsOf(landlords),
         { id: 'aussen', name: 'Andere Orte', note: 'offen', isOpen: true },
     ];
 }

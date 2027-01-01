@@ -16,27 +16,48 @@ const PLACES: Record<NodeId, Point> = {
     ritter: [294, 262],
     dorf: [136, 462],
     grundherr: [72, 588],
+    weitere: [180, 588],
     aussen: [286, 588],
+};
+/** Where the boxes stand if there are no knights, and if two kinds of lords own the land. */
+const ESTATE: Partial<Record<NodeId, Point>> = { hoefe: [284, 34], hof: [180, 262], dorf: [180, 462] };
+const OTHERS: Partial<Record<NodeId, Point>> = {
+    dorf: [136, 462],
+    grundherr: [60, 678],
+    weitere: [180, 678],
+    aussen: [300, 678],
 };
 const HALF: Point = [56, 27];
 
 /** Who is there decides how the drawing is laid out. */
 export interface Plan {
     hasManor: boolean;
+    /** A manor without knights, that gathers from farms around. It gets more room. */
+    isEstate: boolean;
+    /** Lords that nobody knows beside one that is known. */
+    hasOthers: boolean;
     /** Only the village, without a manor or knights. */
     isLone: boolean;
     height: number;
 }
+/** More room for the arrows to three boxes, and none at all if nobody stands below the village. */
+const heightOf = (boxes: number) => (boxes === 0 ? HEIGHT - 110 : boxes === 3 ? HEIGHT + 90 : HEIGHT);
 export function planOf(nodes: readonly Pick<Node, 'id'>[]): Plan {
     const has = (wanted: NodeId) => nodes.some(({ id }) => id === wanted);
     const isLone = !has('hof') && !has('ritter');
-    return { hasManor: has('hof'), isLone, height: isLone ? HEIGHT - GAP : HEIGHT };
+    return {
+        hasManor: has('hof'),
+        isEstate: has('hof') && has('hoefe') && !has('ritter'),
+        hasOthers: has('weitere'),
+        isLone,
+        height: heightOf((['grundherr', 'weitere', 'aussen'] as const).filter(has).length) - (isLone ? GAP : 0),
+    };
 }
 
 /** Without a manor the knights move to its place, and without both the village moves up. */
-export function placeOf(id: NodeId, { hasManor, isLone }: Plan): Point {
+export function placeOf(id: NodeId, { hasManor, isLone, isEstate, hasOthers }: Plan): Point {
     if (id === 'ritter' && !hasManor) return [190, 262];
-    const [x, y] = PLACES[id];
+    const [x, y] = (isEstate && ESTATE[id]) || (hasOthers && OTHERS[id]) || PLACES[id];
     return isLone && y > 262 ? [x, y - GAP] : [x, y];
 }
 
@@ -67,11 +88,38 @@ const LANES: Partial<Record<string, { shift?: number; at?: number }>> = {
     'ritter>dorf:korn': { shift: 0, at: 0.3 },
     'dorf>ritter:arbeit': { shift: -36, at: 0.35 },
     'dorf>aussen:arbeit': { at: 0.55 },
+    'dorf>weitere:geld': { shift: 18, at: 0.45 },
+    'dorf>weitere:arbeit': { shift: -18, at: 0.75 },
     'dorf>grundherr:geld': { shift: 18, at: 0.3 },
     'dorf>grundherr:arbeit': { shift: -18, at: 0.62 },
     'aussen>dorf:korn': { shift: -34, at: 0.3 },
     'dorf>aussen:korn': { shift: 34, at: 0.66 },
     'ritter>aussen:korn': { at: 0.4 },
+};
+
+/** More goes through a manor that gathers everything, so it has lanes of its own. */
+const ESTATE_LANES: typeof LANES = {
+    'hof>zehntherr:korn': { shift: -18, at: 0.72 },
+    'hof>zehntherr:geld': { shift: 7, at: 0.38 },
+    'hoefe>hof:korn': { shift: 4, at: 0.22 },
+    'hoefe>hof:geld': { shift: -20, at: 0.46 },
+    'hoefe>hof:arbeit': { shift: -40, at: 0.72 },
+    'dorf>hof:korn': { shift: -46, at: 0.72 },
+    'dorf>hof:geld': { shift: -16, at: 0.24 },
+    'hof>dorf:korn': { shift: -14, at: 0.3 },
+    'dorf>hof:arbeit': { shift: 44, at: 0.3 },
+};
+
+/** The same where three boxes stand below the village. */
+const OTHER_LANES: typeof LANES = {
+    ...LANES,
+    'dorf>grundherr:geld': { shift: 14, at: 0.4 },
+    'dorf>grundherr:arbeit': { shift: -14, at: 0.7 },
+    'dorf>weitere:geld': { shift: 16, at: 0.24 },
+    'dorf>weitere:arbeit': { shift: -8, at: 0.78 },
+    'dorf>aussen:arbeit': { shift: 6, at: 0.42 },
+    'aussen>dorf:korn': { shift: 18, at: 0.3 },
+    'dorf>aussen:korn': { shift: -42, at: 0.5 },
 };
 
 /** From the edge of a box to the edge of the next. */
@@ -121,6 +169,8 @@ function straight(
     };
 }
 
+const lanesOf = ({ isEstate, hasOthers }: Plan) => (isEstate ? ESTATE_LANES : hasOthers ? OTHER_LANES : LANES);
+
 /** What is drawn in a year. Streams that run dry are left out. */
 export function arrowsOf(streams: readonly Stream[], harvest: Harvest, plan: Plan): Arrow[] {
     const keyOf = ({ from, to, good }: Stream) => `${from}>${to}:${good}`;
@@ -131,7 +181,7 @@ export function arrowsOf(streams: readonly Stream[], harvest: Harvest, plan: Pla
         if (first === undefined || amount < 0.05) return [];
         const { from, to, good, isOpen = false } = first;
         const width = widthOf(good, amount);
-        const { shift = 0, at = 0.5 } = LANES[key] ?? {};
+        const { shift = 0, at = 0.5 } = lanesOf(plan)[key] ?? {};
         const way =
             from === 'dorf' && to === 'zehntherr' && !plan.isLone
                 ? aroundManor(width + 7)

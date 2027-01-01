@@ -45,6 +45,14 @@ test('the account book follows the harvest and the village', async ({ page }) =>
 
 test('a village without a scene has an economy, without detectable WCAG A or AA violations', async ({ page }) => {
     await page.goto(`/karte?ansicht=wirtschaft${VILLAGE}`);
+    for (const [village, node] of [
+        ['Wülfrath', 'Andere Grundherren'],
+        ['Sonnborn', 'Fronhof Sonnborn'],
+    ] as const) {
+        await page.getByRole('button', { name: village, exact: true }).click();
+        await expect(page.getByText(node, { exact: true }).first()).toBeVisible();
+        expect(await violations(page)).toEqual([]);
+    }
     await page.getByRole('button', { name: 'Rützkausen', exact: true }).click();
     await expect(page.getByText('ist bisher nur gerechnet')).toBeVisible();
     expect(await violations(page)).toEqual([]);

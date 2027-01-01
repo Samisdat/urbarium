@@ -34,7 +34,11 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Kleine Höfe pflügen gemeinsam** und halten je ein Pferd wie in Düssel, auch wenn sie verstreut liegen. Angenommen.
   Mit zwei Pferden fehlten jedem etwa 0,1 t Korn, und für den Lohn der Kötter bliebe nichts.
 - **Zins aus einer Quelle geht vor.** Wo sie ihn je Hof nennt, steht er im Steckbrief statt des Werts nach Rang.
-- **Kirchdorf und Fronhof gehen noch nicht.** Sie brauchen den gemeinsamen Hirten, mehrere Grundherren und Frondienst.
+- **Im Kirchdorf und am Fronhof hütet ein Hirte für alle,** und der Pfarrer pflügt mit den Bauern.
+- **Gehört das Land mehreren Herren,** nennt der Steckbrief den Herrn je Haus. Die bekannten stehen in einem Kasten, die
+  unbekannten im nächsten.
+- **Ein Fronhof sammelt für seinen Herrn:** Zehnt, Zins und Dienste aus Dorf und Umland gehen an den Hof. Er behält
+  seinen Teil vom Zehnt, der Zins geht ganz weiter. Das steht im Steckbrief unter `estate`.
 
 ## Alternativen
 

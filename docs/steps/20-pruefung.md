@@ -287,6 +287,32 @@ Das erste Dorf ohne Szene ([ADR 0051](../adrs/0051-doerfer-in-stufen.md)). Acht 
 - **Nach außen gehen** 3,0 t Zehnt an einen unbekannten Herrn, 0,8 t Mahllohn und 0,3 t an einen Schmied. Wer das ist,
   klärt Stufe 3.
 
+## Probe von Hand: Wülfrath und Sonnborn
+
+| Korn übrig | schlecht | mittel | gut |
+| --- | --- | --- | --- |
+| Wülfrath, 12 Haushalte, 72 Menschen | −9,2 t | −0,3 t | +8,5 t |
+| Sonnborn, 10 Haushalte, 69 Menschen | −4,3 t | +5,8 t | +15,8 t |
+
+- **In Wülfrath fehlt den vier Köttern noch etwas.** Sie kommen auf 94 bis 96 %. 1,1 t Mahllohn gehen aus dem Dorf, und
+  für 67 Tage gibt es keinen Arbeitgeber. Beides hängt an den Nachbarn und gehört in Stufe 3.
+- **In Sonnborn werden alle satt,** weil der Fronhof viel Lohn zahlt.
+- **Der Fronhof hat 4,8 t übrig.** Der Zehnt aus dem Umland ist groß, sein Drittel sind rund 3 t. Ob der Hof den Rest
+  behalten durfte oder dem Stift gab, ist offen.
+- **Im Geld fehlen dem Fronhof 24 Pfennige,** die zwei Schilling für die Äbtissin. Korn, das er verkauft, zählt noch nicht.
+- **Der Schmied in Sonnborn** müsste 54 Tage mehr arbeiten, als er hat, der in Wülfrath 38. Ihr Gewerk nimmt 120 Tage,
+  bringt bei so wenigen Pferden aber kaum Korn.
+
+### Was die Quelle zum Fronhof hergibt
+
+Harleß druckt auf S. 126 und 127 eine Liste um 1225, die er auf Sonnborn bezieht. Gelesen ist nur der erkannte Text,
+und der maschinell. Die Beträge sind am Scan zu prüfen.
+
+- **Fünfzehn Zahler, zusammen rund 355 Pfennige,** etwa zweieinhalb Mark. Die Beinamen weisen ins Umland: Krutscheid,
+  Lüntenbeck, Gruiten, Cronenberg, Unterbach und wohl Schöller.
+- **Drei Vormittage pflügen** fünf Hufen, **sechs Tage mähen** fünf Leute mit zwei weiteren.
+- **Malz** liefert der Hof, dazu jeder der fünf. Es ist nicht gerechnet, weil das Maß Sester hier offen ist.
+
 ## Probe von Hand: Gewerke und Tagelohn
 
 Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird in Korn.

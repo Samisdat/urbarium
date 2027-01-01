@@ -5,7 +5,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
 import { labourOf } from '../scene/labour.ts';
-import { coverOf, freeDays, HARVESTS, restOf, sumOf } from './book.ts';
+import { coverOf, freeDays, HARVESTS, restOf, sumOf, TITHE_ON } from './book.ts';
 import { ledgerOf } from './ledger.ts';
 import { outlinesOf } from './outline.ts';
 
@@ -69,7 +69,6 @@ describe.each(ledgers)('the ledger of $id, with or without a scene', ({ ledger }
             const { need, have, wage } = coverOf(book, 'mittel');
             expect((have + wage) / need, book.id).toBeGreaterThan(0.9);
         }
-        expect(ledger.open.mittel).toBe(0);
     });
 
     it('ends every stream at somebody who is shown', () => {
@@ -108,11 +107,33 @@ describe('outlinesOf', () => {
         );
     });
 
-    it('takes only villages that have come so far, and only scattered farms', () => {
-        expect(outlines).toHaveLength(1);
-        const [profile] = records.profiles;
-        if (profile === undefined) throw new Error('no profile');
-        expect(() => outlinesOf([{ ...profile, kind: 'kirchdorf', stage: 2 }], records)).toThrow('nur Weiler');
+    it('takes only villages that have come so far', () => {
+        expect(outlines.map(({ id }) => id)).toEqual(['ruetzkausen', 'sonnborn', 'wuelfrath']);
+        expect(
+            outlinesOf(
+                records.profiles.map(profile => ({ ...profile, stage: 1 })),
+                records
+            )
+        ).toEqual([]);
+    });
+
+    it('keeps the lord of three farms in Wülfrath apart from those nobody knows', () => {
+        const wuelfrath = outlines.find(({ id }) => id === 'wuelfrath')?.ledger;
+        const rents = wuelfrath?.streams.filter(({ what }) => what === 'Zins');
+        expect(rents).toMatchObject([
+            { to: 'grundherr', isOpen: false, amount: { mittel: 28.5 } },
+            { to: 'weitere', isOpen: true },
+        ]);
+    });
+
+    it('lets the manor of Sonnborn gather tithe, rent and days, and pass on what is not its own', () => {
+        const sonnborn = outlines.find(({ id }) => id === 'sonnborn')?.ledger;
+        const manor = sonnborn?.books.find(({ till }) => till === 'hof');
+        const of = (what: string) => sonnborn?.streams.find(stream => stream.what === what)?.amount.mittel ?? NaN;
+        const all = of('Zehnt') + of('Zehnt aus dem Umland');
+        expect(of(TITHE_ON)).toBeCloseTo((all * 2) / 3, 1);
+        expect(manor?.work.service).toBe(4 * 9 + 4 * 6 + 21);
+        expect(sonnborn?.nodes.filter(({ isOpen }) => isOpen).map(({ id }) => id)).not.toContain('zehntherr');
     });
 });
 
@@ -121,8 +142,10 @@ it('keeps the gaps of every house on record', async () => {
     const record = Object.fromEntries(
         ledgers.map(({ id, ledger }) => [
             id,
-            Object.fromEntries(
-                ledger.books.flatMap(book => {
+            Object.fromEntries([
+                // Days of wages that nobody in the village pays for.
+                ...(ledger.open.mittel < 0.5 ? [] : [['lohnarbeit', { days: Math.round(ledger.open.mittel) }]]),
+                ...ledger.books.flatMap(book => {
                     const tonnes = Math.round(Math.min(0, restOf(book.grain.mittel)) * -100) / 100;
                     const days = Math.round(Math.max(0, -freeDays(book, 'mittel')));
                     const pence = Math.max(0, -restOf(book.money));
@@ -138,8 +161,8 @@ it('keeps the gaps of every house on record', async () => {
                                   },
                               ],
                           ];
-                })
-            ),
+                }),
+            ]),
         ])
     );
     await expect(`${JSON.stringify(record, undefined, 2)}\n`).toMatchFileSnapshot(`${DATA}/estimates/open-grain.json`);

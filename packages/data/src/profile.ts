@@ -10,9 +10,28 @@ import type { ReadAll } from './society.ts';
 const householdSchema = linkSchema.extend({
     house: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof']),
     count: z.number().int().positive(),
-    /** One by one, as soon as the village gets an economy. The rent is in pence and comes from a source. */
-    houses: z.array(z.strictObject({ name: text, rent: z.number().positive().optional() })).optional(),
+    /** One by one, as soon as the village gets an economy. The rent is in pence and comes from a source, the lord is
+     * only there if he does not own every house. */
+    houses: z
+        .array(z.strictObject({ name: text, rent: z.number().positive().optional(), lord: id.optional() }))
+        .optional(),
 });
+const estateSchema = z.strictObject({
+    /** Who lives around and owes the manor something, in words. */
+    farms: text,
+    /** Houses that owe the tithe, those of the village among them, tonnes of one around in a middling year and the share that stays. */
+    tithe: linkSchema.extend({
+        houses: z.number().positive(),
+        tonnes: z.number().positive(),
+        kept: z.number().min(0).max(1),
+    }),
+    /** Pence of those around. */
+    rent: linkSchema.extend({ pence: z.number().positive() }),
+    /** Days a year of one farm in the village, and of all around together. */
+    service: linkSchema.extend({ days: z.number().positive(), around: z.number().min(0) }),
+});
+export type Estate = z.infer<typeof estateSchema>;
+
 const profileSchema = z.strictObject({
     name: text,
     place: id,
@@ -22,6 +41,8 @@ const profileSchema = z.strictObject({
     households: z.array(householdSchema).min(1),
     /** Who owns the land, as far as anybody knows. */
     lords: z.array(linkSchema.extend({ lord: id, share: text })),
+    /** What a manor gets from the village and from farms around it, and what of it goes on to its lord. */
+    estate: estateSchema.optional(),
     /** What somebody in the village does besides farming. */
     crafts: z.array(linkSchema.extend({ trade: z.enum(['schmied', 'mueller', 'kalkbrenner', 'hirte']) })),
     /** What goes in or out every year and is not in the model yet. */
@@ -57,6 +78,9 @@ function parseProfile(id: string, markdown: string): Profile {
     const profile = { id, ...profileSchema.parse(data) };
     const cottages = profile.households.find(({ house }) => house === 'koetter')?.count ?? 0;
     if (profile.crafts.length > cottages) throw new Error('mehr Gewerke als Kötter');
+    if (profile.stage === 2 && profile.kind === 'fronhof' && profile.estate === undefined) {
+        throw new Error('ein Fronhof braucht ab Stufe 2 „estate“');
+    }
     for (const { house, count, houses } of profile.households) {
         if (profile.stage === 2 && houses === undefined)
             throw new Error(`„${house}“ braucht ab Stufe 2 Namen für die Häuser`);
@@ -76,16 +100,23 @@ export function readProfiles({ readAll, placeExists, lords }: Known) {
     const profiles = readAll('profiles', '.md', parseProfile);
     return {
         profiles,
-        errors: profiles.flatMap(({ id: profile, place, lords: owners }) => [
+        errors: profiles.flatMap(({ id: profile, place, lords: owners, households: houses }) => [
             ...(placeExists(place) ? [] : [`profiles/${profile}: Ort „${place}“ gibt es nicht`]),
-            ...owners
+            ...[
+                ...owners,
+                ...houses.flatMap(entry => entry.houses ?? []).flatMap(({ lord }) => (lord ? [{ lord }] : [])),
+            ]
                 .filter(({ lord }) => !Object.hasOwn(lords, lord))
                 .map(({ lord }) => `profiles/${profile}: Grundherrn „${lord}“ gibt es nicht`),
         ]),
-        references: profiles.flatMap(({ id: profile, households, lords: owners, crafts, ties }) =>
-            [...households, ...owners, ...crafts, ...ties].flatMap(({ sources }) =>
-                sources.map(source => ({ id: `profiles/${profile}`, source }))
-            )
+        references: profiles.flatMap(({ id: profile, households, lords: owners, crafts, ties, estate }) =>
+            [
+                ...households,
+                ...owners,
+                ...crafts,
+                ...ties,
+                ...(estate === undefined ? [] : [estate.tithe, estate.rent, estate.service]),
+            ].flatMap(({ sources }) => sources.map(source => ({ id: `profiles/${profile}`, source })))
         ),
     };
 }

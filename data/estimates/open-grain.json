@@ -25,5 +25,38 @@
     "ruetzkausen-bauer-2": {
       "pence": 2.5
     }
+  },
+  "sonnborn": {
+    "sonnborn-fronhof-1": {
+      "pence": 24
+    },
+    "sonnborn-pfarrhof-1": {
+      "days": 2
+    },
+    "sonnborn-koetter-1": {
+      "days": 54
+    },
+    "sonnborn-koetter-3": {
+      "days": 1
+    }
+  },
+  "wuelfrath": {
+    "lohnarbeit": {
+      "days": 67
+    },
+    "wuelfrath-koetter-1": {
+      "tonnes": 0.08,
+      "days": 38
+    },
+    "wuelfrath-koetter-2": {
+      "tonnes": 0.09
+    },
+    "wuelfrath-koetter-3": {
+      "tonnes": 0.06,
+      "days": 4
+    },
+    "wuelfrath-koetter-4": {
+      "tonnes": 0.11
+    }
   }
 }

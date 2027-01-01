@@ -2,28 +2,49 @@
 name: Sonnborn
 place: sonnborn
 kind: fronhof
-stage: 1
+stage: 2
 households:
   - house: fronhof
     count: 1
-    reason: "Der Hof ist um 1200 und um 1225 einer der zwölf Höfe des Stifts Gerresheim."
+    houses: [{ name: Fronhof Sonnborn, rent: 24 }]
+    reason: "Der Hof ist um 1200 und um 1225 einer der zwölf Höfe des Stifts Gerresheim. Der Meier zahlt der Äbtissin zwei Schilling im Jahr."
     sources: [harless-1868-heberegister]
   - house: pfarrhof
     count: 1
+    houses: [{ name: Pfarrhof }]
     reason: "Der Liber valoris nennt um 1300 wohl den Pfarrer, mit 3 Mark im Jahr. Das Haus ist erschlossen."
     sources: [binterim-mooren-1828]
   - house: bauer
     count: 4
+    houses: [{ name: Erste Hufe }, { name: Zweite Hufe }, { name: Dritte Hufe }, { name: Vierte Hufe }]
     reason: "Sieben Hufen dienen dem Hof um 1225. Angenommen ist, dass vier davon im Dorf lagen und drei verstreut wie Krutscheid und Lüntenbeck."
     sources: [harless-1868-heberegister]
   - house: koetter
     count: 4
+    houses: [{ name: Erster Kotten }, { name: Zweiter Kotten }, { name: Dritter Kotten }, { name: Vierter Kotten }]
     reason: "Angenommen wie in Düssel."
     sources: []
 lords:
   - lord: stift-gerresheim
     share: "der Hof und die Hufen"
     reason: "Der Hof gehört dem Konvent des Stifts."
+    sources: [harless-1868-heberegister]
+estate:
+  farms: Krutscheid, Gruiten und andere
+  tithe:
+    houses: 37.5
+    tonnes: 0.24
+    kept: 0.3333
+    reason: "Dem Hof steht um 1225 der Zehnt von 37 und einem halben Haus zu. Angenommen ist, dass die Häuser im Dorf dazugehören und die anderen im Mittel so viel geben wie Bauern und Kötter im Dorf. Dass der Hof ein Drittel behält, ist erfunden."
+    sources: [harless-1868-heberegister]
+  rent:
+    pence: 355
+    reason: "Fünfzehn Zahler mit Namen, von sechs Pfennigen bis fünfeinhalb Schilling. Ihre Beinamen weisen ins Umland, keiner heißt nach Sonnborn. Dass der Hof den Zins einsammelt und ganz weitergibt, ist angenommen. Die Beträge sind eine maschinelle Lesung und am Scan zu prüfen."
+    sources: [harless-1868-heberegister]
+  service:
+    days: 9
+    around: 21
+    reason: "Fünf Hufen pflügen an drei Vormittagen, mit zwei weiteren mähen sie sechs Tage. Gerechnet mit zwei Leuten am Pflug und einem an der Sense, also neun Tage je Hufe. Vier der fünf Hufen liegen hier im Dorf, das ist angenommen. Brot, Käse und Heringe vom Hof sind nicht gerechnet."
     sources: [harless-1868-heberegister]
 crafts:
   - trade: schmied

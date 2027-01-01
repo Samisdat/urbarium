@@ -43,6 +43,11 @@ describe('readProfiles', () => {
         expect(() => read(write())).toThrow('mehr Gewerke als Kötter');
     });
 
+    it('wants to know what a manor gets, once it has an economy', () => {
+        const manor = write({ cottages: 2, stage: 2 }).replace('kind: weiler', 'kind: fronhof');
+        expect(() => read(manor)).toThrow('ein Fronhof braucht');
+    });
+
     it('wants a name for every house of a village with an economy', () => {
         expect(() => read(write({ cottages: 2, stage: 2 }))).toThrow('braucht ab Stufe 2 Namen');
         expect(() => read(write({ cottages: 2, houses: 'houses: [{ name: Kotten }], ' }))).toThrow('1 Namen für 2');
