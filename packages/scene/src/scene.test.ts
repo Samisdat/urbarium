@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { drawFarm } from './farm.ts';
+import { groundAt } from './ground.ts';
 import { headsOf } from './herd.ts';
 import { loadScene, loadSettlement, settlementIds } from './load.ts';
 import { collisions, roomAmong } from './rules.ts';
@@ -77,7 +78,7 @@ describe('one piece of ground holds one thing (step 19)', () => {
 
 describe.each(settlementIds(DATA))('the scene of %s', id => {
     const settlement = loadSettlement(DATA, id);
-    const { parts, bounds } = loadScene(DATA, id);
+    const { parts, bounds, grounds } = loadScene(DATA, id);
     const all = parts.flatMap(part => part.things.map(thing => ({ ...thing, id: `${part.id}/${thing.id}` })));
     const farms = parts.filter(({ kind }) => kind === 'hof');
 
@@ -178,6 +179,11 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
             const herd = parts.find(part => part.id === name)?.things.filter(({ kind }) => kind === beast);
             expect(herd?.length, name).toBe(headsOf(parts, beast, alone));
         }
+    });
+
+    it('lets the charcoal burner work in the plot cut last winter (ADR 0047)', () => {
+        const spots = all.filter(({ kind }) => kind === 'meiler').flatMap(thing => ('at' in thing ? [thing.at] : []));
+        expect(spots.map(spot => groundAt(grounds, spot)?.age)).toEqual(spots.map(() => 0));
     });
 
     it('marks every workshop as projected', () => {

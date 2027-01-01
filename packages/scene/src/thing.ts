@@ -143,7 +143,7 @@ export const partSchema = z.strictObject({
     /** The file in data/projections, for what must have been there although no source names it (ADR 0020). */
     projection: id.optional(),
     rank: z.enum(RANKS).optional(),
-    /** The farm a family of knights lives on. It has no land of its own there and eats from that farm. */
+    /** The farm a family of knights lives on. It has no strips in the fields there and lives on a fief elsewhere. */
     host: id.optional(),
     /** Farms that plough with it, one horse each, because none of them can feed two (ADR 0044). */
     team: z.array(id).min(1).optional(),
@@ -197,8 +197,8 @@ const homeSchema = z.strictObject({
     trade: z.enum(TRADES).optional(),
     /** Names after farm or work like in the lists of Gerresheim. */
     byname: z.string().min(1).optional(),
-    /** A family of knights lives there, and the wife comes from the seat of another one. */
-    estate: z.strictObject({ kind: z.literal('ritter'), wifeFrom: z.string().min(1) }).optional(),
+    /** A family of knights lives there, and the wife comes from the seat of another one. The attested family is in data/families. */
+    estate: z.strictObject({ kind: z.literal('ritter'), family: id, wifeFrom: z.string().min(1) }).optional(),
     /** In words, where the usual ones do not fit. */
     work: workSchema.optional(),
 });

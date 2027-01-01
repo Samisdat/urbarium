@@ -21,7 +21,7 @@ const deliverySchema = z.strictObject({
     /** In a middling year. */
     tonnes: z.number().positive(),
     from: z.union([z.strictObject({ place: id }), settlementSchema]),
-    /** A place or a lord. */
+    /** A place, a lord or a family. */
     to: id,
     /** That there was such a delivery at all. */
     occurrence: linkSchema.refine(({ sources }) => sources.length > 0, 'das Vorkommen braucht eine Quelle'),
@@ -52,17 +52,18 @@ interface Known {
     readAll: ReadAll;
     placeExists: (id: string) => boolean;
     lords: Record<string, unknown>;
+    families: readonly { id: string }[];
 }
 
-export function readDeliveries({ readAll, placeExists, lords }: Known) {
+export function readDeliveries({ readAll, placeExists, lords, families }: Known) {
+    const isKnown = (to: string) =>
+        placeExists(to) || Object.hasOwn(lords, to) || families.some(family => family.id === to);
     const deliveries = readAll('deliveries', '.md', parseDelivery);
     const errors = deliveries.flatMap(({ id: delivery, from, to }) => [
         ...('place' in from && !placeExists(from.place)
             ? [`deliveries/${delivery}: Ort „${from.place}“ gibt es nicht`]
             : []),
-        ...(placeExists(to) || Object.hasOwn(lords, to)
-            ? []
-            : [`deliveries/${delivery}: Empfänger „${to}“ ist weder Grundherr noch Ort`]),
+        ...(isKnown(to) ? [] : [`deliveries/${delivery}: Empfänger „${to}“ ist weder Ort noch Grundherr noch Familie`]),
     ]);
     const references = deliveries.flatMap(({ id: delivery, from, occurrence, amount }) =>
         [occurrence, amount, ...('sources' in from ? [from] : [])].flatMap(({ sources }) =>

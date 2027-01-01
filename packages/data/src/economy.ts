@@ -26,8 +26,17 @@ export const harvestOf = (hectares: number) => {
 };
 
 /** Tonnes of grain that the people and horses of a farm eat in a year. Farms that share a team keep fewer horses. */
-export const needOf = (rank: Farm, horses: number = FARMS[rank].horses, guests = 0): number =>
-    (FARMS[rank].people + guests) * PERSON + horses * HORSE;
+export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number =>
+    FARMS[rank].people * PERSON + horses * HORSE;
+
+/**
+ * Tonnes of oats a year for the three horses of a knight: a warhorse, a horse to ride and one for the baggage. Royal stables
+ * gave a warhorse about 5.4 kg a day and a carthorse about 2.2 kg, here for half a year, in summer they graze (step 20).
+ */
+export const MOUNTS = { horses: 3, oats: 1 + 2 * HORSE } as const;
+
+/** Tonnes of grain for knights who have a house, but no fields of their own. */
+export const needOfKnights = (people: number): number => people * PERSON + MOUNTS.oats;
 
 /** What a farm of this rank can give away without going hungry. */
 export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));

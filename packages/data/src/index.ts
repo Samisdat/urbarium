@@ -1,4 +1,4 @@
-export { FARMS, grainOf, needOf } from './economy.ts';
+export { FARMS, grainOf, MOUNTS, needOf, needOfKnights } from './economy.ts';
 export { loadDataset } from './load.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Delivery } from './delivery.ts';

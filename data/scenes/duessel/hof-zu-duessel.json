@@ -125,9 +125,9 @@
       "id": "garten",
       "kind": "garten",
       "origin": "ergaenzt",
-      "at": [364433.2, 5680768.2],
+      "at": [364438.2, 5680730.4],
       "angle": -8,
-      "size": [7.5, 6]
+      "size": [6, 5.4]
     },
     {
       "id": "misthaufen",

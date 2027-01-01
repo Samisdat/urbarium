@@ -65,7 +65,7 @@ export interface Home {
     rank: HouseRank;
     trade: Trade | undefined;
     byname: string | undefined;
-    estate?: { kind: 'ritter'; wifeFrom: string } | undefined;
+    estate?: { kind: 'ritter'; family: string; wifeFrom: string } | undefined;
 }
 
 /** Somebody before character and links are drawn. */

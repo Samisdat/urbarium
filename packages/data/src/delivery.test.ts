@@ -14,6 +14,7 @@ const read = (markdown: string) =>
         readAll: (_, __, parse) => [parse('abgabe', markdown)],
         placeExists: id => id === 'hof',
         lords: { stift: {} },
+        families: [{ id: 'von-hof' }],
     });
 
 describe('the grain of a farm', () => {
@@ -38,10 +39,11 @@ describe('readDeliveries', () => {
         expect(() => read(write({ farms: '{ bauer: 2 }' }))).toThrow('soll 2 t geben');
     });
 
-    it('knows the receiver, a place or a lord', () => {
+    it('knows the receiver, a place, a lord or a family', () => {
         expect(read(write({ to: 'stift' })).errors).toEqual([]);
+        expect(read(write({ to: 'von-hof' })).errors).toEqual([]);
         expect(read(write({ to: 'niemand' })).errors).toEqual([
-            'deliveries/abgabe: Empfänger „niemand“ ist weder Grundherr noch Ort',
+            'deliveries/abgabe: Empfänger „niemand“ ist weder Ort noch Grundherr noch Familie',
         ]);
     });
 

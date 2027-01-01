@@ -79,9 +79,11 @@ Auch in Düssel wohnt seit dem 1.1.2027 eine erfundene Ritterfamilie, nach Basti
   Seite von KuLaDig (KLD-245866) lässt ihren Besitz erst im 14. Jahrhundert beginnen.
 - **Sie hat ein eigenes Haus auf dem Hof.** Eberhard bleibt Meier, sein Haushalt bleibt, wie er ist.
   Das Haus ist angenommen, ohne Turm, denn eine Burg ist für 1303 nicht belegt.
-- **Sie hat kein eigenes Land im Dorf** und isst vom Hof mit (Teil der Art `rittersitz` mit `host`).
-  Ob sie den Hof 1303 vom Stift hatte, ist offen. Später heißt er Lehen des Stifts.
-- **Nicht gerechnet** sind ihr Brennholz, ihre Pferde und was sie vom Grafen oder aus anderem Besitz hatte.
+- **Sie lebt von einem Dienstlehen des Grafen** und nicht vom Hof, auf dem sie wohnt (Teil der Art
+  `rittersitz` mit `host`). Dienstleute bekamen solche Güter, für die von Düssel ist keins gefunden.
+  Korn, Hafer, Heu und Holz stehen in [Schritt 20](../steps/20-pruefung.md).
+- **Der Hof bleibt beim Stift.** Ob die Familie ihn 1303 vom Stift hatte, ist offen. Später heißt er
+  Lehen des Stifts. Dann bekäme sie auch, was nach der Pacht übrig bleibt.
 
 ### Alltag: Freude und Not
 

@@ -1,8 +1,8 @@
-import { grainOf, needOf } from '@urbarium/data';
+import { grainOf, MOUNTS, needOf, needOfKnights } from '@urbarium/data';
 import { PEOPLE, stripArea } from '@urbarium/scene';
 
 import type { Delivery } from '@urbarium/data';
-import type { Furlong, Scene } from '@urbarium/scene';
+import type { Furlong, Part, Scene } from '@urbarium/scene';
 
 interface Balance {
     /** Tonnes of grain a year, in a middling year. */
@@ -22,21 +22,29 @@ const hectaresOf = (furlongs: readonly Furlong[], farm: string) =>
 const sum = (deliveries: readonly Delivery[]) => deliveries.reduce((total, { tonnes }) => total + tonnes, 0);
 const isFrom = ({ from }: Delivery, place: string | undefined) => 'place' in from && from.place === place;
 
-/** Grain of every farm with strips in the shared fields (step 20). */
-export function balancesOf({ parts, furlongs }: Pick<Scene, 'parts' | 'furlongs'>, deliveries: readonly Delivery[]) {
-    // Knights without land of their own eat from the farm they live on.
-    const guestsOf = (farm: string) => parts.filter(({ host }) => host === farm).length * PEOPLE.rittersitz;
-    return parts.flatMap(({ id, kind, rank, place, team }) => {
+type World = Pick<Scene, 'parts' | 'furlongs' | 'homes'>;
+
+function needIn({ kind, rank, team }: Part, isNoble: boolean): number {
+    if (kind === 'rittersitz') return needOfKnights(PEOPLE.rittersitz);
+    // The priest farms like everybody else.
+    const need = needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter'), team && 1);
+    return isNoble ? need + MOUNTS.oats : need;
+}
+
+/** Grain of everybody with strips in the shared fields, and of the knights (step 20). */
+export function balancesOf({ parts, furlongs, homes }: World, deliveries: readonly Delivery[]) {
+    return parts.flatMap(part => {
+        const { id, place } = part;
+        const family = homes.find(home => home.id === id)?.estate?.family;
         const hectares = hectaresOf(furlongs, id);
-        if (hectares === 0) return [];
+        if (hectares === 0 && family === undefined) return [];
         const balance: Balance = {
             grown: grainOf(hectares),
-            // The priest farms like everybody else.
-            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter'), team && 1, guestsOf(id)),
-            received: sum(deliveries.filter(({ to }) => to === place)),
+            needed: needIn(part, family !== undefined),
+            received: sum(deliveries.filter(({ to }) => to === place || to === family)),
             given: sum(deliveries.filter(delivery => isFrom(delivery, place))),
         };
-        return [{ id, place, ...balance }];
+        return [{ id, place, family, ...balance }];
     });
 }
 
@@ -44,22 +52,29 @@ const tonnes = (value: number) => value.toLocaleString('de-DE', { maximumFractio
 
 /** The same in words, for the list of the panel. The names say who else gives or takes. */
 export function suppliesOf(
-    scene: Pick<Scene, 'parts' | 'furlongs'>,
+    scene: World,
     deliveries: readonly Delivery[],
     names: Readonly<Record<string, string>>
 ): Record<string, string[]> {
     const nameOf = (id: string) => names[id] ?? scene.parts.find(part => part.id === id)?.name ?? id;
     const teamOf = (id: string) => scene.parts.find(part => part.id === id)?.team ?? [];
     return Object.fromEntries(
-        balancesOf(scene, deliveries).map(({ id, place, grown, needed }) => [
+        balancesOf(scene, deliveries).map(({ id, place, family, grown, needed }) => [
             id,
             [
-                `Korn: Der eigene Acker deckt etwa ${Math.round((grown / needed) * 100)} % des Bedarfs. Gerechnet.`,
+                grown === 0
+                    ? `Korn: Eigenen Acker im Dorf hat die Familie nicht. Sie braucht etwa ${tonnes(needed)} t im Jahr. Gerechnet.`
+                    : `Korn: Der eigene Acker deckt etwa ${Math.round((grown / needed) * 100)} % des Bedarfs. Gerechnet.`,
+                ...(family === undefined
+                    ? []
+                    : [
+                          `Im Bedarf stecken ${tonnes(MOUNTS.oats)} t Hafer für ${MOUNTS.horses} Pferde: Streitross, Reitpferd und Packpferd. Angenommen.`,
+                      ]),
                 ...(teamOf(id).length === 0
                     ? []
                     : [`Hält ein Pferd und pflügt gemeinsam: ${teamOf(id).map(nameOf).join(' und ')}. Angenommen.`]),
                 ...deliveries
-                    .filter(({ to }) => to === place)
+                    .filter(({ to }) => to === place || to === family)
                     .map(
                         ({ tonnes: amount, from }) =>
                             `Bekommt im Jahr etwa ${tonnes(amount)} t Korn aus ${'place' in from ? nameOf(from.place) : from.settlement}. Angenommen.`

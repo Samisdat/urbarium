@@ -336,10 +336,11 @@
       "byname": "von Düssel",
       "estate": {
         "kind": "ritter",
+        "family": "von-duessel",
         "wifeFrom": "Eller"
       },
       "work": {
-        "mann": "Er ist Ritter und dient dem Grafen von Berg. Um Korn und Abgaben kümmert sich der Meier, denn der Hof gehört dem Stift.",
+        "mann": "Er ist Ritter und dient dem Grafen von Berg. Dafür bekommt er die Abgaben von zwei Höfen. Den Hof, auf dem er wohnt, führt der Meier für das Stift.",
         "frau": "Sie führt den Haushalt der Familie. Mit der Frau des Meiers teilt sie sich Brunnen, Backofen und Mägde."
       }
     },

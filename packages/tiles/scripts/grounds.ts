@@ -17,8 +17,8 @@ import { loadSoil } from '../src/soil-hints.ts';
 
 import type { Ground, Part, Position } from '@urbarium/scene';
 
-/** Tonnes of firewood a year (step 18). A priest burns as much as a farmer. */
-const FIREWOOD = { koetter: 4, bauer: 6, 'grosser-bauer': 9, fronhof: 20 } as const;
+/** Tonnes of firewood a year (step 18). A priest burns as much as a farmer, knights as much as a large one. */
+const FIREWOOD = { koetter: 4, bauer: 6, 'grosser-bauer': 9, fronhof: 20, rittersitz: 9 } as const;
 /**
  * Tonnes of wood a year for the charcoal of the smithy: one small kiln of 16 stacked cubic metres (KuLaDig), at half a
  * tonne each (ADR 0047). Wood for lime is no yearly need and comes from the high wood.
@@ -66,10 +66,14 @@ for (const id of settlementIds(DATA_DIR)) {
     const parts = loadParts(DATA_DIR, id);
     const homes = parts.filter(
         part =>
-            (part.kind === 'hof' || part.kind === 'pfarrhof') && farms.find(farm => farm.id === part.id)?.alone !== true
+            ['hof', 'pfarrhof', 'rittersitz'].includes(part.kind) &&
+            farms.find(farm => farm.id === part.id)?.alone !== true
     );
     const hasSmithy = parts.some(({ id }) => id === 'schmiede');
-    const tonnes = homes.reduce<number>((sum, { rank }) => sum + FIREWOOD[rank ?? 'bauer'], hasSmithy ? CHARCOAL : 0);
+    const tonnes = homes.reduce<number>(
+        (sum, { kind, rank }) => sum + FIREWOOD[kind === 'rittersitz' ? kind : (rank ?? 'bauer')],
+        hasSmithy ? CHARCOAL : 0
+    );
     const far = farBounds(bounds);
     const area = {
         west: far.west - BEYOND,

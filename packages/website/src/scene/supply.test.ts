@@ -1,14 +1,14 @@
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
-import { loadScene } from '@urbarium/scene/load';
+import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
 import { balancesOf, suppliesOf } from './supply.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const scene = loadScene(DATA, 'duessel');
-const { deliveries } = loadDataset(DATA);
+const { deliveries, families } = loadDataset(DATA);
 const MANOR = 'hof-zu-duessel';
 
 describe('the grain of Düssel (step 20)', () => {
@@ -30,5 +30,18 @@ describe('the grain of Düssel (step 20)', () => {
         expect(lines).toHaveLength(3);
         expect(lines?.[1]).toContain('aus Ober- und Unterdüssel');
         expect(lines?.[2]).toContain('Stift St. Gereon in Köln');
+    });
+});
+
+describe.each(settlementIds(DATA))('the knights of %s', village => {
+    const site = loadScene(DATA, village);
+
+    it('belong to an attested family and have enough for themselves and their horses', () => {
+        const seats = balancesOf(site, deliveries).filter(({ family }) => family !== undefined);
+        expect(seats).toHaveLength(1);
+        for (const { id, family, grown, received, needed, given } of seats) {
+            expect(families.map(known => known.id)).toContain(family);
+            expect(grown + received - needed, id).toBeGreaterThanOrEqual(given);
+        }
     });
 });
