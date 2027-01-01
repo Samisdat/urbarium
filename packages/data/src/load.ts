@@ -32,6 +32,7 @@ import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
 import type { Lord } from './lord.ts';
+import type { Means } from './means.ts';
 import type { Method } from './method.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
@@ -108,6 +109,8 @@ export interface Dataset {
     deliveries: Delivery[];
     /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
     crafts: Craft[];
+    /** Animals, money and days of every kind of house (step 20). */
+    means: Means[];
     /** What families of knights get and spend in money (step 20). */
     purses: Purse[];
     /** What things were for, and who had a say in the villages with a scene. */

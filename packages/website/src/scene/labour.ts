@@ -6,7 +6,7 @@ import { balancesOf } from './supply.ts';
 import type { Craft, Delivery } from '@urbarium/data';
 import type { Part, Scene } from '@urbarium/scene';
 
-type World = Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'manor'>;
+export type World = Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'manor'>;
 
 interface Pay {
     craft: string;
@@ -69,9 +69,9 @@ export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
 }
 
 /** Days of paid work that the cottagers need, what the village can pay for, and what is still without an employer. */
-export function labourOf(world: World, deliveries: readonly Delivery[], crafts: readonly Craft[]) {
+export function labourOf(world: World, deliveries: readonly Delivery[], crafts: readonly Craft[], grains?: number) {
     const shares = sharesOf(world, crafts);
-    const houses = balancesOf(world, deliveries).map(({ id, grown, needed, received, given }) => {
+    const houses = balancesOf(world, deliveries, grains).map(({ id, grown, needed, received, given }) => {
         const { paid = [], earned = [] } = shares.find(share => share.id === id) ?? {};
         const part = world.parts.find(other => other.id === id);
         return {
@@ -84,14 +84,18 @@ export function labourOf(world: World, deliveries: readonly Delivery[], crafts: 
     const cottages = houses.filter(({ isCottage }) => isCottage);
     const needed = cottages.map(({ id, left }) => ({ id, days: Math.max(0, -left) / WAGE }));
     const all = needed.reduce((sum, { days }) => sum + days, 0);
-    const surplus = houses
-        .filter(({ isCottage, canPay }) => !isCottage && canPay)
-        .reduce((sum, { left }) => sum + Math.max(0, left), 0);
+    const employers = houses.filter(({ isCottage, canPay, left }) => !isCottage && canPay && left > 0);
+    const surplus = employers.reduce((sum, { left }) => sum + left, 0);
     const met = all === 0 ? 0 : Math.min(1, surplus / WAGE / all);
     return {
         houses,
         needed: all,
         open: all * (1 - met),
+        /** Tonnes that each employer spends on wages. */
+        wages: employers.map(({ id, left }) => ({
+            id,
+            tonnes: surplus === 0 ? 0 : (left / surplus) * all * met * WAGE,
+        })),
         cottages: needed.map(({ id, days }) => ({ id, here: days * met, open: days * (1 - met) })),
     };
 }

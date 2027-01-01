@@ -5,6 +5,7 @@ import type { Delivery } from '@urbarium/data';
 import type { Furlong, Part, Scene } from '@urbarium/scene';
 
 interface Balance {
+    hectares: number;
     /** Tonnes of grain a year, in a middling year. */
     grown: number;
     needed: number;
@@ -31,15 +32,16 @@ function needIn({ kind, rank, team }: Part, isNoble: boolean): number {
     return isNoble ? need + MOUNTS.oats : need;
 }
 
-/** Grain of everybody with strips in the shared fields, and of the knights (step 20). */
-export function balancesOf({ parts, furlongs, homes }: World, deliveries: readonly Delivery[]) {
+/** Grain of everybody with strips in the shared fields, and of the knights (step 20). A seed brings so many grains. */
+export function balancesOf({ parts, furlongs, homes }: World, deliveries: readonly Delivery[], grains?: number) {
     return parts.flatMap(part => {
         const { id, place } = part;
         const family = homes.find(home => home.id === id)?.estate?.family;
         const hectares = hectaresOf(furlongs, id);
         if (hectares === 0 && family === undefined) return [];
         const balance: Balance = {
-            grown: grainOf(hectares),
+            hectares,
+            grown: grainOf(hectares, grains),
             needed: needIn(part, family !== undefined),
             received: sum(deliveries.filter(({ to }) => to === place || to === family)),
             given: sum(deliveries.filter(delivery => isFrom(delivery, place))),

@@ -16,8 +16,17 @@ const YIELD = 4;
 const TITHE = 0.1;
 const SOWN = 2 / 3;
 
+/** Tonnes that somebody cuts in a year, and what of it is seed for the next one and tithe. */
+export function harvestIn(hectares: number, grains: number = YIELD) {
+    const seed = hectares * SOWN * SEED;
+    return { cut: seed * grains, seed, tithe: seed * grains * TITHE };
+}
+
 /** Tonnes of grain that are left of the harvest once the seed and the tithe are gone. */
-export const grainOf = (hectares: number): number => hectares * SOWN * SEED * (YIELD * (1 - TITHE) - 1);
+export function grainOf(hectares: number, grains: number = YIELD): number {
+    const { cut, seed, tithe } = harvestIn(hectares, grains);
+    return cut - seed - tithe;
+}
 
 /** Kilograms of one hectare that bears grain this year: what is cut, and what of it is seed and tithe. */
 export const harvestOf = (hectares: number) => {
@@ -40,9 +49,6 @@ export const needOfKnights = (people: number): number => people * PERSON + MOUNT
 
 /** Tonnes of grain for a day of work. Assumed, a family of five with 1.2 ha had to work about 130 days in 1299 (step 20). */
 export const WAGE = 0.005;
-
-/** Days a year that a household of cottagers has left after its own house, garden, field and animal. Assumed. */
-export const FREE_DAYS = 250;
 
 /** What a farm of this rank can give away without going hungry. */
 export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));

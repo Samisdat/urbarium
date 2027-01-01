@@ -285,6 +285,25 @@ Was nach Ernte, Abgaben und Gewerken übrig bleibt:
 - **Rechnerisch löst das Blatt die Lücke:** Im mittleren Jahr haben die größeren Höfe etwas mehr übrig,
   als den Köttern fehlt, im schlechten nicht ([Blatt Düssel](#probe-von-hand-blatt-düssel)).
 
+## Probe von Hand: Vieh, Geld und Arbeitstage
+
+Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Die Tabelle zeigt die Summen.
+
+| Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
+| --- | --- | --- | --- |
+| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 375 |
+| Bauer | 6 | 29 und 29 Pfennige | 875, davon 782 |
+| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1110 |
+| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 2962 |
+| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 830 |
+| Ritter | keine | siehe unten | 750, davon 640 |
+
+- **Alles hier ist angenommen.** Gestützt sind nur zwei Preise und die Höhe des Zinses, beide um 1150 und
+  aus den Listen von Werden: ein Schaf für acht, ein Schwein für sechs Pfennige.
+- **Geprüft wird, dass es aufgeht:** Kein Haushalt gibt mehr Tiere, Geld oder Tage weg, als er hat.
+- **Wer den Zins bekam, ist offen.** Für das Dorf Düssel ist kein Grundherr belegt.
+- **Die Tage der Gewerke und der Lohnarbeit kommen dazu.** Sie stehen in `data/crafts` oder werden gerechnet.
+
 ## Probe von Hand: Die Ritter und ihre Pferde
 
 Seit dem 1.1.2027 wohnt eine Familie von Düssel auf dem Hof ([ADR 0039](../adrs/0039-bewohner.md)).
@@ -362,5 +381,5 @@ Korn allein kauft kein Streitross. Gerechnet ist in Mark Silber, rund 234 g
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
 - Wie weit ein Bauer Korn oder Vieh zum Markt brachte
-- Höhe des Zinses je Rang, Milch, Fleisch, Garten, Heu und Brennholz in der Bilanz
+- Milch, Fleisch, Garten, Heu und Brennholz in der Bilanz, und ein Beleg für die Höhe des Zinses
 - Bessere Quellen für Ertrag und Verbrauch, möglichst aus dem Rheinland

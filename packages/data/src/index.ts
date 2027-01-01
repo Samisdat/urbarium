@@ -1,5 +1,6 @@
-export { FARMS, FREE_DAYS, grainOf, MOUNTS, needOf, needOfKnights, PERSON, WAGE } from './economy.ts';
+export { FARMS, grainOf, harvestIn, MOUNTS, needOf, needOfKnights, PERSON, WAGE } from './economy.ts';
 export { loadDataset } from './load.ts';
+export { WORKDAYS } from './means.ts';
 export { spentOf } from './purse.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Craft } from './craft.ts';
@@ -14,6 +15,7 @@ export type { BlogPost } from './blog.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Due, Service } from './obligation.ts';
 export type { Origin } from './origin.ts';
+export type { Means } from './means.ts';
 export type { Mention } from './mention.ts';
 export type { Method } from './method.ts';
 export type { Period } from './period.ts';
