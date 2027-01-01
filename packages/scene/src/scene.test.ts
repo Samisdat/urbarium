@@ -127,6 +127,20 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
         }
     });
 
+    it('leaves room beside the way to the church, and more at its door (step 19)', () => {
+        const paths = all.filter(isLine).filter(({ kind, name }) => kind === 'weg' && name === 'Weg zur Kirche');
+        expect(paths.length).toBeGreaterThan(0);
+        for (const grave of all.filter(isBox).filter(({ kind }) => kind === 'grab')) {
+            for (const { line: course, width } of paths) {
+                const door = course.slice(-1);
+                const corners = footprint(grave).flat();
+                const beside = Math.min(...corners.map(corner => distanceToLine(corner, course))) - width / 2;
+                expect(beside, grave.id).toBeGreaterThanOrEqual(3);
+                expect(Math.min(...corners.map(corner => distanceToLine(corner, door))), grave.id).toBeGreaterThan(4.9);
+            }
+        }
+    });
+
     it('shares a team of horses in both directions', () => {
         for (const { id: farm, team = [] } of parts) {
             for (const other of team) {

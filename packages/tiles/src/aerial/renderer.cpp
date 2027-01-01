@@ -568,35 +568,21 @@ static void build(int W, int H, D x0, D y0, D res, const F *dm, int dw, int dh, 
                     c = mx(c, rgb(98, 110, 62), sm(.45, .7, fbm(X / 6, Y / 6, 186, 4)) * .5f);
                     c = mu(c, .74f + .42f * n3);
                     z = .12f * n3;
-                    F rr = sqrtf(u * u / (p[3] * p[3]) + v * v / (p[4] * p[4]));
-                    const F G = 2.3f;
-                    int gi = floorf(u / G), gj = floorf(v / G);
-                    for (int a_ = -1; a_ <= 1; a_++)
-                        for (int b_ = -1; b_ <= 1; b_++) {
-                            int ii = gi + a_, jj = gj + b_;
-                            if (rnd(ii, jj, 187) > mix(.86f, .34f, sm(.35, .95, rr)))
-                                continue;
-                            F mx_ = (ii + .5f + .95f * (rnd(ii, jj, 188) - .5f)) * G,
-                              my_ = (jj + .5f + .95f * (rnd(ii, jj, 189) - .5f)) * G;
-                            F an = (rnd(ii, jj, 190) - .5f) * .5f, ca2 = cosf(an), sa2 = sinf(an);
-                            F du = (u - mx_) * ca2 + (v - my_) * sa2, dv = -(u - mx_) * sa2 + (v - my_) * ca2;
-                            F L = .75f + .35f * rnd(ii, jj, 191), Wd = .36f + .12f * rnd(ii, jj, 192);
-                            F q = du * du / L / L + dv * dv / Wd / Wd + (n3 - .5f) * .7f;
-                            if (q >= 1)
-                                continue;
-                            F t = rnd(ii, jj, 193);
-                            F hgt = t < .055f ? .5f : .12f + .26f * t;
-                            z = max(z, hgt * sqrtf(1 - max(0.f, q)) + .08f * n3);
-                            if (t < .055f)
-                                c = mx(c, mu(rgb(132, 114, 88), .72f + .45f * n3), sm(1, .6, q));
-                            else if (t < .25f)
-                                c = mx(c, rgb(140, 130, 88), .45f * sm(1, .5, q));
-                            else
-                                c = mx(c, rgb(100, 114, 62), .35f * sm(1, .5, q));
-                        }
-                    F pa = sm(1.5, .5, fabsf(u - .8f + 1.2f * sinf(v * .25f) + (n2 - .5f) * 1.6f)) * (v < -5 ? 1 : 0);
-                    c = mx(c, mu(rgb(156, 140, 110), .8f + .35f * n3), pa * .75f);
-                    z *= 1 - pa * .8f;
+                    e.blk[k] = 1;
+                    // The way from the scene stays visible
+                    if (e.rw[k] > 0)
+                        mm *= mix(.12f, 1, sm(e.rw[k] * .45f, e.rw[k] * .75f, fabsf(e.ro[k]) + (n2 - .5f) * .6f));
+                } else if (ty == 15) {
+                    // A grave: a low mound, mostly overgrown, now and then a fresh one
+                    F q = u * u / p[3] / p[3] + v * v / p[4] / p[4] + (n3 - .5f) * .6f;
+                    if (q >= 1)
+                        continue;
+                    F t = rnd(sd, 1, 193);
+                    bool fresh = t < .055f;
+                    C own = fresh ? mu(rgb(132, 114, 88), .72f + .45f * n3) : t < .25f ? rgb(140, 130, 88) : rgb(100, 114, 62);
+                    mm = 1;
+                    c = mx(o, own, (fresh ? 1.f : .4f) * sm(1, .55, q));
+                    z = max(z, (fresh ? .5f : .12f + .26f * t) * sqrtf(1 - max(0.f, q)) + .08f * n3);
                     e.blk[k] = 1;
                 } else if (ty == 4 || ty == 5) {
                     if (ty == 4) {

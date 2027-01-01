@@ -176,6 +176,12 @@ Erlaubt ist nur, was als Ausnahme eingetragen ist:
 `meidet` braucht es nur noch, wenn etwas mehr Abstand halten soll: Bienen vom
 Weg, der Kalkofen vom Strohdach, die Gerberei oberhalb eines Brunnens.
 
+**Gräber meiden den Kirchweg:** Neben ihm bleiben auf jeder Seite 3 m frei, vor der
+Kirchentür 5 m. Das ganze Kirchspiel geht hier zur Messe, trägt Särge und steht danach
+zusammen. Die Maße sind meine Annahme, ein Test prüft sie. Auch dass die Tür im Turm lag, ist
+angenommen. Das Luftbild zeigt genau die Gräber und den Weg aus der Szene. Bis zum
+1.1.2027 malte es eigene.
+
 - **Reihenfolge:** Festes zuerst, Füllendes zuletzt: Wasser, Gebäude, Wege,
   Zäune und Mauern, Gärten, Gräber und Bäume. Was schon liegt, hat Vorrang, und
   alles Spätere weicht aus.
@@ -184,7 +190,7 @@ Weg, der Kalkofen vom Strohdach, die Gerberei oberhalb eines Brunnens.
 - **Findet etwas keinen Platz, fällt es weg** und steht im Protokoll. Es wird
   nicht hineingezwängt.
 - **Gewohnheit ist kein Gesetz.** Eine Regel kann „immer“ oder „meistens“
-  sagen. Gräber liegen immer neben dem Weg, aber nur meistens nach Osten.
+  sagen. Gräber halten immer Abstand vom Weg, aber nur meistens nach Osten.
 - **Jede Regel hat eine Begründung**, mit Quelle oder als eigene Annahme, wie
   die Regeln in `data/rules`.
 

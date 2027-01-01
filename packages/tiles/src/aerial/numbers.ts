@@ -33,8 +33,8 @@ const LUMPS: Partial<Record<ThingKind, number>> = {
     koehlerhuette: 17,
     holzkohle: 10,
 };
-/** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village, quarry. */
-const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8, quarry: 14 } as const;
+/** Patches of ground. The names follow renderer.cpp: earth, beds, grass, churchyard, dung, green of a village, quarry, grave. */
+const PATCH = { earth: 0, beds: 1, churchyard: 3, moat: 4, dung: 6, green: 8, quarry: 14, grave: 15 } as const;
 const FENCE = 0;
 const WALL = 2;
 /** From this seed on a patch has corners instead of a round edge. */
@@ -95,6 +95,7 @@ function patch(thing: Thing, seed: number): number[] {
         const { at, size, angle, kind } = thing;
         const half = [size[0] / 2, size[1] / 2];
         if (kind === 'garten') return [PATCH.beds, ...at, ...half, radians(angle), seed];
+        if (kind === 'grab') return [PATCH.grave, ...at, ...half, radians(angle), seed];
         if (kind === 'steinbruch') return [PATCH.quarry, ...at, ...half, radians(angle), seed];
         return kind === 'hofplatz' ? [PATCH.earth, ...at, ...half, radians(angle), seed] : [];
     }

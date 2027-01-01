@@ -33,5 +33,10 @@ describe('aerial view', () => {
         );
         expect(houses).toBeGreaterThan(30);
         expect(numbers.every(Number.isFinite)).toBe(true);
+        // The renderer draws the graves of the scene and none of its own.
+        const first = 17 + 6 + 7 * roads;
+        const kinds = Array.from({ length: patches }, (_, index) => numbers[first + 7 * index]);
+        const graves = scene.parts.flatMap(({ things }) => things).filter(({ kind }) => kind === 'grab');
+        expect(kinds.filter(kind => kind === 15)).toHaveLength(graves.length);
     });
 });
