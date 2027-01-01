@@ -64,7 +64,7 @@ Personen.
 ### Erfundene Familie auf einem belegten Sitz (Nachtrag vom 1.1.2027)
 
 Auf Burg Schöller wohnt eine erfundene Ritterfamilie. So hat Bastian es entschieden. Die Herren von
-Schöller sind 1265 und 1314 belegt, für 1303 ist kein Name gefunden. Vorschläge für die Regeln dazu:
+Schöller sind 1265 und 1314 belegt, für 1303 ist kein Name gefunden. Dafür gelten diese Regeln:
 
 - **Auf der Karte steht es dabei:** Die Familie ist belegt, diese Menschen sind es nicht.
 - **Keine Verwandtschaft mit belegten Personen** und kein Rufname, den eine Quelle mit dem Ort verbindet.
@@ -72,7 +72,8 @@ Schöller sind 1265 und 1314 belegt, für 1303 ist kein Name gefunden. Vorschlä
 - **Findet sich ein echter Name für 1303,** ersetzt er den erfundenen.
 
 Auch in Düssel wohnt seit dem 1.1.2027 eine erfundene Ritterfamilie, nach Bastians Bedingung
-„wenn die seit 1298 belegt sind". Nach denselben Regeln, dazu kommt:
+„wenn die seit 1298 belegt sind". Den Nachtrag hat er am selben Tag angenommen. Es gelten dieselben
+Regeln, dazu kommt:
 
 - **Belegt ist die Familie, nicht der Wohnsitz von 1303.** Clemen (S. 236) und das Gutachten von
   1993 nennen sie für 1298, KuLaDig seit dem Ende des 13. Jahrhunderts (KLD-262070). Eine zweite
