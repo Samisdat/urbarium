@@ -27,7 +27,7 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
 - `data/characters/themen.json` hat 100 Themen in elf Bereichen, jedes mit einer
   Wahrscheinlichkeit und mehreren Sätzen.
 - **Für jedes Thema wird einmal gewürfelt.** Lieblingsessen steht bei 14 %, Wilderei
-  bei 2 %, eine Pilgerreise nach Rom bei 1 %.
+  bei 2 %.
 - **Eigenschaften verschieben die Chance** auf das Dreifache oder ein Drittel. Wer fromm
   ist, pilgert eher. Wer jähzornig ist, prügelt sich eher.
 - **Zwei bis fünf Themen** haben Erwachsene, zwei bis vier Kinder, ein bis zwei die
@@ -36,6 +36,34 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
 - **Jede Eigenschaft hat mindestens zwei Sätze.** Haben zwei Menschen im Dorf dieselbe, lesen sie
   sich verschieden.
 - **Widersprüche sind ausgeschlossen,** auch zwischen Eheleuten.
+
+### 3. Ein Stück Geschichte (Nachtrag vom 1.1.2027, Vorschlag)
+
+- `data/characters/ereignisse.json` hat 16 belegte Ereignisse von 1284 bis 1303 mit Jahr,
+  Quellen und 39 Sätzen.
+- **Etwa jeden Dritten hat ein Ereignis berührt,** höchstens eines. Gewürfelt wird getrennt
+  von den Themen. Was nah war, kommt öfter vor: Worringen und der zugefrorene Rhein haben
+  Gewicht 7, eine Krönung in Aachen 1.
+- **Meist aus der Ferne.** Die Menschen hören davon, sehen einen Ärmel oder spüren die Folgen.
+- **Wer dabei war, war alt genug.** Andere kennen es nur aus Erzählungen.
+- **Die Karte trennt beides:** Das Ereignis ist belegt und hat Quellen. Dass dieser Mensch
+  damit zu tun hatte, ist erfunden.
+- Dass das Ereignis stattfand, wird nicht gewürfelt (ADR 0041), nur wen es berührt hat.
+
+**Bewusst ohne Sätze** sind die Judenverfolgungen von 1287/88 am Rhein und 1298 in Franken
+und die Vertreibung aus England 1290. Ein Bauer, der beiläufig davon erzählt, würde sie
+verharmlosen. Sie gehören in die Geschichte der jüdischen Gemeinden, erzählt von ihnen aus.
+
+### Weggezogen und zugezogen (Vorschlag)
+
+Zwei neue Themen ersetzen Worringen und die Pilgerreise nach Rom, die jetzt Ereignisse sind.
+
+- **Einzeln und über kurze Strecken** war Wanderung in England häufig, oft nur bis zehn
+  Meilen weit. Typisch waren junge Leute ohne Erbe und Gesinde. Für unsere Gegend ist das
+  eine Übertragung.
+- **In Gruppen nach Osten** zogen auch Leute vom Rhein. Ob um 1303 noch jemand aus der
+  Gegend um Düssel ging, ist nicht belegt. Deshalb kommt es nur als alte Familiengeschichte
+  und als Angebot vor, das jemand ausschlug.
 
 ### Geschichten zu zweit
 
@@ -107,5 +135,9 @@ hat sie geprüft, und ich habe 40 davon gelesen.
 - Belege für Krankheiten auf dem Land um 1300, etwa aus Gräberfeldern. Bisher ist alles
   Annahme.
 - Wer im Wald um Düssel jagen durfte. Bis dahin steht im Text nur „die Herren“.
-- Ob Bauern aus dem Dorf bei Worringen kämpften. Dass der Graf von Berg dabei war, ist
-  belegt.
+- Ob Bauern aus dem Dorf bei Worringen kämpften. Bauern aus Berg waren nach der Reimchronik
+  des Jan van Heelu dabei, aus Düssel nennt sie keine Quelle. Gelesen ist nur eine
+  Zusammenfassung.
+- Ob man den Kometen von 1301 am Niederrhein sah. Aus der Gegend gibt es keinen Bericht.
+- Das Jahr der Chorweihe in Altenberg: KuLaDig nennt 1287, andere Seiten 1276.
+- Zahlen zur Wanderung im Bergischen Land und zu Neubürgern in Köln um 1300.

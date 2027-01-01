@@ -34,7 +34,8 @@
           "topic": "unwetter",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-duesselaue-2",
@@ -68,7 +69,8 @@
           "topic": "trockenheit",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-duesselaue-4",
@@ -92,7 +94,8 @@
           "topic": "tanz",
           "text": "2"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-duesselaue-5",
@@ -116,7 +119,8 @@
           "topic": "dunkelheit",
           "text": "4"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-duesselaue-6",
@@ -136,7 +140,8 @@
           "topic": "schlaf",
           "text": "6"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-ost-2-4",
@@ -159,7 +164,8 @@
           "topic": "lieblingstier",
           "text": "c"
         }
-      ]
+      ],
+      "event": null
     }
   ],
   "away": [],

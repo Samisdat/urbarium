@@ -16,7 +16,7 @@ Die Regeln stehen in [ADR 0039](../adrs/0039-bewohner.md) und [ADR 0048](../adrs
 - Höfe mit Rang aus Schritt 19
 - Größe der Haushalte aus Schritt 20, damit die Menschen auch satt werden
 - `data/names.json` mit Namen und ihrer Häufigkeit
-- `data/characters` mit Themen und Eigenschaften
+- `data/characters` mit Themen, Eigenschaften und belegten Ereignissen
 
 ## Ablauf
 

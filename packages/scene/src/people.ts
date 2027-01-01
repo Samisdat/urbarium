@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { id } from './basics.ts';
-import { ROLES, sexSchema, taleSchema } from './character.ts';
+import { ROLES, sexSchema, taleSchema, touchSchema } from './character.ts';
 
 export type Role = (typeof ROLES)[number];
 const TRADES = ['schmied', 'mueller', 'hirte', 'kalkbrenner'] as const;
@@ -29,6 +29,8 @@ const residentSchema = lifeSchema.extend({
     /** Rolled by the script people.ts from the tables in data/characters. Delete both to roll again. */
     traits: z.array(id).default([]),
     tales: z.array(taleSchema).default([]),
+    /** Rolled by the same script on its own. Missing means not rolled yet. */
+    event: touchSchema.optional(),
 });
 export type Resident = z.infer<typeof residentSchema>;
 

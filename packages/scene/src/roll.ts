@@ -19,6 +19,8 @@ export interface Village {
 const WEIGHT = 3;
 /** The same trait appears at most this often in a village, and nobody appears in more stories of others. */
 const REPEATS = 2;
+/** Percent of the people whom an event of their time touched. The others only know it happened. */
+const TOUCHED = 35;
 /** Small children have few traits to choose from. */
 const repeatsOf = ({ ages }: Whom) => (ages[0] < 4 ? 3 : REPEATS);
 /** Fewest and most topics by age. Whoever rolls something else rolls again. */
@@ -40,8 +42,9 @@ class Rolled {
         for (const { person } of this.#all) this.count(person);
     }
 
-    count({ traits, tales }: Pick<Resident, 'traits' | 'tales'>) {
-        for (const key of [...traits, ...tales.map(({ topic, text }) => `${topic} ${text}`)])
+    count({ traits, tales, event }: Pick<Resident, 'traits' | 'tales' | 'event'>) {
+        const told = tales.map(({ topic, text }) => `${topic} ${text}`);
+        for (const key of [...traits, ...told, ...(event ? [`${event.id} ${event.text}`] : [])])
             this.#counts.set(key, this.times(key) + 1);
     }
 
@@ -170,7 +173,30 @@ function rollPerson(neighbour: Neighbour, { topics, traits }: Characters, year: 
     throw new Error(`${neighbour.person.id}: no character after 5000 attempts`);
 }
 
-/** Rolls traits and tales for everybody who has none. Whoever has some keeps them (ADR 0038). */
+/** Whether history touched somebody, and how. A sentence appears once in a village, like with the topics. */
+function rollEvent(
+    neighbour: Neighbour,
+    { events }: Characters,
+    rolled: Rolled
+): NonNullable<Resident['event']> | null {
+    const lot = lotOf(`${neighbour.person.id} event`);
+    if (hundred(lot) > TOUCHED) return null;
+    const open = events.flatMap(({ id, weight, texts }) => {
+        const suited = texts.filter(
+            text =>
+                rolled.times(`${id} ${text.id}`) === 0 &&
+                rolled.suits(neighbour, text) &&
+                rolled.has(neighbour, text.needs)
+        );
+        return suited.length > 0 ? [{ id, weight, suited }] : [];
+    });
+    let rest = lot() * open.reduce((sum, { weight }) => sum + weight, 0);
+    const event = open.find(({ weight }) => (rest -= weight) < 0);
+    const text = event?.suited[Math.floor(lot() * event.suited.length)];
+    return event === undefined || text === undefined ? null : { id: event.id, text: text.id };
+}
+
+/** Rolls traits, tales and an event for everybody who has none. Whoever has some keeps them (ADR 0038). */
 export function rollCharacters(village: Village, characters: Characters): Household[] {
     const households = structuredClone([...village.households]);
     const own = { ...village, households };
@@ -182,6 +208,12 @@ export function rollCharacters(village: Village, characters: Characters): Househ
         person.traits = traits.map(({ id }) => id);
         person.tales = tales;
         rolled.count(person);
+    }
+    for (const neighbour of everybody(own)) {
+        const { person } = neighbour;
+        if (person.event !== undefined) continue;
+        person.event = rollEvent(neighbour, characters, rolled);
+        rolled.count({ traits: [], tales: [], event: person.event });
     }
     return households;
 }

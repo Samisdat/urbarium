@@ -87,6 +87,24 @@ describe('people of Düssel (ADR 0039)', () => {
             readFileSync(`${DATA}/sources/${source}.md`);
     });
 
+    it('met history only if they were old enough, or know it from others', () => {
+        const { events } = characters;
+        const met = all.flatMap(({ event }) => event ?? []);
+        expect(all.filter(({ event }) => event === undefined)).toEqual([]);
+        // Some, not everybody.
+        expect(met.length).toBeGreaterThan(all.length / 5);
+        expect(met.length).toBeLessThan(all.length / 2);
+        for (const { texts, year: then } of events) {
+            expect(then).toBeLessThanOrEqual(year);
+            for (const { text, ages, told, sources } of texts) {
+                if (told === undefined) expect(ages[0] - (year - then), text).toBeGreaterThanOrEqual(4);
+                for (const source of sources) readFileSync(`${DATA}/sources/${source}.md`);
+            }
+        }
+        const keys = met.map(({ id, text }) => `${id} ${text}`);
+        expect(new Set(keys).size).toBe(keys.length);
+    });
+
     it('stay as they are when a farm is added, only the newcomers look for ties', () => {
         const before = JSON.stringify(houses);
         const fresh = drawHousehold({ id: 'hof-neu', rank: 'bauer', trade: undefined, byname: undefined }, names, year);

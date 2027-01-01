@@ -18,7 +18,8 @@
           "topic": "kirchweih",
           "text": "d"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "pfarrhof-2",
@@ -37,7 +38,8 @@
           "topic": "wuerfeln",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "pfarrhof-3",
@@ -60,7 +62,8 @@
           "topic": "begraebnisse",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "pfarrhof-4",
@@ -79,7 +82,11 @@
           "topic": "besitz",
           "text": "c"
         }
-      ]
+      ],
+      "event": {
+        "id": "nasser-sommer",
+        "text": "2"
+      }
     },
     {
       "id": "pfarrhof-g1",
@@ -99,7 +106,8 @@
           "topic": "wolf",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "pfarrhof-g2",
@@ -123,7 +131,11 @@
           "topic": "fremde",
           "text": "b"
         }
-      ]
+      ],
+      "event": {
+        "id": "falscher-kaiser",
+        "text": "2"
+      }
     }
   ],
   "away": [],

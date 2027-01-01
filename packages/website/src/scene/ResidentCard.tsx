@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { InfoCard } from '../map/InfoCard.tsx';
 import { SourceList, Up } from './cardParts.tsx';
 import { nameOf } from './labels.ts';
@@ -48,8 +50,9 @@ const isAttested = ({ person: { role } }: Neighbour) => role === 'pfarrer' || ro
 function Evidence({ neighbour, tales, world }: EvidenceProps) {
     const { sources, scene } = world;
     const traits = traitsOf(scene, neighbour.person).map(({ name }) => name);
-    const topics = [...new Set(tales.map(({ topic }) => topic.title))];
-    const inspired = [...new Set(tales.flatMap(tale => tale.sources))];
+    const invented = tales.filter(({ year }) => year === undefined);
+    const topics = [...new Set(invented.map(({ topic }) => topic.title))];
+    const inspired = [...new Set(invented.flatMap(tale => tale.sources))];
     return (
         <>
             <h3>Woher kommt das?</h3>
@@ -88,6 +91,22 @@ function Evidence({ neighbour, tales, world }: EvidenceProps) {
                         sources={sources}
                     />
                 </dd>
+                {tales
+                    .filter(({ year }) => year !== undefined)
+                    .map(({ topic, year, sources: proofs }) => (
+                        <Fragment key={topic.id}>
+                            <dt>
+                                {topic.title} ({year})
+                            </dt>
+                            <dd>
+                                Das gab es wirklich. Dass dieser Mensch damit zu tun hatte, ist erfunden.
+                                <SourceList
+                                    ids={proofs}
+                                    sources={sources}
+                                />
+                            </dd>
+                        </Fragment>
+                    ))}
             </dl>
         </>
     );

@@ -53,6 +53,30 @@ const topicSchema = z.strictObject({
 });
 export type Topic = z.infer<typeof topicSchema>;
 
+const eventSchema = z.strictObject({
+    id,
+    title: z.string().min(1),
+    year: z.number().int(),
+    tone: z.enum(['hell', 'dunkel']),
+    /** How often it comes up compared with the others. What happened nearby weighs more. Our own estimate. */
+    weight: z.number().positive(),
+    texts: z
+        .array(
+            whomSchema.extend({
+                id: z.string().min(1),
+                text: z.string().min(1),
+                needs: z.literal('herkunft').optional(),
+                /** Known only from others, so also for those who were not born yet or too small. */
+                told: z.literal(true).optional(),
+                /** What proves the event. That somebody here was touched by it is always invented. */
+                sources: z.array(id).min(1),
+            })
+        )
+        .min(1),
+});
+/** Something that really happened, and how people of a village may have met it. */
+export type HistoricEvent = z.infer<typeof eventSchema>;
+
 const traitSchema = whomSchema.extend({
     /** The number on the hundred-sided die. */
     roll: z.number().int().min(1).max(100),
@@ -69,13 +93,18 @@ const traitSchema = whomSchema.extend({
 export type Trait = z.infer<typeof traitSchema>;
 
 export const topicsSchema = z.array(topicSchema).length(100);
+export const eventsSchema = z.array(eventSchema);
 export const traitsSchema = z.array(traitSchema).length(100);
 /** The tables to roll on when somebody is made up (ADR 0048). */
 export interface Characters {
     topics: Topic[];
+    events: HistoricEvent[];
     traits: Trait[];
 }
 
 export const taleSchema = z.strictObject({ topic: id, text: z.string().min(1), other: id.optional() });
 /** What was rolled for somebody. Noted once, also if it is about two people (ADR 0030). */
 export type Tale = z.infer<typeof taleSchema>;
+
+/** Which event touched somebody, or null if the lot said none. */
+export const touchSchema = z.strictObject({ id, text: z.string().min(1) }).nullable();

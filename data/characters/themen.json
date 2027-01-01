@@ -663,22 +663,6 @@
     ]
   },
   {
-    "id": "pilger-rom",
-    "title": "Pilgerreise nach Rom",
-    "area": "Glaube",
-    "tone": "hell",
-    "chance": 1,
-    "texts": [
-      {
-        "id": "a",
-        "text": "Im Jahr 1300 war {er} in Rom. Der Papst versprach allen Pilgern Vergebung, und {er} brauchte fast ein halbes Jahr hin und zurück.",
-        "ages": [23, 65],
-        "sex": "mann",
-        "sources": ["kas-2025-rom"]
-      }
-    ]
-  },
-  {
     "id": "pilger-traum",
     "title": "Eine Reise, die noch fehlt",
     "area": "Glaube",
@@ -3773,31 +3757,6 @@
     ]
   },
   {
-    "id": "worringen",
-    "title": "Die Schlacht von Worringen",
-    "area": "Die Welt draußen",
-    "tone": "dunkel",
-    "chance": 7,
-    "texts": [
-      {
-        "id": "a",
-        "text": "1288 war {er} bei Worringen dabei, auf der Seite des Grafen von Berg. Darüber redet {er} nur, wenn {er} getrunken hat.",
-        "ages": [33, 75],
-        "sex": "mann",
-        "roles": ["mann", "alt", "knecht"],
-        "sources": ["wikipedia-worringen-schlacht"]
-      },
-      {
-        "id": "b",
-        "text": "{Sein} Vater kam 1288 nicht aus Worringen zurück.",
-        "ages": [16, 45],
-        "roles": ["knecht", "magd", "frau", "gloeckner", "vikar"],
-        "sources": ["wikipedia-worringen-schlacht"],
-        "needs": "herkunft"
-      }
-    ]
-  },
-  {
     "id": "fremde",
     "title": "Fremde auf der Straße",
     "area": "Die Welt draußen",
@@ -3979,6 +3938,85 @@
         "text": "Im Bachkies hat {er} eine grüne Glasperle gefunden und hält sie für einen Edelstein.",
         "ages": [6, 14],
         "roles": ["kind"]
+      }
+    ]
+  },
+  {
+    "id": "weggezogen",
+    "title": "Weggezogen",
+    "area": "Die Welt draußen",
+    "tone": "dunkel",
+    "chance": 7,
+    "texts": [
+      {
+        "id": "a",
+        "text": "Ein Bruder ist nach Köln gegangen und trägt dort Fässer. Seit drei Jahren hat {er} nichts von ihm gehört.",
+        "ages": [18, 60],
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "b",
+        "text": "Eine Schwester dient in Ratingen und kommt nur zur Kirchweih heim. {Er} zählt die Wochen.",
+        "ages": [10, 40],
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "c",
+        "text": "Vor vielen Jahren zog ein Onkel mit vier Familien nach Osten, wo es freies Land geben soll. Gehört hat {er} nie wieder etwas.",
+        "ages": [20, 99],
+        "sources": ["schich-germania-slavica"]
+      },
+      {
+        "id": "d",
+        "text": "Einmal kam ein Mann durchs Dorf, der Land im Osten versprach, für jeden, der mitgeht. {Er} lag eine Nacht wach und blieb.",
+        "ages": [22, 65],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["schich-germania-slavica"]
+      }
+    ]
+  },
+  {
+    "id": "zugezogen",
+    "title": "Zugezogen",
+    "area": "Die Welt draußen",
+    "tone": "hell",
+    "chance": 25,
+    "texts": [
+      {
+        "id": "a",
+        "text": "{Er} kam mit einem Bündel und einem Paar Schuhe hier an. Die Schuhe hat {er} noch.",
+        "ages": [16, 60],
+        "needs": "herkunft",
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "b",
+        "text": "Auch nach all den Jahren heißt es im Dorf noch, {er} sei nicht von hier.",
+        "ages": [28, 75],
+        "needs": "herkunft",
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "c",
+        "text": "Eigentlich wollte {er} weiter nach Köln und blieb nur für eine Ernte. Das ist Jahre her.",
+        "ages": [22, 60],
+        "roles": ["knecht", "magd"],
+        "needs": "herkunft",
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "d",
+        "text": "Zu dritt sind sie damals losgegangen, um Arbeit zu suchen. Nur {er} ist in Düssel geblieben.",
+        "ages": [20, 60],
+        "roles": ["knecht", "magd"],
+        "needs": "herkunft",
+        "sources": ["uea-2022-migration"]
+      },
+      {
+        "id": "e",
+        "text": "{Er} ist in Köln aufgewachsen und kann im Dorf noch immer nicht schlafen, weil es so still ist.",
+        "ages": [24, 60],
+        "roles": ["vikar"]
       }
     ]
   }

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { topicsSchema, traitsSchema } from './character.ts';
+import { eventsSchema, topicsSchema, traitsSchema } from './character.ts';
 import { furlongSchema } from './furlong.ts';
 import { groundSchema } from './ground.ts';
 import { householdSchema } from './people.ts';
@@ -59,17 +59,22 @@ export function loadHouseholds(root: string, id: string): Household[] {
 
 export const loadCharacters = (root: string): Characters => ({
     topics: topicsSchema.parse(read(join(root, 'characters/themen.json'))),
+    events: eventsSchema.parse(read(join(root, 'characters/ereignisse.json'))),
     traits: traitsSchema.parse(read(join(root, 'characters/eigenschaften.json'))),
 });
 
 /** Only what somebody here has, because the tables grow with every village and the browser loads this. */
-function usedBy(households: readonly Household[], { topics, traits }: Characters): Characters {
+function usedBy(households: readonly Household[], { topics, events, traits }: Characters): Characters {
     const people = households.flatMap(({ residents }) => residents);
     const told = new Set(people.flatMap(({ tales }) => tales.map(({ topic, text }) => `${topic} ${text}`)));
+    const met = new Set(people.flatMap(({ event }) => (event ? [`${event.id} ${event.text}`] : [])));
     const held = new Set(people.flatMap(person => person.traits));
     return {
         topics: topics
             .map(topic => ({ ...topic, texts: topic.texts.filter(({ id }) => told.has(`${topic.id} ${id}`)) }))
+            .filter(({ texts }) => texts.length > 0),
+        events: events
+            .map(event => ({ ...event, texts: event.texts.filter(({ id }) => met.has(`${event.id} ${id}`)) }))
             .filter(({ texts }) => texts.length > 0),
         traits: traits.filter(({ id }) => held.has(id)),
     };

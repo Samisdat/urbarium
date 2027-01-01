@@ -21,7 +21,8 @@
           "topic": "erzaehlen",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-2",
@@ -46,7 +47,8 @@
           "topic": "erbe",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-3",
@@ -74,7 +76,8 @@
           "topic": "trockenheit",
           "text": "1"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-5",
@@ -90,7 +93,8 @@
           "topic": "erntefest",
           "text": "2"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-6",
@@ -110,7 +114,8 @@
           "topic": "trockenheit",
           "text": "4"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g1",
@@ -134,8 +139,16 @@
         {
           "topic": "besitz",
           "text": "b"
+        },
+        {
+          "topic": "weggezogen",
+          "text": "c"
         }
-      ]
+      ],
+      "event": {
+        "id": "graf-adolf",
+        "text": "2"
+      }
     },
     {
       "id": "hof-zu-duessel-g2",
@@ -154,12 +167,12 @@
         {
           "topic": "hochzeit",
           "text": "d"
-        },
-        {
-          "topic": "worringen",
-          "text": "b"
         }
-      ]
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "2"
+      }
     },
     {
       "id": "hof-zu-duessel-g3",
@@ -186,8 +199,13 @@
         {
           "topic": "kegeln",
           "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g4",
@@ -207,7 +225,8 @@
           "topic": "beeren",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g5",
@@ -227,7 +246,8 @@
           "topic": "musik",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g6",
@@ -251,7 +271,11 @@
           "topic": "bachspiel",
           "text": "b"
         }
-      ]
+      ],
+      "event": {
+        "id": "flandern",
+        "text": "1"
+      }
     },
     {
       "id": "hof-zu-duessel-g7",
@@ -274,8 +298,13 @@
         {
           "topic": "gerede",
           "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "d"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g8",
@@ -295,7 +324,11 @@
           "topic": "johannis",
           "text": "b"
         }
-      ]
+      ],
+      "event": {
+        "id": "nasser-sommer",
+        "text": "1"
+      }
     },
     {
       "id": "hof-zu-duessel-g9",
@@ -315,8 +348,13 @@
         {
           "topic": "feuer",
           "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "c"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-zu-duessel-g10",
@@ -339,8 +377,16 @@
         {
           "topic": "korb",
           "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "komet",
+        "text": "2"
+      }
     }
   ],
   "away": [],

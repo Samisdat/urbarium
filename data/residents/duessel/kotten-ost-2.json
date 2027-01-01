@@ -19,15 +19,15 @@
           "text": "b"
         },
         {
-          "topic": "pilger-rom",
-          "text": "a"
-        },
-        {
           "topic": "schlaegerei",
           "text": "a",
           "other": "hof-nordwest-g1"
         }
-      ]
+      ],
+      "event": {
+        "id": "heiliges-jahr",
+        "text": "1"
+      }
     },
     {
       "id": "kotten-ost-2-2",
@@ -48,7 +48,8 @@
           "topic": "augen",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-ost-2-3",
@@ -67,7 +68,8 @@
           "topic": "nachbarhilfe",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-ost-2-7",
@@ -95,7 +97,8 @@
           "topic": "dunkelheit",
           "text": "3"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-ost-2-8",
@@ -111,7 +114,8 @@
           "topic": "lieblingsessen",
           "text": "4"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-ost-2-9",
@@ -131,7 +135,8 @@
           "topic": "geschwister",
           "text": "3"
         }
-      ]
+      ],
+      "event": null
     }
   ],
   "away": [

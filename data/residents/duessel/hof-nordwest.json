@@ -24,12 +24,12 @@
         {
           "topic": "koeln",
           "text": "b"
-        },
-        {
-          "topic": "worringen",
-          "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "1"
+      }
     },
     {
       "id": "hof-nordwest-2",
@@ -54,7 +54,8 @@
           "topic": "feuer",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-nordwest-3",
@@ -74,7 +75,11 @@
           "topic": "lieblingstier",
           "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "falscher-kaiser",
+        "text": "1"
+      }
     },
     {
       "id": "hof-nordwest-6",
@@ -98,7 +103,8 @@
           "topic": "streich",
           "text": "4"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-nordwest-g1",
@@ -126,7 +132,8 @@
           "topic": "kegeln",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "hof-nordwest-g2",
@@ -150,7 +157,11 @@
           "topic": "markt",
           "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "koenig-vor-koeln",
+        "text": "1"
+      }
     }
   ],
   "away": [],

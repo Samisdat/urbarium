@@ -22,7 +22,8 @@
           "topic": "zins",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-sued-2",
@@ -44,7 +45,8 @@
           "text": "a",
           "other": "kotten-ost-1-1"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-sued-3",
@@ -63,7 +65,8 @@
           "topic": "bestohlen",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-sued-5",
@@ -84,7 +87,11 @@
           "topic": "wolf",
           "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "komet",
+        "text": "1"
+      }
     },
     {
       "id": "kotten-sued-6",
@@ -104,7 +111,8 @@
           "topic": "hungerfruehling",
           "text": "2"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-sued-8",
@@ -124,7 +132,8 @@
           "topic": "vogel",
           "text": "9"
         }
-      ]
+      ],
+      "event": null
     }
   ],
   "away": [],

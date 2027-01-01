@@ -1,5 +1,5 @@
 import type { Neighbour } from './residents.ts';
-import type { Resident, Scene, Tale, Topic, TopicText, Trait } from '@urbarium/scene';
+import type { HistoricEvent, Resident, Scene, Tale, Topic, TopicText, Trait } from '@urbarium/scene';
 
 const WORDS = {
     mann: {
@@ -41,11 +41,13 @@ const spoken = (text: string, { sex }: Pick<Resident, 'sex'>, names: Names = {})
 
 /** Something that was rolled for somebody, or for somebody else who tells about them. */
 export interface Told {
-    topic: Topic;
+    topic: Pick<Topic, 'id' | 'title' | 'tone'>;
     sentence: string;
     sources: readonly string[];
     /** The other one, if the sentence names them. */
     other: Resident | undefined;
+    /** When it really happened. Missing if the thing itself is invented too. */
+    year?: number;
 }
 
 type World = Pick<Scene, 'households' | 'characters'>;
@@ -55,6 +57,15 @@ const find = ({ characters }: World, tale: Tale): { topic: Topic; text: TopicTex
     const text = topic?.texts.find(({ id }) => id === tale.text);
     return topic === undefined || text === undefined ? undefined : { topic, text };
 };
+
+/** The event of their time that touched somebody. The event is attested, that they met it is not. */
+function eventOf({ characters }: World, person: Resident): Told[] {
+    const event = characters.events.find(({ id }) => id === person.event?.id);
+    const text = event?.texts.find(({ id }) => id === person.event?.text);
+    if (event === undefined || text === undefined) return [];
+    const { year }: HistoricEvent = event;
+    return [{ topic: event, sentence: spoken(text.text, person), sources: text.sources, other: undefined, year }];
+}
 
 /** What somebody lived through, also what others noted with them. The bright things come first (ADR 0039). */
 export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): Told[] {
@@ -86,7 +97,7 @@ export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): To
             })
     );
     const isDark = ({ topic }: Told) => Number(topic.tone === 'dunkel');
-    return [...own, ...echoes].toSorted((a, b) => isDark(a) - isDark(b));
+    return [...own, ...eventOf(scene, person), ...echoes].toSorted((a, b) => isDark(a) - isDark(b));
 }
 
 export const traitsOf = ({ characters }: Pick<Scene, 'characters'>, { traits }: Resident): Trait[] =>

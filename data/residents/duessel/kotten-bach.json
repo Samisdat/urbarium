@@ -23,7 +23,8 @@
           "topic": "wilderei",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-bach-2",
@@ -44,7 +45,11 @@
           "topic": "zweifel",
           "text": "a"
         }
-      ]
+      ],
+      "event": {
+        "id": "altenberg",
+        "text": "1"
+      }
     },
     {
       "id": "kotten-bach-3",
@@ -72,7 +77,8 @@
           "topic": "unwetter",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-bach-4",
@@ -92,7 +98,8 @@
           "topic": "dunkelheit",
           "text": "a"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-bach-5",
@@ -108,7 +115,8 @@
           "topic": "geschwister",
           "text": "b"
         }
-      ]
+      ],
+      "event": null
     },
     {
       "id": "kotten-bach-6",
@@ -124,7 +132,8 @@
           "topic": "lieblingsessen",
           "text": "3"
         }
-      ]
+      ],
+      "event": null
     }
   ],
   "away": [],

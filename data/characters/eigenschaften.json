@@ -345,7 +345,7 @@
       "Vor jedem Brot, das {er} anschneidet, macht {er} ein Kreuz darüber und meint es ernst."
     ],
     "ages": [10, 99],
-    "more": ["pilger-nah", "pilger-rom", "gebet", "geluebde", "fasten"],
+    "more": ["pilger-nah", "gebet", "geluebde", "fasten"],
     "less": ["zweifel", "wuerfeln", "diebstahl"],
     "against": ["spoettisch"]
   },
