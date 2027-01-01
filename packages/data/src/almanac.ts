@@ -37,12 +37,23 @@ const powerSchema = linkSchema.extend({
     /** The card that says more. */
     opens: z.strictObject({ kind: z.enum(['place', 'person', 'family']), id }).optional(),
 });
+const speakerSchema = linkSchema.extend({
+    office: text,
+    /** Id of somebody invented in the scene (ADR 0039). */
+    resident: id,
+    /** What the office is about, for the life of that person. */
+    duty: text,
+    /** Entry of the almanac that says more. */
+    entry: id,
+});
 const villageSchema = z.strictObject({
     name: text,
     place: id,
     /** In the scene. */
     people: z.number().int().positive(),
     powers: z.array(powerSchema),
+    /** Who speaks for the farmers among themselves and to the lords. */
+    speaker: speakerSchema.optional(),
 });
 /** Who had a say in a village with a scene of its own. */
 export type Village = z.infer<typeof villageSchema> & { id: string };
@@ -71,6 +82,11 @@ export function readAlmanac(readAll: ReadAll) {
                 .filter(other => !known.has(other) || other === entry.id)
                 .map(other => `almanac/${entry.id}: Eintrag „${other}“ gibt es nicht`)
         ),
+        ...villages.flatMap(({ id: village, speaker }) =>
+            speaker === undefined || known.has(speaker.entry)
+                ? []
+                : [`villages/${village}: Eintrag „${speaker.entry}“ gibt es nicht`]
+        ),
         ...kinds
             .filter((kind, index) => kinds.indexOf(kind) !== index)
             .map(kind => `almanac: „${kind}“ erklären zwei Einträge`),
@@ -79,8 +95,10 @@ export function readAlmanac(readAll: ReadAll) {
         ...almanac.flatMap(({ id: entry, sections }) =>
             sections.flatMap(({ sources }) => sources.map(source => ({ id: `almanac/${entry}`, source })))
         ),
-        ...villages.flatMap(({ id: village, powers }) =>
-            powers.flatMap(({ sources }) => sources.map(source => ({ id: `villages/${village}`, source })))
+        ...villages.flatMap(({ id: village, powers, speaker }) =>
+            [...powers, ...(speaker === undefined ? [] : [speaker])].flatMap(({ sources }) =>
+                sources.map(source => ({ id: `villages/${village}`, source }))
+            )
         ),
     ];
     return { almanac, villages, errors, references };

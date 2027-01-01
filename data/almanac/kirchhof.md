@@ -10,5 +10,5 @@ sections:
   - title: "Hinter der Mauer"
     text: "Der Kirchhof von Düssel lag auf einem Hügel und war ursprünglich befestigt. Ein Rest der Mauer steht noch."
     sources: [kuladig-maximinus]
-related: [kirche]
+related: [kirche, dorfplanung]
 ---

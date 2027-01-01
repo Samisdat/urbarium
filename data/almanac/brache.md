@@ -10,5 +10,5 @@ sections:
   - title: "Drei Felder im Wechsel"
     text: "Jedes Jahr rückt alles eins weiter: Wintergetreide, Sommergetreide, Brache. Alle Höfe halten sich daran."
     sources: [hls-zelgensysteme]
-related: [schafe, pflug, roggen, hafer]
+related: [schafe, pflug, roggen, hafer, dorfplanung]
 ---

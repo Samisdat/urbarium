@@ -13,5 +13,5 @@ sections:
   - title: "Grundherr und Landesherr"
     text: "Das waren oft verschiedene Leute. Der Grundherr hatte das Land, der Landesherr Gericht, Schutz und Heer."
     sources: []
-related: [zehnt, koetter]
+related: [zehnt, koetter, dorfplanung]
 ---

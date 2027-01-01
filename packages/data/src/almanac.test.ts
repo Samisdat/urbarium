@@ -35,6 +35,25 @@ test('a link into nothing and a thing explained twice are errors', () => {
     ]);
 });
 
+test('the speaker of a village leads to an entry that exists', () => {
+    const village = `---
+name: Düssel
+place: duessel
+people: 69
+powers: []
+speaker: { office: Honne, resident: hof-1, duty: Er ruft alle zusammen., entry: ENTRY, reason: Darum., sources: [lexikon] }
+---
+`;
+    const errorsOf = (entry: string) =>
+        readAlmanac((folder, _, parse) => [
+            folder === 'almanac'
+                ? parse('huehner', ENTRY.replace('RELATED', ''))
+                : parse('duessel', village.replace('ENTRY', entry)),
+        ]).errors;
+    expect(errorsOf('huehner')).toEqual([]);
+    expect(errorsOf('drache')).toEqual(['villages/duessel: Eintrag „drache“ gibt es nicht']);
+});
+
 test('text below the head is refused', () => {
     expect(() => read({ huehner: `${ENTRY.replace('RELATED', '')}Noch ein Satz.` })).toThrow('im Kopf');
 });

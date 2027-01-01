@@ -176,6 +176,18 @@ test('a hen leads to its farm, the farm to the village and the village to its lo
     await expect(card.getByRole('heading', { name: 'Düssel', exact: true })).toBeVisible();
 });
 
+test('the village leads to its speaker and to the question who plans it', async ({ page }) => {
+    await page.goto(`/karte?ansicht=luftbild${VILLAGE}`);
+    await openList(page);
+    await page.getByRole('button', { name: 'Das ganze Dorf' }).press('Enter');
+    const card = page.getByRole('dialog');
+    await card.getByRole('button', { name: 'Arnold von der Westgasse, erfunden' }).press('Enter');
+    await expect(card.getByText(/ist er auch Honne/)).toBeVisible();
+    await card.getByRole('button', { name: 'Wer plant das Dorf?' }).press('Enter');
+    await expect(card.getByText('Zwei Bauermeister in Qualburg')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+});
+
 test('the almanac opens from the list and leads from one entry to the next', async ({ page }) => {
     await page.goto(`/karte?ansicht=plan${VILLAGE}`);
     await openList(page);

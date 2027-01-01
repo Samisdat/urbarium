@@ -52,6 +52,6 @@ Zwei Runden mit je zehn Entwürfen gingen voraus. Der ersten fehlten klare Einhe
 ## Offen
 
 - Wege für Abgaben: Ein Tag Fahrt ist ein Tag ohne andere Arbeit
-- Wer Felder, Wald und Weide gemeinsam plante, und wer für das Dorf sprach
+- Die Tage, die das Amt des Honnen kostet (ADR 0039)
 - Garten, Milch, Eier und Fleisch in der Bilanz
 - Ebene und Erntejahr stehen noch nicht in der Adresse

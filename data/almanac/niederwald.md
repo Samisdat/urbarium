@@ -31,5 +31,5 @@ sections:
   - title: "Auf dieser Karte"
     text: "Das Dorf braucht gerechnet 71 t Holz im Jahr: 63 t zum Heizen und Kochen, 8 t für die Kohle der Schmiede. Dafür reichen 20 Schläge mit zusammen rund 36 ha."
     sources: []
-related: [brennholz, koehler, kalk, zaun]
+related: [brennholz, koehler, kalk, zaun, dorfplanung]
 ---

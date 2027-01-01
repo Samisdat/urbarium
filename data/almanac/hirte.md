@@ -13,5 +13,5 @@ sections:
   - title: "In Düssel"
     text: "Ein Hirte ist hier nicht belegt. Er steht für jemanden, den es gegeben haben muss."
     sources: []
-related: [rinder, schafe, schweine]
+related: [rinder, schafe, schweine, dorfplanung]
 ---

@@ -87,6 +87,14 @@ Auch in Düssel wohnt seit dem 1.1.2027 eine erfundene Ritterfamilie, nach Basti
 - **Der Hof bleibt beim Stift.** Ob die Familie ihn 1303 vom Stift hatte, ist offen. Später heißt er
   Lehen des Stifts. Dann bekäme sie auch, was nach der Pacht übrig bleibt.
 
+### Ein Amt für einen Erfundenen (Nachtrag vom 1.1.2027)
+
+In Düssel hat Arnold vom Großen Hof 1303 das Amt des Honnen. Bastian hat das am 1.1.2027 entschieden.
+
+- **Das Amt ist für das Bergische belegt, für Düssel nicht.** Beides steht auf der Karteikarte des Dorfs.
+- **Der Inhaber ist erfunden** und wird auch so genannt. Ein belegter Mensch bekommt weiterhin kein Amt dazu.
+- **Der Meier kann es nicht sein.** Er vertritt das Stift, der Honne die Bauern.
+
 ### Alltag: Freude und Not
 
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen

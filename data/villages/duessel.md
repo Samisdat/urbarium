@@ -37,4 +37,11 @@ powers:
     name: Erzbistum Köln, Dekanat Neuss
     reason: Der Liber valoris führt „Dusele“ um 1300 im Dekanat Neuss.
     sources: [binterim-mooren-1828]
+speaker:
+  office: Honne
+  resident: hof-nordwest-1
+  duty: In diesem Jahr ist er auch Honne, der Vorsteher der Bauern. Er ruft sie zusammen, wenn es etwas zu regeln gibt, und achtet darauf, dass die Abgaben vollständig ankommen. Nächstes Jahr ist ein anderer Hof an der Reihe.
+  entry: dorfplanung
+  reason: So hieß der Vorsteher einer Honschaft, der kleinsten Einheit auf dem Land im Bergischen. Das Amt wechselte zwischen alten Höfen. Dass Düssel 1303 einen Honnen hatte und das Amt jedes Jahr wechselte, ist angenommen. Der Große Hof ist gewählt, weil er nach dem Hof des Stifts der größte ist.
+  sources: [wikipedia-honschaft]
 ---

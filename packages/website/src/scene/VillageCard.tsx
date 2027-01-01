@@ -2,6 +2,7 @@ import { InfoCard } from '../map/InfoCard.tsx';
 import { LinkButton, SourceList } from './cardParts.tsx';
 import { middleOf, nameOf, placesOf } from './labels.ts';
 import { List } from './List.ts';
+import { fullName, residentOf } from './residents.ts';
 import { contentsOf, idOfThing } from './things.ts';
 
 import type { CardWorld } from './cardParts.tsx';
@@ -9,6 +10,43 @@ import type { CardWorld } from './cardParts.tsx';
 const HOMES = new Set(['hof', 'pfarrhof']);
 /** Barriers around the corn say nothing on their own. */
 const WAYS = new Set(['fluss', 'bach', 'muehlgraben', 'weg', 'furt', 'bruecke', 'wehr']);
+
+/** Invented, so he goes when somebody only wants to see what is attested. */
+function Speaker({ world: { scene, village, sources, attestedOnly, onOpen } }: { world: CardWorld }) {
+    const { speaker } = village;
+    const neighbour = speaker && residentOf(scene, speaker.resident);
+    if (speaker === undefined || neighbour === undefined || attestedOnly) return null;
+    return (
+        <>
+            <h3>Wer sprach für die Bauern?</h3>
+            <dl>
+                <dt>{speaker.office}</dt>
+                <dd>
+                    <LinkButton
+                        onClick={() => onOpen({ kind: 'resident', id: speaker.resident })}
+                        type="button"
+                    >
+                        {fullName(neighbour)}, erfunden
+                    </LinkButton>
+                    <br />
+                    {speaker.reason}
+                    <SourceList
+                        ids={speaker.sources}
+                        sources={sources}
+                    />
+                </dd>
+            </dl>
+            <p>
+                <LinkButton
+                    onClick={() => onOpen({ kind: 'entry', id: speaker.entry })}
+                    type="button"
+                >
+                    Wer plant das Dorf?
+                </LinkButton>
+            </p>
+        </>
+    );
+}
 
 /** The village as a whole: who lived here, who had a say, and what it consists of. */
 export function VillageCard({ world }: { world: CardWorld }) {
@@ -55,6 +93,7 @@ export function VillageCard({ world }: { world: CardWorld }) {
                     </div>
                 ))}
             </dl>
+            <Speaker world={world} />
             <h3>Höfe, Kirche und Werkstätten</h3>
             <List>
                 {parts.map(part => (

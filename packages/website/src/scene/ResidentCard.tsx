@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 import { InfoCard } from '../map/InfoCard.tsx';
-import { SourceList, Up } from './cardParts.tsx';
+import { LinkButton, SourceList, Up } from './cardParts.tsx';
 import { nameOf } from './labels.ts';
 import { List } from './List.ts';
 import { fullName, residentOf, standingOf, tiesOf } from './residents.ts';
@@ -122,7 +122,8 @@ interface EvidenceProps {
 
 /** An invented life. The card says so before anything else (ADR 0039). */
 export function ResidentCard({ neighbour, world }: { neighbour: Neighbour; world: CardWorld }) {
-    const { scene, onOpen, onClose } = world;
+    const { scene, village, onOpen, onClose } = world;
+    const { speaker } = village;
     const life = lifeOf(scene, neighbour);
     const tales = talesOf(scene, neighbour);
     const others = tales.flatMap(({ topic, other }) => {
@@ -149,6 +150,17 @@ export function ResidentCard({ neighbour, world }: { neighbour: Neighbour; world
             {life.map(text => (
                 <p key={text}>{text}</p>
             ))}
+            {speaker?.resident === neighbour.person.id && (
+                <p>
+                    {speaker.duty}{' '}
+                    <LinkButton
+                        onClick={() => onOpen({ kind: 'entry', id: speaker.entry })}
+                        type="button"
+                    >
+                        Wer plant das Dorf?
+                    </LinkButton>
+                </p>
+            )}
             <Ties
                 {...{ neighbour, world }}
                 ties={tiesOf(scene, neighbour)}
