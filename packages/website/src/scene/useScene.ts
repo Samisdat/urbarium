@@ -36,5 +36,6 @@ export function useScene(id: string | undefined): { scene: Scene | undefined; ha
             isGone = true;
         };
     }, [id]);
-    return { scene, hasFailed };
+    // While the next village loads, the last one is not shown in its place.
+    return { scene: id === undefined || scene?.id === id ? scene : undefined, hasFailed };
 }

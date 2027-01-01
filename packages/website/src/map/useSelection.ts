@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { layerOf } from './LayerSwitches.tsx';
@@ -42,6 +42,12 @@ export function useSelection(places: readonly Place[], lines: readonly Line[], p
         setPast([]);
         if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });
     };
+
+    /** Gone without a trace, because what it was about is out of sight. */
+    const drop = useCallback(() => {
+        setSelected(undefined);
+        setPast([]);
+    }, []);
 
     /** Whoever opens a reconstruction from the list wants to see it on the map. */
     const reveal = (entry: Place | Line) => {
@@ -108,6 +114,7 @@ export function useSelection(places: readonly Place[], lines: readonly Line[], p
         /** Moves the map and opens nothing. */
         goTo: setTarget,
         close,
+        drop,
         /** Undefined on the first card. */
         back: past.length > 0 ? back : undefined,
         show,

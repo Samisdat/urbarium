@@ -108,7 +108,7 @@ describe('people of Düssel (ADR 0039)', () => {
     it('stay as they are when a farm is added, only the newcomers look for ties', () => {
         const before = JSON.stringify(houses);
         const fresh = drawHousehold({ id: 'hof-neu', rank: 'bauer', trade: undefined, byname: undefined }, names, year);
-        tie([fresh], houses, names, year);
+        tie([fresh], houses, { names, year, neighbours: ['Gruiten'] });
         expect(JSON.stringify(houses)).toBe(before);
         const { rank: _, open: _o, ...drawn } = fresh;
         const newcomer = householdSchema.parse(drawn);

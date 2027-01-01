@@ -4,7 +4,7 @@ import { AERIAL_LEVELS, resolutionOf, TILE_SIZE, tileBounds, tilePath, tilesAt }
 import { toWorld, visibleBounds } from '../map/camera.ts';
 
 import type { Camera, Size } from '../map/camera.ts';
-import type { Site } from './views.ts';
+import type { Sites } from './views.ts';
 
 const Level = styled.div`
     position: absolute;
@@ -27,10 +27,11 @@ function levelFor(metresPerPixel: number): number {
 }
 
 /** The coarsest pictures lie below, so there is no hole while the finer ones load. */
-export function AerialLayer({ camera, size, site }: { camera: Camera; size: Size; site: Site }) {
+export function AerialLayer({ camera, size, sites }: { camera: Camera; size: Size; sites: Sites }) {
     const ratio = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1;
     const wanted = levelFor(1 / (camera.scale * ratio));
     const visible = visibleBounds(camera, size);
+    const areas = sites.map(({ bounds }) => bounds);
     return [...new Set([AERIAL_LEVELS.min, wanted])].map(level => {
         const resolution = resolutionOf(level);
         return (
@@ -38,7 +39,7 @@ export function AerialLayer({ camera, size, site }: { camera: Camera; size: Size
                 key={level}
                 style={{ transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale * resolution})` }}
             >
-                {tilesAt(level, [site.bounds], visible).map(tile => {
+                {tilesAt(level, areas, visible).map(tile => {
                     const { west, north } = tileBounds(tile);
                     const { x, y } = toWorld(west, north);
                     const path = tilePath(tile);

@@ -9,7 +9,7 @@ import { PlaceLayer } from './PlaceLayer.tsx';
 import { RiderLayer } from './RiderLayer.tsx';
 import { TileLayer } from './TileLayer.tsx';
 
-import type { Site, ViewId } from '../scene/views.ts';
+import type { Sites, ViewId } from '../scene/views.ts';
 import type { Camera, Size } from './camera.ts';
 import type { Selection } from './InfoCard.tsx';
 import type { Line, Place } from '@urbarium/data';
@@ -17,7 +17,7 @@ import type { Scene } from '@urbarium/scene';
 
 export interface MapContent {
     view: Exclude<ViewId, 'schraeg'>;
-    site: Site;
+    sites: Sites;
     /** Undefined until it is loaded, and on the map, which does not need it. */
     scene: Scene | undefined;
     places: readonly Place[];
@@ -33,7 +33,7 @@ interface MapLayersProps extends MapContent {
     size: Size;
 }
 
-function SceneLayers({ view, site, scene, selected, camera, size }: MapLayersProps) {
+function SceneLayers({ view, sites, scene, selected, camera, size }: MapLayersProps) {
     const mark = scene && (
         <SceneMark
             camera={camera}
@@ -57,7 +57,7 @@ function SceneLayers({ view, site, scene, selected, camera, size }: MapLayersPro
         <>
             <AerialLayer
                 camera={camera}
-                site={site}
+                sites={sites}
                 size={size}
             />
             {mark}

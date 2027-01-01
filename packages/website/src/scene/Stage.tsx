@@ -6,7 +6,7 @@ import { ViewSwitch } from './ViewSwitch.tsx';
 
 import type { Selection } from '../map/InfoCard.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
-import type { Site, ViewId } from './views.ts';
+import type { Sites, ViewId } from './views.ts';
 import type { Line, Place } from '@urbarium/data';
 import type { Scene } from '@urbarium/scene';
 
@@ -32,7 +32,8 @@ const Waiting = styled.output`
 interface StageProps {
     view: ViewId;
     onChangeView: (view: ViewId) => void;
-    site: Site;
+    sites: Sites;
+    onSite: (id: string) => void;
     scene: Scene | undefined;
     places: readonly Place[];
     lines: readonly Line[];

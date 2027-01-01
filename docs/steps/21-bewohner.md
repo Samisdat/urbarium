@@ -21,7 +21,7 @@ Die Regeln stehen in [ADR 0039](../adrs/0039-bewohner.md) und [ADR 0048](../adrs
 ## Ablauf
 
 1. **Namen prüfen.** Wer in einer Quelle mit Rufnamen zum Ort gehört, kommt in `names.json` unter `taken`. So heißt kein Erfundener wie ein Belegter.
-2. **Werkstätten besetzen.** Im Skript `packages/scene/scripts/people.ts` steht, welcher Hof Schmied, Müller oder Hirte ist.
+2. **Werkstätten besetzen.** In `data/scenes/<dorf>.json` steht unter `homes`, welcher Hof Schmied, Müller oder Hirte ist und wie die Leute heißen. Unter `neighbours` stehen die Orte, aus denen Gesinde und Ehefrauen kommen.
 3. **Würfeln:** `pnpm --filter @urbarium/scene people`. Das Skript füllt nur Haushalte ohne Datei und Menschen ohne Charakter. Alle anderen bleiben.
 4. **Lesen.** Die Texte einer Stichprobe am Stück lesen. Wiederholungen fallen erst dann auf.
 5. **Sätze nachlegen,** wenn der Vorrat nicht reicht. Ein Sprachmodell darf sie schreiben, ein zweites prüft Sachfehler, Bezüge, Sprache und Ähnlichkeit (ADR 0048).
@@ -48,7 +48,6 @@ Düssel ist fertig, mit 69 Menschen.
 
 ## Was noch fehlt
 
-- Das Skript kennt Werkstätten, Beinamen und die Nachbarorte bisher nur für Düssel. Für ein zweites Dorf gehören sie in die Daten.
 - Einige Sätze nennen den Holzer Bach oder Orte um Düssel.
 - Sätze dürfen sich zwischen Nachbardörfern noch wiederholen.
 - Ein Startwert für die Stichprobe nach den Regeln der [Übersicht](README.md#stichprobe).

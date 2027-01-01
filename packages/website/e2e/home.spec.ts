@@ -226,10 +226,17 @@ test('selecting a place only adds its glow and name, every other motif and name 
     });
     await farm(page).click();
     await expect(card(page, 'Hof zu Düssel')).toBeVisible();
-    const selected = await shown();
+    // The map glides to the place first, and what lies at the edge comes and goes until it rests.
+    await expect(page).toHaveURL(/#/);
+    let selected = await shown();
+    await expect(async () => {
+        const before = selected;
+        selected = await shown();
+        expect(selected).toEqual(before);
+    }).toPass({ intervals: [600] });
     await page.keyboard.press('Escape');
     await expect(card(page, 'Hof zu Düssel')).toBeHidden();
-    expect(await shown()).toEqual(selected);
+    await expect.poll(shown).toEqual(selected);
 });
 
 test('the name of the selected place lies above the motifs of its neighbours', async ({ page }) => {

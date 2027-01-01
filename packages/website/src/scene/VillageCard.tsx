@@ -25,8 +25,8 @@ export function VillageCard({ world }: { world: CardWorld }) {
             onClose={onClose}
         >
             <p>
-                Im Dorf leben 1303 in unserer Rechnung rund {village.people} Menschen. {homes} Höfe sind gezeichnet,
-                einer davon liegt für sich östlich der Düssel. Belegt ist diese Zahl nicht.
+                Im Dorf leben 1303 in unserer Rechnung rund {village.people} Menschen. {homes} Höfe sind gezeichnet
+                {scene.outlying !== undefined && `, ${scene.outlying}`}. Belegt ist diese Zahl nicht.
             </p>
             {!world.attestedOnly && <p>Tippe auf einen Hof, dann siehst du, wer dort wohnt. Alle sind erfunden.</p>}
             <h3>Wer hatte hier etwas zu sagen?</h3>

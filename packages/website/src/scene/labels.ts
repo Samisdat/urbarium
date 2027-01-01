@@ -29,12 +29,12 @@ function reachOf(part: Part, [, north]: Position): number {
 }
 
 /** From far away only church and manor keep their names. */
-const FIRST = ['kirche', 'hof-zu-duessel'];
-const rankOf = (id: string) => (FIRST.includes(id) ? FIRST.indexOf(id) : FIRST.length);
+const FIRST = 2;
+const rankOf = ({ id, kind }: Part, manor: string | undefined) => (kind === 'kirche' ? 0 : id === manor ? 1 : FIRST);
 
 /** Farms, church, priest and workshops, without the ways between them. */
-export const placesOf = ({ parts }: Scene): Part[] =>
-    parts.filter(({ kind }) => kind !== 'umgebung').toSorted((a, b) => rankOf(a.id) - rankOf(b.id));
+export const placesOf = ({ parts, manor }: Pick<Scene, 'parts' | 'manor'>): Part[] =>
+    parts.filter(({ kind }) => kind !== 'umgebung').toSorted((a, b) => rankOf(a, manor?.id) - rankOf(b, manor?.id));
 
 /** What no source names says so right at its name (ADR 0020). */
 export const nameOf = ({ name, projection }: Part): string =>
@@ -55,7 +55,7 @@ const LINE = 20;
 export function namesWithRoom(names: readonly { name: string; spot: Spot | undefined }[], isFar = false): boolean[] {
     const kept: { left: number; top: number; half: number }[] = [];
     return names.map(({ name, spot }, index) => {
-        if (spot === undefined || (isFar && index >= FIRST.length)) return false;
+        if (spot === undefined || (isFar && index >= FIRST)) return false;
         const half = (name.length * LETTER + PADDING) / 2;
         const isFree = kept.every(
             other => Math.abs(other.left - spot.left) > other.half + half || Math.abs(other.top - spot.top) > LINE

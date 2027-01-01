@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
-import { loadScene } from '@urbarium/scene/load';
+import { loadScene, settlementIds } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
@@ -16,11 +16,10 @@ import type { Place, Source } from '@urbarium/data';
 
 const DATA = resolve(process.cwd(), '../../data');
 
-/** Everybody a source names at the places of the village, with the year. */
-const VILLAGE = ['hof-duessel', 'kirche-duessel', 'duessel'];
-const witnessesOf = (places: readonly Place[], sources: Record<string, Source>): Witness[] =>
+/** Everybody a source names at these places, with the year. */
+const witnessesOf = (ids: readonly string[], places: readonly Place[], sources: Record<string, Source>): Witness[] =>
     places
-        .filter(({ id }) => VILLAGE.includes(id))
+        .filter(({ id }) => ids.includes(id))
         .flatMap(({ name: place, mentions }) =>
             mentions.flatMap(({ holder, title, source, page, link }) => {
                 const book = sources[source];
@@ -58,28 +57,40 @@ export default function MapPage() {
         entries.toSorted((a, b) => a.name.localeCompare(b.name, 'de'));
     const spots = Object.fromEntries(places.map(({ id, name, east, north }) => [id, { name, east, north }]));
     const nearby = lines.filter(({ points }) => points.some(([east, north]) => isCovered(east, north)));
-    const scene = loadScene(DATA, 'duessel');
+    const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
     const names = Object.fromEntries([
         ...places.map(place => [place.id, place.name] as const),
         ...Object.entries(lords).map(([lord, { name: title }]) => [lord, title] as const),
     ]);
-    const { id, name, centre, bounds } = scene;
+    const [first, ...others] = scenes.map(scene => {
+        const { id, name, centre, bounds, parts } = scene;
+        const village = villages.find(candidate => candidate.id === id);
+        // First the farms and the church, then the village as a whole.
+        const at = [...parts.flatMap(({ place }) => place ?? []), ...(village === undefined ? [] : [village.place])];
+        return {
+            ...{ id, name, centre, bounds },
+            witnesses: witnessesOf(at, places, sources),
+            supplies: suppliesOf(scene, deliveries, names),
+        };
+    });
+    if (first === undefined) throw new Error('no village has a scene');
     return (
         <MapApp
-            site={{ id, name, centre, bounds }}
-            witnesses={witnessesOf(places, sources)}
+            sites={[first, ...others]}
             corrections={corrections}
             projections={projections}
             almanac={almanac}
             villages={villages}
-            residents={scene.households.flatMap(house =>
-                house.residents.map(person => ({
-                    id: person.id,
-                    name: fullName({ person, house }),
-                    note: `erfunden, ${noteOf({ person, house }, scene.year)}`,
-                }))
+            residents={scenes.flatMap(scene =>
+                scene.households.flatMap(house =>
+                    house.residents.map(person => ({
+                        site: scene.id,
+                        id: person.id,
+                        name: fullName({ person, house }),
+                        note: `erfunden, ${noteOf({ person, house }, scene.year)}`,
+                    }))
+                )
             )}
-            supplies={suppliesOf(scene, deliveries, names)}
             families={byName(families)}
             landUse={landUse}
             lines={nearby}

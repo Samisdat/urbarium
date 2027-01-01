@@ -301,5 +301,65 @@
       ],
       "reason": "Flacher Rücken im Süden, der weiteste Weg vom Dorf. Lage angenommen, Form nach Bächen, Wegen und Wald."
     }
-  ]
+  ],
+  "neighbours": ["Wülfrath", "Gruiten", "Schöller", "Mettmann"],
+  "homes": [
+    {
+      "id": "hof-hintergasse",
+      "byname": "von der Hintergasse"
+    },
+    {
+      "id": "hof-nordwest",
+      "byname": "von der Westgasse"
+    },
+    {
+      "id": "hof-strasse",
+      "byname": "von der Straße"
+    },
+    {
+      "id": "hof-duesselaue",
+      "byname": "jenseits der Düssel",
+      "work": {
+        "mann": "Er bewirtschaftet Land, das für sich liegt, und muss sich nicht nach den drei Feldern des Dorfs richten."
+      }
+    },
+    {
+      "id": "hof-zu-duessel",
+      "byname": "der Meier",
+      "work": {
+        "mann": "Er leitet den Hof für das Stift St. Gereon, teilt die Arbeit ein und sammelt die Abgaben.",
+        "frau": "Sie leitet das Haus, teilt die Mägde ein und verwahrt die Schlüssel zu den Vorräten."
+      }
+    },
+    {
+      "id": "kotten-bach",
+      "trade": "schmied",
+      "byname": "der Schmied"
+    },
+    {
+      "id": "kotten-sued",
+      "trade": "mueller",
+      "byname": "der Müller"
+    },
+    {
+      "id": "kotten-ost-1",
+      "trade": "kalkbrenner",
+      "byname": "der Kalkbrenner"
+    },
+    {
+      "id": "kotten-ost-2",
+      "trade": "hirte",
+      "byname": "der Hirte"
+    }
+  ],
+  "outlying": "einer davon liegt für sich östlich der Düssel",
+  "manor": {
+    "id": "hof-zu-duessel",
+    "lord": "Stift St. Gereon in Köln. Das ist 1182 für den Hof belegt, nicht für diesen Streifen."
+  },
+  "tithe": {
+    "text": "1324 gehört er in Düssel dem Stift St. Gereon.",
+    "source": "denkmalsatzung-duessel",
+    "page": "S. 8"
+  }
 }

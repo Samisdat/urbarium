@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { id, point } from './basics.ts';
+import { id, point, TRADES } from './basics.ts';
 import { zoneSchema } from './furlong.ts';
 
 import type { Characters } from './character.ts';
@@ -187,6 +187,18 @@ const herdSchema = z.strictObject({
 });
 export type Herd = z.infer<typeof herdSchema>;
 
+const workSchema = z.strictObject({ mann: z.string().min(1).optional(), frau: z.string().min(1).optional() });
+/** What the people of a farm do and how they are called. */
+const homeSchema = z.strictObject({
+    id,
+    /** Who runs a workshop: the nearest cottages, because cottagers cannot live on their fields alone. Assumed. */
+    trade: z.enum(TRADES).optional(),
+    /** Names after farm or work like in the lists of Gerresheim. */
+    byname: z.string().min(1).optional(),
+    /** In words, where the usual ones do not fit. */
+    work: workSchema.optional(),
+});
+
 export const settlementSchema = z.strictObject({
     id,
     name: z.string().min(1),
@@ -200,6 +212,15 @@ export const settlementSchema = z.strictObject({
     herds: z.array(herdSchema).default([]),
     /** Where the shared fields lie. */
     zones: z.array(zoneSchema).default([]),
+    homes: z.array(homeSchema).default([]),
+    /** Parishes around that are attested around 1300. Servants and wives come from there. */
+    neighbours: z.array(z.string().min(1)).min(1),
+    /** Continues the sentence about the number of farms, if one of them lies for itself. */
+    outlying: z.string().min(1).optional(),
+    /** The largest farm, and what is known about its lord. */
+    manor: z.strictObject({ id, lord: z.string().min(1) }).optional(),
+    /** Who had the tithe, if a source says so. */
+    tithe: z.strictObject({ text: z.string().min(1), source: id, page: z.string().min(1) }).optional(),
 });
 export type Settlement = z.infer<typeof settlementSchema>;
 

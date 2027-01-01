@@ -6,12 +6,13 @@ import { Notes } from './Notes.tsx';
 
 import type { ViewId } from '../scene/views.ts';
 import type { Directory } from './directory.ts';
-import type { MapAppProps } from './MapApp.tsx';
+import type { MapAppProps, VillageSite } from './MapApp.tsx';
 import type { useSelection } from './useSelection.ts';
 import type { Scene } from '@urbarium/scene';
 
 interface ContentsProps extends MapAppProps {
     view: ViewId;
+    site: VillageSite;
     scene: Scene | undefined;
     hasFailed: boolean;
     directory: Directory;
@@ -38,7 +39,7 @@ export function Contents(props: ContentsProps) {
                     attestedOnly={map.attestedOnly}
                     onToggleAttested={map.toggleAttested}
                     view={view}
-                    witnesses={props.witnesses}
+                    witnesses={props.site.witnesses}
                 />
             )}
             {isMap && (
@@ -48,6 +49,7 @@ export function Contents(props: ContentsProps) {
                         lines={lines}
                         places={places}
                         residents={map.attestedOnly ? [] : props.residents}
+                        sites={props.sites}
                     >
                         <LayerSwitches
                             hidden={map.hidden}

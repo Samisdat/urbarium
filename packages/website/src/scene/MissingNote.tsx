@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react';
 
-import type { Site } from './views.ts';
+import type { Site, Sites } from './views.ts';
 
 const Note = styled.output`
     position: absolute;
@@ -40,10 +40,19 @@ const Note = styled.output`
 `;
 
 /** Views other than the map exist only where a scene is finished. */
-export function MissingNote({ site, onGo }: { site: Site; onGo: () => void }) {
+interface MissingNoteProps {
+    sites: Sites;
+    /** The nearest one. */
+    site: Site;
+    onGo: () => void;
+}
+
+export function MissingNote({ sites, site, onGo }: MissingNoteProps) {
+    const names = sites.map(({ name }) => name);
+    const all = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} und ${names.at(-1)}`;
     return (
         <Note>
-            <span>Hier ist noch nichts ausgearbeitet. Bisher gibt es diese Ansicht nur für {site.name}.</span>
+            <span>Hier ist noch nichts ausgearbeitet. Bisher gibt es diese Ansicht nur für {all}.</span>
             <button
                 onClick={onGo}
                 type="button"

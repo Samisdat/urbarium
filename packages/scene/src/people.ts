@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
-import { id } from './basics.ts';
+import { id, TRADES } from './basics.ts';
 import { ROLES, sexSchema, taleSchema, touchSchema } from './character.ts';
 
 export type Role = (typeof ROLES)[number];
-const TRADES = ['schmied', 'mueller', 'hirte', 'kalkbrenner'] as const;
 export type Trade = (typeof TRADES)[number];
 
 const lifeSchema = z.strictObject({

@@ -7,11 +7,6 @@ import { Steps } from './Steps.ts';
 import type { CardWorld } from './cardParts.tsx';
 import type { Strip } from '@urbarium/scene';
 
-/** The manor belonged to the chapter. Whose land the others worked, nobody has found yet. */
-const MANOR = 'hof-zu-duessel';
-/** Where the tithe of the village is attested for 1324. */
-const TITHE_SOURCE = 'denkmalsatzung-duessel';
-
 /** Entries of the almanac that explain a strip, by its field. */
 const EXPLAINED = {
     winterfeld: ['roggen', 'pflug', 'zehnt', 'brache'],
@@ -61,16 +56,17 @@ export function FieldInfo({ strip, world }: FieldInfoProps) {
         onOpen({ kind: 'field', id: idOf(next) });
         onGo(middleOfStrip(next));
     };
-    const isManor = strip.furlong.owners?.[strip.index] === MANOR;
-    const tithe = sources[TITHE_SOURCE];
+    const { manor, tithe } = scene;
+    const isManor = manor !== undefined && strip.furlong.owners?.[strip.index] === manor.id;
+    const book = tithe && sources[tithe.source];
     return (
         <InfoCard
             name={facts.name}
             onClose={onClose}
         >
             <p>
-                <strong>Angenommen.</strong> Für Düssel ist kein einzelnes Feld belegt. Form, Frucht und Verteilung sind
-                gerechnet.
+                <strong>Angenommen.</strong> Für {scene.name} ist kein einzelnes Feld belegt. Form, Frucht und
+                Verteilung sind gerechnet.
             </p>
             <dl>
                 <dt>Angebaut in diesem Jahr</dt>
@@ -84,7 +80,7 @@ export function FieldInfo({ strip, world }: FieldInfoProps) {
                 <dt>Grundherr</dt>
                 <dd>
                     {isManor
-                        ? 'Stift St. Gereon in Köln. Das ist 1182 für den Hof belegt, nicht für diesen Streifen.'
+                        ? manor.lord
                         : 'Unbekannt. Den Bauern gehörte das Land meist nicht, sie gaben dafür Zins oder leisteten Dienste.'}
                 </dd>
                 <dt>Größe</dt>
@@ -99,10 +95,10 @@ export function FieldInfo({ strip, world }: FieldInfoProps) {
                 )}
                 <dt>Zehnt</dt>
                 <dd>
-                    Ein Zehntel der Ernte. 1324 gehört er in Düssel dem Stift St. Gereon.
-                    {tithe !== undefined && (
+                    Ein Zehntel der Ernte. {tithe?.text ?? 'Wem er hier zustand, ist noch nicht gefunden.'}
+                    {book !== undefined && (
                         <small>
-                            <SourceLink href={tithe.link}>{tithe.title}</SourceLink>, S. 8
+                            <SourceLink href={book.link}>{book.title}</SourceLink>, {tithe?.page}
                         </small>
                     )}
                 </dd>

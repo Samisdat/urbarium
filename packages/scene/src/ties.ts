@@ -4,10 +4,16 @@ import { lotOf } from './lot.ts';
 import type { DraftHousehold } from './household.ts';
 import type { Household, Life, Names } from './people.ts';
 
-/** Parishes around that are attested around 1300. */
-const NEARBY = ['Wülfrath', 'Gruiten', 'Schöller', 'Mettmann'] as const;
 /** Share of wives from the village itself. Assumed. */
 const FROM_HERE = 0.6;
+
+/** What the households of a village have in common. */
+interface Region {
+    names: Names;
+    year: number;
+    /** Parishes around where servants and wives come from. */
+    neighbours: readonly string[];
+}
 
 type Known = Pick<Household, 'id' | 'residents' | 'away'> | DraftHousehold;
 
@@ -17,10 +23,11 @@ function highest<T extends { id: string }>(chooser: string, candidates: readonly
     return numbers.toSorted((a, b) => b.number - a.number)[0]?.candidate;
 }
 
+const oneOf = (places: readonly string[], lot: () => number) => places[Math.floor(lot() * places.length)] ?? '';
 const isBetween = (value: number, from: number, to: number) => value >= from && value <= to;
 
 /** Children who left one farm serve on another. For the rest somebody comes from a parish nearby. */
-function hire(house: DraftHousehold, others: readonly Known[], names: Names, year: number) {
+function hire(house: DraftHousehold, others: readonly Known[], { names, year, neighbours }: Region) {
     const taken = new Set(others.flatMap(({ residents }) => residents.map(({ id }) => id)));
     for (const [index, sex] of house.open.entries()) {
         const leaving = others
@@ -37,13 +44,13 @@ function hire(house: DraftHousehold, others: readonly Known[], names: Names, yea
         const born = year - 15 - Math.floor(lot() * 30);
         const used = new Set(house.residents.map(({ name }) => name));
         const name = drawName(lot, names, sex, born, used);
-        const origin = NEARBY[Math.floor(lot() * NEARBY.length)] ?? NEARBY[0];
+        const origin = oneOf(neighbours, lot);
         house.residents.push({ id: `${house.id}-g${index + 1}`, name, sex, born, parents: [], role, origin });
     }
 }
 
 /** A wife is the sister of somebody on another farm, or she comes from a parish nearby. */
-function marryIn(house: DraftHousehold, all: readonly Known[]) {
+function marryIn(house: DraftHousehold, all: readonly Known[], { neighbours }: Region) {
     const wife = house.residents.find(({ role }) => role === 'frau');
     if (wife === undefined) return;
     const lot = lotOf(`${house.id} wife`);
@@ -60,14 +67,14 @@ function marryIn(house: DraftHousehold, all: readonly Known[]) {
             return role === 'mann' && !busy.has(id) && isBetween(Math.abs(wife.born - born), 1, 14) && fits;
         });
     const brother = lot() < FROM_HERE ? highest(wife.id, candidates) : undefined;
-    if (brother === undefined) wife.origin = NEARBY[Math.floor(lot() * NEARBY.length)] ?? NEARBY[0];
+    if (brother === undefined) wife.origin = oneOf(neighbours, lot);
     else wife.sibling = brother.id;
 }
 
 /** Every child has a godparent from another house. */
 function baptise(house: DraftHousehold, all: readonly Known[]) {
     const adults = all
-        .filter(({ id }) => id !== house.id && id !== 'pfarrhof')
+        .filter(({ id, residents }) => id !== house.id && !residents.some(({ role }) => role === 'pfarrer'))
         .flatMap(({ residents }) => residents)
         .filter(({ role }) => role !== 'kind');
     for (const child of house.residents) {
@@ -79,11 +86,11 @@ function baptise(house: DraftHousehold, all: readonly Known[]) {
 }
 
 /** Ties the new households to each other and to the recorded ones, which stay as they are (ADR 0039). */
-export function tie(fresh: DraftHousehold[], recorded: readonly Household[], names: Names, year: number) {
+export function tie(fresh: DraftHousehold[], recorded: readonly Household[], region: Region) {
     for (const house of fresh) {
-        hire(house, [...recorded, ...fresh.filter(({ id }) => id !== house.id)], names, year);
+        hire(house, [...recorded, ...fresh.filter(({ id }) => id !== house.id)], region);
     }
     const all = [...recorded, ...fresh];
-    for (const house of fresh) marryIn(house, all);
+    for (const house of fresh) marryIn(house, all, region);
     for (const house of fresh) baptise(house, all);
 }

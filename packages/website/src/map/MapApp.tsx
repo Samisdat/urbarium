@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom';
 
 import { Stage } from '../scene/Stage.tsx';
 import { useScene } from '../scene/useScene.ts';
+import { turnTo, useSite } from '../scene/useSite.ts';
 import { useView } from '../scene/useView.ts';
 import { LIST_BUTTON } from '../scene/ViewSwitch.tsx';
 import { Contents } from './Contents.tsx';
@@ -18,7 +19,7 @@ import { useSelection } from './useSelection.ts';
 import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
-import type { Found } from './Entries.tsx';
+import type { FoundResident } from './Entries.tsx';
 import type { Selection } from './InfoCard.tsx';
 import type { LandShares } from './LandUseNote.tsx';
 import type {
@@ -123,17 +124,20 @@ const Panel = styled.div`
     }
 `;
 
-export interface MapAppProps {
-    /** The village with a finished scene. */
-    site: Site;
+/** A village with what the page knows about it before the scene is loaded. */
+export interface VillageSite extends Site {
     witnesses: readonly Witness[];
+    /** What every farm grows, gets and gives, in words. */
+    supplies: Record<string, readonly string[]>;
+}
+export interface MapAppProps {
+    /** The villages with a finished scene. */
+    sites: readonly [VillageSite, ...VillageSite[]];
     projections: readonly Projection[];
     almanac: readonly AlmanacEntry[];
     villages: readonly Village[];
-    /** What every farm of the village grows, gets and gives, in words. */
-    supplies: Record<string, readonly string[]>;
-    /** Invented people of the village, only to find them. */
-    residents: readonly Found[];
+    /** Invented people of all villages, only to find them. */
+    residents: readonly FoundResident[];
     landUse: LandShares;
     places: Place[];
     lines: Line[];
@@ -153,12 +157,14 @@ export function MapApp(props: MapAppProps) {
     const map = useSelection(places, lines, people);
     const { view, changeView } = useView();
     const isMap = view === 'karte';
-    const { scene, hasFailed } = useScene(isMap ? undefined : props.site.id);
+    const { site, onSite } = useSite(props.sites, view, map.drop);
+    const { scene, hasFailed } = useScene(isMap ? undefined : site.id);
     const shown = useMemo(() => new Set(places.map(({ id }) => id)), [places]);
     /** People of a village only live in its scene. */
     const show = (selection: Selection) => {
         if (selection.kind !== 'resident') map.show(selection);
         else {
+            turnTo(props.sites, props.residents.find(({ id }) => id === selection.id)?.site);
             changeView('luftbild');
             map.open(selection);
         }
@@ -197,7 +203,8 @@ export function MapApp(props: MapAppProps) {
                 selected={selected}
                 scene={scene}
                 showGround={!map.attestedOnly}
-                site={props.site}
+                sites={props.sites}
+                onSite={onSite}
                 target={map.target}
                 view={view}
             />
@@ -225,6 +232,7 @@ export function MapApp(props: MapAppProps) {
                         hasFailed={hasFailed}
                         map={map}
                         scene={scene}
+                        site={site}
                         view={view}
                     />
                 </Panel>
@@ -237,6 +245,7 @@ export function MapApp(props: MapAppProps) {
                         onGo={map.goTo}
                         scene={scene}
                         selected={selected}
+                        supplies={site.supplies}
                     />
                 </BackContext>
             </Side>

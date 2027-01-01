@@ -85,7 +85,8 @@ function Evidence({ neighbour, tales, world }: EvidenceProps) {
                 <dd>
                     Erfunden und ausgewürfelt, wie bei einer Figur im Rollenspiel. Eigenschaften: {traits.join(', ')}.
                     Themen: {topics.join(', ')}. Wie oft ein Thema vorkommt, ist geschätzt.
-                    {inspired.length > 0 && ' Solche Dinge sind gefunden oder beschrieben, aber nicht in Düssel:'}
+                    {inspired.length > 0 &&
+                        ` Solche Dinge sind gefunden oder beschrieben, aber nicht in ${world.scene.name}:`}
                     <SourceList
                         ids={inspired}
                         sources={sources}

@@ -28,17 +28,10 @@ const WORK: Partial<Record<Role, string>> = {
     haushaelterin: 'Sie kocht und wirtschaftet für die Geistlichen.',
 };
 
-/** Where the usual words do not fit, by farm and role. */
-const SPECIAL: Record<string, string> = {
-    'hof-zu-duessel mann': 'Er leitet den Hof für das Stift St. Gereon, teilt die Arbeit ein und sammelt die Abgaben.',
-    'hof-zu-duessel frau': 'Sie leitet das Haus, teilt die Mägde ein und verwahrt die Schlüssel zu den Vorräten.',
-    'hof-duesselaue mann':
-        'Er bewirtschaftet Land, das für sich liegt, und muss sich nicht nach den drei Feldern des Dorfs richten.',
-};
-
-function workOf({ person, house }: Neighbour, year: number): string {
+function workOf({ year, homes }: Pick<Scene, 'year' | 'homes'>, { person, house }: Neighbour): string {
     const { role, sex, born } = person;
-    const special = SPECIAL[`${house.id} ${role}`];
+    const special =
+        role === 'mann' || role === 'frau' ? homes.find(({ id }) => id === house.id)?.work?.[role] : undefined;
     if (special !== undefined) return special;
     if (role === 'mann' && house.trade !== undefined) return TRADES[house.trade];
     if (role === 'alt')
@@ -131,7 +124,7 @@ export function lifeOf(scene: Scene, neighbour: Neighbour): string[] {
             marriage(scene, neighbour),
             siblingsNear(scene, neighbour),
         ],
-        [workOf(neighbour, year)],
+        [workOf(scene, neighbour)],
         manners(scene, neighbour),
         told('hell'),
         [losses(neighbour)],

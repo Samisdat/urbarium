@@ -4,13 +4,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MissingNote } from '../scene/MissingNote.tsx';
 import { PlanLegend } from '../scene/PlanLegend.tsx';
 import { selectionAt } from '../scene/things.ts';
-import { isOnSite } from '../scene/views.ts';
+import { isOnSite, siteNear } from '../scene/views.ts';
 import { middleOf, visibleBounds } from './camera.ts';
 import { MapLayers } from './MapLayers.tsx';
 import { pill } from './pill.ts';
 import { startOn, CLOSEST } from './start.ts';
 import { useCamera } from './useCamera.ts';
 
+import type { Sites } from '../scene/views.ts';
 import type { MapContent } from './MapLayers.tsx';
 import type { Position } from '@urbarium/scene';
 import type { KeyboardEvent, MouseEvent } from 'react';
@@ -102,6 +103,8 @@ export interface MapTarget {
 }
 
 interface MapViewProps extends MapContent {
+    /** Somebody looks at another village now. */
+    onSite: (id: string) => void;
     /** Moves the map whenever a new object arrives. */
     target: MapTarget | undefined;
 }
@@ -144,14 +147,24 @@ const onKeys = (actions: Actions) => (event: KeyboardEvent) => {
     move();
 };
 
+/** Reports the village somebody looks at. Returns the nearest one if there is no scene here. */
+function useNearest(middle: { east: number; north: number } | undefined, sites: Sites, onSite: (id: string) => void) {
+    const site = middle && siteNear(sites, middle.east, middle.north);
+    const id = site?.id;
+    useEffect(() => {
+        if (id !== undefined) onSite(id);
+    }, [id, onSite]);
+    return middle === undefined || site === undefined || isOnSite(site, middle.east, middle.north) ? undefined : site;
+}
+
 export function MapView(props: MapViewProps) {
-    const { view, site, scene, target, onSelect } = props;
+    const { view, sites, scene, target, onSelect, onSite } = props;
     const [surface, setSurface] = useState<HTMLElement | null>(null);
     const isMap = view === 'karte';
-    const options = useMemo(() => (isMap ? {} : { most: CLOSEST, start: startOn(site) }), [isMap, site]);
+    const options = useMemo(() => (isMap ? {} : { most: CLOSEST, start: startOn(sites) }), [isMap, sites]);
     const { camera, size, actions } = useCamera(surface, options);
     const middle = camera && size && middleOf(camera, size);
-    const isMissing = !isMap && middle !== undefined && !isOnSite(site, middle.east, middle.north);
+    const missing = useNearest(isMap ? undefined : middle, sites, onSite);
     const pendingClick = useRef(0);
 
     /** A new view stays where the last one was and does not go back to what was opened before. */
@@ -213,11 +226,12 @@ export function MapView(props: MapViewProps) {
                     />
                 )}
             </Surface>
-            {view === 'plan' && camera !== undefined && !isMissing && <PlanLegend scale={camera.scale} />}
-            {isMissing && (
+            {view === 'plan' && camera !== undefined && missing === undefined && <PlanLegend scale={camera.scale} />}
+            {missing !== undefined && (
                 <MissingNote
-                    onGo={() => actions.showPoint(...site.centre)}
-                    site={site}
+                    onGo={() => actions.showPoint(...missing.centre)}
+                    site={missing}
+                    sites={sites}
                 />
             )}
             <ZoomButtons onZoom={actions.zoomBy} />
