@@ -247,6 +247,24 @@ Die Beziehungen stehen in `data/deliveries`:
 - `pnpm check:data` lehnt eine Lieferung ab, wenn die Höfe dahinter sie nicht übrig
   haben. Ein Test prüft dasselbe für den Hof zu Düssel mit seinen Streifen.
 
+## Probe von Hand: Voller Acker
+
+Seit dem 1.1.2027 zählt für jeden Hof der Acker nach seinem Rang: 10, 20 und 45 ha
+([ADR 0044](../adrs/0044-neun-haushalte.md), Nachtrag). Die Tabelle oben zeigt nur den gezeichneten Teil.
+
+| Was nach Abgaben, Gewerken und Lohn übrig ist | schlechte Ernte | mittlere | gute |
+| --- | --- | --- | --- |
+| Düssel, alle Haushalte | −4,6 t | +5,6 t | +15,7 t |
+| Schöller, alle Haushalte | −4,3 t | +2,8 t | +9,9 t |
+
+- **Im mittleren Jahr wird jeder satt.** Die Kötter decken ihren Bedarf mit Gewerk und Lohn zu 100 %, die Bauern
+  zu etwa 128 %, der Hof zu Düssel zu 171 %. Ein Test wird rot, wenn das in einem Dorf nicht mehr stimmt.
+- **Im schlechten Jahr** fehlt überall Korn. Große Höfe stellen dann niemanden ein, und die Kötter kommen nur auf
+  16 bis 63 %.
+- **Der größere Acker braucht fremde Hände.** Gerechnet sind rund 20 Tage je Hektar. Was ein großer Hof selbst
+  nicht schafft, machen die Kötter, und die brauchen den Lohn.
+- **Wo der nicht gezeichnete Acker lag, ist offen.** In Düssel sind es rund 28 ha, in Schöller rund 19 ha.
+
 ## Probe von Hand: Gewerke und Tagelohn
 
 Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird in Korn.
@@ -260,30 +278,14 @@ Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird
 
 Belegt ist, dass es solche Löhne gab, meist für spätere Zeit. Mengen und Tage sind angenommen.
 
-Was nach Ernte, Abgaben und Gewerken übrig bleibt:
-
-| Haushalt | Korn |
-| --- | --- |
-| Hof zu Düssel | +0,7 t |
-| Großer Hof an der Westgasse | +0,3 t |
-| Zwei Bauern und der Pfarrer | −0,1 bis −0,3 t |
-| Kotten am Bach (Schmied) | −0,6 t |
-| Kotten an der Kirchgasse (Kalkbrenner) | −0,8 t |
-| Kotten im Osten (Hirte) | −0,5 t |
-| Kotten im Süden (Müller) | −0,5 t |
-
 - **Ein Tag Lohn sind 5 kg Korn, angenommen.** Zum Vergleich: Für England 1299 ist gerechnet, dass
   eine Familie von fünf mit drei Acres, rund 1,2 ha, 130 Tage im Lohn arbeiten musste
   ([Horrell, Humphries und Weisdorf 2022](https://eprints.lse.ac.uk/110503/3/Horrell_beyond_the_male_breadwinner_published.pdf), Auszug).
   Mit unseren Werten wären es dort rund 190 Tage, unser Lohn ist also eher zu niedrig.
-- **Die offene Forderung:** Die vier Kötter brauchen rund 480 Tage Lohnarbeit. Was Hof und großer
-  Bauer übrig haben, reicht für rund 200. Für 280 Tage ist der Arbeitgeber offen.
+- **Die offene Forderung:** Die vier Kötter in Düssel brauchen rund 470 Tage Lohnarbeit. Im mittleren Jahr gibt es
+  sie im Dorf, im schlechten fehlt für rund 550 Tage ein Arbeitgeber.
 - **Die Zahl steht je Dorf in `data/estimates/open-work.json`.** Kommt ein Hof oder ein Dorf dazu,
   das Arbeit gibt, ändert sie sich und ein Test wird rot, bis sie neu festgehalten ist.
-- **Den Bauern fehlt nach den Löhnen etwas Korn.** Gemüse, Milch, Eier und Fleisch sind nicht gerechnet.
-- **Burg Schöller fehlen jetzt 0,5 t,** denn sie hat noch keine Abgaben von Höfen außerhalb.
-- **Rechnerisch löst das Blatt die Lücke:** Im mittleren Jahr haben die größeren Höfe etwas mehr übrig,
-  als den Köttern fehlt, im schlechten nicht ([Blatt Düssel](#probe-von-hand-blatt-düssel)).
 
 ## Probe von Hand: Vieh, Geld und Arbeitstage
 
@@ -292,14 +294,15 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 | Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
 | --- | --- | --- | --- |
 | Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 375 |
-| Bauer | 6 | 29 und 29 Pfennige | 875, davon 782 |
-| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1110 |
-| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 2962 |
-| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 830 |
+| Bauer | 6 | 29 und 29 Pfennige | 875, davon 832 |
+| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1220 |
+| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3222 |
+| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 900 |
 | Ritter | keine | siehe unten | 750, davon 640 |
 
 - **Alles hier ist angenommen.** Gestützt sind nur zwei Preise und die Höhe des Zinses, beide um 1150 und
   aus den Listen von Werden: ein Schaf für acht, ein Schwein für sechs Pfennige.
+- **Mehr Tage als Hände** haben großer Bauer, Pfarrhof und der Hof des Grundherrn. Den Rest machen Tagelöhner.
 - **Geprüft wird, dass es aufgeht:** Kein Haushalt gibt mehr Tiere, Geld oder Tage weg, als er hat.
 - **Wer den Zins bekam, ist offen.** Für das Dorf Düssel ist kein Grundherr belegt.
 - **Die Tage der Gewerke und der Lohnarbeit kommen dazu.** Sie stehen in `data/crafts` oder werden gerechnet.

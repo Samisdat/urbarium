@@ -5,7 +5,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
 import { labourOf } from '../scene/labour.ts';
-import { HARVESTS, restOf, sumOf } from './book.ts';
+import { freeDays, HARVESTS, restOf, sumOf } from './book.ts';
 import { ledgerOf } from './ledger.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
@@ -54,11 +54,17 @@ describe.each(settlementIds(DATA))('the ledger of %s', id => {
                         .map(entry => ({ ...entry, amount: -entry.amount })),
                 ])
             );
-            // The farm beyond the river has no balance, but it pays the smith and the miller.
-            const others = till === 'dorf' ? sumOf(ledger.missing) : 0;
-            const rest = books.reduce((sum, { grain }) => sum + restOf(grain.mittel), 0) - others;
+            const rest = books.reduce((sum, { grain }) => sum + restOf(grain.mittel), 0);
             expect(own + flow('to') - flow('from'), till).toBeCloseTo(rest, 2);
         }
+    });
+
+    it('feeds everybody in a middling year, and hires enough hands for the larger farms', () => {
+        for (const book of ledger.books) {
+            expect(restOf(book.grain.mittel), book.id).toBeGreaterThan(-0.05);
+            expect(freeDays(book, 'mittel'), book.id).toBeGreaterThanOrEqual(0);
+        }
+        expect(ledger.open.mittel).toBe(0);
     });
 
     it('ends every stream at somebody who is shown', () => {
@@ -74,8 +80,7 @@ describe('ledgerOf', () => {
         const inTill = (till: string) => ledger.books.filter(book => book.till === till).map(({ id }) => id);
         expect(inTill('hof')).toEqual(['hof-zu-duessel']);
         expect(inTill('ritter')).toEqual(['haus-duessel']);
-        expect(inTill('dorf')).toHaveLength(8);
-        expect(ledger.missing.map(({ name }) => name)).toEqual(['Hof östlich der Düssel']);
+        expect(inTill('dorf')).toHaveLength(9);
     });
 
     it('brings grain from the fief to the knights and rent from the manor to the chapter', () => {

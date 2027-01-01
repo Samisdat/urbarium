@@ -28,6 +28,8 @@ const meansSchema = z.strictObject({
         hands: amount,
         /** Days a year, without crafts and wages. */
         days: list.min(1),
+        /** Days that have to be hired, because the land is more than the house can work. */
+        hired: amount.optional(),
         why: linkSchema,
     }),
 });
@@ -45,7 +47,10 @@ function parseMeans(id: string, markdown: string): Means {
     const { name, herd, money, rent, work } = means;
     if (sum(herd.out) > sum(herd.in)) throw new Error(`${name}: mehr Tiere gehen, als dazukommen`);
     if (money !== undefined && sum(money.out) > sum(money.in)) throw new Error(`${name}: gibt mehr Geld aus als ein`);
-    if (sum(work.days) > work.hands * WORKDAYS) throw new Error(`${name}: arbeitet mehr Tage, als es gibt`);
+    if (sum(work.days) > work.hands * WORKDAYS + (work.hired ?? 0))
+        throw new Error(`${name}: arbeitet mehr Tage, als es gibt`);
+    if (work.hired !== undefined && sum(work.days) < work.hands * WORKDAYS)
+        throw new Error(`${name}: braucht keinen Lohn`);
     if (rent !== undefined && !money?.out.some(entry => entry.name === rent)) {
         throw new Error(`${name}: „${rent}“ steht nicht bei den Ausgaben`);
     }

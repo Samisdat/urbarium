@@ -48,6 +48,17 @@ Höfe. Deshalb teilen sich alle drei die drei Pferde, und je zwei ziehen den Pfl
   der große Bauer können davon rund 1,4 t als Lohn in Korn zahlen. Den Rest müssen sie
   mit Handwerk oder Arbeit außerhalb verdienen, etwa in Schmiede, Mühle und Kalkofen.
 
+### Nachtrag vom 1.1.2027: Der Acker folgt dem Rang
+
+Von Bastian angenommen. In einem normalen Jahr soll jeder im Dorf satt werden, wenn auch ungleich. Mit dem
+gezeichneten Acker ging das nicht auf ([Kalorienbilanz](../kalorien-bilanz.md)).
+
+- **Gerechnet wird mit 10, 20 und 45 ha** je Bauer, großem Bauern und Hof des Herrn, für Kötter mit 2 ha. Das sind
+  die Werte aus [Schritt 18](../steps/18-landnutzung.md).
+- **Was nicht gezeichnet ist, liegt weiter draußen** und steht so auf der Karteikarte. Es bekommt später einen Platz.
+- **Die neun Haushalte bleiben.** Die Tabelle oben gilt nur noch für den gezeichneten Acker.
+- **Der Hof östlich der Düssel** hat damit auch eine Bilanz.
+
 ## Verworfen
 
 - **Abgaben als Lösung:** Sie gehen an den Hof und helfen den Bauern nicht.

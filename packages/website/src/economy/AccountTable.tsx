@@ -1,6 +1,5 @@
 import { styled } from '@linaria/react';
 
-import { count } from './amounts.ts';
 import { freeDays, grainOfKind, restOf } from './book.ts';
 import { useEconomy } from './useEconomy.ts';
 
@@ -119,7 +118,7 @@ const Cells = ({ values }: { values: readonly number[] }) =>
 /** All numbers at once, to check them. */
 export function AccountTable({ onOpen }: { onOpen: (id: string) => void }) {
     const { ledger, harvest } = useEconomy();
-    const { village, books, missing } = ledger;
+    const { village, books } = ledger;
     const valuesOf = (book: Book) => COLUMNS.map(({ of }) => of(book, harvest));
     return (
         <>
@@ -182,11 +181,6 @@ export function AccountTable({ onOpen }: { onOpen: (id: string) => void }) {
                     })}
                 </table>
             </Scroll>
-            {missing.map(({ name, amount }) => (
-                <p key={name}>
-                    {name} hat noch keine Bilanz. Für die Gewerke im Dorf gibt er {count(amount, 2)} t.
-                </p>
-            ))}
             <p>
                 Gerechnet sind Ernte, Saat, Zehnt und Verbrauch. Alles andere ist angenommen. Die Gründe stehen in den
                 Hofblättern.

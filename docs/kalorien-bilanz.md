@@ -1,8 +1,8 @@
 # Wird ein Bauer satt? Kalorien für ein Jahr
 
 Gerechnet am 1.1.2027. Bastian will, dass in einem normalen Jahr alle Bewohner eines Dorfs satt werden, wenn
-auch ungleich. Diese Seite prüft das zuerst an einem Hof, dann an fünf Dörfern. Das Modell im Repo ist noch
-nicht geändert.
+auch ungleich. Diese Seite prüft das zuerst an einem Hof, dann an fünf Dörfern. Das Modell rechnet seitdem
+mit dem vollen Acker, wie unten empfohlen.
 
 ## Der Hof
 
@@ -99,6 +99,9 @@ Alle Nahrung gegen den Bedarf aller Menschen, umgerechnet in Korn:
   ([Cambridge, English familial demography](https://www.cambridge.org/core/journals/social-science-history/article/english-familial-demography-c-1300-a-reconstruction/42D2F954F759E4BD06CF2354FED6B5A1)).
   Dass Kötter kleinere Familien hatten, ist plausibel, hier aber nicht belegt.
 - **Ertrag:** Das Modell rechnet mit dem Vierfachen der Saat. Ein Wert vom Niederrhein um 1300 ist nicht gefunden.
+
+Für Wülfrath galten hier noch vier Bauern und sechs Kötter. Im Steckbrief sind es jetzt je fünf, damit auch dieses
+Dorf alle ernährt.
 
 In Düssel sind 1,0 t Abgaben abgezogen, die mehr hinaus- als hineingehen, in Schöller der Hafer der Ritterpferde.
 Der Zehnt der 37 Häuser in Sonnborn fehlt.

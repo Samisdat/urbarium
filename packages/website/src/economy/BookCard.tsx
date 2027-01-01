@@ -4,7 +4,7 @@ import { InfoCard } from '../map/InfoCard.tsx';
 import { LinkButton, SourceList } from '../scene/cardParts.tsx';
 import { fullName, isHead } from '../scene/residents.ts';
 import { count, PENCE, signed } from './amounts.ts';
-import { freeDays, restOf } from './book.ts';
+import { freeDays, paidDays, restOf } from './book.ts';
 import { DaysOfWork } from './DaysOfWork.tsx';
 import { COLOURS, GOODS, Icon } from './Icon.tsx';
 import { useEconomy } from './useEconomy.ts';
@@ -167,6 +167,29 @@ function Reasons({ book, sources }: { book: Book; sources: CardWorld['sources'] 
     );
 }
 
+/** All hands and whoever is hired on one side, what they do on the other. */
+function LabourOf({ book }: { book: Book }) {
+    const { harvest } = useEconomy();
+    const { work } = book;
+    const hired = work.hired[harvest];
+    const paid = paidDays(book, harvest);
+    const free = freeDays(book, harvest);
+    return (
+        <AccountOf
+            flow={{
+                in: [
+                    { name: 'Alle Hände zusammen', amount: work.all },
+                    ...(hired < 1 ? [] : [{ name: 'Tagelöhner', amount: hired }]),
+                ],
+                out: [...work.days, ...(paid < 1 ? [] : [{ name: 'Lohnarbeit', amount: paid }])],
+            }}
+            good="arbeit"
+            rest={free < 0 ? `${count(-free)} Tage fehlen` : `${count(free)} Tage frei`}
+            unit="Tage"
+        />
+    );
+}
+
 /** Everything about one household: who lives there, and what comes and goes in its four accounts. */
 export function BookCard({ id, world }: { id: string; world: CardWorld }) {
     const { ledger, harvest } = useEconomy();
@@ -175,7 +198,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
     if (book === undefined) return null;
     const house = scene.households.find(candidate => candidate.id === id);
     const head = attestedOnly ? undefined : house?.residents.find(isHead);
-    const { grain, herd, money, work } = book;
+    const { grain, herd, money } = book;
     const isSilver = money.in.some(({ amount }) => amount >= PENCE);
     return (
         <InfoCard
@@ -216,12 +239,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
                     unit={isSilver ? 'Mark' : 'Pfennige'}
                 />
             )}
-            <AccountOf
-                flow={{ in: [{ name: 'Alle Hände zusammen', amount: work.all }], out: work.days }}
-                good="arbeit"
-                rest={`${count(freeDays(book))} Tage frei`}
-                unit="Tage"
-            />
+            <LabourOf book={book} />
             {book.isCottage && (
                 <DaysOfWork
                     key={harvest}

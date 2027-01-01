@@ -35,10 +35,14 @@ describe.each(settlementIds(DATA))('the work of %s (step 20)', village => {
     });
 });
 
-test('the card of a cottage says that an employer is missing', () => {
+test('the card of a cottage says how many days are paid, and that is enough in a middling year', () => {
     const lines = worksOf(loadScene(DATA, 'duessel'), deliveries, crafts);
-    expect(lines['kotten-ost-1']?.join(' ')).toContain('Arbeitgeber offen');
-    expect(lines['duessel']).toHaveLength(1);
+    expect(lines['kotten-ost-1']?.join(' ')).toMatch(/Im Dorf gibt es davon etwa 1\d\d/);
+    expect(lines['duessel']).toEqual([]);
+});
+
+test('after a bad harvest employers are missing', () => {
+    expect(labourOf(loadScene(DATA, 'duessel'), deliveries, crafts, 3).open).toBeGreaterThan(100);
 });
 
 /** A new farm or village that gives work changes these numbers. Update with `pnpm vitest run labour -u` and say why. */

@@ -168,7 +168,6 @@ export function VillageRows({ onOpen, selected }: VillageRowsProps) {
             <p>
                 Zusammen brauchen sie {tonnes(need)} Korn im Jahr und haben {tonnes(have)}. Milch, Eier, Fleisch und
                 Garten sind nicht gerechnet.
-                {ledger.missing.map(({ name }) => ` ${name}: noch ohne Bilanz.`)}
             </p>
         </>
     );

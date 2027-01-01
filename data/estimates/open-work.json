@@ -1,20 +1,20 @@
 {
   "duessel": {
-    "needed": 479,
-    "open": 282,
+    "needed": 467,
+    "open": 0,
     "cottages": {
-      "kotten-bach": 66,
-      "kotten-ost-1": 100,
-      "kotten-ost-2": 60,
-      "kotten-sued": 55
+      "kotten-bach": 0,
+      "kotten-ost-1": 0,
+      "kotten-ost-2": 0,
+      "kotten-sued": 0
     }
   },
   "schoeller": {
-    "needed": 348,
-    "open": 325,
+    "needed": 338,
+    "open": 0,
     "cottages": {
-      "schoeller-hang": 113,
-      "schoeller-kehre": 212
+      "schoeller-hang": 0,
+      "schoeller-kehre": 0
     }
   }
 }

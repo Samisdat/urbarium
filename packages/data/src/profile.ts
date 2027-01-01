@@ -29,15 +29,11 @@ const profileSchema = z.strictObject({
 /** A village in one page, before anything is computed or drawn (ADR 0051). */
 export type Profile = z.infer<typeof profileSchema> & { id: string };
 
-/** The strips drawn so far cover 69 to 84 percent of the hectares of each rank, those of cottagers all of them. */
-const DRAWN = 0.75;
-
-/** Tonnes of grain that a house has left or lacks in a middling year, before dues and wages. Cottagers keep no horse. */
+/** Tonnes of grain that a house has left or lacks in a middling year, before dues and wages. */
 function restOf(house: Profile['households'][number]['house']): number {
-    if (house === 'koetter') return grainOf(FARMS.koetter.hectares) - needOf('koetter');
     const rank = house === 'pfarrhof' ? 'bauer' : house;
     // Small farmers share a team, so each keeps one horse (ADR 0044).
-    return grainOf(FARMS[rank].hectares * DRAWN) - needOf(rank, rank === 'bauer' ? 1 : undefined);
+    return grainOf(FARMS[rank].hectares) - needOf(rank, rank === 'bauer' ? 1 : undefined);
 }
 
 /** Households, and the grain that is left over or lacking, kept apart because nobody gives it away for nothing. */

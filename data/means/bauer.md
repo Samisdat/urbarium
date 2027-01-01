@@ -12,6 +12,6 @@ money:
 rent: Zins
 work:
   hands: 3.5
-  days: [{ name: "Haus, Garten, Spinnen", amount: 330 }, { name: "Vieh", amount: 230 }, { name: "Acker", amount: 150 }, { name: "Holz und Heu", amount: 60 }, { name: "Dienste und Fuhren", amount: 12 }]
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3,5 Menschen, die voll arbeiten. Kinder zählen zum Teil.", sources: [] }
+  days: [{ name: "Haus, Garten, Spinnen", amount: 330 }, { name: "Vieh", amount: 230 }, { name: "Acker", amount: 200 }, { name: "Holz und Heu", amount: 60 }, { name: "Dienste und Fuhren", amount: 12 }]
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, angenommen.", sources: [] }
 ---

@@ -12,11 +12,11 @@ households:
     reason: "Angenommen. Das erste Gut zahlt um 1225 am meisten, 19 und einen halben Pfennig."
     sources: [harless-1868-heberegister]
   - house: bauer
-    count: 4
-    reason: "Zwei weitere Güter zahlen um 1225 an den Derner Hof. Die beiden anderen Höfe sind angenommen."
+    count: 5
+    reason: "Zwei weitere Güter zahlen um 1225 an den Derner Hof. Die drei anderen Höfe sind angenommen."
     sources: [harless-1868-heberegister]
   - house: koetter
-    count: 6
+    count: 5
     reason: "Angenommen. Um die Kirche stehen spätestens um 1400 Häuser. Wie viele es 1303 waren, ist offen."
     sources: [kuladig-ortskern-wuelfrath]
 lords:

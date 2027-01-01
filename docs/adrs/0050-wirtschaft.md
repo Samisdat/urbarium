@@ -30,8 +30,8 @@ Zwei Runden mit je zehn Entwürfen gingen voraus. Der ersten fehlten klare Einhe
 ### Was die Ansicht sagen darf
 
 - **Sie ist ein Modell, keine Überlieferung.** Das steht im Text der Ansicht, die Gründe stehen im Hofblatt.
-- **Was offen ist, heißt offen.** Den Köttern fehlt Lohnarbeit. Die Lücke bleibt sichtbar und wird nicht
-  mit einem erfundenen Arbeitgeber gefüllt.
+- **Was offen ist, heißt offen.** Fehlt den Köttern Lohnarbeit, bleibt die Lücke sichtbar und wird nicht mit
+  einem erfundenen Arbeitgeber gefüllt. Seit dem Nachtrag zu ADR 0044 gibt es sie nur noch nach schlechten Ernten.
 - **Die Kassen bleiben getrennt.** Der Hof gehört dem Stift, die Ritter leben vom Grafen.
 - **Ein Test prüft, dass alles aufgeht:** Was über die Grenze einer Kasse fließt, passt zu dem, was ihren
   Haushalten bleibt.

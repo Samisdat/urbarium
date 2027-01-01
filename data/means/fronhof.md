@@ -11,6 +11,7 @@ money:
   why: { reason: "Angenommen. Ein Schaf bringt 8 Pfennige und ein Schwein 6, so stehen sie um 1150 in den Listen von Werden. Zins nach Rützkausen um 1150, dort 20 bis 38 Pfennige je Hof. Für Düssel um 1303 ist beides nicht belegt.", sources: [lacomblet-1857-werden] }
 work:
   hands: 12.5
-  days: [{ name: "Acker", amount: 640 }, { name: "Haus, Garten, Spinnen", amount: 950 }, { name: "Vieh", amount: 1000 }, { name: "Holz und Heu", amount: 300 }, { name: "lange Fuhren", amount: 72 }]
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 12,5 Menschen, die voll arbeiten. Kinder zählen zum Teil.", sources: [] }
+  days: [{ name: "Acker", amount: 900 }, { name: "Haus, Garten, Spinnen", amount: 950 }, { name: "Vieh", amount: 1000 }, { name: "Holz und Heu", amount: 300 }, { name: "lange Fuhren", amount: 72 }]
+  hired: 100
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 12,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, angenommen. Was die eigenen Hände nicht schaffen, machen Tagelöhner.", sources: [] }
 ---

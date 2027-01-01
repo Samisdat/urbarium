@@ -22,8 +22,8 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Mehrere Dörfer laufen zusammen.** Erst wenn alle eine Stufe geschafft haben, beginnt die nächste.
 - **Zurück kostet nur die Stufen darunter.** Geht die Wirtschaft nicht auf, ändert sich der Steckbrief.
 - **Ein Dorf darf auf jeder Stufe stehen bleiben.** Die meisten Orte im großen Quadrat brauchen kein Luftbild.
-- **Der Acker ist zuerst geschätzt:** Hektar je Rang mal 0,75. So viel haben die gezeichneten Streifen in
-  Düssel und Schöller im Mittel. Kötter haben ihre Fläche ganz. Ab Stufe 4 gilt der echte Acker.
+- **Der Acker folgt dem Rang** (ADR 0044, Nachtrag). Ab Stufe 4 bekommt er einen Platz auf der Karte.
+- **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst wird ein Test rot und der Steckbrief ändert sich.
 - **Im Steckbrief steht zu jeder offenen Frage ein Vorschlag,** damit Bastian nur abweichen muss.
 
 ## Alternativen

@@ -20,16 +20,27 @@ describe('the grain of Düssel (step 20)', () => {
         expect(manor.grown + manor.received - manor.needed).toBeGreaterThanOrEqual(manor.given);
     });
 
-    it('needs the dues for that, the own fields only feed the manor', () => {
+    it('needs the dues to have more than a little left, the own fields only carry the rent', () => {
         expect(manor.grown).toBeGreaterThan(manor.needed);
-        expect(manor.grown - manor.needed).toBeLessThan(manor.given);
+        expect(manor.grown - manor.needed - manor.given).toBeLessThan(1);
     });
 
     it('says so in words', () => {
         const lines = suppliesOf(scene, deliveries, { 'st-gereon': 'Stift St. Gereon in Köln' })[MANOR];
-        expect(lines).toHaveLength(3);
-        expect(lines?.[1]).toContain('aus Ober- und Unterdüssel');
-        expect(lines?.[2]).toContain('Stift St. Gereon in Köln');
+        expect(lines).toHaveLength(4);
+        expect(lines?.[1]).toContain('nicht gezeichnet');
+        expect(lines?.[2]).toContain('aus Ober- und Unterdüssel');
+        expect(lines?.[3]).toContain('Stift St. Gereon in Köln');
+    });
+});
+
+/** In a middling year nobody has to starve, however unfair the grain is shared (ADR 0044). */
+describe.each(settlementIds(DATA))('the village %s', village => {
+    it('has enough grain for everybody, after seed, tithe, dues and rent', () => {
+        const left = balancesOf(loadScene(DATA, village), deliveries).map(
+            ({ grown, received, needed, given }) => grown + received - needed - given
+        );
+        expect(left.reduce((sum, tonnes) => sum + tonnes, 0)).toBeGreaterThan(0);
     });
 });
 

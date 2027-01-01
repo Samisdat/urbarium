@@ -11,6 +11,7 @@ money:
   why: { reason: "Angenommen. Der Liber valoris setzt die Einkünfte der Kirche von Düssel um 1300 mit 7 Mark im Jahr an, also deutlich höher. Der Vikar soll davon vier Mark bekommen. Wie viel davon Münzen waren und wie viel Korn, ist offen.", sources: [binterim-mooren-1828] }
 work:
   hands: 3.5
-  days: [{ name: "Messe und Seelsorge", amount: 300 }, { name: "Haus, Garten, Spinnen", amount: 200 }, { name: "Vieh", amount: 160 }, { name: "Acker", amount: 120 }, { name: "Holz und Heu", amount: 50 }]
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3,5 Menschen, die voll arbeiten. Kinder zählen zum Teil.", sources: [] }
+  days: [{ name: "Messe und Seelsorge", amount: 300 }, { name: "Haus, Garten, Spinnen", amount: 190 }, { name: "Vieh", amount: 160 }, { name: "Acker", amount: 200 }, { name: "Holz und Heu", amount: 50 }]
+  hired: 40
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, angenommen. Was die eigenen Hände nicht schaffen, machen Tagelöhner.", sources: [] }
 ---

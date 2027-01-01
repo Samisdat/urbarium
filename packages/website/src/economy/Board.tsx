@@ -164,7 +164,7 @@ function Board({ book }: { book: Book }) {
     return (
         <>
             <Stores aria-label="Die vier Konten im Jahr">
-                {storesOf(book, restOf(book.grain[harvest]), freeDays(book)).map(({ good, text }) => (
+                {storesOf(book, restOf(book.grain[harvest]), freeDays(book, harvest)).map(({ good, text }) => (
                     <li key={good}>
                         <Icon good={good} /> {GOODS[good]}
                         <br />

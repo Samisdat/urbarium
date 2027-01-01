@@ -140,6 +140,11 @@ export function ledgerOf(scene: Scene, records: Records, village: Village | unde
                 rent: mean.money?.out.find(({ name }) => name === mean.rent)?.amount ?? 0,
                 work: {
                     all: mean.work.hands * WORKDAYS,
+                    hired: forHarvests(
+                        grains =>
+                            (labourOf(scene, records.deliveries, crafts, grains).wages.find(({ id }) => id === part.id)
+                                ?.tonnes ?? 0) / WAGE
+                    ),
                     days: craft === undefined ? days : [...days, { name: TRADES[craft.trade], amount: craft.days }],
                 },
             },
@@ -151,12 +156,6 @@ export function ledgerOf(scene: Scene, records: Records, village: Village | unde
     return {
         village: scene.name,
         books: books.toSorted((a, b) => b.people - a.people || sizeOf(b) - sizeOf(a)),
-        missing: sharesOf(scene, crafts).flatMap(({ id, paid }) => {
-            const part = scene.parts.find(candidate => candidate.id === id);
-            return part === undefined || books.some(book => book.id === id)
-                ? []
-                : [{ name: nameOf(part), amount: total(paid) }];
-        }),
         nodes: nodesOf(world, streams),
         streams,
         open,

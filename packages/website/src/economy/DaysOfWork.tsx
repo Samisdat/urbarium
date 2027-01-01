@@ -2,14 +2,12 @@ import { styled } from '@linaria/react';
 import { useId, useState } from 'react';
 
 import { count, days } from './amounts.ts';
-import { coverOf, freeDays, sumOf } from './book.ts';
+import { coverOf, freeDays, paidDays, sumOf, WAGE } from './book.ts';
 import { COLOURS } from './Icon.tsx';
 import { useEconomy } from './useEconomy.ts';
 
 import type { Book } from './book.ts';
 
-/** Tonnes of grain for a day of work, the same as in the model of the data. */
-const WAGE = 0.005;
 const STEP = 5;
 /** Days that one figure stands for. */
 const FIGURE = 25;
@@ -88,7 +86,7 @@ function Group({ name, amount, fill }: { name: string; amount: number; fill: str
 export function DaysOfWork({ book }: { book: Book }) {
     const { harvest } = useEconomy();
     const { need, have, wage } = coverOf(book, harvest);
-    const free = Math.floor(freeDays(book) / STEP) * STEP;
+    const free = Math.floor((freeDays(book, harvest) + paidDays(book, harvest)) / STEP) * STEP;
     const here = days(wage / WAGE);
     const [paid, setPaid] = useState(Math.min(here, free));
     const id = useId();

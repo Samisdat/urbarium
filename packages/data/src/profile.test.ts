@@ -58,9 +58,7 @@ describe('previewOf', () => {
         expect(lacking).toBeCloseTo(2 * previewOf({ households: [house('koetter', 1)] }).lacking);
     });
 
-    it('comes close to the village that is drawn: the manor of Düssel has 1.9 t left, four cottagers lack 4 t', () => {
-        const { left } = previewOf({ households: [house('fronhof', 1)] });
-        expect(Math.abs(left - 1.9)).toBeLessThan(1);
+    it('counts about one tonne for every cottage', () => {
         expect(previewOf({ households: [house('koetter', 4)] }).lacking).toBeCloseTo(4, 0);
     });
 
@@ -68,5 +66,9 @@ describe('previewOf', () => {
         const { profiles, errors } = loadDataset(resolve(import.meta.dirname, '../../../data'));
         expect(errors).toEqual([]);
         expect(profiles.map(({ id }) => id)).toEqual(['ruetzkausen', 'sonnborn', 'wuelfrath']);
+        for (const profile of profiles) {
+            const { left, lacking } = previewOf(profile);
+            expect(left, `${profile.name} ernährt im mittleren Jahr nicht alle`).toBeGreaterThan(lacking);
+        }
     });
 });

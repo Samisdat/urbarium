@@ -54,8 +54,8 @@ export interface Book {
     money: Flow;
     /** Pence for the lord of the land. */
     rent: number;
-    /** Days of all hands, and what they go to. */
-    work: { all: number; days: readonly Entry[] };
+    /** Days of all hands, what they go to, and the days of cottagers that the house pays for. */
+    work: { all: number; days: readonly Entry[]; hired: Record<Harvest, number> };
 }
 
 export type Good = 'korn' | 'vieh' | 'geld' | 'arbeit';
@@ -94,8 +94,6 @@ export interface Reason {
 export interface Ledger {
     village: string;
     books: readonly Book[];
-    /** Farms that have no balance yet, with the tonnes they pay for crafts all the same. */
-    missing: readonly Entry[];
     nodes: readonly Node[];
     streams: readonly Stream[];
     /** Days of paid work that cottagers look for outside. */
@@ -106,7 +104,13 @@ export interface Ledger {
 
 export const sumOf = (entries: readonly Entry[]) => entries.reduce((total, { amount }) => total + amount, 0);
 export const restOf = (flow: Flow) => sumOf(flow.in) - sumOf(flow.out);
-export const freeDays = ({ work }: Book) => work.all - sumOf(work.days);
+/** Tonnes of grain for a day of work, the same as in the model of the data. */
+export const WAGE = 0.005;
+/** Days that somebody of this house works for others. */
+export const paidDays = ({ grain }: Book, harvest: Harvest) => grainOfKind(grain[harvest], 'lohn') / WAGE;
+/** Days that are left, with the help of those who are paid and without the work for others. */
+export const freeDays = (book: Book, harvest: Harvest) =>
+    book.work.all + book.work.hired[harvest] - sumOf(book.work.days) - paidDays(book, harvest);
 
 const IN: readonly GrainKind[] = ['ernte', 'lieferung', 'gewerk', 'lohn'];
 /** Tonnes of one or more kinds, whatever side they stand on. */
