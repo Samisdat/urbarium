@@ -13,7 +13,7 @@ export const PEOPLE: Record<HouseRank, number> = {
     'grosser-bauer': 6,
     fronhof: 15,
     pfarrhof: 6,
-    rittersitz: 5,
+    rittersitz: 6,
 };
 /** Servants from other houses, men first. */
 const SERVANTS: Record<HouseRank, readonly [men: number, women: number]> = {
@@ -22,8 +22,8 @@ const SERVANTS: Record<HouseRank, readonly [men: number, women: number]> = {
     'grosser-bauer': [1, 1],
     fronhof: [6, 4],
     pfarrhof: [1, 1],
-    // The servants belong to the farm around it.
-    rittersitz: [0, 0],
+    // A groom for the horses. The other servants belong to the farm around it.
+    rittersitz: [1, 0],
 };
 /** The age at which children leave. Cottagers cannot feed them for long. */
 const LEAVING: Record<Exclude<HouseRank, 'pfarrhof'>, number> = {

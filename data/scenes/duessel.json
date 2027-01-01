@@ -340,8 +340,9 @@
         "wifeFrom": "Eller"
       },
       "work": {
-        "mann": "Er ist Ritter und dient dem Grafen von Berg. Dafür bekommt er die Abgaben von zwei Höfen. Den Hof, auf dem er wohnt, führt der Meier für das Stift.",
-        "frau": "Sie führt den Haushalt der Familie. Mit der Frau des Meiers teilt sie sich Brunnen, Backofen und Mägde."
+        "mann": "Er ist Ritter und dient dem Grafen von Berg. Einige Wochen im Jahr hält er Wache auf einer Burg des Grafen. Dafür bekommt er Geld und die Abgaben von zwei Höfen. Den Hof, auf dem er wohnt, führt der Meier für das Stift.",
+        "frau": "Sie führt den Haushalt der Familie. Mit der Frau des Meiers teilt sie sich Brunnen, Backofen und Mägde.",
+        "knecht": "Er ist Pferdeknecht. Er füttert und putzt die drei Pferde, hält Sattelzeug und Waffen in Ordnung und schläft im Stall. Zieht der Ritter fort, führt er das Packpferd."
       }
     },
     {

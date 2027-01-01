@@ -55,8 +55,8 @@ function familyWork({ role, sex }: Resident, age: number): string {
 
 function workOf({ year, homes }: Pick<Scene, 'year' | 'homes'>, { person, house }: Neighbour): string {
     const { role, born } = person;
-    const special =
-        role === 'mann' || role === 'frau' ? homes.find(({ id }) => id === house.id)?.work?.[role] : undefined;
+    const work: { [role in Role]?: string | undefined } = homes.find(({ id }) => id === house.id)?.work ?? {};
+    const special = work[role];
     if (special !== undefined) return special;
     if (role === 'mann' && house.trade !== undefined) return TRADES[house.trade];
     if (role !== 'kind' && role !== 'alt') return WORK[role] ?? '';

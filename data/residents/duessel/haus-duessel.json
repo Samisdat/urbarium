@@ -117,6 +117,34 @@
         }
       ],
       "event": null
+    },
+    {
+      "id": "haus-duessel-g1",
+      "name": "Heinrich",
+      "sex": "mann",
+      "born": 1278,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["misstrauisch", "friert-leicht", "zielt-gut"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "1"
+        },
+        {
+          "topic": "schulden",
+          "text": "b"
+        },
+        {
+          "topic": "viehverlust",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "5"
+      }
     }
   ],
   "away": [],

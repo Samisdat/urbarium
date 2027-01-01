@@ -240,7 +240,7 @@ Die Beziehungen stehen in `data/deliveries`:
 | --- | --- | --- | --- |
 | `hofesverband-duessel.md` | Ober- und Unterdüssel | Hof zu Düssel | 4,2 t |
 | `pacht-hof-duessel.md` | Hof zu Düssel | Stift St. Gereon | 5,2 t |
-| `dienstlehen-duessel.md` | zwei Höfe des Grafen von Berg | Herren von Düssel | 3,2 t |
+| `dienstlehen-duessel.md` | zwei Höfe des Grafen von Berg | Herren von Düssel | 3,5 t |
 
 - Hierher gehört nur, was keine Quelle mit einer Menge nennt. Alles andere steht als
   `dues` bei seinem Ort.
@@ -254,7 +254,7 @@ Sie hat drei Pferde: Streitross, Reitpferd und Packpferd. Zahl angenommen.
 
 | Was | Bedarf im Jahr | Woher |
 | --- | --- | --- |
-| Korn für 5 Menschen | 1,3 t | Dienstlehen |
+| Korn für 6 Menschen, mit dem Pferdeknecht | 1,5 t | Dienstlehen |
 | Hafer für das Streitross | 1,0 t | Dienstlehen |
 | Hafer für Reitpferd und Packpferd | 0,8 t | Dienstlehen |
 | Heu für 3 Pferde | rund 3,3 t, das sind 2,2 ha Wiese | Wiesen an der Düssel |
@@ -263,7 +263,7 @@ Sie hat drei Pferde: Streitross, Reitpferd und Packpferd. Zahl angenommen.
 - **Dienstlehen:** Ministerialen bekamen Güter und lebten von den Abgaben der Bauern darauf
   ([Wikipedia](https://de.wikipedia.org/wiki/Ministeriale)). Oft waren es etwa drei Hufen
   ([Mittelalter-Lexikon](https://www.mittelalter-lexikon.de/wiki/Ministerialen)). Im Modell sind das
-  zwei große Höfe mit zusammen 40 ha. Sie haben 4,2 t übrig und geben 3,2 t.
+  zwei große Höfe mit zusammen 40 ha. Sie haben 4,2 t übrig und geben 3,5 t.
 - **Hafer:** In den Ställen des englischen Königs bekam ein Streitross im 14. Jahrhundert etwa 5,4 kg
   am Tag, ein Zugpferd rund 2,2 kg
   ([Baker 2020](https://medievalwarhorse.exeter.ac.uk/2020/12/28/feeding-englands-royal-horses-in-the-fourteenth-century/)).
@@ -272,8 +272,34 @@ Sie hat drei Pferde: Streitross, Reitpferd und Packpferd. Zahl angenommen.
 - **Heu:** 6 kg je Pferd und Tag für ein halbes Jahr, 1,5 t je Hektar. Beides angenommen. Im
   Ausschnitt um das Dorf liegen 129 ha Wiese, die Tiere des Dorfs brauchen davon grob 45 ha.
 - **Burg Schöller** hat dieselben drei Pferde. Dort reicht der eigene Acker, aber nur knapp.
-- **Offen:** Kleidung, Rüstung, Wein und neue Pferde kosten Geld, nicht Korn. Woher das kam, ist noch
-  nicht gerechnet. Auch ein eigener Knecht für die Pferde fehlt noch.
+- **Offen:** Das Dienstlehen hat noch keinen Ort auf der Karte.
+
+### Geld für Pferde und Rüstung
+
+Korn allein kauft kein Streitross. Gerechnet ist in Mark Silber, rund 234 g
+(`data/purses/von-duessel.md`, `pnpm check:data` lehnt ab, wer mehr ausgibt, als er bekommt).
+
+| Posten | Preis | hält | im Jahr |
+| --- | --- | --- | --- |
+| Streitross | 12 Mark | 8 Jahre | 1,5 Mark |
+| Reitpferd | 3 Mark | 10 Jahre | 0,3 Mark |
+| Packpferd | 2 Mark | 10 Jahre | 0,2 Mark |
+| Rüstung und Waffen | 10 Mark | 20 Jahre | 0,5 Mark |
+| Sattelzeug und Reparaturen | 0,4 Mark | 1 Jahr | 0,4 Mark |
+| Lohn für den Pferdeknecht | 0,3 Mark | 1 Jahr | 0,3 Mark |
+| Kleidung, Wein, Salz und Feste | 1 Mark | 1 Jahr | 1,0 Mark |
+| Reisen im Dienst | 0,4 Mark | 1 Jahr | 0,4 Mark |
+| Zusammen | | | 4,6 Mark |
+
+- **Einkommen: 5 Mark als Burglehen vom Grafen.** So viel musste nach dem Kölner Dienstrecht ein
+  Lehen wert sein, damit der Dienstmann mit über die Alpen ziehen musste. 1362 bekamen zwei Brüder
+  auf dem Sparrenberg 6 Mark im Jahr. Für die von Düssel ist nichts belegt.
+- **Ein neues Streitross kostet 2,4 Jahreseinkommen.** Stirbt es zu früh, hat die Familie Schulden.
+  Im Dienst verlorene Pferde ersetzte oft der Herr, nach Worringen sind solche Zahlungen belegt.
+- **Belegt ist nur der Preis der Pferde,** und der nicht am Rhein. Alle anderen Posten sind angenommen.
+- **Mark ist nicht gleich Mark:** Um 1300 war die gezahlte Mark in Pfennigen weniger wert als die Mark
+  Silber. Das ist nicht gerechnet, die 5 Mark sind also eher zu hoch.
+- **Burg Schöller** hat noch keine Rechnung in Geld.
 
 ## Fertig, wenn
 

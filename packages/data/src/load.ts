@@ -37,6 +37,7 @@ import type { Period } from './period.ts';
 import type { Family } from './person.ts';
 import type { Place } from './place.ts';
 import type { Projection } from './projection.ts';
+import type { Purse } from './purse.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { ReadAll } from './society.ts';
@@ -104,6 +105,8 @@ export interface Dataset {
     projections: Projection[];
     /** Grain owed without a source for the amount (step 20). */
     deliveries: Delivery[];
+    /** What families of knights get and spend in money (step 20). */
+    purses: Purse[];
     /** What things were for, and who had a say in the villages with a scene. */
     almanac: AlmanacEntry[];
     villages: Village[];

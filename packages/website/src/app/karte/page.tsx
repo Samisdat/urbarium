@@ -6,6 +6,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
+import { moneyOf } from '../../scene/money.ts';
 import { fullName } from '../../scene/residents.ts';
 import { noteOf } from '../../scene/story.ts';
 import { suppliesOf } from '../../scene/supply.ts';
@@ -28,6 +29,10 @@ const witnessesOf = (ids: readonly string[], places: readonly Place[], sources: 
             })
         );
 
+/** The lines about grain, then the ones about money. */
+const joined = (grain: Record<string, string[]>, money: Record<string, string[]>) =>
+    Object.fromEntries(Object.entries(grain).map(([id, lines]) => [id, [...lines, ...(money[id] ?? [])]]));
+
 export default function MapPage() {
     const {
         places,
@@ -41,6 +46,7 @@ export default function MapPage() {
         methods,
         projections,
         deliveries,
+        purses,
         almanac,
         villages,
         errors,
@@ -70,7 +76,7 @@ export default function MapPage() {
         return {
             ...{ id, name, centre, bounds },
             witnesses: witnessesOf(at, places, sources),
-            supplies: suppliesOf(scene, deliveries, names),
+            supplies: joined(suppliesOf(scene, deliveries, names), moneyOf(scene, purses, names)),
         };
     });
     if (first === undefined) throw new Error('no village has a scene');

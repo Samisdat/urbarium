@@ -82,6 +82,8 @@ Auch in Düssel wohnt seit dem 1.1.2027 eine erfundene Ritterfamilie, nach Basti
 - **Sie lebt von einem Dienstlehen des Grafen** und nicht vom Hof, auf dem sie wohnt (Teil der Art
   `rittersitz` mit `host`). Dienstleute bekamen solche Güter, für die von Düssel ist keins gefunden.
   Korn, Hafer, Heu und Holz stehen in [Schritt 20](../steps/20-pruefung.md).
+- **Geld bekommt sie als Burglehen** vom Grafen, angenommen sind 5 Mark im Jahr für Pferde und Rüstung.
+- **Ein Pferdeknecht gehört zum Haus.** Alle anderen Knechte und Mägde gehören zum Hof des Stifts.
 - **Der Hof bleibt beim Stift.** Ob die Familie ihn 1303 vom Stift hatte, ist offen. Später heißt er
   Lehen des Stifts. Dann bekäme sie auch, was nach der Pacht übrig bleibt.
 

@@ -189,7 +189,8 @@ const herdSchema = z.strictObject({
 });
 export type Herd = z.infer<typeof herdSchema>;
 
-const workSchema = z.strictObject({ mann: z.string().min(1).optional(), frau: z.string().min(1).optional() });
+const sentence = z.string().min(1).optional();
+const workSchema = z.strictObject({ mann: sentence, frau: sentence, knecht: sentence });
 /** What the people of a farm do and how they are called. */
 const homeSchema = z.strictObject({
     id,

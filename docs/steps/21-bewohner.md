@@ -44,7 +44,7 @@ Das prüft der Test `people.test.ts` schon:
 
 ## Stand
 
-Düssel ist fertig mit 74 Menschen, Schöller mit 45. Auf Burg Schöller und auf dem Hof zu Düssel wohnt je eine erfundene Ritterfamilie (ADR 0039).
+Düssel ist fertig mit 75 Menschen, Schöller mit 45. Auf Burg Schöller und auf dem Hof zu Düssel wohnt je eine erfundene Ritterfamilie (ADR 0039).
 
 ## Was noch fehlt
 

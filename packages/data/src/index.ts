@@ -1,5 +1,6 @@
 export { FARMS, grainOf, MOUNTS, needOf, needOfKnights } from './economy.ts';
 export { loadDataset } from './load.ts';
+export { spentOf } from './purse.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Delivery } from './delivery.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
@@ -18,6 +19,7 @@ export type { Period } from './period.ts';
 export type { Family, PersonMention } from './person.ts';
 export type { Place, Right } from './place.ts';
 export type { Projection } from './projection.ts';
+export type { Purse } from './purse.ts';
 export type { Road } from './road.ts';
 export type { PlaceKind, Resolution } from './schema.ts';
 export type { Statement } from './statement.ts';

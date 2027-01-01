@@ -14,7 +14,7 @@ const FAMILY = new Set<string>(['mann', 'frau', 'kind', 'alt']);
 export interface Village {
     id: string;
     households: readonly Household[];
-    parts: readonly Pick<Part, 'id' | 'rank'>[];
+    parts: readonly Pick<Part, 'id' | 'rank' | 'host'>[];
     year: number;
     /** Sentences that somebody in another village already tells, as `topic text`. They come only when nothing else fits. */
     elsewhere: ReadonlySet<string>;
@@ -57,9 +57,15 @@ class Rolled {
         return this.#counts.get(key) ?? 0;
     }
 
+    /** A servant of knights lives on the farm of the lord like the others there. */
+    #rankOf(house: Neighbour['house']): string {
+        const home = this.#village.parts.find(({ id }) => id === house.id);
+        return home?.host === undefined ? (home?.rank ?? 'pfarrhof') : 'fronhof';
+    }
+
     suits({ person, house }: Neighbour, { ages, sex, ranks, roles, village }: Whom): boolean {
         const age = this.#village.year - person.born;
-        const rank = this.#village.parts.find(({ id }) => id === house.id)?.rank ?? 'pfarrhof';
+        const rank = this.#rankOf(house);
         return (
             age >= ages[0] &&
             age <= ages[1] &&
