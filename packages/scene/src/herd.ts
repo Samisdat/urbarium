@@ -7,7 +7,7 @@ import type { Box, Herd, Part, Position, Rank, Round, Thing } from './thing.ts';
 type Beast = Herd['kind'];
 
 /** Animals of a farm of each rank, the middle of what step 18 says. Every second cottager has a cow. */
-const LIVESTOCK: Record<Rank, Record<Beast, number>> = {
+export const LIVESTOCK: Record<Rank, Record<Beast, number>> = {
     koetter: { rind: 0.5, schwein: 1, schaf: 0 },
     bauer: { rind: 3, schwein: 4, schaf: 5 },
     'grosser-bauer': { rind: 5, schwein: 8, schaf: 15 },

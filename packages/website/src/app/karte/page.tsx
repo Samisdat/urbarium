@@ -6,6 +6,7 @@ import { loadScene, settlementIds } from '@urbarium/scene/load';
 
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
+import { worksOf } from '../../scene/labour.ts';
 import { moneyOf } from '../../scene/money.ts';
 import { fullName } from '../../scene/residents.ts';
 import { noteOf } from '../../scene/story.ts';
@@ -29,9 +30,11 @@ const witnessesOf = (ids: readonly string[], places: readonly Place[], sources: 
             })
         );
 
-/** The lines about grain, then the ones about money. */
-const joined = (grain: Record<string, string[]>, money: Record<string, string[]>) =>
-    Object.fromEntries(Object.entries(grain).map(([id, lines]) => [id, [...lines, ...(money[id] ?? [])]]));
+/** Everything that is said about one house, in the order of the lists. */
+const joined = (lists: readonly Record<string, string[]>[]): Record<string, string[]> =>
+    Object.fromEntries(
+        [...new Set(lists.flatMap(list => Object.keys(list)))].map(id => [id, lists.flatMap(list => list[id] ?? [])])
+    );
 
 export default function MapPage() {
     const {
@@ -47,6 +50,7 @@ export default function MapPage() {
         projections,
         deliveries,
         purses,
+        crafts,
         almanac,
         villages,
         errors,
@@ -76,7 +80,11 @@ export default function MapPage() {
         return {
             ...{ id, name, centre, bounds },
             witnesses: witnessesOf(at, places, sources),
-            supplies: joined(suppliesOf(scene, deliveries, names), moneyOf(scene, purses, names)),
+            supplies: joined([
+                suppliesOf(scene, deliveries, names),
+                worksOf(scene, deliveries, crafts),
+                moneyOf(scene, purses, names),
+            ]),
         };
     });
     if (first === undefined) throw new Error('no village has a scene');

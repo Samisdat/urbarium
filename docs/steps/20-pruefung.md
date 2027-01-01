@@ -247,6 +247,44 @@ Die Beziehungen stehen in `data/deliveries`:
 - `pnpm check:data` lehnt eine Lieferung ab, wenn die Höfe dahinter sie nicht übrig
   haben. Ein Test prüft dasselbe für den Hof zu Düssel mit seinen Streifen.
 
+## Probe von Hand: Gewerke und Tagelohn
+
+Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird in Korn.
+
+| Gewerk | Lohn | bringt in Düssel | eigene Tage |
+| --- | --- | --- | --- |
+| Müller | ein Sechzehntel des Korns für die Menschen, die Hälfte davon geht an den Hof zu Düssel | 0,5 t | 80 |
+| Schmied | 30 kg Korn je Pferd | 0,5 t | 120 |
+| Hirte | 10 kg je Rind, 4 kg je Schwein, 1,5 kg je Schaf | 0,6 t | 120 |
+| Kalkbrenner | 0,2 t von einem Bauherrn außerhalb | 0,2 t | 40 |
+
+Belegt ist, dass es solche Löhne gab, meist für spätere Zeit. Mengen und Tage sind angenommen.
+
+Was nach Ernte, Abgaben und Gewerken übrig bleibt:
+
+| Haushalt | Korn |
+| --- | --- |
+| Hof zu Düssel | +0,7 t |
+| Großer Hof an der Westgasse | +0,3 t |
+| Zwei Bauern und der Pfarrer | −0,1 bis −0,3 t |
+| Kotten am Bach (Schmied) | −0,6 t |
+| Kotten an der Kirchgasse (Kalkbrenner) | −0,8 t |
+| Kotten im Osten (Hirte) | −0,5 t |
+| Kotten im Süden (Müller) | −0,5 t |
+
+- **Ein Tag Lohn sind 5 kg Korn, angenommen.** Zum Vergleich: Für England 1299 ist gerechnet, dass
+  eine Familie von fünf mit drei Acres, rund 1,2 ha, 130 Tage im Lohn arbeiten musste
+  ([Horrell, Humphries und Weisdorf 2022](https://eprints.lse.ac.uk/110503/3/Horrell_beyond_the_male_breadwinner_published.pdf), Auszug).
+  Mit unseren Werten wären es dort rund 190 Tage, unser Lohn ist also eher zu niedrig.
+- **Die offene Forderung:** Die vier Kötter brauchen rund 480 Tage Lohnarbeit. Was Hof und großer
+  Bauer übrig haben, reicht für rund 200. Für 280 Tage ist der Arbeitgeber offen.
+- **Die Zahl steht je Dorf in `data/estimates/open-work.json`.** Kommt ein Hof oder ein Dorf dazu,
+  das Arbeit gibt, ändert sie sich und ein Test wird rot, bis sie neu festgehalten ist.
+- **Den Bauern fehlt nach den Löhnen etwas Korn.** Gemüse, Milch, Eier und Fleisch sind nicht gerechnet.
+- **Burg Schöller fehlen jetzt 0,5 t,** denn sie hat noch keine Abgaben von Höfen außerhalb.
+- **Rechnerisch löst das Blatt die Lücke:** Im mittleren Jahr haben die größeren Höfe etwas mehr übrig,
+  als den Köttern fehlt, im schlechten nicht ([Blatt Düssel](#probe-von-hand-blatt-düssel)).
+
 ## Probe von Hand: Die Ritter und ihre Pferde
 
 Seit dem 1.1.2027 wohnt eine Familie von Düssel auf dem Hof ([ADR 0039](../adrs/0039-bewohner.md)).
@@ -271,7 +309,8 @@ Sie hat drei Pferde: Streitross, Reitpferd und Packpferd. Zahl angenommen.
   so die 400 kg heraus, mit denen wir ohnehin rechnen.
 - **Heu:** 6 kg je Pferd und Tag für ein halbes Jahr, 1,5 t je Hektar. Beides angenommen. Im
   Ausschnitt um das Dorf liegen 129 ha Wiese, die Tiere des Dorfs brauchen davon grob 45 ha.
-- **Burg Schöller** hat dieselben drei Pferde. Dort reicht der eigene Acker, aber nur knapp.
+- **Burg Schöller** hat dieselben drei Pferde. Dort reicht der eigene Acker knapp, mit den Löhnen der
+  Gewerke nicht mehr.
 - **Offen:** Das Dienstlehen hat noch keinen Ort auf der Karte.
 
 ### Geld für Pferde und Rüstung

@@ -1,7 +1,8 @@
-export { FARMS, grainOf, MOUNTS, needOf, needOfKnights } from './economy.ts';
+export { FARMS, FREE_DAYS, grainOf, MOUNTS, needOf, needOfKnights, PERSON, WAGE } from './economy.ts';
 export { loadDataset } from './load.ts';
 export { spentOf } from './purse.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
+export type { Craft } from './craft.ts';
 export type { Delivery } from './delivery.ts';
 export type { ActivityFinding, Findings, Rule, Usage, UsageFinding } from './finding.ts';
 export type { Fix } from './fix.ts';

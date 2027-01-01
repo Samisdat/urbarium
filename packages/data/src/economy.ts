@@ -9,7 +9,7 @@ type Farm = keyof typeof FARMS;
 
 /** Tonnes for one hectare that is sown, for one person and for one horse a year. */
 const SEED = 0.15;
-const PERSON = 0.25;
+export const PERSON = 0.25;
 const HORSE = 0.4;
 /** Grains that one seed brings in a middling year. */
 const YIELD = 4;
@@ -37,6 +37,12 @@ export const MOUNTS = { horses: 3, oats: 1 + 2 * HORSE } as const;
 
 /** Tonnes of grain for knights who have a house, but no fields of their own. */
 export const needOfKnights = (people: number): number => people * PERSON + MOUNTS.oats;
+
+/** Tonnes of grain for a day of work. Assumed, a family of five with 1.2 ha had to work about 130 days in 1299 (step 20). */
+export const WAGE = 0.005;
+
+/** Days a year that a household of cottagers has left after its own house, garden, field and animal. Assumed. */
+export const FREE_DAYS = 250;
 
 /** What a farm of this rank can give away without going hungry. */
 export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));

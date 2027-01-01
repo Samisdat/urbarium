@@ -24,6 +24,7 @@ import { parseTrade, unknownPlaces } from './trade.ts';
 
 import type { AlmanacEntry, Village } from './almanac.ts';
 import type { BlogPost } from './blog.ts';
+import type { Craft } from './craft.ts';
 import type { Delivery } from './delivery.ts';
 import type { Findings } from './finding.ts';
 import type { Fix } from './fix.ts';
@@ -105,6 +106,8 @@ export interface Dataset {
     projections: Projection[];
     /** Grain owed without a source for the amount (step 20). */
     deliveries: Delivery[];
+    /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
+    crafts: Craft[];
     /** What families of knights get and spend in money (step 20). */
     purses: Purse[];
     /** What things were for, and who had a say in the villages with a scene. */

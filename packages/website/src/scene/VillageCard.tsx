@@ -12,7 +12,7 @@ const WAYS = new Set(['fluss', 'bach', 'muehlgraben', 'weg', 'furt', 'bruecke', 
 
 /** The village as a whole: who lived here, who had a say, and what it consists of. */
 export function VillageCard({ world }: { world: CardWorld }) {
-    const { scene, village, sources, onOpen, onGo, onClose } = world;
+    const { scene, village, sources, supplies, onOpen, onGo, onClose } = world;
     const parts = placesOf(scene);
     const homes = parts.filter(({ kind }) => HOMES.has(kind)).length;
     const ways = scene.parts
@@ -29,6 +29,9 @@ export function VillageCard({ world }: { world: CardWorld }) {
                 {scene.outlying !== undefined && `, ${scene.outlying}`}. Belegt ist diese Zahl nicht.
             </p>
             {!world.attestedOnly && <p>Tippe auf einen Hof, dann siehst du, wer dort wohnt. Alle sind erfunden.</p>}
+            {(supplies[scene.id] ?? []).map(line => (
+                <p key={line}>{line}</p>
+            ))}
             <h3>Wer hatte hier etwas zu sagen?</h3>
             <dl>
                 {village.powers.map(({ role, name, reason, sources: ids, opens }) => (
