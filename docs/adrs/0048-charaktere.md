@@ -33,6 +33,8 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
 - **Zwei bis fünf Themen** haben Erwachsene, zwei bis vier Kinder, ein bis zwei die
   Kleinsten. Mindestens eines ist schön. Sonst wird neu gewürfelt.
 - **Ein Satz kommt im Dorf nur einmal vor,** bei kleinen Kindern höchstens dreimal.
+- **Jede Eigenschaft hat mindestens zwei Sätze.** Haben zwei Menschen im Dorf dieselbe, lesen sie
+  sich verschieden.
 - **Widersprüche sind ausgeschlossen,** auch zwischen Eheleuten.
 
 ### Geschichten zu zweit
@@ -48,6 +50,24 @@ Alle Wahrscheinlichkeiten sind meine Schätzung, wie oft ein Thema **erzählt** 
 sagen nicht, wie häufig etwas um 1300 war. Rückenschmerzen hatten sicher mehr Menschen,
 als hier davon reden. Weil neu gewürfelt wird, bis die Anzahl passt, kommen Themen im
 Ergebnis nicht genau so oft vor, wie es in der Tabelle steht.
+
+## Blindtest
+
+Am 1.1.2027 habe ich 20 ausgeloste Bewohner in drei Fassungen gelesen und je drei Texte
+nach Lust aufs Weiterklicken geordnet.
+
+| Fassung | Platz 1 | Mittlerer Platz |
+| --- | --- | --- |
+| Wie auf der Karte, im Schnitt etwa 90 Wörter | 19 | 1,1 |
+| Frei geschrieben von Claude Sonnet, 40 bis 60 Wörter | 1 | 2,3 |
+| Aus denselben Sätzen, kurz und mit dem Besonderen zuerst | 0 | 2,7 |
+
+- **Der Aufbau bleibt.** Kürzer und mit einem Aufhänger vorn war die schlechtere Idee.
+- **Ein Sprachmodell schreibt keine ganzen Biografien.** Ob es gute neue Sätze für die
+  Tabellen liefert, ist noch offen.
+- **Grenzen:** ein Leser, und die Kartenfassung war an ihrer Länge zu erkennen. Ob die
+  Länge oder der Aufbau den Ausschlag gab, zeigt der Test nicht.
+- **Das Alter steht ohne „etwa“ da.** Wer ganz erfunden ist, hat ein genaues Alter.
 
 ## Alternativen
 

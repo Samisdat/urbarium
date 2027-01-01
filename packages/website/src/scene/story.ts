@@ -1,5 +1,5 @@
 import { ageText, fullName, standingOf, tiesOf } from './residents.ts';
-import { spoken, talesOf, traitsOf } from './tales.ts';
+import { manners, talesOf } from './tales.ts';
 
 import type { Neighbour } from './residents.ts';
 import type { Told } from './tales.ts';
@@ -132,7 +132,7 @@ export function lifeOf(scene: Scene, neighbour: Neighbour): string[] {
             siblingsNear(scene, neighbour),
         ],
         [workOf(neighbour, year)],
-        traitsOf(scene, person).map(({ text }) => spoken(text, person)),
+        manners(scene, neighbour),
         told('hell'),
         [losses(neighbour)],
         told('dunkel'),

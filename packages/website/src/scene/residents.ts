@@ -40,7 +40,7 @@ export function standingOf({ person: { role, sex } }: Neighbour): string {
 export const ageText = ({ born }: Life, year: number): string => {
     const age = year - born;
     if (age === 0) return 'noch kein Jahr alt';
-    return age === 1 ? '1 Jahr alt' : `${age > 14 ? 'etwa ' : ''}${age} Jahre alt`;
+    return age === 1 ? '1 Jahr alt' : `${age} Jahre alt`;
 };
 
 const word = ({ sex }: Life, man: string, woman: string) => (sex === 'mann' ? man : woman);

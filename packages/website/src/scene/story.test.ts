@@ -6,7 +6,7 @@ import { expect, test } from 'vitest';
 
 import { residentOf, tiesOf } from './residents.ts';
 import { lifeOf } from './story.ts';
-import { talesOf } from './tales.ts';
+import { manners, talesOf } from './tales.ts';
 
 const scene = loadScene(resolve(import.meta.dirname, '../../../../data'), 'duessel');
 const everybody = scene.households.flatMap(house => house.residents.map(person => ({ person, house })));
@@ -20,6 +20,13 @@ test('every life has something bright and never starts with a sorrow', () => {
         expect(life[0]).not.toContain('gestorben');
         expect(life.join(' ')).not.toMatch(/[{}]|undefined|\s{2}/);
     }
+});
+
+test('nobody is described in the words of somebody else', () => {
+    const sentences = everybody.flatMap(neighbour =>
+        manners(scene, neighbour).map(text => text.replace(/^(?:Er|Sie) /, ''))
+    );
+    expect(sentences.filter((text, index) => sentences.indexOf(text) !== index)).toEqual([]);
 });
 
 test('no life knows what comes after the year of the map', () => {

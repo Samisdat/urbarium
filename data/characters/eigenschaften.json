@@ -3,7 +3,11 @@
     "roll": 1,
     "id": "neugierig",
     "name": "neugierig",
-    "text": "{Er} will alles wissen und fragt auch dann weiter, wenn die anderen längst seufzen.",
+    "texts": [
+      "{Er} will alles wissen und fragt auch dann weiter, wenn die anderen längst seufzen.",
+      "Kein Topf ist vor {ihm} sicher, denn {er} muss unter jeden Deckel schauen.",
+      "Bleibt ein Fremder stehen, steht {er} schon daneben."
+    ],
     "ages": [3, 99],
     "more": ["fremde", "koeln", "buchstaben"],
     "against": ["gleichgueltig"]
@@ -12,7 +16,10 @@
     "roll": 2,
     "id": "geduldig",
     "name": "geduldig",
-    "text": "{Er} wartet lieber einen Tag länger, als etwas zu überstürzen.",
+    "texts": [
+      "{Er} wartet lieber einen Tag länger, als etwas zu überstürzen.",
+      "Ein verheddertes Garn entwirrt {er} in aller Ruhe, auch wenn es den ganzen Abend dauert."
+    ],
     "ages": [8, 99],
     "more": ["nachbarhilfe"],
     "less": ["schlaegerei", "grenzstreit"],
@@ -22,7 +29,10 @@
     "roll": 3,
     "id": "ungeduldig",
     "name": "ungeduldig",
-    "text": "Warten kann {er} nicht. Der Brei wird gegessen, solange er noch zu heiß ist.",
+    "texts": [
+      "Warten kann {er} nicht. Der Brei wird gegessen, solange er noch zu heiß ist.",
+      "Wenn andere noch reden, steht {er} schon an der Tür."
+    ],
     "ages": [4, 99],
     "against": ["geduldig", "gemaechlich"]
   },
@@ -30,7 +40,10 @@
     "roll": 4,
     "id": "jaehzornig",
     "name": "jähzornig",
-    "text": "{Er} wird schnell laut. Eine Stunde später tut es {ihm} leid.",
+    "texts": [
+      "{Er} wird schnell laut. Eine Stunde später tut es {ihm} leid.",
+      "Ein falsches Wort genügt, und im Haus fliegt ein Holzlöffel."
+    ],
     "ages": [8, 99],
     "more": ["schlaegerei", "grenzstreit", "gericht"],
     "less": ["versoehnung"],
@@ -40,7 +53,10 @@
     "roll": 5,
     "id": "friedfertig",
     "name": "friedfertig",
-    "text": "Wenn zwei sich streiten, setzt {er} sich dazwischen.",
+    "texts": [
+      "Wenn zwei sich streiten, setzt {er} sich dazwischen.",
+      "Streit kann {er} schlecht ertragen. Lieber gibt {er} beiden recht."
+    ],
     "ages": [8, 99],
     "more": ["versoehnung", "nachbarhilfe"],
     "less": ["schlaegerei", "grenzstreit", "tierstreit"],
@@ -50,7 +66,7 @@
     "roll": 6,
     "id": "streitlustig",
     "name": "streitlustig",
-    "text": "{Er} gibt nie zuerst nach, auch nicht beim Wetter.",
+    "texts": ["{Er} gibt nie zuerst nach, auch nicht beim Wetter.", "Wer {ihm} widerspricht, sollte Zeit mitbringen."],
     "ages": [8, 99],
     "more": ["grenzstreit", "tierstreit", "gericht", "schlechte-ehe"],
     "less": ["versoehnung"],
@@ -60,7 +76,10 @@
     "roll": 7,
     "id": "grosszuegig",
     "name": "großzügig",
-    "text": "{Er} gibt vom Eigenen ab, ohne lange zu rechnen.",
+    "texts": [
+      "{Er} gibt vom Eigenen ab, ohne lange zu rechnen.",
+      "Klopft ein Bettler an, schneidet {er} das Brot dicker als nötig."
+    ],
     "ages": [6, 99],
     "more": ["nachbarhilfe"],
     "less": ["diebstahl"],
@@ -70,7 +89,10 @@
     "roll": 8,
     "id": "geizig",
     "name": "geizig",
-    "text": "{Er} zählt die Eier, bevor {er} eines verschenkt, und dann verschenkt {er} es doch nicht.",
+    "texts": [
+      "{Er} zählt die Eier, bevor {er} eines verschenkt, und dann verschenkt {er} es doch nicht.",
+      "Wer bei {ihm} Salz leiht, hört noch lange davon."
+    ],
     "ages": [18, 99],
     "more": ["schulden", "lohn", "zins"],
     "less": ["nachbarhilfe"],
@@ -80,7 +102,10 @@
     "roll": 9,
     "id": "sparsam",
     "name": "sparsam",
-    "text": "{Er} wirft nichts weg. Jeder Lappen hat noch ein zweites Leben.",
+    "texts": [
+      "{Er} wirft nichts weg. Jeder Lappen hat noch ein zweites Leben.",
+      "Aus dem Rest von gestern wird bei {ihm} die Suppe von morgen."
+    ],
     "ages": [16, 99],
     "more": ["lohn"],
     "against": ["grosszuegig"]
@@ -89,7 +114,11 @@
     "roll": 10,
     "id": "froehlich",
     "name": "fröhlich",
-    "text": "{Er} lacht viel, und man hört es bis zum nächsten Hof.",
+    "texts": [
+      "{Er} lacht viel, und man hört es bis zum nächsten Hof.",
+      "Mit {ihm} wird sogar das Ausmisten lustig.",
+      "{Er} findet an jedem Regentag etwas, worüber man lachen kann."
+    ],
     "ages": [2, 99],
     "more": ["tanz", "musik", "fastnacht"],
     "against": ["muerrisch", "schwermuetig"]
@@ -98,7 +127,10 @@
     "roll": 11,
     "id": "muerrisch",
     "name": "mürrisch",
-    "text": "Vor dem ersten Bissen spricht man {ihn} morgens besser nicht an.",
+    "texts": [
+      "Vor dem ersten Bissen spricht man {ihn} morgens besser nicht an.",
+      "Ein Brummen ist bei {ihm} schon ein freundlicher Gruß."
+    ],
     "ages": [12, 99],
     "more": ["tierstreit"],
     "less": ["tanz"],
@@ -108,7 +140,10 @@
     "roll": 12,
     "id": "schwermuetig",
     "name": "schwermütig",
-    "text": "An manchen Tagen wird {er} still und schaut lange ins Feuer.",
+    "texts": [
+      "An manchen Tagen wird {er} still und schaut lange ins Feuer.",
+      "{Er} sitzt manchmal lange allein am Bach und sagt hinterher, es sei nichts gewesen."
+    ],
     "ages": [16, 99],
     "more": ["zweifel"],
     "less": ["fastnacht"],
@@ -118,7 +153,10 @@
     "roll": 13,
     "id": "unbekuemmert",
     "name": "unbekümmert",
-    "text": "{Er} macht sich um morgen erst morgen Gedanken.",
+    "texts": [
+      "{Er} macht sich um morgen erst morgen Gedanken.",
+      "Wenn es durchs Dach tropft, stellt {er} einen Eimer darunter und schläft weiter."
+    ],
     "ages": [8, 99],
     "more": ["tanz", "wuerfeln"],
     "less": ["zins", "feuer"],
@@ -128,7 +166,10 @@
     "roll": 14,
     "id": "aengstlich",
     "name": "ängstlich",
-    "text": "{Er} rechnet immer mit dem Schlimmsten und ist fast enttäuscht, wenn es ausbleibt.",
+    "texts": [
+      "{Er} rechnet immer mit dem Schlimmsten und ist fast enttäuscht, wenn es ausbleibt.",
+      "Jedes Knacken im Gebälk hält {er} für den Anfang vom Ende."
+    ],
     "ages": [5, 99],
     "more": ["wolf", "geister", "feuer", "dunkelheit"],
     "less": ["wilderei", "diebstahl"],
@@ -138,7 +179,10 @@
     "roll": 15,
     "id": "mutig",
     "name": "mutig",
-    "text": "{Er} geht vor, wenn die anderen noch überlegen.",
+    "texts": [
+      "{Er} geht vor, wenn die anderen noch überlegen.",
+      "Wenn ein Stier ausbricht, läuft {er} hin und nicht weg."
+    ],
     "ages": [5, 99],
     "more": ["wilderei", "johannis", "pferd"],
     "less": ["dunkelheit", "geister"],
@@ -148,7 +192,10 @@
     "roll": 16,
     "id": "vorsichtig",
     "name": "vorsichtig",
-    "text": "{Er} prüft jede Leiter zweimal, bevor {er} hinaufsteigt.",
+    "texts": [
+      "{Er} prüft jede Leiter zweimal, bevor {er} hinaufsteigt.",
+      "Über dünnes Eis geht {er} erst, wenn drei andere drüben sind."
+    ],
     "ages": [8, 99],
     "more": ["feuer"],
     "less": ["wilderei", "unfall"],
@@ -158,7 +205,10 @@
     "roll": 17,
     "id": "leichtsinnig",
     "name": "leichtsinnig",
-    "text": "{Er} lernt aus Schaden, aber jedes Mal nur für eine Woche.",
+    "texts": [
+      "Aus einem blauen Fleck lernt {er} etwas. Nach einer Woche hat {er} es vergessen.",
+      "{Er} klettert erst hinauf und überlegt oben, wie es wieder hinuntergeht."
+    ],
     "ages": [8, 60],
     "more": ["unfall", "wuerfeln", "bruch", "streich"],
     "against": ["vorsichtig"]
@@ -167,7 +217,10 @@
     "roll": 18,
     "id": "ehrlich",
     "name": "ehrlich",
-    "text": "{Er} sagt, was {er} denkt, auch wenn es gerade nicht passt.",
+    "texts": [
+      "{Er} sagt, was {er} denkt, auch wenn es gerade nicht passt.",
+      "Lügen kann {er} nicht. {Sein} Gesicht verrät alles."
+    ],
     "ages": [5, 99],
     "less": ["diebstahl", "grenzstein", "holzfrevel", "wilderei"],
     "against": ["verschlagen"]
@@ -176,7 +229,10 @@
     "roll": 19,
     "id": "verschlagen",
     "name": "verschlagen",
-    "text": "{Er} erzählt selten die ganze Geschichte und lächelt, wenn jemand nachfragt.",
+    "texts": [
+      "{Er} erzählt selten die ganze Geschichte und lächelt, wenn jemand nachfragt.",
+      "Bei {ihm} weiß man erst am nächsten Tag, was man eigentlich versprochen hat."
+    ],
     "ages": [12, 99],
     "more": ["diebstahl", "grenzstein", "wilderei", "holzfrevel"],
     "against": ["ehrlich"]
@@ -185,7 +241,10 @@
     "roll": 20,
     "id": "verschwiegen",
     "name": "verschwiegen",
-    "text": "Wer {ihm} etwas anvertraut, hört es nie wieder.",
+    "texts": [
+      "Wer {ihm} etwas anvertraut, hört es nie wieder.",
+      "{Er} weiß viel über die Nachbarn und sagt nichts davon."
+    ],
     "ages": [14, 99],
     "less": ["gerede", "erzaehlen"],
     "against": ["geschwaetzig"]
@@ -194,7 +253,10 @@
     "roll": 21,
     "id": "geschwaetzig",
     "name": "geschwätzig",
-    "text": "{Er} kann kein Geheimnis länger behalten als bis zum nächsten Zaun.",
+    "texts": [
+      "{Er} kann kein Geheimnis länger behalten als bis zum nächsten Zaun.",
+      "Wer Neues wissen will, braucht nur neben {ihm} herzugehen."
+    ],
     "ages": [10, 99],
     "more": ["gerede", "fremde"],
     "against": ["verschwiegen", "wortkarg"]
@@ -203,7 +265,10 @@
     "roll": 22,
     "id": "wortkarg",
     "name": "wortkarg",
-    "text": "{Er} kommt mit zehn Wörtern durch den Tag.",
+    "texts": [
+      "{Er} kommt mit zehn Wörtern durch den Tag.",
+      "Fragt man {ihn} etwas, nickt {er} oder schüttelt den Kopf. Das muss reichen."
+    ],
     "ages": [10, 99],
     "less": ["erzaehlen", "gerede"],
     "against": ["geschwaetzig"]
@@ -212,7 +277,10 @@
     "roll": 23,
     "id": "schuechtern",
     "name": "schüchtern",
-    "text": "{Er} wird rot, wenn Fremde {ihn} ansprechen.",
+    "texts": [
+      "{Er} wird rot, wenn Fremde {ihn} ansprechen.",
+      "Bei Festen steht {er} am liebsten ganz hinten an der Wand."
+    ],
     "ages": [4, 50],
     "more": ["verliebt"],
     "less": ["tanz", "markt"],
@@ -222,7 +290,10 @@
     "roll": 24,
     "id": "frech",
     "name": "frech",
-    "text": "{Er} hat auf alles eine Antwort, meistens die falsche.",
+    "texts": [
+      "{Er} hat auf alles eine Antwort, meistens die falsche.",
+      "{Er} gibt Widerworte und entschuldigt sich bei keinem."
+    ],
     "ages": [4, 40],
     "more": ["streich"],
     "less": ["gebet"],
@@ -232,7 +303,10 @@
     "roll": 25,
     "id": "stolz",
     "name": "stolz",
-    "text": "{Er} nimmt Hilfe nur an, wenn es gar nicht anders geht.",
+    "texts": [
+      "{Er} nimmt Hilfe nur an, wenn es gar nicht anders geht.",
+      "Dass {ihm} etwas schwerfällt, gibt {er} nicht zu."
+    ],
     "ages": [14, 99],
     "more": ["wettstreit", "koennen"],
     "less": ["schulden"],
@@ -242,7 +316,10 @@
     "roll": 26,
     "id": "bescheiden",
     "name": "bescheiden",
-    "text": "Lob wehrt {er} ab und freut sich heimlich.",
+    "texts": [
+      "Lob wehrt {er} ab und freut sich heimlich.",
+      "Gelingt {ihm} etwas, sagt {er}, das Wetter habe geholfen."
+    ],
     "ages": [14, 99],
     "less": ["wettstreit"],
     "against": ["stolz", "eitel"]
@@ -251,7 +328,10 @@
     "roll": 27,
     "id": "eitel",
     "name": "eitel",
-    "text": "{Er} betrachtet das eigene Gesicht gern im Wassereimer.",
+    "texts": [
+      "{Er} betrachtet das eigene Gesicht gern im Wassereimer.",
+      "Ohne gekämmtes Haar geht {er} nicht vor die Tür."
+    ],
     "ages": [12, 60],
     "more": ["besitz", "tanz", "kirchweih"],
     "against": ["bescheiden"]
@@ -260,7 +340,10 @@
     "roll": 28,
     "id": "fromm",
     "name": "fromm",
-    "text": "{Er} fehlt in keiner Messe und kniet auch, wenn der Boden gefroren ist.",
+    "texts": [
+      "{Er} fehlt in keiner Messe und kniet auch, wenn der Boden gefroren ist.",
+      "Vor jedem Brot, das {er} anschneidet, macht {er} ein Kreuz darüber und meint es ernst."
+    ],
     "ages": [10, 99],
     "more": ["pilger-nah", "pilger-rom", "gebet", "geluebde", "fasten"],
     "less": ["zweifel", "wuerfeln", "diebstahl"],
@@ -270,7 +353,10 @@
     "roll": 29,
     "id": "aberglaeubisch",
     "name": "abergläubisch",
-    "text": "{Er} klopft, spuckt und murmelt, bevor {er} etwas Wichtiges tut.",
+    "texts": [
+      "{Er} klopft, spuckt und murmelt, bevor {er} etwas Wichtiges tut.",
+      "Fliegt morgens eine Krähe von links vorbei, kehrt {er} um und nimmt einen anderen Weg."
+    ],
     "ages": [14, 99],
     "more": ["zeichen", "geister", "heilige"]
   },
@@ -278,7 +364,10 @@
     "roll": 30,
     "id": "spoettisch",
     "name": "spöttisch",
-    "text": "{Er} macht jeden nach und trifft jeden Tonfall.",
+    "texts": [
+      "{Er} macht jeden nach und trifft jeden Tonfall.",
+      "Über jeden im Dorf weiß {er} einen Scherz, und meistens stimmt er."
+    ],
     "ages": [12, 99],
     "more": ["fastnacht", "streich"],
     "less": ["gebet"],
@@ -288,7 +377,10 @@
     "roll": 31,
     "id": "mitfuehlend",
     "name": "mitfühlend",
-    "text": "{Er} merkt vor allen anderen, wenn es jemandem schlecht geht.",
+    "texts": [
+      "{Er} merkt vor allen anderen, wenn es jemandem schlecht geht.",
+      "Wer traurig ist, findet {ihn} plötzlich neben sich auf der Bank."
+    ],
     "ages": [6, 99],
     "more": ["nachbarhilfe", "heilkunde"],
     "less": ["schlaegerei"],
@@ -298,7 +390,10 @@
     "roll": 32,
     "id": "gleichgueltig",
     "name": "gleichgültig",
-    "text": "Ob es regnet oder brennt, {er} zuckt mit den Schultern.",
+    "texts": [
+      "Ob es regnet oder brennt, {er} zuckt mit den Schultern.",
+      "Man kann {ihm} die größte Neuigkeit bringen und bekommt ein Achselzucken."
+    ],
     "ages": [14, 99],
     "less": ["nachbarhilfe"],
     "against": ["neugierig", "mitfuehlend"]
@@ -307,7 +402,10 @@
     "roll": 33,
     "id": "ehrgeizig",
     "name": "ehrgeizig",
-    "text": "{Er} will es einmal besser haben und arbeitet dafür länger als die anderen.",
+    "texts": [
+      "{Er} will es einmal besser haben und arbeitet dafür länger als die anderen.",
+      "{Er} hat ausgerechnet, wie viele Jahre Arbeit eine eigene Kuh kostet."
+    ],
     "ages": [14, 50],
     "more": ["lohn", "traum", "wettstreit"],
     "against": ["traege"]
@@ -316,7 +414,10 @@
     "roll": 34,
     "id": "traege",
     "name": "träge",
-    "text": "{Er} findet immer einen Grund, warum die Arbeit bis morgen warten kann.",
+    "texts": [
+      "{Er} findet immer einen Grund, warum die Arbeit bis morgen warten kann.",
+      "Sobald es schwer wird, tut {ihm} der Rücken weh."
+    ],
     "ages": [10, 99],
     "more": ["schlaf"],
     "less": ["koennen"],
@@ -326,7 +427,10 @@
     "roll": 35,
     "id": "fleissig",
     "name": "fleißig",
-    "text": "{Seine} Hände ruhen erst, wenn es zu dunkel zum Arbeiten ist.",
+    "texts": [
+      "{Seine} Hände ruhen erst, wenn es zu dunkel zum Arbeiten ist.",
+      "Sitzt {er} einmal still, schaut das ganze Haus nach, ob {er} krank ist."
+    ],
     "ages": [8, 99],
     "more": ["koennen", "muede"],
     "against": ["traege"]
@@ -335,7 +439,11 @@
     "roll": 36,
     "id": "eigensinnig",
     "name": "eigensinnig",
-    "text": "Was {er} sich in den Kopf gesetzt hat, bekommt niemand mehr heraus.",
+    "texts": [
+      "Was {er} sich in den Kopf gesetzt hat, bekommt niemand mehr heraus.",
+      "Ein Nein hört {er}, aber es ändert nichts.",
+      "Zieht man {ihn} nach links, geht {er} nach rechts."
+    ],
     "ages": [2, 99],
     "more": ["altes-schweigen"],
     "against": ["nachgiebig"]
@@ -344,7 +452,7 @@
     "roll": 37,
     "id": "nachgiebig",
     "name": "nachgiebig",
-    "text": "{Er} sagt zu oft Ja und ärgert sich danach.",
+    "texts": ["{Er} sagt zu oft Ja und ärgert sich danach.", "Am Ende macht {er} die Arbeit, die sonst keiner wollte."],
     "ages": [14, 99],
     "more": ["schulden"],
     "less": ["grenzstreit"],
@@ -354,7 +462,10 @@
     "roll": 38,
     "id": "misstrauisch",
     "name": "misstrauisch",
-    "text": "{Er} glaubt keinem Händler und auch sonst kaum jemandem.",
+    "texts": [
+      "{Er} glaubt keinem Händler und auch sonst kaum jemandem.",
+      "Auf dem Markt beißt {er} auf jede Münze, auch auf die eigenen."
+    ],
     "ages": [16, 99],
     "more": ["bestohlen", "altes-schweigen"],
     "less": ["schulden"],
@@ -364,7 +475,10 @@
     "roll": 39,
     "id": "gutglaeubig",
     "name": "gutgläubig",
-    "text": "{Er} glaubt, was man {ihm} erzählt, und hat deshalb schon ein blindes Huhn gekauft.",
+    "texts": [
+      "{Er} glaubt, was man {ihm} erzählt, und hat deshalb schon ein blindes Huhn gekauft.",
+      "Wer {ihm} eine traurige Geschichte erzählt, geht selten mit leeren Händen."
+    ],
     "ages": [16, 99],
     "more": ["bestohlen", "schulden"],
     "against": ["misstrauisch"]
@@ -373,7 +487,10 @@
     "roll": 40,
     "id": "gelassen",
     "name": "gelassen",
-    "text": "Auch in der Erntehetze wird {er} nicht schneller, nur ruhiger.",
+    "texts": [
+      "Auch in der Erntehetze wird {er} nicht schneller, nur ruhiger.",
+      "Brennt das Essen an, kratzt {er} den Topf aus und lacht."
+    ],
     "ages": [20, 99],
     "less": ["schlaegerei"],
     "against": ["jaehzornig"]
@@ -382,7 +499,10 @@
     "roll": 41,
     "id": "baerenstark",
     "name": "bärenstark",
-    "text": "{Er} hebt einen vollen Sack, als wäre Heu darin.",
+    "texts": [
+      "{Er} hebt einen vollen Sack, als wäre Heu darin.",
+      "Wenn ein Wagen feststeckt, holt man {ihn} und nicht das zweite Pferd."
+    ],
     "ages": [16, 55],
     "more": ["wettstreit", "kegeln"],
     "against": ["schmaechtig"]
@@ -391,7 +511,7 @@
     "roll": 42,
     "id": "flink",
     "name": "flink",
-    "text": "Beim Fangen von Hühnern ist niemand schneller.",
+    "texts": ["Beim Fangen von Hühnern ist niemand schneller.", "Kaum hat man {ihn} gerufen, steht {er} schon da."],
     "ages": [5, 50],
     "more": ["tanz", "bachspiel"],
     "against": ["gemaechlich"]
@@ -400,7 +520,10 @@
     "roll": 43,
     "id": "geschickt-mit-den-haenden",
     "name": "geschickt mit den Händen",
-    "text": "Was andere wegwerfen, repariert {er} an einem Abend.",
+    "texts": [
+      "Was andere wegwerfen, repariert {er} an einem Abend.",
+      "Gib {ihm} ein Messer und ein Stück Holz, und abends ist es ein Löffel."
+    ],
     "ages": [12, 99],
     "more": ["koennen", "kinderhueten"],
     "against": ["ungeschickt"]
@@ -409,7 +532,10 @@
     "roll": 44,
     "id": "rechnet-gut",
     "name": "rechnet gut",
-    "text": "{Er} rechnet Garben und Pfennige im Kopf zusammen und verrechnet sich nie.",
+    "texts": [
+      "{Er} rechnet Garben und Pfennige im Kopf zusammen und verrechnet sich nie.",
+      "Beim Teilen der Ernte fragt man {ihn}, weil {er} nie danebenliegt."
+    ],
     "ages": [12, 99],
     "more": ["markt"]
   },
@@ -417,7 +543,10 @@
     "roll": 45,
     "id": "vergisst-nichts",
     "name": "vergisst nichts",
-    "text": "{Er} weiß noch, wer vor zwanzig Jahren wem eine Ziege geliehen hat.",
+    "texts": [
+      "{Er} weiß noch, wer vor zwanzig Jahren wem eine Ziege geliehen hat.",
+      "Wer wann geboren wurde und wer wessen Pate ist, fragt man am besten {ihn}."
+    ],
     "ages": [30, 99],
     "more": ["erzaehlen"],
     "less": ["schulden"],
@@ -427,7 +556,10 @@
     "roll": 46,
     "id": "sieht-scharf",
     "name": "sieht scharf",
-    "text": "{Er} sieht den Habicht, bevor die Hühner ihn sehen.",
+    "texts": [
+      "{Er} sieht den Habicht, bevor die Hühner ihn sehen.",
+      "Eine verlorene Nadel im Stroh findet {er} schneller als jeder andere."
+    ],
     "ages": [6, 44],
     "more": ["vogel"],
     "less": ["augen"]
@@ -436,7 +568,7 @@
     "roll": 47,
     "id": "hoert-gut",
     "name": "hört gut",
-    "text": "{Er} erkennt jeden im Dorf am Schritt.",
+    "texts": ["{Er} erkennt jeden im Dorf am Schritt.", "Nachts hört {er} den Fuchs, bevor der Hund anschlägt."],
     "ages": [6, 49],
     "more": ["musik", "vogel"]
   },
@@ -444,7 +576,10 @@
     "roll": 48,
     "id": "kann-gaertnern",
     "name": "kann gärtnern",
-    "text": "Was {er} in die Erde steckt, wächst. Der Garten ist {sein} ganzer Stolz.",
+    "texts": [
+      "Was {er} in die Erde steckt, wächst. Der Garten ist {sein} ganzer Stolz.",
+      "An {seinem} Zaun wachsen Kräuter, die bei anderen nie kommen."
+    ],
     "ages": [14, 99],
     "more": ["heilkunde"]
   },
@@ -452,7 +587,10 @@
     "roll": 49,
     "id": "kann-mit-tieren",
     "name": "kann mit Tieren",
-    "text": "Unruhige Tiere werden still, wenn {er} dazukommt.",
+    "texts": [
+      "Unruhige Tiere werden still, wenn {er} dazukommt.",
+      "Bei {ihm} hält selbst die störrische Kuh beim Melken still."
+    ],
     "ages": [6, 99],
     "more": ["lieblingstier", "hund", "pferd"],
     "less": ["ganter"]
@@ -461,7 +599,10 @@
     "roll": 50,
     "id": "wetterkundig",
     "name": "wetterkundig",
-    "text": "{Er} sagt den Regen besser voraus als die Schwalben.",
+    "texts": [
+      "{Er} sagt den Regen besser voraus als die Schwalben.",
+      "Holt {er} das Heu herein, holen es die Nachbarn auch."
+    ],
     "ages": [30, 99],
     "more": ["unwetter", "trockenheit"]
   },
@@ -469,7 +610,10 @@
     "roll": 51,
     "id": "singt-schoen",
     "name": "singt schön",
-    "text": "Wenn {er} in der Kirche singt, singen die anderen leiser.",
+    "texts": [
+      "Wenn {er} in der Kirche singt, singen die anderen leiser.",
+      "Abends bleiben Leute am Zaun stehen, um {ihm} beim Singen zuzuhören."
+    ],
     "ages": [8, 60],
     "more": ["musik"],
     "against": ["unmusikalisch"]
@@ -478,7 +622,10 @@
     "roll": 52,
     "id": "schwimmt",
     "name": "schwimmt",
-    "text": "{Er} kann schwimmen, was hier kaum jemand kann.",
+    "texts": [
+      "{Er} kann schwimmen, was hier kaum jemand kann.",
+      "Im Mühlteich taucht {er} nach Dingen, die anderen hineingefallen sind."
+    ],
     "ages": [10, 50],
     "more": ["bachspiel"]
   },
@@ -486,7 +633,10 @@
     "roll": 53,
     "id": "kocht-gut",
     "name": "kocht gut",
-    "text": "Am Geruch aus dem Topf merkt {er}, was noch fehlt.",
+    "texts": [
+      "Am Geruch aus dem Topf merkt {er}, was noch fehlt.",
+      "Aus Kohl und einem Knochen macht {er} ein Essen, für das man wiederkommt."
+    ],
     "ages": [16, 99],
     "sex": "frau",
     "more": ["koennen", "lieblingsessen"]
@@ -495,7 +645,10 @@
     "roll": 54,
     "id": "ausdauernd",
     "name": "ausdauernd",
-    "text": "{Er} läuft nach Köln und zurück und fragt dann, was es noch zu tun gibt.",
+    "texts": [
+      "{Er} kann den ganzen Tag marschieren und fragt abends, was noch zu tun ist.",
+      "Nach einem langen Tag auf dem Feld trägt {er} den anderen noch die Geräte heim."
+    ],
     "ages": [16, 55],
     "more": ["pilger-nah", "koeln"]
   },
@@ -503,7 +656,10 @@
     "roll": 55,
     "id": "klettert-gut",
     "name": "klettert gut",
-    "text": "Kein Baum ist {ihm} zu hoch, und niemand kann dabei ruhig zusehen.",
+    "texts": [
+      "Kein Baum ist {ihm} zu hoch, und niemand kann dabei ruhig zusehen.",
+      "Die höchsten Kirschen holt immer {er}."
+    ],
     "ages": [6, 25],
     "more": ["streich", "bruch"]
   },
@@ -511,7 +667,10 @@
     "roll": 56,
     "id": "zielt-gut",
     "name": "zielt gut",
-    "text": "Mit der Steinschleuder trifft {er} einen Apfel auf vierzig Schritt.",
+    "texts": [
+      "Mit der Steinschleuder trifft {er} einen Apfel auf vierzig Schritt.",
+      "Beim Steinewerfen wettet niemand mehr gegen {ihn}."
+    ],
     "ages": [9, 40],
     "sex": "mann",
     "more": ["wilderei", "streich"]
@@ -520,7 +679,10 @@
     "roll": 57,
     "id": "lernt-schnell",
     "name": "lernt schnell",
-    "text": "{Er} braucht etwas nur einmal zu sehen, dann kann {er} es.",
+    "texts": [
+      "{Er} braucht etwas nur einmal zu sehen, dann kann {er} es.",
+      "Zeigt man {ihm} einen Handgriff, macht {er} ihn am nächsten Tag besser."
+    ],
     "ages": [5, 40],
     "more": ["buchstaben", "vorbild"]
   },
@@ -528,7 +690,10 @@
     "roll": 58,
     "id": "riecht-alles",
     "name": "riecht alles",
-    "text": "{Er} riecht verdorbenes Mehl durch den geschlossenen Sack.",
+    "texts": [
+      "{Er} riecht verdorbenes Mehl durch den geschlossenen Sack.",
+      "Ob es morgen Kohl gibt, riecht {er} schon am Nachbarhaus."
+    ],
     "ages": [14, 99],
     "more": ["bier"]
   },
@@ -536,7 +701,10 @@
     "roll": 59,
     "id": "ortskundig",
     "name": "ortskundig",
-    "text": "{Er} kennt jeden Pfad zwischen Wülfrath und Mettmann, auch die, die keine sind.",
+    "texts": [
+      "{Er} kennt jeden Pfad zwischen Wülfrath und Mettmann, auch die, die keine sind.",
+      "Selbst bei Nebel findet {er} nach Hause."
+    ],
     "ages": [14, 99],
     "more": ["beeren", "wilderei"]
   },
@@ -544,7 +712,10 @@
     "roll": 60,
     "id": "steht-frueh-auf",
     "name": "steht früh auf",
-    "text": "{Er} ist schon wach, wenn der Hahn noch überlegt.",
+    "texts": [
+      "{Er} ist schon wach, wenn der Hahn noch überlegt.",
+      "Wenn die anderen aufstehen, hat {er} schon Wasser geholt."
+    ],
     "ages": [20, 99],
     "more": ["muede"],
     "less": ["schlaf"],
@@ -554,7 +725,10 @@
     "roll": 61,
     "id": "spinnt-gut",
     "name": "spinnt gut",
-    "text": "{Er} spinnt im Gehen, beim Reden und fast im Schlaf.",
+    "texts": [
+      "{Er} spinnt im Gehen, beim Reden und fast im Schlaf.",
+      "{Sein} Faden reißt fast nie, und darauf ist {er} stolz."
+    ],
     "ages": [12, 99],
     "sex": "frau",
     "more": ["koennen", "vorbild"]
@@ -563,7 +737,10 @@
     "roll": 62,
     "id": "handelt-gern",
     "name": "handelt gern",
-    "text": "{Er} tauscht alles gegen alles und gewinnt meistens dabei.",
+    "texts": [
+      "{Er} tauscht alles gegen alles und gewinnt meistens dabei.",
+      "Was {er} nicht braucht, hat {er} morgen gegen etwas Besseres eingetauscht."
+    ],
     "ages": [14, 99],
     "more": ["markt", "fremde"],
     "less": ["bestohlen"]
@@ -572,7 +749,10 @@
     "roll": 63,
     "id": "troestet-gut",
     "name": "tröstet gut",
-    "text": "Weinende Kinder laufen zu {ihm}, egal wem sie gehören.",
+    "texts": [
+      "Weinende Kinder laufen zu {ihm}, egal wem sie gehören.",
+      "{Er} findet das richtige Wort oder weiß, wann keines nötig ist."
+    ],
     "ages": [20, 99],
     "more": ["kinderhueten", "heilkunde"]
   },
@@ -580,7 +760,10 @@
     "roll": 64,
     "id": "pfeift-gut",
     "name": "pfeift gut",
-    "text": "{Er} pfeift so laut, dass jeder Hund im Tal den Kopf hebt.",
+    "texts": [
+      "{Er} pfeift so laut, dass jeder Hund im Tal den Kopf hebt.",
+      "Man hört {ihn} schon pfeifen, lange bevor {er} um die Ecke kommt."
+    ],
     "ages": [7, 60],
     "more": ["hund", "musik"]
   },
@@ -588,7 +771,10 @@
     "roll": 65,
     "id": "trinkfest",
     "name": "trinkfest",
-    "text": "{Er} geht nach dem letzten Krug noch gerade nach Hause.",
+    "texts": [
+      "{Er} geht nach dem letzten Krug noch gerade nach Hause.",
+      "Beim Bier hält {er} länger durch als jeder andere am Tisch."
+    ],
     "ages": [18, 65],
     "sex": "mann",
     "more": ["bier"]
@@ -597,7 +783,10 @@
     "roll": 66,
     "id": "vergesslich",
     "name": "vergesslich",
-    "text": "{Er} geht in den Stall und weiß dort nicht mehr, warum.",
+    "texts": [
+      "{Er} geht in den Stall und weiß dort nicht mehr, warum.",
+      "{Er} sucht {seine} Mütze und hat sie dabei auf dem Kopf."
+    ],
     "ages": [10, 99],
     "less": ["erzaehlen"],
     "against": ["vergisst-nichts"]
@@ -606,7 +795,10 @@
     "roll": 67,
     "id": "ungeschickt",
     "name": "ungeschickt",
-    "text": "{Er} lässt mehr Krüge fallen, als der Töpfer nachliefern kann.",
+    "texts": [
+      "{Er} lässt mehr Krüge fallen, als der Töpfer nachliefern kann.",
+      "Wo {er} hilft, muss hinterher jemand fegen."
+    ],
     "ages": [6, 60],
     "more": ["unfall"],
     "less": ["koennen"],
@@ -616,7 +808,7 @@
     "roll": 68,
     "id": "unmusikalisch",
     "name": "unmusikalisch",
-    "text": "{Er} singt laut, gern und falsch.",
+    "texts": ["{Er} singt laut, gern und falsch.", "In der Kirche bittet man {ihn} freundlich, leiser zu singen."],
     "ages": [8, 99],
     "more": ["tanz"],
     "less": ["musik"],
@@ -626,7 +818,10 @@
     "roll": 69,
     "id": "gemaechlich",
     "name": "gemächlich",
-    "text": "{Er} kommt zu allem ein wenig zu spät.",
+    "texts": [
+      "{Er} kommt zu allem ein wenig zu spät.",
+      "Hetzen lässt {er} sich nicht, nicht einmal von einem Gewitter."
+    ],
     "ages": [10, 99],
     "less": ["wettstreit"],
     "against": ["flink", "ungeduldig"]
@@ -635,7 +830,7 @@
     "roll": 70,
     "id": "schreckhaft",
     "name": "schreckhaft",
-    "text": "Bei jedem Donner sitzt {er} unter dem Tisch.",
+    "texts": ["Bei jedem Donner sitzt {er} unter dem Tisch.", "Springt eine Maus aus dem Korn, springt {er} höher."],
     "ages": [4, 99],
     "more": ["wolf", "dunkelheit", "unwetter"],
     "against": ["mutig"]
@@ -644,7 +839,10 @@
     "roll": 71,
     "id": "neidisch",
     "name": "neidisch",
-    "text": "{Er} sieht genau, wessen Kuh mehr Milch gibt.",
+    "texts": [
+      "{Er} sieht genau, wessen Kuh mehr Milch gibt.",
+      "Bekommt ein anderer das größere Stück, merkt {er} es sofort."
+    ],
     "ages": [12, 99],
     "more": ["grenzstreit", "diebstahl"],
     "less": ["nachbarhilfe"]
@@ -653,7 +851,10 @@
     "roll": 72,
     "id": "eifersuechtig",
     "name": "eifersüchtig",
-    "text": "{Er} merkt sich genau, wer mit wem gelacht hat.",
+    "texts": [
+      "{Er} merkt sich genau, wer mit wem gelacht hat.",
+      "Lacht jemand zu lange mit dem Falschen, ist {er} den Abend über still."
+    ],
     "ages": [16, 60],
     "more": ["schlechte-ehe", "schlaegerei"],
     "less": ["gute-ehe"]
@@ -662,7 +863,10 @@
     "roll": 73,
     "id": "nachtragend",
     "name": "nachtragend",
-    "text": "{Er} vergisst keine Kränkung, auch keine von der vorletzten Ernte.",
+    "texts": [
+      "{Er} vergisst keine Kränkung, auch keine von der vorletzten Ernte.",
+      "Wer {ihn} einmal beleidigt hat, wird bis heute nicht gegrüßt."
+    ],
     "ages": [16, 99],
     "more": ["altes-schweigen", "tierstreit"],
     "less": ["versoehnung"]
@@ -671,7 +875,11 @@
     "roll": 74,
     "id": "naschhaft",
     "name": "naschhaft",
-    "text": "Vor {ihm} ist kein Honigtopf sicher.",
+    "texts": [
+      "Vor {ihm} ist kein Honigtopf sicher.",
+      "Wenn es nach Honig riecht, ist {er} nicht weit.",
+      "Beim Obstpflücken landet jede zweite Birne gleich im Mund."
+    ],
     "ages": [3, 99],
     "more": ["honig", "lieblingsessen", "beeren"]
   },
@@ -679,7 +887,11 @@
     "roll": 75,
     "id": "waehlerisch-beim-essen",
     "name": "wählerisch beim Essen",
-    "text": "{Er} schiebt die Hälfte an den Schüsselrand.",
+    "texts": [
+      "{Er} schiebt die Hälfte an den Schüsselrand.",
+      "Mag {er} etwas nicht, landet es heimlich beim Hund.",
+      "Brei mit Klumpen rührt {er} nicht an."
+    ],
     "ages": [3, 30],
     "more": ["abneigung"],
     "less": ["lieblingsessen"]
@@ -688,7 +900,10 @@
     "roll": 76,
     "id": "prahlt-gern",
     "name": "prahlt gern",
-    "text": "In {seinen} Geschichten ist jeder Fisch so lang wie ein Arm.",
+    "texts": [
+      "In {seinen} Geschichten ist jeder Fisch so lang wie ein Arm.",
+      "Was {er} erlebt hat, war immer größer, schneller und gefährlicher als bei anderen."
+    ],
     "ages": [10, 70],
     "more": ["erzaehlen", "wettstreit"],
     "against": ["bescheiden"]
@@ -697,7 +912,10 @@
     "roll": 77,
     "id": "schwindelt-manchmal",
     "name": "schwindelt manchmal",
-    "text": "{Er} schwindelt gern ein wenig und glaubt es am Ende selbst.",
+    "texts": [
+      "{Er} schwindelt gern ein wenig und glaubt es am Ende selbst.",
+      "Fragt man zweimal nach, erzählt {er} die Geschichte jedes Mal anders."
+    ],
     "ages": [5, 60],
     "more": ["streich", "erzaehlen"],
     "against": ["ehrlich"]
@@ -706,7 +924,10 @@
     "roll": 78,
     "id": "hoehenaengstlich",
     "name": "höhenängstlich",
-    "text": "Aufs Dach steigt {er} nicht, und wenn es hereinregnet.",
+    "texts": [
+      "Aufs Dach steigt {er} nicht, und wenn es hereinregnet.",
+      "Schon auf der dritten Sprosse einer Leiter werden {ihm} die Knie weich."
+    ],
     "ages": [10, 99],
     "less": ["bruch"],
     "against": ["klettert-gut"]
@@ -715,7 +936,10 @@
     "roll": 79,
     "id": "kraenklich",
     "name": "kränklich",
-    "text": "Jeder Schnupfen im Dorf kommt bei {ihm} vorbei.",
+    "texts": [
+      "Jeder Schnupfen im Dorf kommt bei {ihm} vorbei.",
+      "Wenn im Winter einer hustet, liegt {er} zwei Tage später im Bett."
+    ],
     "ages": [4, 99],
     "more": ["husten", "fieber", "bauch"],
     "less": ["wettstreit"],
@@ -725,7 +949,10 @@
     "roll": 80,
     "id": "friert-leicht",
     "name": "friert leicht",
-    "text": "{Er} trägt noch im Mai zwei Hemden übereinander.",
+    "texts": [
+      "{Er} trägt noch im Mai zwei Hemden übereinander.",
+      "Am Herd sitzt {er} so nah, dass der Ärmel manchmal qualmt."
+    ],
     "ages": [5, 99],
     "more": ["husten"]
   },
@@ -733,7 +960,10 @@
     "roll": 81,
     "id": "schnarcht",
     "name": "schnarcht",
-    "text": "{Er} schnarcht so laut, dass das Vieh nebenan unruhig wird.",
+    "texts": [
+      "{Er} schnarcht so laut, dass das Vieh nebenan unruhig wird.",
+      "Nachts schieben die anderen ihr Stroh so weit wie möglich von {ihm} weg."
+    ],
     "ages": [25, 99],
     "less": ["schlaf"]
   },
@@ -741,7 +971,10 @@
     "roll": 82,
     "id": "schlaeft-lang",
     "name": "schläft lang",
-    "text": "{Er} schläft gern lang. Ohne kräftiges Rütteln beginnt {sein} Tag nicht.",
+    "texts": [
+      "{Er} schläft gern lang. Ohne kräftiges Rütteln beginnt {sein} Tag nicht.",
+      "Den Hahn hört {er} jeden Morgen und dreht sich um."
+    ],
     "ages": [12, 45],
     "more": ["schlaf"],
     "less": ["muede"],
@@ -751,7 +984,10 @@
     "roll": 83,
     "id": "spricht-mit-tieren",
     "name": "spricht mit Tieren",
-    "text": "{Er} erzählt den Kühen, was {er} den Leuten nicht sagt.",
+    "texts": [
+      "{Er} erzählt den Kühen, was {er} den Leuten nicht sagt.",
+      "Beim Füttern hält {er} lange Reden, und die Schweine hören zu."
+    ],
     "ages": [5, 99],
     "more": ["lieblingstier"]
   },
@@ -759,7 +995,10 @@
     "roll": 84,
     "id": "sammelt-dinge",
     "name": "sammelt Dinge",
-    "text": "{Er} hebt glatte Steine, Federn und krumme Nägel auf.",
+    "texts": [
+      "{Er} hebt glatte Steine, Federn und krumme Nägel auf.",
+      "Unter {seinem} Stroh liegt ein Beutel mit Dingen, die nur für {ihn} einen Wert haben."
+    ],
     "ages": [4, 99],
     "more": ["muenzfund", "vogel"]
   },
@@ -767,14 +1006,20 @@
     "roll": 85,
     "id": "zaehlt-alles",
     "name": "zählt alles",
-    "text": "{Er} zählt Stufen, Schafe und Glockenschläge und weiß selbst nicht, warum.",
+    "texts": [
+      "{Er} zählt Stufen, Schafe und Glockenschläge und weiß selbst nicht, warum.",
+      "{Er} kann sagen, wie viele Pfähle der Zaun hat. Gefragt hat danach niemand."
+    ],
     "ages": [6, 99]
   },
   {
     "roll": 86,
     "id": "summt-staendig",
     "name": "summt ständig",
-    "text": "{Er} summt bei allem, was {er} tut, und merkt es nicht.",
+    "texts": [
+      "{Er} summt bei allem, was {er} tut, und merkt es nicht.",
+      "Man weiß immer, wo {er} ist, weil es dort leise brummt."
+    ],
     "ages": [4, 99],
     "more": ["musik"]
   },
@@ -782,14 +1027,20 @@
     "roll": 87,
     "id": "ordnungsliebend",
     "name": "ordnungsliebend",
-    "text": "Die Sicheln hängen bei {ihm} der Größe nach.",
+    "texts": [
+      "Die Sicheln hängen bei {ihm} der Größe nach.",
+      "Steht ein Krug am falschen Platz, findet {er} keine Ruhe."
+    ],
     "ages": [14, 99]
   },
   {
     "roll": 88,
     "id": "traeumt-mit-offenen-augen",
     "name": "träumt mit offenen Augen",
-    "text": "{Er} bleibt mitten auf dem Weg stehen und schaut den Wolken nach.",
+    "texts": [
+      "{Er} bleibt mitten auf dem Weg stehen und schaut den Wolken nach.",
+      "Man muss {ihn} oft zweimal rufen, weil {er} gerade woanders ist."
+    ],
     "ages": [5, 40],
     "more": ["traum"],
     "less": ["wettstreit"]
@@ -798,21 +1049,27 @@
     "roll": 89,
     "id": "linkshaendig",
     "name": "linkshändig",
-    "text": "{Er} mäht mit links, und neben {ihm} will deshalb niemand in der Reihe stehen.",
+    "texts": [
+      "{Er} mäht mit links, und neben {ihm} will deshalb niemand in der Reihe stehen.",
+      "{Er} nimmt den Löffel in die linke Hand, und manche Alten schauen dabei weg."
+    ],
     "ages": [8, 99]
   },
   {
     "roll": 90,
     "id": "redet-im-schlaf",
     "name": "redet im Schlaf",
-    "text": "{Er} redet im Schlaf, und das Haus hört morgens gern davon.",
+    "texts": [
+      "{Er} redet im Schlaf, und das Haus hört morgens gern davon.",
+      "Nachts führt {er} ganze Gespräche und weiß am Morgen nichts davon."
+    ],
     "ages": [5, 99]
   },
   {
     "roll": 91,
     "id": "auffallend-gross",
     "name": "auffallend groß",
-    "text": "{Er} stößt sich an jeder Tür den Kopf.",
+    "texts": ["{Er} stößt sich an jeder Tür den Kopf.", "In jeder Menge sieht man {ihn} zuerst."],
     "ages": [16, 60],
     "against": ["klein"]
   },
@@ -820,7 +1077,7 @@
     "roll": 92,
     "id": "klein",
     "name": "klein",
-    "text": "{Er} ist klein und wird oft unterschätzt.",
+    "texts": ["{Er} ist klein und wird oft unterschätzt.", "Im hohen Roggen verschwindet {er} ganz."],
     "ages": [16, 99],
     "against": ["auffallend-gross"]
   },
@@ -828,28 +1085,42 @@
     "roll": 93,
     "id": "rothaarig",
     "name": "rothaarig",
-    "text": "{Sein} rotes Haar sieht man über das ganze Feld.",
+    "texts": [
+      "{Sein} rotes Haar sieht man über das ganze Feld.",
+      "Man erkennt {ihn} von Weitem am roten Schopf.",
+      "Mit {seinen} roten Haaren findet man {ihn} in jedem Heuhaufen."
+    ],
     "ages": [1, 45]
   },
   {
     "roll": 94,
     "id": "sommersprossig",
     "name": "sommersprossig",
-    "text": "Im Sommer kommen die Sommersprossen, und im Winter bleibt die Hälfte da.",
+    "texts": [
+      "Im Sommer kommen die Sommersprossen, und im Winter bleibt die Hälfte da.",
+      "{Sein} Gesicht ist so voller Flecken, dass die Kleinen sie zu zählen versuchen.",
+      "Auf {seiner} Nase sitzen mehr Sommersprossen als Sterne am Himmel."
+    ],
     "ages": [3, 50]
   },
   {
     "roll": 95,
     "id": "frueh-ergraut",
     "name": "früh ergraut",
-    "text": "{Sein} Haar wurde grau, bevor {er} dreißig war.",
+    "texts": [
+      "{Sein} Haar wurde grau, bevor {er} dreißig war.",
+      "Fremde halten {ihn} für älter, weil das Haar schon grau ist."
+    ],
     "ages": [30, 55]
   },
   {
     "roll": 96,
     "id": "schmaechtig",
     "name": "schmächtig",
-    "text": "{Er} ist schmal, aber zäh.",
+    "texts": [
+      "{Er} ist schmal, aber zäh.",
+      "Der Wind könnte {ihn} umwerfen, sagen die Nachbarn. Bisher hat er es nicht geschafft."
+    ],
     "ages": [6, 99],
     "against": ["baerenstark"]
   },
@@ -857,14 +1128,22 @@
     "roll": 97,
     "id": "schaut-mit-grossen-augen",
     "name": "schaut mit großen Augen",
-    "text": "{Er} schaut jeden mit großen, wachen Augen an.",
+    "texts": [
+      "{Er} schaut jeden mit großen, wachen Augen an.",
+      "{Er} schaut so lange, bis der andere zuerst wegsieht.",
+      "Alles Neue bestaunt {er} lange und ganz still."
+    ],
     "ages": [0, 8]
   },
   {
     "roll": 98,
     "id": "laut",
     "name": "laut",
-    "text": "{Er} hat die kräftigste Stimme im Haus und benutzt sie.",
+    "texts": [
+      "{Er} hat die kräftigste Stimme im Haus und benutzt sie.",
+      "Wenn {er} ruft, hören es auch die auf dem nächsten Hof.",
+      "Flüstern hat {er} nie gelernt."
+    ],
     "ages": [0, 99],
     "against": ["wortkarg", "schuechtern"]
   },
@@ -872,7 +1151,11 @@
     "roll": 99,
     "id": "schlaeft-gut",
     "name": "schläft gut",
-    "text": "{Er} schläft, auch wenn nebenan gedroschen wird.",
+    "texts": [
+      "{Er} schläft, auch wenn nebenan gedroschen wird.",
+      "Einmal eingeschlafen, kann man {ihn} durchs ganze Dorf tragen.",
+      "Nicht einmal der Hahn bekommt {ihn} wach."
+    ],
     "ages": [0, 6],
     "more": ["schlaf"]
   },
@@ -880,7 +1163,11 @@
     "roll": 100,
     "id": "lacht-viel",
     "name": "lacht viel",
-    "text": "{Er} lacht jeden an, der sich über {ihn} beugt.",
+    "texts": [
+      "{Er} lacht jeden an, der sich über {ihn} beugt.",
+      "Ein Finger vor der Nase genügt, und {er} gluckst.",
+      "Morgens wacht {er} auf und lacht als Erstes."
+    ],
     "ages": [0, 3]
   }
 ]

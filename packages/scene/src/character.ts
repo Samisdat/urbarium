@@ -28,7 +28,7 @@ export type Whom = z.infer<typeof whomSchema>;
 const textSchema = whomSchema.extend({
     /** Stays, because the lives refer to it. */
     id: z.string().length(1),
-    /** With words like {er} or {sein} that change with man and woman, and {wer} for somebody else. */
+    /** With words like {er} or {sein} that change with man and woman, {wer} for somebody else and {gatte} for husband or wife. */
     text: z.string().min(1),
     needs: z.enum(['herkunft', 'geschwister', 'juengere', 'kinder-im-haus']).optional(),
     /** Somebody from another house takes part. */
@@ -58,7 +58,8 @@ const traitSchema = whomSchema.extend({
     roll: z.number().int().min(1).max(100),
     id,
     name: z.string().min(1),
-    text: z.string().min(1),
+    /** One way to say it for everybody who may have it in a village. */
+    texts: z.array(z.string().min(1)).min(2),
     /** Topics that become three times as likely, or a third. */
     more: z.array(id).default([]),
     less: z.array(id).default([]),

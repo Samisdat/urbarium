@@ -908,13 +908,13 @@
     "texts": [
       {
         "id": "a",
-        "text": "Abends sitzen die beiden noch eine Weile zusammen, wenn alle anderen schlafen.",
+        "text": "Abends sitzt {er} mit {gatte} noch eine Weile zusammen, wenn alle anderen schlafen.",
         "ages": [20, 99],
         "roles": ["mann", "frau"]
       },
       {
         "id": "b",
-        "text": "In der Ehe wird viel gelacht. Das war am Anfang nicht zu erwarten, denn die Eltern hatten sie ausgesucht.",
+        "text": "Mit {gatte} lacht {er} viel. Das war am Anfang nicht zu erwarten, denn die Eltern hatten die Heirat ausgemacht.",
         "ages": [20, 99],
         "roles": ["mann", "frau"]
       }
@@ -929,13 +929,13 @@
     "texts": [
       {
         "id": "a",
-        "text": "Die beiden reden seit Wochen nur über das Vieh.",
+        "text": "Mit {gatte} redet {er} seit Wochen nur über das Vieh.",
         "ages": [20, 99],
         "roles": ["mann", "frau"]
       },
       {
         "id": "b",
-        "text": "Beim Geld werden sie sich nie einig. Das halbe Dorf kann zuhören.",
+        "text": "Beim Geld wird {er} sich mit {gatte} nie einig. Das halbe Dorf kann zuhören.",
         "ages": [20, 99],
         "roles": ["mann", "frau"]
       }
@@ -1364,7 +1364,7 @@
           "ages": [20, 99],
           "roles": ["mann", "frau"]
         },
-        "echo": "Im Frühjahr ist {ihm} ein Huhn weggekommen. {Er} hält es für den Fuchs.",
+        "echo": "Im Frühjahr ist {ihm} ein Huhn weggekommen. {Er} glaubt, dass es der Fuchs geholt hat.",
         "sources": ["hirsch-1922-gericht"]
       },
       {

@@ -26,12 +26,16 @@ const WORDS = {
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** Puts the words for a man or a woman into a text of data/characters, and the name of somebody else. */
-export const spoken = (text: string, { sex }: Pick<Resident, 'sex'>, other = ''): string =>
+/** Who {wer} and {gatte} are. */
+type Names = Partial<Record<string, string>>;
+
+/** Puts the words for a man or a woman into a text of data/characters, and the names of others. */
+const spoken = (text: string, { sex }: Pick<Resident, 'sex'>, names: Names = {}): string =>
     text.replaceAll(/\{(\w+)\}/g, (whole, key: string) => {
         const small = key.toLowerCase();
-        const word = small === 'wer' ? other : WORDS[sex][small as keyof (typeof WORDS)['mann']];
-        if (word === undefined || word === '') return whole;
+        const words: Names = { ...WORDS[sex], ...names };
+        const word = words[small];
+        if (word === undefined) return whole;
         return small === key ? word : capital(word);
     });
 
@@ -60,7 +64,8 @@ export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): To
         if (found === undefined) return [];
         const other = all.find(({ id }) => id === tale.other);
         const { topic, text } = found;
-        return [{ topic, sentence: spoken(text.text, person, other?.name), sources: text.sources, other }];
+        const names = { wer: other?.name, gatte: all.find(({ id }) => id === person.spouse)?.name };
+        return [{ topic, sentence: spoken(text.text, person, names), sources: text.sources, other }];
     });
     const echoes = all.flatMap(other =>
         other.tales
@@ -73,7 +78,7 @@ export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): To
                 return [
                     {
                         topic: found.topic,
-                        sentence: spoken(echo, person, other.name),
+                        sentence: spoken(echo, person, { wer: other.name }),
                         sources: [],
                         other: isNamed ? other : undefined,
                     },
@@ -86,3 +91,11 @@ export function talesOf(scene: World, { person }: Pick<Neighbour, 'person'>): To
 
 export const traitsOf = ({ characters }: Pick<Scene, 'characters'>, { traits }: Resident): Trait[] =>
     traits.flatMap(key => characters.traits.find(({ id }) => id === key) ?? []);
+
+/** What somebody is like. Two people with the same trait get different words. */
+export const manners = (scene: World, { person }: Pick<Neighbour, 'person'>): string[] =>
+    traitsOf(scene, person).flatMap(({ id, texts }) => {
+        const same = scene.households.flatMap(({ residents }) => residents).filter(({ traits }) => traits.includes(id));
+        const text = texts[same.findIndex(other => other.id === person.id) % texts.length];
+        return text === undefined ? [] : [spoken(text, person)];
+    });
