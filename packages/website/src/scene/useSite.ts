@@ -39,5 +39,10 @@ export function useSite<T extends Site>(sites: readonly [T, ...T[]], view: ViewI
         },
         [onLeave, site.id, view]
     );
-    return { site, onSite };
+    /** For a view without a map to move. */
+    const onTurn = (id: string) => {
+        turnTo(sites, id);
+        onSite(id);
+    };
+    return { site, onSite, onTurn };
 }

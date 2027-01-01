@@ -51,3 +51,4 @@
 | [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Akzeptiert |
 | [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Akzeptiert |
 | [0049](0049-flurgaenger.md) | Ein Agent prüft und verbessert die Karte von selbst | Akzeptiert |
+| [0050](0050-wirtschaft.md) | Eine fünfte Ansicht zeigt, wer wovon lebt | Vorgeschlagen |

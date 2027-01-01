@@ -12,6 +12,8 @@ const count = z.number().int().positive().optional();
 /** A settlement whose farms no source counts. It is not on the map. */
 const settlementSchema = linkSchema.extend({
     settlement: text,
+    /** Whose farms they are, if that is why they give. */
+    lord: id.optional(),
     farms: z.strictObject({ bauer: count, 'grosser-bauer': count }),
 });
 
@@ -60,6 +62,9 @@ export function readDeliveries({ readAll, placeExists, lords, families }: Known)
         placeExists(to) || Object.hasOwn(lords, to) || families.some(family => family.id === to);
     const deliveries = readAll('deliveries', '.md', parseDelivery);
     const errors = deliveries.flatMap(({ id: delivery, from, to }) => [
+        ...('lord' in from && from.lord !== undefined && !Object.hasOwn(lords, from.lord)
+            ? [`deliveries/${delivery}: Grundherrn „${from.lord}“ gibt es nicht`]
+            : []),
         ...('place' in from && !placeExists(from.place)
             ? [`deliveries/${delivery}: Ort „${from.place}“ gibt es nicht`]
             : []),

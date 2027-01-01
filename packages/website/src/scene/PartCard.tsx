@@ -1,3 +1,4 @@
+import { BoardOf } from '../economy/Board.tsx';
 import { InfoCard } from '../map/InfoCard.tsx';
 import { LinkButton, SourceList, Up } from './cardParts.tsx';
 import { farmlandOf } from './farmland.ts';
@@ -160,6 +161,7 @@ export function PartCard({ part, world }: { part: Part; world: CardWorld }) {
                     toName={host.name}
                 />
             )}
+            <BoardOf id={part.id} />
             <p>{part.reason}</p>
             {lines.map(line => (
                 <p key={line}>{line}</p>

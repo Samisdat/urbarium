@@ -20,12 +20,12 @@ export interface Share {
     earned: Pay[];
 }
 
-const total = (pays: readonly Pay[]) => pays.reduce((sum, { tonnes }) => sum + tonnes, 0);
+export const total = (pays: readonly Pay[]) => pays.reduce((sum, { tonnes }) => sum + tonnes, 0);
 const isHome = ({ kind }: Part) => kind === 'hof' || kind === 'pfarrhof' || kind === 'rittersitz';
-const rankOf = ({ kind, rank }: Part) => rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter');
-const peopleOf = (part: Part) => (part.kind === 'rittersitz' ? PEOPLE.rittersitz : FARMS[rankOf(part)].people);
+export const rankOf = ({ kind, rank }: Part) => rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter');
+export const peopleOf = (part: Part) => (part.kind === 'rittersitz' ? PEOPLE.rittersitz : FARMS[rankOf(part)].people);
 
-function horsesOf(part: Part, { homes }: World): number {
+export function horsesOf(part: Part, { homes }: World): number {
     const own = part.kind === 'rittersitz' ? 0 : part.team === undefined ? FARMS[rankOf(part)].horses : 1;
     return own + (homes.find(({ id }) => id === part.id)?.estate === undefined ? 0 : MOUNTS.horses);
 }

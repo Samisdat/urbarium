@@ -1,0 +1,127 @@
+/** How many grains one seed brings. */
+export const HARVESTS = [
+    { id: 'schlecht', name: 'schlecht', grains: 3 },
+    { id: 'mittel', name: 'mittel', grains: 4 },
+    { id: 'gut', name: 'gut', grains: 5 },
+] as const;
+export type Harvest = (typeof HARVESTS)[number]['id'];
+
+export interface Entry {
+    name: string;
+    amount: number;
+}
+
+export type GrainKind =
+    | 'ernte'
+    | 'lieferung'
+    | 'gewerk'
+    | 'lohn'
+    | 'saat'
+    | 'zehnt'
+    | 'abgabe'
+    | 'zahlung'
+    | 'essen'
+    | 'pferde';
+export interface GrainEntry extends Entry {
+    kind: GrainKind;
+}
+
+export interface Flow<T extends Entry = Entry> {
+    in: readonly T[];
+    out: readonly T[];
+}
+
+/** Three purses that are kept apart: the village, the farm of the lord and the knights. */
+export type Till = 'dorf' | 'hof' | 'ritter';
+
+/** One household with its four accounts. */
+export interface Book {
+    /** Id of the part in the scene. */
+    id: string;
+    name: string;
+    till: Till;
+    /** What kind of house it is, and the key to the reasons of its numbers. */
+    house: string;
+    rank: string;
+    craft?: string;
+    isCottage: boolean;
+    people: number;
+    animals: { pferd: number; rind: number; schwein: number; schaf: number };
+    /** Tonnes. Only the grain depends on the harvest. */
+    grain: Record<Harvest, Flow<GrainEntry>>;
+    herd: Flow;
+    /** Pence. */
+    money: Flow;
+    /** Pence for the lord of the land. */
+    rent: number;
+    /** Days of all hands, and what they go to. */
+    work: { all: number; days: readonly Entry[] };
+}
+
+export type Good = 'korn' | 'vieh' | 'geld' | 'arbeit';
+export type NodeId = 'zehntherr' | 'hoefe' | 'graf' | 'hof' | 'ritter' | 'dorf' | 'grundherr' | 'aussen';
+
+export interface Node {
+    id: NodeId;
+    name: string;
+    /** Small print below the name. */
+    note: string;
+    /** The house whose book opens, or nothing for the village and everybody outside. */
+    book?: string;
+    isOpen: boolean;
+}
+
+/** Something that goes from one to another every year. */
+export interface Stream {
+    from: NodeId;
+    to: NodeId;
+    good: Good;
+    /** What it is for. */
+    what: string;
+    /** Tonnes, pence or days. */
+    amount: Record<Harvest, number>;
+    /** Nobody is known for the other end. */
+    isOpen?: boolean;
+}
+
+export interface Reason {
+    title: string;
+    reason: string;
+    sources: readonly string[];
+}
+
+/** The economy of one village (ADR 0050). */
+export interface Ledger {
+    village: string;
+    books: readonly Book[];
+    /** Farms that have no balance yet, with the tonnes they pay for crafts all the same. */
+    missing: readonly Entry[];
+    nodes: readonly Node[];
+    streams: readonly Stream[];
+    /** Days of paid work that cottagers look for outside. */
+    open: Record<Harvest, number>;
+    /** Why the numbers are what they are, by kind of house. */
+    reasons: Readonly<Record<string, readonly Reason[]>>;
+}
+
+export const sumOf = (entries: readonly Entry[]) => entries.reduce((total, { amount }) => total + amount, 0);
+export const restOf = (flow: Flow) => sumOf(flow.in) - sumOf(flow.out);
+export const freeDays = ({ work }: Book) => work.all - sumOf(work.days);
+
+const IN: readonly GrainKind[] = ['ernte', 'lieferung', 'gewerk', 'lohn'];
+/** Tonnes of one or more kinds, whatever side they stand on. */
+export const grainOfKind = (flow: Flow<GrainEntry>, ...kinds: readonly GrainKind[]) =>
+    sumOf([...flow.in, ...flow.out].filter(({ kind }) => kinds.includes(kind)));
+
+/** What people and horses need, what is there for it, and what paid work in the village adds. */
+export function coverOf({ grain }: Book, harvest: Harvest) {
+    const flow = grain[harvest];
+    const need = grainOfKind(flow, 'essen', 'pferde');
+    const wage = grainOfKind(flow, 'lohn');
+    const have =
+        grainOfKind(flow, ...IN.filter(kind => kind !== 'lohn')) -
+        sumOf(flow.out.filter(({ kind, name }) => !['essen', 'pferde'].includes(kind) && name !== WAGES));
+    return { need, have: Math.max(0, have), wage };
+}
+/** Comes last, because nobody pays wages from grain he needs himself. */
+export const WAGES = 'Lohn für Kötter';

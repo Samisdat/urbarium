@@ -1,6 +1,7 @@
 import { styled } from '@linaria/react';
 import { lazy, Suspense } from 'react';
 
+import { EconomyView } from '../economy/EconomyView.tsx';
 import { MapView } from '../map/MapView.tsx';
 import { ViewSwitch } from './ViewSwitch.tsx';
 
@@ -43,14 +44,26 @@ interface StageProps {
     onSelect: (selection: Selection) => void;
     isListOpen: boolean;
     onToggleList: () => void;
+    /** Turns to another village without a map. */
+    onTurn: (site: string) => void;
+    onClose: () => void;
 }
 
-/** One place, four views of it (ADR 0040). */
-export function Stage({ view, onChangeView, isListOpen, onToggleList, ...map }: StageProps) {
+/** One place, five views of it (ADR 0040 and 0050). */
+export function Stage({ view, onChangeView, isListOpen, onToggleList, onTurn, onClose, ...map }: StageProps) {
     const waiting = <Waiting>Die Schrägsicht wird geladen.</Waiting>;
     return (
         <Frame>
-            {view === 'schraeg' ? (
+            {view === 'wirtschaft' && (
+                <EconomyView
+                    onSelect={map.onSelect}
+                    onClose={onClose}
+                    onTurn={onTurn}
+                    selected={map.selected}
+                    sites={map.sites}
+                />
+            )}
+            {view === 'schraeg' && (
                 <Suspense fallback={waiting}>
                     {map.scene === undefined ? (
                         waiting
@@ -63,7 +76,8 @@ export function Stage({ view, onChangeView, isListOpen, onToggleList, ...map }: 
                         />
                     )}
                 </Suspense>
-            ) : (
+            )}
+            {view !== 'schraeg' && view !== 'wirtschaft' && (
                 <MapView
                     {...map}
                     key={view}

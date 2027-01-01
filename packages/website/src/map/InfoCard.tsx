@@ -17,7 +17,8 @@ export interface Selection {
         | 'village'
         | 'entry'
         | 'land'
-        | 'resident';
+        | 'resident'
+        | 'book';
     id: string;
 }
 

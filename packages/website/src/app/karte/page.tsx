@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { loadDataset } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 
+import { ledgerOf } from '../../economy/ledger.ts';
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
 import { worksOf } from '../../scene/labour.ts';
@@ -51,6 +52,7 @@ export default function MapPage() {
         deliveries,
         purses,
         crafts,
+        means,
         almanac,
         villages,
         errors,
@@ -85,6 +87,7 @@ export default function MapPage() {
                 worksOf(scene, deliveries, crafts),
                 moneyOf(scene, purses, names),
             ]),
+            ledger: ledgerOf(scene, { deliveries, crafts, means, purses, lords }, village),
         };
     });
     if (first === undefined) throw new Error('no village has a scene');

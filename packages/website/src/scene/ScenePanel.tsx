@@ -23,7 +23,7 @@ export interface Witness {
     link: string;
 }
 
-const TEXT: Record<Exclude<ViewId, 'karte'>, { title: string; text: string }> = {
+const TEXT: Record<Exclude<ViewId, 'karte' | 'wirtschaft'>, { title: string; text: string }> = {
     luftbild: {
         title: 'Luftbild',
         text: 'So kann es von oben ausgesehen haben: gerechnet, kein Foto. Häuser, Zäune, Felder und Bäume sind erfunden, wo keine Quelle etwas sagt. Was belegt ist, zeigt der Plan.',
@@ -62,7 +62,7 @@ const readable = (id: string) =>
         .replaceAll('sued', 'süd');
 
 interface ScenePanelProps {
-    view: Exclude<ViewId, 'karte'>;
+    view: Exclude<ViewId, 'karte' | 'wirtschaft'>;
     scene: Scene | undefined;
     hasFailed: boolean;
     witnesses: readonly Witness[];

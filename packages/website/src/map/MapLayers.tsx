@@ -16,7 +16,7 @@ import type { Line, Place } from '@urbarium/data';
 import type { Scene } from '@urbarium/scene';
 
 export interface MapContent {
-    view: Exclude<ViewId, 'schraeg'>;
+    view: Exclude<ViewId, 'schraeg' | 'wirtschaft'>;
     sites: Sites;
     /** Undefined until it is loaded, and on the map, which does not need it. */
     scene: Scene | undefined;

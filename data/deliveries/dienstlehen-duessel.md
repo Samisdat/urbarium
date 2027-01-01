@@ -4,6 +4,7 @@ good: korn
 tonnes: 3.5
 from:
   settlement: zwei Höfen des Grafen von Berg
+  lord: grafen-von-berg
   farms: { grosser-bauer: 2 }
   reason: Ein Dienstlehen hatte oft etwa drei Hufen. Mit 13 ha je Hufe sind das rund 40 ha, in unserem Modell zwei große Höfe. Welche es waren und wo sie lagen, ist unbekannt.
   sources: [mittelalter-lexikon-ministerialen]

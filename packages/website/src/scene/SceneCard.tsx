@@ -1,3 +1,4 @@
+import { BookCard } from '../economy/BookCard.tsx';
 import { InfoCard } from '../map/InfoCard.tsx';
 import { AlmanacText, Links } from './cardParts.tsx';
 import { stripOf } from './field.ts';
@@ -53,6 +54,7 @@ export function SceneCard({ selected, scene, villages, ...rest }: SceneCardProps
     const { kind, id } = selected;
     const key = `${kind} ${id}`;
     if (kind === 'entry') return <EntryCard {...{ key, id, world }} />;
+    if (kind === 'book') return <BookCard {...{ key, id, world }} />;
     if (kind === 'land') return <LandCard {...{ key, id, world }} />;
     if (kind === 'village') return <VillageCard {...{ key, world }} />;
     if (kind === 'resident') return <Neighbour {...{ key, id, world }} />;

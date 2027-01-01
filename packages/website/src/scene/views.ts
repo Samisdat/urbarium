@@ -1,12 +1,13 @@
 import type { Bounds } from '@urbarium/grid';
 import type { Position } from '@urbarium/scene';
 
-/** The four views (ADR 0040). The name is part of the address. */
+/** The five views (ADR 0040 and 0050). The name is part of the address. */
 export const VIEWS = [
     { id: 'karte', name: 'Karte' },
     { id: 'luftbild', name: 'Luftbild' },
     { id: 'schraeg', name: 'Schräg' },
     { id: 'plan', name: 'Plan' },
+    { id: 'wirtschaft', name: 'Wirtschaft' },
 ] as const;
 export type ViewId = (typeof VIEWS)[number]['id'];
 
