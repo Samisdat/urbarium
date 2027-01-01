@@ -30,6 +30,7 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 | 18 | [Landnutzung](18-landnutzung.md) | Rechnen | je Blatt | 01, 02, 04, 05, 10, 11, 12, 16 |
 | 19 | [Szene](19-szene.md) | Rechnen | je Blatt | 01 bis 18 |
 | 20 | [Wirtschaft prüfen](20-pruefung.md) | Rechnen | je Blatt | 15, 18, 19 |
+| 21 | [Bewohner](21-bewohner.md) | Rechnen | je Blatt | 19, 20 |
 
 - **Rechnen** heißt: Gleiche Eingaben ergeben gleiche Dateien.
 - **Lesen** heißt: Welche Quellen in welcher Reihenfolge durchgesehen werden,
@@ -42,7 +43,8 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 1. **Nur bauen, was vorher fertig ist.** „Braucht“ nennt die Schritte, deren
    Ergebnis vorliegen muss.
 2. **Belegtes vor Ergänztem.** Bis Schritt 15 ist alles belegt, erschlossen
-   oder aus Messdaten berechnet. Lücken schließt erst Schritt 16.
+   oder aus Messdaten berechnet. Lücken schließt erst Schritt 16,
+   Menschen erfindet erst Schritt 21.
 3. **Korrekturen liegen getrennt.** Berechnetes entsteht bei jedem Lauf neu.
    Eine Korrektur von Hand steht mit Begründung in einer eigenen Datei in
    `data/fixes` und wird danach angewendet.

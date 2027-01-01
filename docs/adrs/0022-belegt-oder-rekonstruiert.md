@@ -14,7 +14,7 @@ und was Rekonstruktion ist.
 Meine Vorgabe am 2026-12-24: Intern unterscheide ich genau, für Nutzer breche ich
 es herunter.
 
-### Intern: sechs Arten
+### Intern: sieben Arten
 
 | Art | Bedeutung | Beispiel | Geregelt in |
 | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ es herunter.
 | zurückgeschrieben | Aus viel jüngerer Zeit auf 1300 übertragen | Weiler und Wege der Karte von 1846 | dieser ADR |
 | hochgerechnet | Es gab es sicher, die Stelle ist unbekannt | Köhlerei, Fischteich | ADR 0020 |
 | ergänzt | So sah es üblicherweise aus | Häuser eines Dorfs, Strohdächer | dieser ADR |
+| erfunden | Könnte so gewesen sein, keine Quelle nennt es | Name und Leben eines Bauern | ADR 0039 |
 | weggelassen | Heute da, damals nicht | Kalktagebau, Autobahn | ADR 0021 |
 
 - Die Art berechnet der Build, niemand trägt sie ein.

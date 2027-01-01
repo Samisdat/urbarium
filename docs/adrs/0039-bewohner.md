@@ -1,6 +1,6 @@
 # ADR 0039: Jeder Bewohner hat einen Namen und ein Leben
 
-Datum: 2026-12-28 · Status: Vorgeschlagen
+Datum: 2026-12-28 · Status: Akzeptiert
 
 ## Kontext
 
@@ -43,7 +43,7 @@ Personen.
 | Muss es gegeben haben | seine Mutter, Name unbekannt | erschlossen |
 | Könnte so gewesen sein | sie hieß Hadwig | erfunden |
 
-- **„Erfunden“ ist eine neue Art** neben den sechs aus ADR 0022. Für Nutzer bleibt
+- **„Erfunden“ ist eine neue Art** neben den sechs anderen aus ADR 0022. Für Nutzer bleibt
   es bei „Belegt“ und „Rekonstruiert“.
 - **Die Kennzeichnung steht an der Angabe**, nicht nur an der Person: „Hadwig, Name
   erfunden“.
@@ -122,14 +122,13 @@ Was vor 1250 belegt ist, gilt um 1300 als Annahme, solange nichts dagegen sprich
 
 ## Konsequenzen
 
-- ADR 0022 bekommt eine siebte Art, wenn dieses ADR angenommen ist.
+- ADR 0022 hat eine siebte Art, „erfunden“.
 - ADR 0030 gilt weiter für `data/people`. Dort steht nur Belegtes und Erschlossenes.
 - Schritt 16 erfindet weiter keine Personen. Bewohner brauchen die fertigen Höfe
   und kommen danach.
-- Zuerst entsteht ein Prototyp nur für Düssel (#123). Er entscheidet, ob
-  daraus ein eigener Schritt wird.
-- Der Prototyp prüft auch die Regeln zum Alltag. Dafür braucht er einen
-  Festkalender für das Kirchspiel und eine Liste von Dingen je Stand.
+- Der Prototyp für Düssel (#123) hat entschieden: Die Bewohner sind
+  [Schritt 21](../steps/21-bewohner.md).
+- Die Regeln zum Alltag stehen seit dem Prototyp in ADR 0048.
 
 ## Stand des Prototyps
 

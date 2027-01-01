@@ -16,7 +16,7 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 
 ## Entscheidung
 
-- **20 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
+- **21 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
   Die Anleitungen stehen in [`docs/steps`](../steps/README.md), eine Datei je
   Schritt, alle gleich aufgebaut.
 - **Der Wald entsteht in zwei Schritten.** Schritt 5 sammelt Hinweise. Schritt
