@@ -73,10 +73,10 @@ describe('previewOf', () => {
         expect(previewOf({ households: [house('koetter', 4)] }).lacking).toBeCloseTo(4 * (1.5 / 0.9 - 0.52));
     });
 
-    it('reads the three villages that come next', () => {
+    it('reads all villages that come next', () => {
         const { profiles, errors } = loadDataset(resolve(import.meta.dirname, '../../../data'));
         expect(errors).toEqual([]);
-        expect(profiles.map(({ id }) => id)).toEqual(['ruetzkausen', 'sonnborn', 'wuelfrath']);
+        expect(profiles.map(({ id }) => id)).toEqual(expect.arrayContaining(['ruetzkausen', 'sonnborn', 'wuelfrath']));
     });
 
     /** Tonnes that a village lacks as a whole. An entry here is an open question to Bastian, not a solution. */

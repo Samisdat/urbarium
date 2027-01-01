@@ -22,7 +22,7 @@ const assumed = places.filter(({ residents }) => residents?.statement.references
 const tonnes = (value: number) => value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
 const planned = profiles.map(profile => {
     const { households, left, lacking } = previewOf(profile);
-    return `${profile.name}: ${households} Haushalte, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
+    return `${profile.name}: ${households} ${households === 1 ? 'Haushalt' : 'Haushalte'}, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
 });
 process.stdout.write(
     `${places.length} Orte, ${roads.length} Straßen, ${trade.length} Handelsbelege, ${houses.length} Häuser, ${people.length} Personen, ${families.length} Familien, ${lines.length} Linien, ${areas.length} Flächen und ${findings.usages.length + findings.activities.length} Befunde geprüft, alles in Ordnung\n` +

@@ -68,7 +68,7 @@ export function previewOf({ households }: Pick<Profile, 'households'>) {
     return {
         households: sum(households.map(({ count }) => count)),
         left: sum(rests.filter(rest => rest > 0)),
-        lacking: -sum(rests.filter(rest => rest < 0)),
+        lacking: sum(rests.filter(rest => rest < 0).map(rest => -rest)),
     };
 }
 
