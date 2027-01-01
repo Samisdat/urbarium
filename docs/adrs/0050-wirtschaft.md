@@ -1,6 +1,6 @@
 # ADR 0050: Eine fünfte Ansicht zeigt, wer wovon lebt
 
-Datum: 2027-01-01 · Status: Vorgeschlagen
+Datum: 2027-01-01 · Status: Akzeptiert
 
 ## Kontext
 
