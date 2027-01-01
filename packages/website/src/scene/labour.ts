@@ -1,7 +1,7 @@
 import { FARMS, MOUNTS, PERSON, WAGE } from '@urbarium/data';
 import { LIVESTOCK, PEOPLE } from '@urbarium/scene';
 
-import { tithesIn } from './barn.ts';
+import { MIDDLING, tithesIn } from './barn.ts';
 import { balancesOf } from './supply.ts';
 
 import type { Barn } from './barn.ts';
@@ -13,6 +13,10 @@ export interface World extends Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'man
     hasCommonHerd?: boolean;
     /** Only where the manor gathers the tithe. */
     barn?: Barn;
+    /** Tonnes that neighbours bring to a workshop of this village. */
+    orders?: readonly { trade: Craft['trade']; tonnes: number }[];
+    /** Tonnes of wages that go to cottagers of neighbours and that come from there, by the grains of one seed. */
+    abroad?: Readonly<Record<number, { paid: number; earned: number }>>;
 }
 
 interface Pay {
@@ -27,7 +31,7 @@ export interface Share {
     earned: Pay[];
 }
 
-export const total = (pays: readonly Pay[]) => pays.reduce((sum, { tonnes }) => sum + tonnes, 0);
+export const total = (pays: readonly Pick<Pay, 'tonnes'>[]) => pays.reduce((sum, { tonnes }) => sum + tonnes, 0);
 const isHome = ({ kind }: Part) => kind === 'hof' || kind === 'pfarrhof' || kind === 'rittersitz';
 export const rankOf = ({ kind, rank }: Part) => rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter');
 export const peopleOf = (part: Part) => (part.kind === 'rittersitz' ? PEOPLE.rittersitz : FARMS[rankOf(part)].people);
@@ -68,11 +72,24 @@ export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
         }),
         earned: costs.flatMap(({ craft, holder, by }) => {
             if (holder === undefined) return [];
-            const all = 'outside' in craft.pay ? craft.pay.outside : by.reduce((sum, { tonnes }) => sum + tonnes, 0);
+            const all = total(
+                'outside' in craft.pay
+                    ? [{ tonnes: craft.pay.outside }]
+                    : [...by, ...(world.orders ?? []).filter(({ trade }) => trade === craft.trade)]
+            );
             const part = (id === holder ? 1 - craft.rent : 0) + (id === world.manor?.id ? craft.rent : 0);
             return part === 0 ? [] : [{ craft: craft.name, tonnes: all * part }];
         }),
     }));
+}
+
+/** Days a year that somebody has to spend on his craft, more if more people come. */
+export function craftDaysOf(world: World, craft: Craft): number {
+    const { days } = craft;
+    if (typeof days === 'number') return days;
+    // Nobody pays himself, but the workshop of the lord keeps its part.
+    const earned = total(sharesOf(world, [craft]).flatMap(share => share.earned));
+    return (earned * 1000) / days.perDay;
 }
 
 /** The tithe of everybody but the manor, if it gathers it. */
@@ -113,16 +130,29 @@ export function labourOf(world: World, deliveries: readonly Delivery[], crafts: 
     const employers = houses.filter(({ isCottage, canPay, left }) => !isCottage && canPay && left > 0);
     const surplus = employers.reduce((sum, { left }) => sum + left, 0);
     const met = all === 0 ? 0 : Math.min(1, surplus / WAGE / all);
+    const spent = all * met * WAGE;
+    const { paid, earned } = world.abroad?.[grains ?? MIDDLING] ?? { paid: 0, earned: 0 };
+    const open = all * (1 - met) - earned / WAGE;
+    const shareOf = (days: number) => (all === 0 ? 0 : days / all);
     return {
         houses,
         needed: all,
-        open: all * (1 - met),
-        /** Tonnes that each employer spends on wages. */
+        open,
+        /** Tonnes that the village could still pay for work. */
+        spare: surplus - spent - paid,
+        /** Tonnes that each employer spends on wages, in the village and for cottagers of neighbours. */
         wages: employers.map(({ id, left }) => ({
             id,
-            tonnes: surplus === 0 ? 0 : (left / surplus) * all * met * WAGE,
+            tonnes: (left / surplus) * spent,
+            abroad: (left / surplus) * paid,
         })),
-        cottages: needed.map(({ id, days }) => ({ id, here: days * met, open: days * (1 - met) })),
+        /** Days that each cottager is paid for here and with neighbours, and those without an employer. */
+        cottages: needed.map(({ id, days }) => ({
+            id,
+            here: days * met,
+            abroad: (shareOf(days) * earned) / WAGE,
+            open: shareOf(days) * open,
+        })),
     };
 }
 
@@ -150,10 +180,13 @@ export function worksOf(
                     : [
                           `Gibt im Jahr ${total(paid) < 0.05 ? 'etwas' : `etwa ${tonnes(total(paid))} t`} Korn ab: ${paid.map(({ craft }) => craft).join(', ')}. Angenommen.`,
                       ]),
-                ...(work === undefined || work.here + work.open < 5
+                ...(work === undefined || work.here + work.abroad + work.open < 5
                     ? []
                     : [
-                          `Braucht dazu rund ${days(work.here + work.open)} Tage Lohnarbeit im Jahr. Im Dorf gibt es davon etwa ${days(work.here)}. Gerechnet.`,
+                          `Braucht dazu rund ${days(work.here + work.abroad + work.open)} Tage Lohnarbeit im Jahr. Im Dorf gibt es davon etwa ${days(work.here)}. Gerechnet.`,
+                          ...(work.abroad < 5
+                              ? []
+                              : [`Bei Nachbarn arbeitet er rund ${days(work.abroad)} Tage. Angenommen.`]),
                           ...(work.open < 5 ? [] : [`Arbeitgeber offen für rund ${days(work.open)} Tage.`]),
                       ]),
             ],

@@ -105,6 +105,49 @@ const labelOf = ({ good, amount, what }: Arrow): string => {
     return amountOf(good, amount).replace('Pfennige', 'Pf');
 };
 
+const Links = styled.ul`
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.35rem 0;
+        border-top: 1px solid var(--yarn-gilt);
+    }
+
+    small {
+        display: block;
+        font-size: 1rem;
+    }
+`;
+
+/** Five minutes are as exact as the guess behind them. */
+const walkOf = (minutes: number) => `zu Fuß etwa ${Math.round(minutes / 5) * 5} Minuten`;
+
+/** Who from the village goes where, and who comes here. */
+function Neighbours() {
+    const { ledger, harvest } = useEconomy();
+    const shown = ledger.links.filter(({ amount }) => amount[harvest] >= 0.05);
+    if (shown.length === 0) return null;
+    return (
+        <>
+            <h2>Nachbarn</h2>
+            <p>
+                Gerechnet, nicht überliefert: Jeder geht zur nächsten Mühle und zum nächsten Schmied. Kötter suchen
+                Arbeit bis eine Stunde weit. Es fehlen noch viele Höfe dazwischen, das Ergebnis ist vorläufig.
+            </p>
+            <Links>
+                {shown.map(({ village, isOut, good, what, amount, minutes }) => (
+                    <li key={`${village} ${what} ${isOut}`}>
+                        {what} {isOut ? 'nach' : 'aus'} {village}: {amountOf(good, amount[harvest])}
+                        <small>{walkOf(minutes)}</small>
+                    </li>
+                ))}
+            </Links>
+        </>
+    );
+}
+
 function Arrows({ arrows, height }: { arrows: readonly Arrow[]; height: number }) {
     return (
         <svg
@@ -212,6 +255,7 @@ export function Tills({ onOpen }: { onOpen: (id: string) => void }) {
                     : `Die Kötter von ${village} suchen noch Lohnarbeit für rund ${count(wanted)} Tage im Jahr. Wer sie bezahlt, ist offen.`}{' '}
                 Tippe auf einen dunklen Kasten.
             </p>
+            <Neighbours />
         </>
     );
 }

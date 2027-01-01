@@ -11,7 +11,7 @@ export interface Barn {
 }
 
 /** A middling year, for which the tonnes of the houses around are given. */
-const MIDDLING = 4;
+export const MIDDLING = 4;
 
 /** What comes in and goes on. All of it follows the harvest. */
 export function tithesIn({ around, tonnes, kept }: Barn, hectares: readonly number[], grains = MIDDLING) {

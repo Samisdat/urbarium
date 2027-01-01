@@ -24,8 +24,8 @@ const craftSchema = z.strictObject({
     ]),
     /** The part of the pay that goes to the manor, because the workshop is its own. */
     rent: z.number().min(0).max(1).default(0),
-    /** Days a year that the work takes. */
-    days: z.number().int().positive(),
+    /** Days a year that the work takes, or kilograms of pay for one day, where more customers mean more days. */
+    days: z.union([z.number().int().positive(), z.strictObject({ perDay: kilograms })]),
     occurrence: linkSchema.refine(({ sources }) => sources.length > 0, 'das Vorkommen braucht eine Quelle'),
     amount: linkSchema,
 });

@@ -6,6 +6,13 @@ export const HARVESTS = [
 ] as const;
 export type Harvest = (typeof HARVESTS)[number]['id'];
 
+/** The same for every harvest. */
+export const forHarvests = <T>(make: (grains: number, harvest: Harvest) => T): Record<Harvest, T> => ({
+    schlecht: make(HARVESTS[0].grains, 'schlecht'),
+    mittel: make(HARVESTS[1].grains, 'mittel'),
+    gut: make(HARVESTS[2].grains, 'gut'),
+});
+
 export interface Entry {
     name: string;
     amount: number;
@@ -87,6 +94,20 @@ export interface Stream {
     isOpen?: boolean;
 }
 
+/** What a village has to do with another one. */
+export interface Link {
+    /** The other village. */
+    village: string;
+    /** Somebody goes there, or they come from there. */
+    isOut: boolean;
+    good: Good;
+    what: string;
+    /** Tonnes or days. */
+    amount: Record<Harvest, number>;
+    /** On foot, one way. */
+    minutes: number;
+}
+
 export interface Reason {
     title: string;
     reason: string;
@@ -103,6 +124,8 @@ export interface Ledger {
     books: readonly Book[];
     nodes: readonly Node[];
     streams: readonly Stream[];
+    /** Who works for whom across the borders of the village (ADR 0052). */
+    links: readonly Link[];
     /** Days of paid work that cottagers look for outside. */
     open: Record<Harvest, number>;
     /** Why the numbers are what they are, by kind of house. */

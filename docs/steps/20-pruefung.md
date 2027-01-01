@@ -313,6 +313,25 @@ und der maschinell. Die Beträge sind am Scan zu prüfen.
 - **Drei Vormittage pflügen** fünf Hufen, **sechs Tage mähen** fünf Leute mit zwei weiteren.
 - **Malz** liefert der Hof, dazu jeder der fünf. Es ist nicht gerechnet, weil das Maß Sester hier offen ist.
 
+## Probe von Hand: Nachbarschaft
+
+Seit dem 2.1.2027 rechnet das Modell die fünf Dörfer zusammen ([ADR 0052](../adrs/0052-nachbarschaft.md)). Die
+Tabellen oben gelten für jedes Dorf allein. Vorläufig, denn die meisten Höfe dazwischen fehlen noch.
+
+| Von | Nach | Wofür | Menge im mittleren Jahr | Weg |
+| --- | --- | --- | --- | --- |
+| Wülfrath | Düssel | Mühle | 1,1 t | 50 Minuten |
+| Rützkausen | Düssel | Mühle | 0,8 t | 100 Minuten |
+| Schöller | Düssel | Mühle und Schmied | 1,1 t | 50 Minuten |
+| Rützkausen | Wülfrath | Schmied | 0,3 t | 55 Minuten |
+| Wülfrath | Düssel | Tagelohn | 13 Tage | 50 Minuten |
+
+- **Im mittleren Jahr findet jeder Kötter Arbeit.** In Wülfrath fehlten vorher 67 Tage.
+- **Düssel gewinnt am meisten:** 3,0 t übrig statt 0,1 t. Der Mahllohn kommt aus drei Dörfern, die Hälfte geht an den
+  Hof zu Düssel. Der Müller arbeitet dafür 271 Tage im Jahr.
+- **Sonnborn liegt für sich,** der nächste Nachbar ist Düssel, gut eine Stunde entfernt. Es hat Mühle und Schmied selbst.
+- **Im schlechten Jahr hilft kein Nachbar,** weil dann niemand Korn für Lohn übrig hat.
+
 ## Probe von Hand: Gewerke und Tagelohn
 
 Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird in Korn.

@@ -4,10 +4,13 @@
       "tonnes": 0.11
     },
     "kotten-bach": {
-      "days": 12
+      "days": 20
     },
     "kotten-ost-2": {
       "days": 2
+    },
+    "kotten-sued": {
+      "days": 21
     },
     "haus-duessel": {
       "tonnes": 0.35
@@ -34,29 +37,18 @@
       "days": 2
     },
     "sonnborn-koetter-1": {
-      "days": 54
+      "days": 7
     },
     "sonnborn-koetter-3": {
       "days": 1
     }
   },
   "wuelfrath": {
-    "lohnarbeit": {
-      "days": 67
-    },
     "wuelfrath-koetter-1": {
-      "tonnes": 0.08,
-      "days": 38
-    },
-    "wuelfrath-koetter-2": {
-      "tonnes": 0.09
+      "days": 13
     },
     "wuelfrath-koetter-3": {
-      "tonnes": 0.06,
-      "days": 4
-    },
-    "wuelfrath-koetter-4": {
-      "tonnes": 0.11
+      "days": 17
     }
   }
 }

@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from 'react';
 import type { Selection } from '../map/InfoCard.tsx';
 import type { ViewId } from '../scene/views.ts';
 import type { Harvest, Ledger } from './book.ts';
-import type { Outlined } from './outline.ts';
+import type { Outlined } from './region.ts';
 
 /** From the region to the village. The book of a house opens as a card. */
 type Level = 'region' | 'dorf';

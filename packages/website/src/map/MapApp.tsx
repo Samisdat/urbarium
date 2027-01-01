@@ -17,7 +17,7 @@ import { useList } from './useList.ts';
 import { useSelection } from './useSelection.ts';
 
 import type { Ledger } from '../economy/book.ts';
-import type { Outlined } from '../economy/outline.ts';
+import type { Outlined } from '../economy/region.ts';
 import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';

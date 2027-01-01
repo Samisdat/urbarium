@@ -55,6 +55,7 @@ test('a village without a scene has an economy, without detectable WCAG A or AA 
     }
     await page.getByRole('button', { name: 'Rützkausen', exact: true }).click();
     await expect(page.getByText('ist bisher nur gerechnet')).toBeVisible();
+    await expect(page.getByText(/^Mahllohn nach Düssel/)).toBeVisible();
     expect(await violations(page)).toEqual([]);
     await page.getByRole('button', { name: 'Weiler Rützkausen' }).press('Enter');
     await page.getByRole('button', { name: /^Adalberts Hof.*%$/ }).press('Enter');

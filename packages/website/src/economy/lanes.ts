@@ -179,7 +179,8 @@ export function arrowsOf(streams: readonly Stream[], harvest: Harvest, plan: Pla
         const [first] = group;
         const amount = group.reduce((sum, stream) => sum + stream.amount[harvest], 0);
         if (first === undefined || amount < 0.05) return [];
-        const { from, to, good, isOpen = false } = first;
+        const { from, to, good } = first;
+        const isOpen = group.every(stream => stream.isOpen);
         const width = widthOf(good, amount);
         const { shift = 0, at = 0.5 } = lanesOf(plan)[key] ?? {};
         const way =

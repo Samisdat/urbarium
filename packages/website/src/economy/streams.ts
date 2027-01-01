@@ -1,10 +1,10 @@
 import { WAGE } from '@urbarium/data';
 
-import { barnOf, labourOf, sharesOf } from '../scene/labour.ts';
-import { HARVESTS, sumOf, TITHE_ON } from './book.ts';
+import { barnOf, labourOf, sharesOf, total } from '../scene/labour.ts';
+import { forHarvests, sumOf, TITHE_ON } from './book.ts';
 import { duesOf, lordsOf } from './dues.ts';
 
-import type { Book, Harvest, Node, NodeId, Stream, Till } from './book.ts';
+import type { Book, Harvest, Link, Node, NodeId, Stream, Till } from './book.ts';
 import type { Hamlet, Outline, Records } from './ledger.ts';
 import type { Village } from '@urbarium/data';
 
@@ -17,14 +17,12 @@ interface World {
     landlords: Outline['landlords'];
     /** Only where a manor gathers everything for its lord. */
     estate: Outline['estate'];
+    links: readonly Link[];
     title: string;
 }
 
-const perHarvest = (amount: (harvest: Harvest, grains: number) => number): Record<Harvest, number> => ({
-    schlecht: amount('schlecht', HARVESTS[0].grains),
-    mittel: amount('mittel', HARVESTS[1].grains),
-    gut: amount('gut', HARVESTS[2].grains),
-});
+const perHarvest = (amount: (harvest: Harvest, grains: number) => number): Record<Harvest, number> =>
+    forHarvests((grains, harvest) => amount(harvest, grains));
 const always = (amount: number) => perHarvest(() => amount);
 const TILLS: readonly Till[] = ['dorf', 'hof', 'ritter'];
 const inTill = (books: readonly Book[], till: Till) => books.filter(book => book.till === till);
@@ -87,7 +85,7 @@ function deliveries({ scene, records, books }: World): Stream[] {
 }
 
 /** Grain for the smith, the miller and the others. Without one in the village it goes elsewhere. */
-function crafts({ scene, records, books }: World): Stream[] {
+function crafts({ scene, records, books, links }: World): Stream[] {
     return records.crafts.flatMap(craft => {
         const share = sharesOf(scene, [craft]);
         const holder = books.find(({ id }) => id === scene.homes.find(({ trade }) => trade === craft.trade)?.id);
@@ -104,12 +102,21 @@ function crafts({ scene, records, books }: World): Stream[] {
             good: 'korn',
             what: craft.name,
             amount: always(paidBy(till)),
+            isOpen: holder === undefined && !links.some(({ isOut, what }) => isOut && what === craft.name),
         }));
+        const orders = total((scene.orders ?? []).filter(({ trade }) => trade === craft.trade));
         if (holder === undefined) return 'outside' in craft.pay ? [] : paid;
         const owner = books.find(({ id }) => id === scene.manor?.id);
         const rent = share.find(({ id }) => id === owner?.id)?.earned[0]?.tonnes ?? 0;
         return [
             ...paid,
+            {
+                from: 'aussen',
+                to: holder.till,
+                good: 'korn',
+                what: `${craft.name} der Nachbarn`,
+                amount: always(orders),
+            },
             ...('outside' in craft.pay
                 ? [
                       {
@@ -118,6 +125,7 @@ function crafts({ scene, records, books }: World): Stream[] {
                           good: 'korn' as const,
                           what: craft.name,
                           amount: always(craft.pay.outside),
+                          isOpen: true,
                       },
                   ]
                 : []),
@@ -136,34 +144,30 @@ function crafts({ scene, records, books }: World): Stream[] {
     });
 }
 
-/** Days go one way, grain comes back. What nobody in the village pays for is looked for elsewhere. */
+/** Days go one way, grain comes back. First in the village, then with neighbours. The rest is still looked for. */
 function labour({ scene, records, books }: World): Stream[] {
-    const years = perHarvest((_, grains) => grains);
-    const at = (harvest: Harvest) => labourOf(scene, records.deliveries, records.crafts, years[harvest]);
+    const at = forHarvests(grains => labourOf(scene, records.deliveries, records.crafts, grains));
+    const paidBy = (till: Till, where: 'tonnes' | 'abroad') =>
+        perHarvest(harvest =>
+            at[harvest].wages
+                .filter(({ id }) => inTill(books, till).some(book => book.id === id))
+                .reduce((sum, wage) => sum + wage[where], 0)
+        );
+    const both = (from: NodeId, to: NodeId, tonnes: Record<Harvest, number>, what: string): Stream[] => [
+        { from, to, good: 'korn', what: 'Tagelohn', amount: tonnes },
+        { from: to, to: from, good: 'arbeit', what, amount: perHarvest(harvest => tonnes[harvest] / WAGE) },
+    ];
+    const away = perHarvest(harvest => at[harvest].cottages.reduce((sum, { abroad }) => sum + abroad, 0) * WAGE);
     return [
-        ...(['hof', 'ritter'] as const).flatMap((till): Stream[] => {
-            const tonnes = perHarvest(harvest =>
-                at(harvest)
-                    .wages.filter(({ id }) => inTill(books, till).some(book => book.id === id))
-                    .reduce((sum, wage) => sum + wage.tonnes, 0)
-            );
-            return [
-                { from: till, to: 'dorf', good: 'korn', what: 'Tagelohn', amount: tonnes },
-                {
-                    from: 'dorf',
-                    to: till,
-                    good: 'arbeit',
-                    what: 'Tagelöhner',
-                    amount: perHarvest(harvest => tonnes[harvest] / WAGE),
-                },
-            ];
-        }),
+        ...(['hof', 'ritter'] as const).flatMap(till => both(till, 'dorf', paidBy(till, 'tonnes'), 'Tagelöhner')),
+        ...TILLS.flatMap(till => both(till, 'aussen', paidBy(till, 'abroad'), 'Tagelöhner der Nachbarn')),
+        ...both('aussen', 'dorf', away, 'Tagelöhner bei Nachbarn'),
         {
             from: 'dorf',
             to: 'aussen',
             good: 'arbeit',
             what: 'Lohnarbeit, Arbeitgeber offen',
-            amount: perHarvest(harvest => at(harvest).open),
+            amount: perHarvest(harvest => at[harvest].open),
             isOpen: true,
         },
     ];
@@ -216,6 +220,14 @@ const people = (books: readonly Book[]) => `${books.reduce((sum, book) => sum + 
 const nameOfRole = (village: Village | undefined, wanted: string) =>
     village?.powers.find(({ role }) => role === wanted)?.name;
 
+/** Neighbours by name, and everybody else in one word. */
+function elsewhere(links: readonly Link[], streams: readonly Stream[]): Node {
+    const names = [...new Set(links.map(({ village }) => village))];
+    const isOpen = streams.some(stream => stream.isOpen && [stream.from, stream.to].includes('aussen'));
+    if (names.length === 0) return { id: 'aussen', name: 'Andere Orte', note: 'offen', isOpen: true };
+    return { id: 'aussen', name: names.join(', '), note: isOpen ? 'und andere' : 'Nachbarn', isOpen: false };
+}
+
 /** Somebody outside is only shown if something flows, so an empty name never gets on the page. */
 function outsiders({ scene, records, village, estate, landlords }: World): Node[] {
     const tithe = estate?.lord ?? nameOfRole(village, 'Zehntherr');
@@ -236,13 +248,12 @@ function outsiders({ scene, records, village, estate, landlords }: World): Node[
         { id: 'hoefe', name: estate?.farms ?? farms.join(', '), note: 'Höfe', isOpen: false },
         { id: 'graf', name: counts.join(', '), note: '', isOpen: false },
         ...lordsOf(landlords),
-        { id: 'aussen', name: 'Andere Orte', note: 'offen', isOpen: true },
     ];
 }
 
 /** Who stands at the ends of the streams. */
 export function nodesOf(world: World, streams: readonly Stream[]): Node[] {
-    const { village, books, title } = world;
+    const { village, books, title, links } = world;
     const family = village?.powers.find(({ opens }) => opens?.kind === 'family')?.name;
     const house = (id: 'hof' | 'ritter', name?: string) =>
         inTill(books, id).map((book): Node => ({
@@ -254,6 +265,7 @@ export function nodesOf(world: World, streams: readonly Stream[]): Node[] {
         }));
     return [
         ...outsiders(world),
+        elsewhere(links, streams),
         ...house('hof'),
         ...house('ritter', family),
         { id: 'dorf' as const, name: title, note: people(inTill(books, 'dorf')), isOpen: false },

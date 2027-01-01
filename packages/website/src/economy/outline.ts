@@ -1,16 +1,7 @@
-import { ledgerOf } from './ledger.ts';
-
 import type { Barn } from '../scene/barn.ts';
-import type { Ledger } from './book.ts';
-import type { Hamlet, Records } from './ledger.ts';
+import type { Hamlet, Outline, Records } from './ledger.ts';
 import type { Profile } from '@urbarium/data';
 import type { Part } from '@urbarium/scene';
-
-/** A village that has an economy, but no pictures yet. */
-export interface Outlined {
-    id: string;
-    ledger: Ledger;
-}
 
 /** Every house of a profile with the id it has in the economy. */
 const housesOf = ({ id, households }: Profile) =>
@@ -71,17 +62,17 @@ function hamletOf(profile: Profile): Hamlet {
     };
 }
 
-/** The economy of a village that has only a profile (ADR 0051, stage 2). */
-function outlineOf(profile: Profile, records: Records): Outlined {
+/** What a village that has only a profile brings into the economy (ADR 0051, stage 2). */
+export function sketchOf(profile: Profile, lords: Records['lords']): { scene: Hamlet; outline: Outline } {
     const houses = housesOf(profile);
-    const nameOf = (lord: string) => records.lords[lord]?.name ?? lord;
+    const nameOf = (lord: string) => lords[lord]?.name ?? lord;
     const [first] = profile.lords;
     /** One lord owns everything, unless the profile says it house by house. */
     const lordOf = ({ lord }: { lord: string | undefined }) =>
         lord ?? (houses.some(house => house.lord !== undefined) ? undefined : first?.lord);
     return {
-        id: profile.id,
-        ledger: ledgerOf(hamletOf(profile), records, undefined, {
+        scene: hamletOf(profile),
+        outline: {
             kind: KINDS[profile.kind],
             landlords: Object.fromEntries(
                 houses.flatMap(house => {
@@ -94,10 +85,6 @@ function outlineOf(profile: Profile, records: Records): Outlined {
             reasons: Object.fromEntries(
                 houses.map(({ id, reason, sources }) => [id, { title: 'Haus', reason, sources }])
             ),
-        }),
+        },
     };
 }
-
-/** All villages that have come so far. */
-export const outlinesOf = (profiles: readonly Profile[], records: Records): Outlined[] =>
-    profiles.filter(({ stage }) => stage === 2).map(profile => outlineOf(profile, records));

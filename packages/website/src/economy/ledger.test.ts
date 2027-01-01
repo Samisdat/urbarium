@@ -6,36 +6,27 @@ import { describe, expect, it } from 'vitest';
 
 import { labourOf } from '../scene/labour.ts';
 import { coverOf, freeDays, HARVESTS, restOf, sumOf, TITHE_ON } from './book.ts';
-import { ledgerOf } from './ledger.ts';
-import { outlinesOf } from './outline.ts';
+import { regionOf } from './region.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
-const open = (id: string) => {
-    const scene = loadScene(DATA, id);
-    return {
-        scene,
-        ledger: ledgerOf(
-            scene,
-            records,
-            records.villages.find(village => village.id === id)
-        ),
-    };
-};
-const outlines = outlinesOf(records.profiles, records);
-const ledgers = [...settlementIds(DATA).map(id => ({ id, ledger: open(id).ledger })), ...outlines];
+const { places, villages, profiles } = records;
+const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
+const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+const ledgers = [...drawn, ...outlines];
 
-describe.each(settlementIds(DATA))('the ledger of %s', id => {
-    const { scene, ledger } = open(id);
-
+describe.each(drawn)('the ledger of $id', ({ scene, ledger }) => {
     it('leaves as much grain as the check of the step', () => {
         for (const { id: harvest, grains } of HARVESTS) {
             const { houses, wages, cottages } = labourOf(scene, records.deliveries, records.crafts, grains);
             for (const book of ledger.books) {
                 const left = houses.find(house => house.id === book.id)?.left ?? NaN;
-                const paid = wages.find(wage => wage.id === book.id)?.tonnes ?? 0;
-                const got = (cottages.find(cottage => cottage.id === book.id)?.here ?? 0) * 0.005;
-                expect(restOf(book.grain[harvest]), `${book.id} ${harvest}`).toBeCloseTo(left - paid + got, 2);
+                const paid = wages.find(wage => wage.id === book.id) ?? { tonnes: 0, abroad: 0 };
+                const got = cottages.find(cottage => cottage.id === book.id) ?? { here: 0, abroad: 0 };
+                expect(restOf(book.grain[harvest]), `${book.id} ${harvest}`).toBeCloseTo(
+                    left - paid.tonnes - paid.abroad + (got.here + got.abroad) * 0.005,
+                    2
+                );
             }
         }
     });
@@ -79,16 +70,18 @@ describe.each(ledgers)('the ledger of $id, with or without a scene', ({ ledger }
 });
 
 describe('ledgerOf', () => {
+    const duessel = drawn.find(({ id }) => id === 'duessel')?.ledger;
+    if (duessel === undefined) throw new Error('no village');
+
     it('keeps village, manor and knights apart', () => {
-        const { ledger } = open('duessel');
-        const inTill = (till: string) => ledger.books.filter(book => book.till === till).map(({ id }) => id);
+        const inTill = (till: string) => duessel.books.filter(book => book.till === till).map(({ id }) => id);
         expect(inTill('hof')).toEqual(['hof-zu-duessel']);
         expect(inTill('ritter')).toEqual(['haus-duessel']);
         expect(inTill('dorf')).toHaveLength(9);
     });
 
     it('brings grain from the fief to the knights and rent from the manor to the chapter', () => {
-        const { streams } = open('duessel').ledger;
+        const { streams } = duessel;
         expect(streams).toContainEqual(expect.objectContaining({ from: 'graf', to: 'ritter', good: 'korn' }));
         expect(streams).toContainEqual(
             expect.objectContaining({ from: 'hof', to: 'zehntherr', what: 'Pacht des Hofs zu Düssel' })
@@ -96,7 +89,7 @@ describe('ledgerOf', () => {
     });
 });
 
-describe('outlinesOf', () => {
+describe('villages without a scene', () => {
     const ledger = outlines.find(({ id }) => id === 'ruetzkausen')?.ledger;
 
     it('asks the rent of the list of Werden for the abbey', () => {
@@ -109,12 +102,8 @@ describe('outlinesOf', () => {
 
     it('takes only villages that have come so far', () => {
         expect(outlines.map(({ id }) => id)).toEqual(['ruetzkausen', 'sonnborn', 'wuelfrath']);
-        expect(
-            outlinesOf(
-                records.profiles.map(profile => ({ ...profile, stage: 1 })),
-                records
-            )
-        ).toEqual([]);
+        const none = profiles.map(profile => ({ ...profile, stage: 1 as const }));
+        expect(regionOf({ scenes, villages, profiles: none, places, records }).outlines).toEqual([]);
     });
 
     it('keeps the lord of three farms in Wülfrath apart from those nobody knows', () => {

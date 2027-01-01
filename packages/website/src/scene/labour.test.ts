@@ -4,7 +4,7 @@ import { loadDataset, WORKDAYS } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it, test } from 'vitest';
 
-import { labourOf, sharesOf, worksOf } from './labour.ts';
+import { craftDaysOf, labourOf, sharesOf, worksOf } from './labour.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const { deliveries, crafts, means } = loadDataset(DATA);
@@ -35,7 +35,8 @@ describe.each(settlementIds(DATA))('the work of %s (step 20)', village => {
         const free = work.hands * WORKDAYS - sum(work.days.map(({ amount }) => amount));
         for (const { id, here, open } of labourOf(scene, deliveries, crafts).cottages) {
             const trade = scene.homes.find(home => home.id === id)?.trade;
-            const own = crafts.find(craft => craft.trade === trade)?.days ?? 0;
+            const craft = crafts.find(candidate => candidate.trade === trade);
+            const own = craft === undefined ? 0 : craftDaysOf(scene, craft);
             // The days beyond that are on record in `data/estimates/open-grain.json`.
             expect(own + here + open, id).toBeLessThanOrEqual(free * 1.1);
         }

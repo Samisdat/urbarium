@@ -4,8 +4,7 @@ import { resolve } from 'node:path';
 import { loadDataset } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 
-import { ledgerOf } from '../../economy/ledger.ts';
-import { outlinesOf } from '../../economy/outline.ts';
+import { regionOf } from '../../economy/region.ts';
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
 import { worksOf } from '../../scene/labour.ts';
@@ -77,9 +76,12 @@ export default function MapPage() {
         ...Object.entries(lords).map(([lord, { name: title }]) => [lord, title] as const),
     ]);
     const records = { deliveries, crafts, means, purses, lords };
+    const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
     const [first, ...others] = scenes.map(scene => {
         const { id, name, centre, bounds, parts } = scene;
         const village = villages.find(candidate => candidate.id === id);
+        const settled = drawn.find(candidate => candidate.id === id);
+        if (settled === undefined) throw new Error(`${name}: ohne Wirtschaft`);
         // First the farms and the church, then the village as a whole.
         const at = [...parts.flatMap(({ place }) => place ?? []), ...(village === undefined ? [] : [village.place])];
         return {
@@ -87,17 +89,17 @@ export default function MapPage() {
             witnesses: witnessesOf(at, places, sources),
             supplies: joined([
                 suppliesOf(scene, deliveries, names),
-                worksOf(scene, deliveries, crafts),
+                worksOf({ ...settled.scene, id }, deliveries, crafts),
                 moneyOf(scene, purses, names),
             ]),
-            ledger: ledgerOf(scene, records, village),
+            ledger: settled.ledger,
         };
     });
     if (first === undefined) throw new Error('no village has a scene');
     return (
         <MapApp
             sites={[first, ...others]}
-            outlines={outlinesOf(profiles, records)}
+            outlines={outlines}
             corrections={corrections}
             projections={projections}
             almanac={almanac}
