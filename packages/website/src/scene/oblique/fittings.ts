@@ -182,6 +182,16 @@ export function drawBridge(pen: Pen, length: number, width: number) {
     }
 }
 
+/** Boards between posts across a brook. They stand less than a metre out of the water. */
+export function drawWeir(pen: Pen, length: number, width: number, height: number) {
+    pen.box({ u: 0, v: 0, lift: 0, size: [length, width * 0.35, height], colour: [140, 116, 84] });
+    const posts = Math.round(length / 1.2);
+    for (let index = 0; index <= posts; index++) {
+        const u = -length / 2 + (index * length) / posts;
+        pen.box({ u, v: width * 0.3, lift: 0, size: [0.2, 0.2, height + 0.3], colour: WOOD });
+    }
+}
+
 /** An upright wheel with paddles, half in the water. */
 export function drawWheel(pen: Pen, length: number, width: number) {
     const paddles = 12;

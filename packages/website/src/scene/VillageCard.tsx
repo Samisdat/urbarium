@@ -8,7 +8,7 @@ import type { CardWorld } from './cardParts.tsx';
 
 const HOMES = new Set(['hof', 'pfarrhof']);
 /** Barriers around the corn say nothing on their own. */
-const WAYS = new Set(['fluss', 'bach', 'muehlgraben', 'weg', 'furt', 'bruecke']);
+const WAYS = new Set(['fluss', 'bach', 'muehlgraben', 'weg', 'furt', 'bruecke', 'wehr']);
 
 /** The village as a whole: who lived here, who had a say, and what it consists of. */
 export function VillageCard({ world }: { world: CardWorld }) {

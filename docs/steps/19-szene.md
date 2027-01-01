@@ -168,6 +168,7 @@ Erlaubt ist nur, was als Ausnahme eingetragen ist:
 | Ausnahme | Warum |
 | --- | --- |
 | Brücke, Furt und Fähre auf Wasser und Weg | Dort treffen sich beide |
+| Wehr im Bach | Es staut das Wasser für einen Graben |
 | Wassermühle und Steg am Ufer | Das Mühlrad braucht das Wasser |
 | Schiffsmühle auf dem Fluss | Sie schwimmt |
 | Baumkrone über Weg, Zaun oder Dach | Der Stamm steht daneben |
@@ -224,7 +225,7 @@ Ja, wenn der Ablauf die Stufe südlich der Straße nutzt. Gerechnet mit dem Höh
 | Mehl für das Dorf | etwa 45 kg am Tag | Annahme |
 
 - **Der Zulauf beginnt rund 500 m vor dem Burggraben.** An der Stelle, wo er vorher abzweigte, liegt der
-  Talboden tiefer als der Graben. Ein niedriges Wehr braucht er auch jetzt. Am Ende liegt er gut einen Meter tief im Boden.
+  Talboden tiefer als der Graben. Ein niedriges Wehr aus Brettern hebt das Wasser dort um etwa einen halben Meter, auch das ist angenommen. Am Ende liegt er gut einen Meter tief im Boden.
 - **Belegt** sind nur Zulauf, Schütz und Mühle aus späterer Zeit. Dass Bach, Burggraben und Mühle schon
   um 1303 so verbunden waren, ist angenommen. Bei Burg Morenhoven steht die Mühle zwischen
   Burggraben und Bach, genannt ist sie aber erst 1381 oder 1386.

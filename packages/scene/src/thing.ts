@@ -64,6 +64,7 @@ const KINDS = [
     'graben',
     'bruecke',
     'furt',
+    'wehr',
     'zaun',
     'mauer',
     'weg',

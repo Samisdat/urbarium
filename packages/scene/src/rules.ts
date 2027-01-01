@@ -22,6 +22,7 @@ const EXCEPTIONS: readonly Exception[] = [
     { one: WAYS, other: WAYS, reason: 'Wege münden ineinander.' },
     { one: WATERS, other: WATERS, reason: 'Bäche münden ineinander und speisen den Graben.' },
     { one: ['muehlrad'], other: WATERS, reason: 'Das Rad steht im Wasser.' },
+    { one: ['wehr'], other: WATERS, reason: 'Das Wehr staut den Bach.' },
     { one: ['zaun'], other: ['zaun'], reason: 'Zäune stoßen an den Ecken zusammen.' },
     { one: ['mauer'], other: ['mauer'], reason: 'Die Mauer ist aus geraden Stücken gezeichnet.' },
     { one: ['langhaus'], other: ['turm', 'apsis'], reason: 'Teile einer Kirche sind zusammengebaut.' },

@@ -72,7 +72,7 @@ export const PlanDrawing = styled.svg`
 const HIDDEN = new Set<ThingKind>([...TRIFLES, ...GROUNDS, 'baum', 'obstbaum', 'strauch', 'grab']);
 const HOMES = new Set<ThingKind>(['wohnstallhaus', 'pfarrhaus', 'herrenhaus']);
 const WATER = new Set<ThingKind>(['bach', 'fluss', 'graben', 'muehlgraben']);
-const FLAT = new Set<ThingKind>(['garten', 'furt', 'bruecke', 'steinbruch']);
+const FLAT = new Set<ThingKind>(['garten', 'furt', 'bruecke', 'wehr', 'steinbruch']);
 /** Metres between two posts. */
 const BAY = 3.4;
 const GRID = 50;

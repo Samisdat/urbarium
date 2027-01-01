@@ -127,6 +127,19 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
         }
     });
 
+    it('dams a brook only where a ditch branches off just above (step 19)', () => {
+        const courses = all.filter(isLine);
+        for (const weir of all.filter(({ kind }) => kind === 'wehr').filter(isBox)) {
+            const brooks = courses.filter(({ kind }) => kind === 'fluss' || kind === 'bach');
+            expect(Math.min(...brooks.map(({ line: course }) => distanceToLine(weir.at, course)))).toBeLessThan(1);
+            const starts = courses.filter(({ kind }) => kind === 'muehlgraben').map(({ line: course }) => course[0]);
+            const nearest = starts.map(start =>
+                start ? Math.hypot(start[0] - weir.at[0], start[1] - weir.at[1]) : 99
+            );
+            expect(Math.min(...nearest), weir.id).toBeLessThan(6);
+        }
+    });
+
     it('leaves room beside the way to the church, and more at its door (step 19)', () => {
         const paths = all.filter(isLine).filter(({ kind, name }) => kind === 'weg' && name === 'Weg zur Kirche');
         expect(paths.length).toBeGreaterThan(0);

@@ -145,8 +145,10 @@ const tree = (thing: Thing): number[] => {
     return kind === undefined || !isRound(thing) ? [] : [...thing.at, thing.radius, thing.height ?? 8, kind];
 };
 
+const SPANS = new Set<ThingKind>(['bruecke', 'wehr']);
+/** Planks across the water, to walk on or to hold it back. */
 function bridge(thing: Thing): number[] {
-    if (thing.kind !== 'bruecke' || !isBox(thing)) return [];
+    if (!SPANS.has(thing.kind) || !isBox(thing)) return [];
     const [a = [0, 0], b = a, c = a, d = a] = cornersOf(thing);
     const ends = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2, (b[0] + c[0]) / 2, (b[1] + c[1]) / 2];
     return [...ends, 3, thing.size[1], thing.height ?? 0.4];

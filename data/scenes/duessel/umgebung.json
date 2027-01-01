@@ -716,6 +716,17 @@
       "sources": ["kuladig-haus-duessel"]
     },
     {
+      "id": "wehr",
+      "kind": "wehr",
+      "name": "Wehr in der Düssel",
+      "origin": "ergaenzt",
+      "at": [364688.3, 5681140.3],
+      "angle": -35.4,
+      "size": [6.4, 0.9],
+      "height": 0.5,
+      "reason": "Hebt das Wasser um etwa einen halben Meter, damit es in den Zulauf zum Burggraben läuft. Bretter zwischen Pfosten, frei angenommen. Keine Quelle nennt hier ein Wehr."
+    },
+    {
       "id": "bruecke-zulauf",
       "kind": "bruecke",
       "origin": "ergaenzt",

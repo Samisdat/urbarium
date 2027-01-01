@@ -1,7 +1,17 @@
 import { isBox, isLine, isRound } from '@urbarium/scene';
 
 import { drawBeast, drawBird } from './animals.ts';
-import { drawBarrier, drawBeds, drawBridge, drawCart, drawQuarry, drawWheel, drawWood, ROUND } from './fittings.ts';
+import {
+    drawBarrier,
+    drawBeds,
+    drawBridge,
+    drawCart,
+    drawQuarry,
+    drawWeir,
+    drawWheel,
+    drawWood,
+    ROUND,
+} from './fittings.ts';
 import { drawHouse } from './house.ts';
 import { Pen } from './pen.ts';
 
@@ -59,6 +69,7 @@ function drawBox(pen: Pen, box: Box) {
     else if (kind === 'holzstapel') drawWood(pen, ...size, height);
     else if (kind === 'garten') drawBeds(pen, ...size);
     else if (kind === 'bruecke') drawBridge(pen, ...size);
+    else if (kind === 'wehr') drawWeir(pen, ...size, height);
     else if (kind === 'muehlrad') drawWheel(pen, ...size);
     else if (kind === 'steinbruch') drawQuarry(pen, ...size);
 }

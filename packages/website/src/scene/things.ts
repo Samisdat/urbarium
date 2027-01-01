@@ -45,6 +45,7 @@ const NAMES: Record<ThingKind, readonly [one: string, many: string]> = {
     graben: ['Graben', 'Gräben'],
     bruecke: ['Brücke', 'Brücken'],
     furt: ['Furt', 'Furten'],
+    wehr: ['Wehr', 'Wehre'],
     zaun: ['Zaun', 'Zäune'],
     mauer: ['Mauer', 'Mauern'],
     weg: ['Weg', 'Wege'],
@@ -70,7 +71,17 @@ export const nameOfThings = ({ kind, name }: Thing, count = 1): string =>
     count > 1 ? `${count} ${NAMES[kind][1]}` : (name ?? NAMES[kind][0]);
 
 /** Animals, trees and fences are told as one, a house stands for itself. */
-const ALONE = new Set<ThingKind>(['bach', 'fluss', 'weg', 'furt', 'bruecke', 'muehlgraben', 'hirte', 'koehler']);
+const ALONE = new Set<ThingKind>([
+    'bach',
+    'fluss',
+    'weg',
+    'furt',
+    'bruecke',
+    'wehr',
+    'muehlgraben',
+    'hirte',
+    'koehler',
+]);
 export const sameAs = ({ things }: Part, thing: Thing): Thing[] =>
     ALONE.has(thing.kind) || isBig(thing) ? [thing] : things.filter(({ kind }) => kind === thing.kind);
 const isBig = (thing: Thing) => isBox(thing) && thing.ridge !== undefined;
