@@ -37,7 +37,7 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
   sich verschieden.
 - **Widersprüche sind ausgeschlossen,** auch zwischen Eheleuten.
 
-### 3. Ein Stück Geschichte (Nachtrag vom 1.1.2027, Vorschlag)
+### 3. Ein Stück Geschichte (Nachtrag vom 1.1.2027)
 
 - `data/characters/ereignisse.json` hat 16 belegte Ereignisse von 1284 bis 1303 mit Jahr,
   Quellen und 39 Sätzen.
@@ -54,7 +54,7 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
 und die Vertreibung aus England 1290. Ein Bauer, der beiläufig davon erzählt, würde sie
 verharmlosen. Sie gehören in die Geschichte der jüdischen Gemeinden, erzählt von ihnen aus.
 
-### Weggezogen und zugezogen (Vorschlag)
+### Weggezogen und zugezogen (Nachtrag vom 1.1.2027)
 
 Zwei neue Themen ersetzen Worringen und die Pilgerreise nach Rom, die jetzt Ereignisse sind.
 
