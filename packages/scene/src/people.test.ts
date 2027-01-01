@@ -4,20 +4,21 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { drawHousehold, PEOPLE } from './household.ts';
-import { loadCharacters, loadHouseholds, loadScene } from './load.ts';
-import { householdSchema, namesSchema } from './people.ts';
+import { loadCharacters, loadHouseholds, loadScene, settlementIds } from './load.ts';
+import { householdSchema, namesFor, namesSchema } from './people.ts';
 import { rollCharacters } from './roll.ts';
 import { tie } from './ties.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../data');
-const { year, parts } = loadScene(DATA, 'duessel');
-const houses = loadHouseholds(DATA, 'duessel');
 const characters = loadCharacters(DATA);
-const names = namesSchema.parse(JSON.parse(readFileSync(`${DATA}/names.json`, 'utf8')));
-const all = houses.flatMap(({ residents }) => residents);
-const person = (id: string | undefined) => all.find(other => other.id === id);
+const known = namesSchema.parse(JSON.parse(readFileSync(`${DATA}/names.json`, 'utf8')));
+describe.each(settlementIds(DATA))('people of %s (ADR 0039)', village => {
+    const { year, parts } = loadScene(DATA, village);
+    const houses = loadHouseholds(DATA, village);
+    const names = namesFor(known, village);
+    const all = houses.flatMap(({ residents }) => residents);
+    const person = (id: string | undefined) => all.find(other => other.id === id);
 
-describe('people of Düssel (ADR 0039)', () => {
     it('live in every farm, as many as it feeds', () => {
         const homes = parts.filter(({ kind }) => kind === 'hof' || kind === 'pfarrhof');
         expect(houses.map(({ id }) => id).toSorted()).toEqual(homes.map(({ id }) => id).toSorted());
@@ -63,28 +64,12 @@ describe('people of Düssel (ADR 0039)', () => {
                 expect(suited && age >= suited.ages[0] && age <= suited.ages[1], id).toBe(true);
                 expect(suited?.sex ?? sex, id).toBe(sex);
                 expect(suited?.roles ?? [role], id).toContain(role);
+                expect(suited?.village ?? village, id).toBe(village);
             }
             for (const { topic, text } of rolled.tales)
                 counts.set(`${topic} ${text}`, (counts.get(`${topic} ${text}`) ?? 0) + 1);
         }
         expect(Math.max(...counts.values())).toBe(1);
-    });
-
-    it('roll on two tables of a hundred, whose links and sources exist', () => {
-        const { topics, traits } = characters;
-        const topicIds = new Set(topics.map(({ id }) => id));
-        const traitIds = new Set(traits.map(({ id }) => id));
-        expect([topicIds.size, traitIds.size]).toEqual([100, 100]);
-        expect(traits.map(({ roll }) => roll).toSorted((a, b) => a - b)).toEqual(
-            Array.from({ length: 100 }, (_, index) => index + 1)
-        );
-        for (const { more, less, against } of traits) {
-            expect([...more, ...less].filter(id => !topicIds.has(id))).toEqual([]);
-            expect(against.filter(id => !traitIds.has(id))).toEqual([]);
-        }
-        expect(topics.flatMap(({ against }) => against).filter(id => !topicIds.has(id))).toEqual([]);
-        for (const source of topics.flatMap(({ texts }) => texts.flatMap(({ sources }) => sources)))
-            readFileSync(`${DATA}/sources/${source}.md`);
     });
 
     it('met history only if they were old enough, or know it from others', () => {
@@ -112,10 +97,10 @@ describe('people of Düssel (ADR 0039)', () => {
         expect(JSON.stringify(houses)).toBe(before);
         const { rank: _, open: _o, ...drawn } = fresh;
         const newcomer = householdSchema.parse(drawn);
-        const village = { households: [...houses, newcomer], parts, year };
-        const rolled = rollCharacters(village, characters);
+        const more = { id: village, households: [...houses, newcomer], parts, year, elsewhere: new Set<string>() };
+        const rolled = rollCharacters(more, characters);
         expect(rolled.slice(0, -1)).toEqual(houses);
-        expect(rolled).toEqual(rollCharacters(village, characters));
+        expect(rolled).toEqual(rollCharacters(more, characters));
         const house = rolled.at(-1) ?? newcomer;
         expect(house.residents).toHaveLength(PEOPLE.bauer);
         expect(house.residents.every(({ traits }) => traits.length > 0)).toBe(true);
@@ -126,5 +111,24 @@ describe('people of Düssel (ADR 0039)', () => {
     it('come out the same every time they are drawn', () => {
         const home = { id: 'hof-neu', rank: 'koetter', trade: undefined, byname: undefined } as const;
         expect(drawHousehold(home, names, year)).toEqual(drawHousehold(home, names, year));
+    });
+});
+
+describe('the tables of characters (ADR 0048)', () => {
+    it('roll on two tables of a hundred, whose links and sources exist', () => {
+        const { topics, traits } = characters;
+        const topicIds = new Set(topics.map(({ id }) => id));
+        const traitIds = new Set(traits.map(({ id }) => id));
+        expect([topicIds.size, traitIds.size]).toEqual([100, 100]);
+        expect(traits.map(({ roll }) => roll).toSorted((a, b) => a - b)).toEqual(
+            Array.from({ length: 100 }, (_, index) => index + 1)
+        );
+        for (const { more, less, against } of traits) {
+            expect([...more, ...less].filter(id => !topicIds.has(id))).toEqual([]);
+            expect(against.filter(id => !traitIds.has(id))).toEqual([]);
+        }
+        expect(topics.flatMap(({ against }) => against).filter(id => !topicIds.has(id))).toEqual([]);
+        for (const source of topics.flatMap(({ texts }) => texts.flatMap(({ sources }) => sources)))
+            readFileSync(`${DATA}/sources/${source}.md`);
     });
 });

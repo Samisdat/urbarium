@@ -1,0 +1,415 @@
+{
+  "id": "burg-schoeller",
+  "byname": "von Schöller",
+  "estate": "ritter",
+  "married": 1295,
+  "residents": [
+    {
+      "id": "burg-schoeller-1",
+      "name": "Nikolaus",
+      "sex": "mann",
+      "born": 1269,
+      "parents": ["burg-schoeller-3"],
+      "role": "mann",
+      "spouse": "burg-schoeller-2",
+      "traits": ["geschickt-mit-den-haenden", "baerenstark"],
+      "tales": [
+        {
+          "topic": "honig",
+          "text": "r1"
+        },
+        {
+          "topic": "schlechte-ehe",
+          "text": "r1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-2",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1277,
+      "parents": [],
+      "role": "frau",
+      "spouse": "burg-schoeller-1",
+      "origin": "Hardenberg",
+      "traits": ["schreckhaft", "froehlich"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "r1"
+        },
+        {
+          "topic": "kinderhueten",
+          "text": "r1"
+        }
+      ],
+      "event": {
+        "id": "eiswinter",
+        "text": "r1"
+      }
+    },
+    {
+      "id": "burg-schoeller-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1243,
+      "parents": [],
+      "role": "alt",
+      "traits": ["spinnt-gut", "schwermuetig"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "r2"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "r2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-4",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["burg-schoeller-1", "burg-schoeller-2"],
+      "role": "kind",
+      "traits": ["mitfuehlend"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "r1"
+        },
+        {
+          "topic": "pferd",
+          "text": "r1"
+        },
+        {
+          "topic": "streich",
+          "text": "r1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-6",
+      "name": "Ludwig",
+      "sex": "mann",
+      "born": 1303,
+      "parents": ["burg-schoeller-1", "burg-schoeller-2"],
+      "role": "kind",
+      "traits": ["schaut-mit-grossen-augen"],
+      "tales": [
+        {
+          "topic": "kinderhueten",
+          "text": "r2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-hang-3",
+      "name": "Engelbert",
+      "sex": "mann",
+      "born": 1283,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "role": "knecht",
+      "traits": ["sieht-scharf", "nachtragend"],
+      "tales": [
+        {
+          "topic": "diebstahl",
+          "text": "b"
+        },
+        {
+          "topic": "tanz",
+          "text": "1",
+          "other": "schoeller-sued-2"
+        },
+        {
+          "topic": "feuer",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-hang-4",
+      "name": "Johann",
+      "sex": "mann",
+      "born": 1285,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "role": "knecht",
+      "traits": ["flink", "ungeduldig"],
+      "tales": [
+        {
+          "topic": "freundschaft",
+          "text": "3",
+          "other": "schoeller-sued-g1"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "d"
+        },
+        {
+          "topic": "musik",
+          "text": "1"
+        },
+        {
+          "topic": "fremde",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "eiswinter",
+        "text": "4"
+      }
+    },
+    {
+      "id": "burg-schoeller-g3",
+      "name": "Jakob",
+      "sex": "mann",
+      "born": 1260,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["aengstlich", "verschlagen"],
+      "tales": [
+        {
+          "topic": "koennen",
+          "text": "1"
+        },
+        {
+          "topic": "wolf",
+          "text": "1"
+        },
+        {
+          "topic": "musik",
+          "text": "b"
+        },
+        {
+          "topic": "feuer",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "kroenung-1298",
+        "text": "1"
+      }
+    },
+    {
+      "id": "burg-schoeller-g4",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1260,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["mutig", "friedfertig"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "b"
+        },
+        {
+          "topic": "bauch",
+          "text": "a"
+        },
+        {
+          "topic": "gerede",
+          "text": "2",
+          "other": "pfarrhof-schoeller-g2"
+        },
+        {
+          "topic": "pferd",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-g5",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1268,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["verschwiegen", "steht-frueh-auf"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "e"
+        },
+        {
+          "topic": "pilger-nah",
+          "text": "1"
+        },
+        {
+          "topic": "zeichen",
+          "text": "2"
+        },
+        {
+          "topic": "ruecken",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-g6",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1268,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["stolz", "aengstlich", "ordnungsliebend"],
+      "tales": [
+        {
+          "topic": "mai",
+          "text": "1"
+        },
+        {
+          "topic": "gerede",
+          "text": "b"
+        },
+        {
+          "topic": "vogel",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-g7",
+      "name": "Ida",
+      "sex": "frau",
+      "born": 1279,
+      "parents": [],
+      "role": "magd",
+      "origin": "Düssel",
+      "traits": ["geizig", "schreckhaft"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "7"
+        },
+        {
+          "topic": "dienst",
+          "text": "3"
+        },
+        {
+          "topic": "freundschaft",
+          "text": "a",
+          "other": "schoeller-kehre-2"
+        },
+        {
+          "topic": "lohn",
+          "text": "2"
+        },
+        {
+          "topic": "fremde",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-g8",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1285,
+      "parents": [],
+      "role": "magd",
+      "origin": "Sonnborn",
+      "traits": ["bescheiden", "friedfertig", "vorsichtig"],
+      "tales": [
+        {
+          "topic": "mai",
+          "text": "b"
+        },
+        {
+          "topic": "zweifel",
+          "text": "2"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "burg-schoeller-g9",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1284,
+      "parents": [],
+      "role": "magd",
+      "origin": "Mettmann",
+      "traits": ["unbekuemmert", "neugierig", "ausdauernd"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "1"
+        },
+        {
+          "topic": "honig",
+          "text": "2",
+          "other": "schoeller-hang-1"
+        },
+        {
+          "topic": "zeichen",
+          "text": "b"
+        },
+        {
+          "topic": "muede",
+          "text": "2"
+        }
+      ],
+      "event": {
+        "id": "flandern",
+        "text": "2"
+      }
+    },
+    {
+      "id": "burg-schoeller-g10",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1280,
+      "parents": [],
+      "role": "magd",
+      "origin": "Sonnborn",
+      "traits": ["fleissig", "fromm"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "1"
+        },
+        {
+          "topic": "augen",
+          "text": "d"
+        },
+        {
+          "topic": "tanz",
+          "text": "a"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "burg-schoeller-5",
+      "name": "Apollonius",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["burg-schoeller-1", "burg-schoeller-2"],
+      "died": 1301
+    }
+  ]
+}

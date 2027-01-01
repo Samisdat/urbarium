@@ -1,0 +1,206 @@
+{
+  "id": "schoeller",
+  "name": "Schöller",
+  "year": 1303,
+  "day": "12. August",
+  "landscape": "niederberg",
+  "bounds": {
+    "west": 361880,
+    "east": 362904,
+    "south": 5678424,
+    "north": 5679448
+  },
+  "centre": [362455, 5678900],
+  "farms": [
+    {
+      "id": "schoeller-strasse",
+      "name": "Hof an der Straße",
+      "at": [362556, 5678936],
+      "angle": 0,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [362559, 5678911.5],
+        [362559, 5678922.5],
+        [362558.5, 5678928],
+        [362557, 5678934]
+      ],
+      "reason": "Stelle frei angenommen. Sechs Haushalte sind nach der Uraufnahme geschätzt, belegt ist die Zahl nicht.",
+      "team": ["schoeller-sued", "pfarrhof-schoeller"]
+    },
+    {
+      "id": "schoeller-sued",
+      "name": "Hof unter der Straße",
+      "at": [362520, 5678886],
+      "angle": 180,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [362517, 5678904.5],
+        [362517, 5678899.5],
+        [362518, 5678894],
+        [362519, 5678888]
+      ],
+      "reason": "Stelle frei angenommen. Sechs Haushalte sind nach der Uraufnahme geschätzt, belegt ist die Zahl nicht.",
+      "team": ["schoeller-strasse", "pfarrhof-schoeller"]
+    },
+    {
+      "id": "schoeller-kehre",
+      "name": "Kotten an der Kehre",
+      "at": [362486, 5678838],
+      "angle": 270,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [362472.3, 5678856],
+        [362473, 5678845],
+        [362476.5, 5678836],
+        [362484, 5678836]
+      ],
+      "reason": "Stelle frei angenommen. Sechs Haushalte sind nach der Uraufnahme geschätzt, belegt ist die Zahl nicht."
+    },
+    {
+      "id": "schoeller-hang",
+      "name": "Kotten am Hang",
+      "at": [362442, 5678792],
+      "angle": 270,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [362428.5, 5678790],
+        [362433.5, 5678790],
+        [362440, 5678790]
+      ],
+      "reason": "Stelle frei angenommen. Sechs Haushalte sind nach der Uraufnahme geschätzt, belegt ist die Zahl nicht."
+    }
+  ],
+  "herds": [
+    {
+      "id": "schoeller-kuehe",
+      "name": "Kühe des Dorfs",
+      "kind": "rind",
+      "at": [362575, 5679070],
+      "reach": [55, 26],
+      "heading": 20,
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "reason": "Sie weiden nach der Heuernte auf der Wiese im Düsseltal. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "schoeller-schafe",
+      "name": "Schafe des Dorfs",
+      "kind": "schaf",
+      "at": [362800, 5678800],
+      "reach": [28, 16],
+      "heading": 70,
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "reason": "Sie fressen das Unkraut auf der Brache und düngen sie dabei. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "schoeller-schweine",
+      "name": "Schweine des Dorfs",
+      "kind": "schwein",
+      "at": [362335, 5678800],
+      "reach": [24, 14],
+      "heading": 200,
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "reason": "Der Hirte treibt sie am Hang zum Wald. Eicheln gibt es erst im Herbst. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    }
+  ],
+  "zones": [
+    {
+      "id": "suedfeld",
+      "field": "winterfeld",
+      "corners": [
+        [362436, 5678770],
+        [362560, 5678820],
+        [362700, 5678860],
+        [362712, 5678430],
+        [362930, 5678410],
+        [362940, 5678150],
+        [362640, 5678140],
+        [362520, 5678360],
+        [362440, 5678560]
+      ],
+      "reason": "Flacher Rücken gleich hinter den Kotten. Lage angenommen, Form nach Hang, Wegen und Bach."
+    },
+    {
+      "id": "ostfeld",
+      "field": "brache",
+      "corners": [
+        [362720, 5678950],
+        [362728, 5678440],
+        [362920, 5678420],
+        [363110, 5678560],
+        [363110, 5678930],
+        [362900, 5678975],
+        [362800, 5678975]
+      ],
+      "reason": "Ebene östlich des Dorfs. Lage angenommen, Form nach Hang, Wegen und Bach."
+    },
+    {
+      "id": "nordfeld",
+      "field": "sommerfeld",
+      "corners": [
+        [361840, 5679210],
+        [362060, 5679160],
+        [362250, 5679180],
+        [362350, 5679200],
+        [362400, 5679300],
+        [362380, 5679560],
+        [362200, 5679600],
+        [361960, 5679560],
+        [361800, 5679460]
+      ],
+      "reason": "Rücken jenseits der Düssel, an der Kölnischen Landstraße. Lage angenommen, Form nach Hang, Wegen und Bach."
+    }
+  ],
+  "homes": [
+    {
+      "id": "burg-schoeller",
+      "byname": "von Schöller",
+      "work": {
+        "mann": "Er ist Ritter und dient dem Grafen von Berg. Auf der Burg hält er Gericht über seine Leute und sieht nach Vieh und Vorräten.",
+        "frau": "Sie führt den Haushalt der Burg, teilt die Mägde ein und verwahrt die Schlüssel."
+      },
+      "estate": {
+        "kind": "ritter",
+        "wifeFrom": "Hardenberg"
+      }
+    },
+    {
+      "id": "schoeller-strasse",
+      "byname": "von der Straße"
+    },
+    {
+      "id": "schoeller-sued",
+      "byname": "unter der Straße"
+    },
+    {
+      "id": "schoeller-kehre",
+      "byname": "an der Kehre"
+    },
+    {
+      "id": "schoeller-hang",
+      "byname": "der Hirte",
+      "trade": "hirte"
+    }
+  ],
+  "neighbours": ["Gruiten", "Mettmann", "Düssel", "Sonnborn"],
+  "manor": {
+    "id": "burg-schoeller",
+    "lord": "Die Herren von Schöller sitzen auf der Burg. Der Ort war ein Lehen der Abtei Corvey. Zu diesem Streifen sagt keine Quelle etwas."
+  }
+}

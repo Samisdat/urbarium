@@ -90,6 +90,18 @@
         "id": "10",
         "text": "Die Kruste, die unten im Breitopf hängen bleibt, gehört {ihm}. Darauf wartet {er} neben dem Herd.",
         "ages": [2, 6]
+      },
+      {
+        "id": "r1",
+        "text": "Am liebsten isst {er} Hirschbraten, kalt, am Morgen nach dem Fest.",
+        "ages": [8, 99],
+        "estate": "ritter"
+      },
+      {
+        "id": "r2",
+        "text": "Weißes Brot gibt es nur auf der Burg. {Er} isst trotzdem lieber das dunkle der Knechte.",
+        "ages": [8, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -151,6 +163,12 @@
         "id": "7",
         "text": "Gewaschen werden mag {er} gar nicht. Schon beim Anblick des Zubers ist {er} verschwunden.",
         "ages": [1, 4]
+      },
+      {
+        "id": "r1",
+        "text": "Fisch kann {er} nicht mehr sehen. In der Fastenzeit kommt er sechs Wochen lang auf den Tisch.",
+        "ages": [6, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -185,6 +203,12 @@
           "ages": [25, 80]
         },
         "echo": "{Er} hat {wer} ein Stück Wabe zugesteckt und selten jemanden so zufrieden kauen sehen."
+      },
+      {
+        "id": "r1",
+        "text": "Aus Köln hat ein Händler einmal Zucker mitgebracht. {Er} spricht noch heute davon.",
+        "ages": [7, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -347,41 +371,53 @@
       {
         "id": "a",
         "text": "Auf die Kirchweih Ende Mai freut {er} sich das ganze Jahr.",
-        "ages": [4, 14]
+        "ages": [4, 14],
+        "village": "duessel"
       },
       {
         "id": "b",
         "text": "Bei der Kirchweih Ende Mai blieb {er} bis zuletzt.",
         "ages": [15, 50],
-        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "village": "duessel"
       },
       {
         "id": "c",
         "text": "Für die Kirchweih Ende Mai holt {er} die besten Kleider aus der Truhe.",
         "ages": [18, 99],
-        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "village": "duessel"
       },
       {
         "id": "d",
         "text": "Zur Kirchweih Ende Mai liest {er} die Messe für das ganze Kirchspiel.",
         "ages": [25, 99],
-        "roles": ["pfarrer"]
+        "roles": ["pfarrer"],
+        "village": "duessel"
       },
       {
         "id": "1",
         "text": "Auf der Kirchweih Ende Mai ging {er} im Gedränge verloren und fand sich neben den Pfeifern wieder.",
-        "ages": [4, 6]
+        "ages": [4, 6],
+        "village": "duessel"
       },
       {
         "id": "2",
         "text": "Von der Kirchweih Ende Mai hat {er} ein rotes Band mitgebracht, das inzwischen braun ist.",
-        "ages": [4, 6]
+        "ages": [4, 6],
+        "village": "duessel"
       },
       {
         "id": "3",
         "text": "Auf der Kirchweih stand {er} lange vor dem Stand mit den Bändern, obwohl das Geld für keines reichte.",
         "ages": [7, 14],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "An Kirchweih sitzt {er} auf der Bank vorn in der Kirche und wäre lieber draußen bei den Buden.",
+        "ages": [7, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -589,6 +625,12 @@
         "text": "{Er} will sehen, ob das Vieh in der Christnacht wirklich redet, und ist bisher jedes Mal vorher eingeschlafen.",
         "ages": [6, 12],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "Zu Weihnachten sitzt das ganze Gesinde mit am Tisch im Haupthaus. {Er} mag diesen Abend lieber als jeden anderen.",
+        "ages": [6, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -628,6 +670,13 @@
         "id": "1",
         "text": "Den Ring aus Draht, den {gatte} {ihm} zur Hochzeit gab, trägt {er} noch immer an einer Schnur.",
         "ages": [18, 60],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "r1",
+        "text": "{Seine} Hochzeit war abgemacht, bevor sie sich zum ersten Mal sahen.",
+        "ages": [20, 99],
+        "estate": "ritter",
         "roles": ["mann", "frau"]
       }
     ]
@@ -735,7 +784,8 @@
       {
         "id": "a",
         "text": "Wenn etwas verloren geht, ruft {er} den heiligen Maximin an. Meistens findet es sich.",
-        "ages": [20, 99]
+        "ages": [20, 99],
+        "village": "duessel"
       },
       {
         "id": "b",
@@ -752,6 +802,12 @@
         "id": "2",
         "text": "Mit dem heiligen Antonius redet {er} wie mit einem Nachbarn und schimpft auch mit ihm.",
         "ages": [25, 99]
+      },
+      {
+        "id": "v",
+        "text": "Wenn etwas verloren geht, ruft {er} den heiligen Vitus an. Der hat {ihn} noch selten im Stich gelassen.",
+        "ages": [14, 99],
+        "village": "schoeller"
       }
     ]
   },
@@ -1028,6 +1084,12 @@
         "id": "7",
         "text": "Die Backen sind rot und das Kinn ist immer nass. Im Haus heißt es, der erste Zahn sei unterwegs.",
         "ages": [0, 1]
+      },
+      {
+        "id": "r1",
+        "text": "Ein Backenzahn tut weh, seit {er} auf einen Kirschkern biss. {Er} trinkt Wein dagegen und sagt, es helfe.",
+        "ages": [20, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -1053,6 +1115,13 @@
         "id": "1",
         "text": "Das Aufstehen vom Schemel geht nur in zwei Anläufen. Helfen darf {ihm} dabei keiner.",
         "ages": [60, 99]
+      },
+      {
+        "id": "r1",
+        "text": "Beim Aufsteigen braucht {er} seit diesem Jahr einen Hocker. Der Knecht, der ihn hält, darf nichts sagen.",
+        "ages": [45, 99],
+        "estate": "ritter",
+        "sex": "mann"
       }
     ]
   },
@@ -1163,6 +1232,13 @@
         "text": "Über dem Knie hat {er} einen hellen Strich von einer Sichel, die im Gras lag. Den zeigt {er} gern.",
         "ages": [6, 14],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "Die Narbe am Kinn kommt von einer Übung mit stumpfen Schwertern. Erzählt wird sie jedes Mal anders.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "sex": "mann"
       }
     ]
   },
@@ -1353,6 +1429,12 @@
         "id": "11",
         "text": "Beim Essen sinkt {ihm} der Kopf fast in die Schüssel, den Löffel noch in der Faust.",
         "ages": [1, 3]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} schläft nur ein, wenn unten im Hof die Pferde zu hören sind.",
+        "ages": [0, 3],
+        "estate": "ritter"
       }
     ]
   },
@@ -1430,6 +1512,13 @@
         },
         "echo": "{Wer} läuft beim Garbentragen immer neben {ihm}. {Er} hat nichts dagegen.",
         "sex": "frau"
+      },
+      {
+        "id": "r1",
+        "text": "{Er} ist in jemanden verliebt, der keinen Namen und kein Land hat. Zu Hause darf das niemand wissen.",
+        "ages": [14, 20],
+        "estate": "ritter",
+        "roles": ["kind"]
       }
     ]
   },
@@ -1493,6 +1582,13 @@
         "text": "{gatte} hebt {ihm} die Kruste vom Brei auf, ohne dass je darüber gesprochen wurde.",
         "ages": [18, 99],
         "roles": ["mann", "frau"]
+      },
+      {
+        "id": "r1",
+        "text": "Die Ehe haben andere beschlossen. {Er} sagt, {er} hätte nicht besser wählen können als {gatte}.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "roles": ["mann", "frau"]
       }
     ]
   },
@@ -1525,6 +1621,13 @@
         "id": "2",
         "text": "{gatte} schnarcht, sagt {er}. Das Gleiche sagt {gatte} über {ihn}, und darüber gab es schon Tränen.",
         "ages": [18, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "r1",
+        "text": "Mit {gatte} spricht {er} vor allem über Vorräte und Pferde.",
+        "ages": [20, 99],
+        "estate": "ritter",
         "roles": ["mann", "frau"]
       }
     ]
@@ -1601,6 +1704,19 @@
         "text": "Während alle auf dem Feld sind, wiegt {er} ein fremdes Wickelkind und schläft dabei selbst ein.",
         "ages": [55, 99],
         "roles": ["alt"]
+      },
+      {
+        "id": "r1",
+        "text": "Abends erzählt {er} den Kindern auf dem Turm von Riesen und zeigt ihnen, wo sie wohnen.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "needs": "kinder-im-haus"
+      },
+      {
+        "id": "r2",
+        "text": "{Er} wird den ganzen Tag herumgetragen, meistens von der jüngsten Magd.",
+        "ages": [0, 2],
+        "estate": "ritter"
       }
     ]
   },
@@ -1671,6 +1787,14 @@
         "ages": [3, 6],
         "roles": ["kind"],
         "needs": "geschwister"
+      },
+      {
+        "id": "r1",
+        "text": "Das Holzschwert gehört beiden. Gestritten wird trotzdem jeden Tag darum.",
+        "ages": [5, 16],
+        "estate": "ritter",
+        "roles": ["kind"],
+        "needs": "geschwister"
       }
     ]
   },
@@ -1735,6 +1859,22 @@
         "ages": [11, 14],
         "roles": ["kind"],
         "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "r1",
+        "text": "Bald soll {er} auf eine fremde Burg, um dort dienen und reiten zu lernen. {Er} hat schon zweimal gepackt.",
+        "ages": [7, 13],
+        "estate": "ritter",
+        "sex": "mann",
+        "roles": ["kind"]
+      },
+      {
+        "id": "r2",
+        "text": "Man spricht davon, {ihn} in ein Kloster zu geben. Gefragt hat {ihn} noch niemand.",
+        "ages": [7, 15],
+        "estate": "ritter",
+        "sex": "frau",
+        "roles": ["kind"]
       }
     ]
   },
@@ -2000,6 +2140,13 @@
           "roles": ["frau", "alt"]
         },
         "echo": "{Wer} hat noch {sein} Sieb. Langsam braucht {er} es wirklich."
+      },
+      {
+        "id": "r1",
+        "text": "Das neue Kettenhemd ist noch nicht bezahlt. Der Händler in Köln hat schon zweimal geschrieben.",
+        "ages": [22, 99],
+        "estate": "ritter",
+        "roles": ["mann"]
       }
     ]
   },
@@ -2473,6 +2620,13 @@
         "text": "{Er} war nur zum Zusehen beim Gericht und hat dazwischengerufen. Zur Buße musste {er} ein Huhn abgeben.",
         "ages": [20, 80],
         "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "r1",
+        "text": "Zweimal im Jahr sitzt {er} über Streit zwischen den Bauern. Am liebsten ist {ihm}, wenn sie sich vorher vertragen.",
+        "ages": [25, 99],
+        "estate": "ritter",
+        "roles": ["mann"]
       }
     ]
   },
@@ -2526,6 +2680,13 @@
         "id": "3",
         "text": "{Er} steht in diesem August mit in der Reihe und will nicht zeigen, dass die Arme längst brennen.",
         "ages": [12, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "In diesem Jahr durfte {er} zum ersten Mal mit auf die Jagd. Den Hirsch hat {er} nur gehört.",
+        "ages": [8, 15],
+        "estate": "ritter",
         "roles": ["kind"]
       }
     ]
@@ -2595,6 +2756,20 @@
         "text": "Vögel verscheuchen kann {er} so laut, dass man {ihn} noch zwei Felder weiter hört.",
         "ages": [6, 12],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} stickt so feine Borten, dass die Kirche zwei davon auf dem Altar hat.",
+        "ages": [14, 99],
+        "estate": "ritter",
+        "sex": "frau"
+      },
+      {
+        "id": "r2",
+        "text": "Kein Pferd wirft {ihn} ab. Darauf ist {er} stolzer als auf den Turm.",
+        "ages": [16, 99],
+        "estate": "ritter",
+        "sex": "mann"
       }
     ]
   },
@@ -2662,6 +2837,13 @@
         "text": "Auf dem Markt in Ratingen hat {er} auf die Körbe aufgepasst und vor lauter Schauen einen Käse aus den Augen verloren.",
         "ages": [9, 14],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "Vom Markt in Köln hat {er} einen Spiegel mitgebracht. Das ganze Haus wollte hineinsehen.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "sex": "frau"
       }
     ]
   },
@@ -2756,6 +2938,13 @@
         "ages": [20, 80],
         "roles": ["mann", "frau"],
         "ranks": ["koetter", "bauer", "grosser-bauer"]
+      },
+      {
+        "id": "r1",
+        "text": "Im Herbst zählt {er} die Hühner, die als Abgabe kommen. Im letzten Jahr fehlten vier, und {er} hat nichts gesagt.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "roles": ["frau", "mann"]
       }
     ]
   },
@@ -2796,6 +2985,13 @@
         "text": "{Er} spart auf ein Paar Stiefel, die vorher noch niemand getragen hat.",
         "ages": [15, 45],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "r1",
+        "text": "Lieber wäre {er} Mönch geworden. Dann starb der ältere Bruder, und {er} bekam die Burg.",
+        "ages": [25, 99],
+        "estate": "ritter",
+        "roles": ["mann"]
       }
     ]
   },
@@ -2829,6 +3025,20 @@
         "id": "2",
         "text": "{Er} kennt drei Buchstaben vom Stein an der Kirche und sucht überall nach einem vierten.",
         "ages": [8, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} kann lesen, {gatte} nicht. Briefe liest {er} deshalb laut vor und lässt manchmal etwas aus.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "roles": ["frau"]
+      },
+      {
+        "id": "r2",
+        "text": "Der Vikar bringt {ihm} die Buchstaben bei. Bis zum K kommt {er} ohne Fehler.",
+        "ages": [6, 13],
+        "estate": "ritter",
         "roles": ["kind"]
       }
     ]
@@ -2870,6 +3080,13 @@
         "text": "In der Ernte will {er} noch mit aufs Feld und lässt sich nur schwer überreden, beim Herd zu bleiben.",
         "ages": [65, 99],
         "roles": ["alt"]
+      },
+      {
+        "id": "r1",
+        "text": "Gäste, Gesinde, Vorräte, Schlüssel: {Er} ist die Erste, die aufsteht, und die Letzte, die schläft.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "roles": ["frau"]
       }
     ]
   },
@@ -2979,6 +3196,18 @@
         "id": "10",
         "text": "Beim Melken will {er} dicht danebenstehen und streckt der Kuh einen Grashalm hin.",
         "ages": [1, 4]
+      },
+      {
+        "id": "r1",
+        "text": "Ein zahmer Falke sitzt neben {seinem} Bett. Jagen will er nicht, aber er hört zu.",
+        "ages": [12, 99],
+        "estate": "ritter"
+      },
+      {
+        "id": "r2",
+        "text": "{Er} will jedes Ferkel auf den Arm nehmen und weint, wenn es nicht will.",
+        "ages": [1, 4],
+        "estate": "ritter"
       }
     ]
   },
@@ -3040,6 +3269,18 @@
         "id": "8",
         "text": "Der alte Hofhund und {er} brauchen für den Weg zum Brunnen gleich lang. Keiner drängt den anderen.",
         "ages": [60, 99]
+      },
+      {
+        "id": "r1",
+        "text": "{Sein} Jagdhund schläft vor dem Kamin und fürchtet sich vor den Gänsen.",
+        "ages": [8, 99],
+        "estate": "ritter"
+      },
+      {
+        "id": "r2",
+        "text": "Der große Jagdhund lässt sich von {ihm} an den Ohren ziehen. Bei anderen knurrt er.",
+        "ages": [1, 4],
+        "estate": "ritter"
       }
     ]
   },
@@ -3158,6 +3399,19 @@
         "ages": [15, 70],
         "roles": ["mann", "knecht"],
         "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} besucht jeden Abend das Streitross im Stall und bringt ihm eine Rübe.",
+        "ages": [5, 16],
+        "estate": "ritter",
+        "roles": ["kind"]
+      },
+      {
+        "id": "r2",
+        "text": "Das Streitross frisst mehr Hafer als zwei Bauernpferde. {Er} rechnet das lieber nicht nach.",
+        "ages": [22, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3224,6 +3478,12 @@
         "id": "9",
         "text": "Die Tauben auf dem Dach begrüßt {er} jeden Morgen mit ausgestrecktem Finger.",
         "ages": [1, 4]
+      },
+      {
+        "id": "r1",
+        "text": "Wenn die Dohlen um den Turm fliegen, zeigt {er} mit beiden Händen hinauf.",
+        "ages": [0, 4],
+        "estate": "ritter"
       }
     ]
   },
@@ -3331,6 +3591,20 @@
         "ages": [18, 80],
         "sex": "mann",
         "roles": ["mann", "knecht", "alt"]
+      },
+      {
+        "id": "r1",
+        "text": "{Sein} liebstes Stück ist ein Kamm aus Elfenbein, den {seine} Großmutter aus Köln hatte.",
+        "ages": [14, 99],
+        "estate": "ritter",
+        "sex": "frau"
+      },
+      {
+        "id": "r2",
+        "text": "Das Schwert an der Wand ist älter als der Turm, sagt {er}. Nachprüfen kann das keiner.",
+        "ages": [25, 99],
+        "estate": "ritter",
+        "sex": "mann"
       }
     ]
   },
@@ -3437,6 +3711,28 @@
         "id": "10",
         "text": "Eine getrocknete Schweinsblase mit Erbsen darin rasselt, und {er} schaut sich jedes Mal erschrocken um.",
         "ages": [0, 1]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} hat einen kleinen Ritter aus Ton, dem ein Arm fehlt. Seitdem gewinnt er jeden Kampf.",
+        "ages": [3, 10],
+        "estate": "ritter",
+        "roles": ["kind"]
+      },
+      {
+        "id": "r2",
+        "text": "Mit einer Puppe aus Stoff spielt {er} Burgherrin. Die Puppe muss sehr oft Wasser holen.",
+        "ages": [2, 9],
+        "estate": "ritter",
+        "sex": "frau",
+        "roles": ["kind"]
+      },
+      {
+        "id": "r3",
+        "text": "{Er} reitet auf einem Stecken durch den Hof und verlangt von jedem Knecht Wegegeld.",
+        "ages": [2, 8],
+        "estate": "ritter",
+        "roles": ["kind"]
       }
     ]
   },
@@ -3493,6 +3789,13 @@
         "text": "Beim Würfeln im Stall setzt {er} Nüsse statt Pfennige, seit der Lohn einmal fast weg war.",
         "ages": [17, 45],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "r1",
+        "text": "Beim Schach gewinnt immer {gatte}. {Er} behauptet, {er} lasse es zu.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "roles": ["mann", "frau"]
       }
     ]
   },
@@ -3566,6 +3869,12 @@
         "text": "{Er} bläst auf einem Grashalm zwischen den Daumen, so lange, bis jemand {ihn} fortschickt.",
         "ages": [6, 14],
         "roles": ["kind"]
+      },
+      {
+        "id": "r1",
+        "text": "Einmal blieb ein Spielmann drei Tage auf der Burg. {Er} summt seine Lieder noch beim Gehen.",
+        "ages": [7, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3616,7 +3925,8 @@
       {
         "id": "a",
         "text": "{Er} spielt am liebsten am Holzer Bach und kommt selten trocken zurück.",
-        "ages": [4, 12]
+        "ages": [4, 12],
+        "village": "duessel"
       },
       {
         "id": "b",
@@ -3639,6 +3949,12 @@
         "text": "{Er} lässt Rindenstücke den Bach hinunterschwimmen und rennt nebenher, um zu sehen, welches gewinnt.",
         "ages": [6, 11],
         "roles": ["kind"]
+      },
+      {
+        "id": "v",
+        "text": "{Er} baut mit Steinen Dämme in der Düssel, gleich unter der Burg. Bis zum Abend hat der Bach gewonnen.",
+        "ages": [6, 13],
+        "village": "schoeller"
       }
     ]
   },
@@ -3688,6 +4004,13 @@
         "id": "5",
         "text": "{Er} hat den Hühnern die Tür aufgemacht, weil sie so traurig geschaut haben.",
         "ages": [3, 6]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} hat dem Knecht am Tor den Helm mit Eiern gefüllt. Der setzte ihn auf.",
+        "ages": [5, 13],
+        "estate": "ritter",
+        "roles": ["kind"]
       }
     ]
   },
@@ -3723,6 +4046,19 @@
         "id": "4",
         "text": "Der Mantel am Haken sieht im Dunkeln aus wie ein Mann. {Er} besteht darauf, dass man ihn abnimmt.",
         "ages": [3, 6]
+      },
+      {
+        "id": "r1",
+        "text": "Die Treppe im Turm geht {er} nur mit Licht hinauf. Im zweiten Stock, sagt {er}, atmet jemand.",
+        "ages": [4, 12],
+        "estate": "ritter",
+        "roles": ["kind"]
+      },
+      {
+        "id": "r2",
+        "text": "Im Turm ist es auch im Sommer kalt und dunkel. {Er} hält sich lieber im Haupthaus auf.",
+        "ages": [20, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3753,6 +4089,12 @@
         "id": "2",
         "text": "In Köln hat {er} sich zwischen all den Gassen verlaufen und aus Scham lange niemanden gefragt.",
         "ages": [15, 80]
+      },
+      {
+        "id": "r1",
+        "text": "{Er} war schon fünfmal in Köln und verläuft sich dort noch immer.",
+        "ages": [25, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3784,6 +4126,12 @@
         "id": "2",
         "text": "Einem Bettler hat {er} Brot gegeben und dafür eine Muschel bekommen, angeblich vom Ende der Welt.",
         "ages": [15, 99]
+      },
+      {
+        "id": "r1",
+        "text": "Ein Bote des Grafen übernachtet manchmal auf der Burg. {Er} fragt ihn aus, bis ihm die Augen zufallen.",
+        "ages": [8, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3836,6 +4184,12 @@
         "id": "6",
         "text": "Beim ersten Donner reißt {er} die Arme hoch und brüllt lauter als das Wetter.",
         "ages": [0, 1]
+      },
+      {
+        "id": "r1",
+        "text": "Bei Gewitter zählt {er}, wie weit der Donner weg ist. Der Turm ist das Höchste weit und breit.",
+        "ages": [6, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -3879,6 +4233,12 @@
         "id": "4",
         "text": "Die Hitze macht {ihn} quengelig. Erst ein nasses Tuch auf den Füßen bringt Ruhe.",
         "ages": [0, 1]
+      },
+      {
+        "id": "r1",
+        "text": "Der Brunnen im Hof gibt in diesem trockenen Sommer wenig her. {Er} lässt die Pferde unten am Bach tränken.",
+        "ages": [20, 99],
+        "estate": "ritter"
       }
     ]
   },
@@ -4010,13 +4370,22 @@
         "ages": [20, 60],
         "roles": ["knecht", "magd"],
         "needs": "herkunft",
-        "sources": ["uea-2022-migration"]
+        "sources": ["uea-2022-migration"],
+        "village": "duessel"
       },
       {
         "id": "e",
         "text": "{Er} ist in Köln aufgewachsen und kann im Dorf noch immer nicht schlafen, weil es so still ist.",
         "ages": [24, 60],
         "roles": ["vikar"]
+      },
+      {
+        "id": "v",
+        "text": "Zu dritt sind sie damals losgegangen, um Arbeit zu suchen. Nur {er} ist in Schöller geblieben.",
+        "ages": [20, 60],
+        "roles": ["knecht", "magd"],
+        "needs": "herkunft",
+        "village": "schoeller"
       }
     ]
   }

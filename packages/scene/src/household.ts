@@ -54,6 +54,7 @@ export interface Home {
     rank: Rank | undefined;
     trade: Trade | undefined;
     byname: string | undefined;
+    estate?: { kind: 'ritter'; wifeFrom: string } | undefined;
 }
 
 /** Somebody before character and links are drawn. */
@@ -149,17 +150,27 @@ function drawPriests(lot: Lot, { id }: Home, names: Names, year: number): Draft[
 
 /** One household by itself, with chance from its id only. Draws again until it has the size of its rank. */
 export function drawHousehold(home: Home, names: Names, year: number): DraftHousehold {
-    const { id, byname, trade } = home;
+    const { id, byname, trade, estate } = home;
     const rank: DraftHousehold['rank'] = home.rank ?? 'pfarrhof';
     const [men, women] = SERVANTS[rank];
     const open = [...Array<'mann'>(men).fill('mann'), ...Array<'frau'>(women).fill('frau')];
-    const frame = { id, rank, open, ...(byname && { byname }), ...(trade && { trade }) };
+    const frame = {
+        id,
+        rank,
+        open,
+        ...(byname && { byname }),
+        ...(trade && { trade }),
+        ...(estate && { estate: estate.kind }),
+    };
     if (rank === 'pfarrhof') {
         return { ...frame, residents: drawPriests(lotOf(`${id} people`), home, names, year), away: [], dead: [] };
     }
     for (let attempt = 0; attempt < 5000; attempt++) {
         const family = drawFamily(lotOf(`${id} people ${attempt}`), home, names, year);
-        if (family.residents.length + open.length === PEOPLE[rank]) return { ...frame, ...family };
+        if (family.residents.length + open.length !== PEOPLE[rank]) continue;
+        const wife = family.residents.find(({ role }) => role === 'frau');
+        if (estate !== undefined && wife !== undefined) wife.origin = estate.wifeFrom;
+        return { ...frame, ...family };
     }
     throw new Error(`${id}: no family of that size`);
 }

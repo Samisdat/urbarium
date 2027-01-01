@@ -96,6 +96,22 @@
         "sex": "mann",
         "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
         "told": true
+      },
+      {
+        "id": "r1",
+        "text": "1288 ritt {er} bei Worringen für den Grafen von Berg. Zurück kam {er} ohne Pferd.",
+        "ages": [33, 75],
+        "estate": "ritter",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
+        "sex": "mann"
+      },
+      {
+        "id": "r2",
+        "text": "1288 stand {er} auf dem Turm und hielt nach den Reitern aus Worringen Ausschau. Es kamen weniger zurück, als losgeritten waren.",
+        "ages": [21, 99],
+        "estate": "ritter",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
+        "sex": "frau"
       }
     ]
   },
@@ -119,6 +135,14 @@
         "text": "Dass der Graf von Berg 1288 einen Erzbischof einsperrte, erzählt {er} gern. Dass der Graf später selbst in der Haft eines Erzbischofs starb, lässt {er} weg.",
         "ages": [28, 99],
         "sources": ["wikipedia-siegfried-westerburg", "dewiki-adolf-berg"]
+      },
+      {
+        "id": "r1",
+        "text": "Als der Erzbischof 1288 auf Schloss Burg gefangen saß, hat {er} einmal eine Nacht lang die Tür bewacht.",
+        "ages": [33, 75],
+        "estate": "ritter",
+        "sources": ["wikipedia-siegfried-westerburg", "dewiki-adolf-berg"],
+        "sex": "mann"
       }
     ]
   },
@@ -218,6 +242,13 @@
         "text": "Als Graf Adolf 1296 in der Haft des Erzbischofs starb, hat {er} geweint. Gesehen hatte {er} den Grafen nie.",
         "ages": [17, 99],
         "sources": ["dewiki-adolf-berg"]
+      },
+      {
+        "id": "r1",
+        "text": "Seit Graf Adolf 1296 in der Haft des Erzbischofs starb, trinkt {er} nicht mehr auf das Wohl von Köln.",
+        "ages": [22, 99],
+        "estate": "ritter",
+        "sources": ["dewiki-adolf-berg"]
       }
     ]
   },
@@ -240,6 +271,14 @@
         "ages": [16, 29],
         "told": true,
         "sources": ["habsburger-albrecht"]
+      },
+      {
+        "id": "r1",
+        "text": "1298 ritt {er} im Gefolge des Grafen nach Aachen, als König Albrecht gekrönt wurde. Bezahlt hat {er} die Kleider dafür zwei Jahre lang.",
+        "ages": [23, 70],
+        "estate": "ritter",
+        "sources": ["habsburger-albrecht"],
+        "sex": "mann"
       }
     ]
   },
@@ -305,6 +344,13 @@
         "ages": [2, 2],
         "sources": ["nature-2002-komet"],
         "told": true
+      },
+      {
+        "id": "r1",
+        "text": "1301 stand ein Stern mit Schweif über dem Turm. {Er} glaubt, er habe der Burg gegolten.",
+        "ages": [12, 99],
+        "estate": "ritter",
+        "sources": ["nature-2002-komet"]
       }
     ]
   },
@@ -351,6 +397,14 @@
         "roles": ["mann"],
         "ranks": ["bauer", "grosser-bauer", "fronhof"],
         "sources": ["monasterium-1302-koeln"]
+      },
+      {
+        "id": "r1",
+        "text": "Im Herbst 1302 lagerte König Albrecht vor Köln. {Er} erzählt gern, der König habe {ihm} zugenickt.",
+        "ages": [20, 70],
+        "estate": "ritter",
+        "sources": ["monasterium-1302-koeln"],
+        "sex": "mann"
       }
     ]
   },
@@ -407,6 +461,13 @@
         "text": "Nach dem langen Winter kam das Gras in diesem Jahr spät. {Er} hat das letzte Heu halmweise verteilt.",
         "ages": [16, 70],
         "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "r1",
+        "text": "Im letzten Winter fror sogar das Wasser im Brunnen der Burg. {Er} schlief in allem, was {er} an Kleidern hat.",
+        "ages": [7, 99],
+        "estate": "ritter",
         "sources": ["bauch-2020-duerren"]
       }
     ]

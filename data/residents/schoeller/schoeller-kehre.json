@@ -1,0 +1,153 @@
+{
+  "id": "schoeller-kehre",
+  "byname": "an der Kehre",
+  "married": 1294,
+  "residents": [
+    {
+      "id": "schoeller-kehre-1",
+      "name": "Bruno",
+      "sex": "mann",
+      "born": 1269,
+      "parents": [],
+      "role": "mann",
+      "spouse": "schoeller-kehre-2",
+      "traits": ["trinkfest", "jaehzornig"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "b"
+        },
+        {
+          "topic": "besitz",
+          "text": "f"
+        }
+      ],
+      "event": {
+        "id": "erzbischof-in-burg",
+        "text": "2"
+      }
+    },
+    {
+      "id": "schoeller-kehre-2",
+      "name": "Nella",
+      "sex": "frau",
+      "born": 1271,
+      "parents": [],
+      "role": "frau",
+      "spouse": "schoeller-kehre-1",
+      "sibling": "schoeller-sued-1",
+      "traits": ["misstrauisch", "unmusikalisch"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "c"
+        },
+        {
+          "topic": "pilger-traum",
+          "text": "2"
+        },
+        {
+          "topic": "bruch",
+          "text": "a"
+        },
+        {
+          "topic": "geburt",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-kehre-3",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["schoeller-kehre-1", "schoeller-kehre-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-3",
+      "traits": ["froehlich", "schaut-mit-grossen-augen"],
+      "tales": [
+        {
+          "topic": "viehverlust",
+          "text": "2"
+        },
+        {
+          "topic": "musik",
+          "text": "2"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "3"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-kehre-4",
+      "name": "Delye",
+      "sex": "frau",
+      "born": 1297,
+      "parents": ["schoeller-kehre-1", "schoeller-kehre-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-2",
+      "traits": ["kraenklich"],
+      "tales": [
+        {
+          "topic": "vorbild",
+          "text": "b",
+          "other": "pfarrhof-schoeller-4"
+        },
+        {
+          "topic": "ganter",
+          "text": "a"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "1",
+          "other": "schoeller-strasse-3"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-kehre-5",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["schoeller-kehre-1", "schoeller-kehre-2"],
+      "role": "kind",
+      "godparent": "schoeller-hang-2",
+      "traits": ["naschhaft"],
+      "tales": [
+        {
+          "topic": "beeren",
+          "text": "a"
+        },
+        {
+          "topic": "erntefest",
+          "text": "5"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-kehre-6",
+      "name": "Rutger",
+      "sex": "mann",
+      "born": 1302,
+      "parents": ["schoeller-kehre-1", "schoeller-kehre-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-3",
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "lieblingstier",
+          "text": "3"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": []
+}

@@ -8,7 +8,7 @@ Aus den Daten wird eine Liste von Dingen mit Ort, Maßen und Herkunft. Luftbild,
 | Gebiet | Je Blatt von 10 × 10 km |
 | Braucht | alle Schritte von [01](01-gelaende.md) bis [18](18-landnutzung.md) |
 | Ergebnis | Eine Teilszene je Hof, Burg, Kirche und Dorf in `data/scenes` |
-| Stand | Fertig für das Dorf Düssel. Der Rest des Urblatts fehlt. |
+| Stand | Fertig für die Dörfer Düssel und Schöller. Der Rest des Urblatts fehlt. |
 
 ## Was in der Szene steht
 
@@ -53,6 +53,25 @@ Noch nicht gemacht:
   `data/furlongs` ([Schritt 18](18-landnutzung.md)).
 - Das heutige Dorf blass im Plan. Dafür fehlen die Gebäudedaten des Landes.
 - Nummern an den belegten Personen. Sie stehen nur in der Liste.
+
+### Schöller, das zweite Dorf
+
+Gebaut am 1.1.2027 mit denselben Regeln. Sechs Haushalte hat Bastian gewählt, in den Daten stehen 4 bis 7.
+
+| Teil | Wie sicher | Grundlage |
+| --- | --- | --- |
+| Bergfried | belegt, Maße angenommen | Der Turm steht noch. KuLaDig, Clemen 1894, S. 255 |
+| Ringmauer | erschlossen | Clemen: Der Turm saß in einer Ecke einer fast quadratischen Mauer. Welche Ecke, ist angenommen |
+| Kirchturm | belegt, Maße angenommen | 12. Jahrhundert, fünf Geschosse. Clemen 1894, S. 254 |
+| Langhaus | erschlossen | Wikipedia nennt es höchstwahrscheinlich romanisch, Clemen setzt es ins 18. Jahrhundert |
+| Straßen, Bach | erschlossen | von heute abgelesen, TopPlusOpen |
+| Haupthaus, Ställe, Höfe, Felder, Herden | ergänzt | frei angenommen |
+
+- **Kein Graben,** denn keine gelesene Quelle nennt einen.
+- **Keine Mühle.** Die Schöller Mühle ist erst 1688 genannt ([KuLaDig](https://www.kuladig.de/Objektansicht/KLD-298055)).
+- **Korn:** Rund 59 ha in drei Feldern. Burg 135 %, Bauern und Pfarrer 106 bis 115 %, Kötter 31 bis 35 %
+  des Bedarfs, ähnlich wie in Düssel.
+- **Südlich und östlich** liegen heute Steinbrüche. Die Höhen dort sind geschätzt.
 
 ### Das Vieh
 

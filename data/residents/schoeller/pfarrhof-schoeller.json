@@ -1,0 +1,140 @@
+{
+  "id": "pfarrhof-schoeller",
+  "residents": [
+    {
+      "id": "pfarrhof-schoeller-1",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1250,
+      "parents": [],
+      "role": "pfarrer",
+      "traits": ["prahlt-gern", "redet-im-schlaf"],
+      "tales": [
+        {
+          "topic": "hungerfruehling",
+          "text": "1"
+        },
+        {
+          "topic": "besitz",
+          "text": "g"
+        }
+      ],
+      "event": {
+        "id": "heiliges-jahr",
+        "text": "2"
+      }
+    },
+    {
+      "id": "pfarrhof-schoeller-2",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1265,
+      "parents": [],
+      "role": "vikar",
+      "traits": ["rechnet-gut", "wortkarg", "friert-leicht"],
+      "tales": [
+        {
+          "topic": "fastnacht",
+          "text": "b"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "e"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-schoeller-3",
+      "name": "Hartmann",
+      "sex": "mann",
+      "born": 1250,
+      "parents": [],
+      "role": "gloeckner",
+      "traits": ["mitfuehlend", "redet-im-schlaf", "steht-frueh-auf"],
+      "tales": [
+        {
+          "topic": "freundschaft",
+          "text": "b",
+          "other": "schoeller-hang-1"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "graf-adolf",
+        "text": "1"
+      }
+    },
+    {
+      "id": "pfarrhof-schoeller-4",
+      "name": "Delye",
+      "sex": "frau",
+      "born": 1252,
+      "parents": [],
+      "role": "haushaelterin",
+      "traits": ["friert-leicht", "schnarcht"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "c"
+        },
+        {
+          "topic": "gerede",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-schoeller-g1",
+      "name": "Lütkin",
+      "sex": "mann",
+      "born": 1266,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["jaehzornig", "ungeschickt"],
+      "tales": [
+        {
+          "topic": "hund",
+          "text": "a"
+        },
+        {
+          "topic": "wolf",
+          "text": "b"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-schoeller-g2",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1271,
+      "parents": [],
+      "role": "magd",
+      "origin": "Mettmann",
+      "traits": ["schnarcht", "vorsichtig"],
+      "tales": [
+        {
+          "topic": "dienst",
+          "text": "2"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "a"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": []
+}

@@ -56,10 +56,14 @@ test('the arrow keys change the view', async ({ page }) => {
     await expect(page.getByRole('radio', { name: 'Luftbild', exact: true })).toBeChecked();
 });
 
-test('from far away the aerial view begins in the village', async ({ page }) => {
-    await page.goto('/karte#351000,5660000,48');
+test('from far away the aerial view begins in the nearest village', async ({ page }) => {
+    await page.goto('/karte#380000,5695000,48');
     await switchTo(page, 'Luftbild');
     await expect(page).toHaveURL(/#364385,5680760,/);
+    await page.goto('about:blank');
+    await page.goto('/karte#351000,5660000,48');
+    await switchTo(page, 'Luftbild');
+    await expect(page).toHaveURL(/#362455,5678900,/);
 });
 
 test('the plan says in words what is attested', async ({ page }) => {
@@ -174,4 +178,25 @@ test('the search finds invented people, says so and opens them in the village', 
     await page.getByRole('button', { name: 'Heidenreich der Schmied' }).press('Enter');
     await expect(page).toHaveURL(/ansicht=luftbild/);
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'Heidenreich der Schmied' })).toBeVisible();
+});
+
+test('whoever moves from one village to the next sees its scene and its people', async ({ page }) => {
+    await page.goto('/karte');
+    await openList(page);
+    await page.getByRole('searchbox').fill('Nikolaus von Sch');
+    await expect(page.getByRole('heading', { name: 'Bewohner von Schöller, erfunden' })).toBeVisible();
+    await page.getByRole('button', { name: 'Nikolaus von Schöller' }).press('Enter');
+    const card = page.getByRole('dialog');
+    await expect(card.getByText('Die Familie ist belegt, diese Menschen sind es nicht.')).toBeVisible();
+    await expect(page).toHaveURL(/#362455,5678900/);
+    expect(await violations(page)).toEqual([]);
+
+    // Back in Düssel the card about Schöller is gone.
+    await page.goto('/karte?ansicht=plan#364385,5680760,0.6');
+    await expect(page.getByText('St. Maximin').first()).toBeVisible();
+    // A new page, because the open one keeps its own place in the address.
+    await page.goto('about:blank');
+    await page.goto('/karte?ansicht=plan#362455,5678900,0.6');
+    await expect(page.getByText('Kirche St. Vitus').first()).toBeVisible();
+    await expect(page.getByText('St. Maximin')).toHaveCount(0);
 });

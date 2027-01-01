@@ -28,8 +28,11 @@ export const fullName = ({ person, house }: Neighbour): string =>
 
 const SOLE = { knecht: 'Knecht', magd: 'Magd', pfarrer: 'Pfarrer', vikar: 'Vikar', gloeckner: 'Glöckner' } as const;
 
+const KNIGHTS = { mann: 'Ritter', frau: 'Burgherrin' } as const;
+
 /** What somebody is in the house, in one or two words. */
-export function standingOf({ person: { role, sex } }: Neighbour): string {
+export function standingOf({ person: { role, sex }, house: { estate } }: Neighbour): string {
+    if (estate === 'ritter' && role in KNIGHTS) return KNIGHTS[role as keyof typeof KNIGHTS];
     if (role in SOLE) return SOLE[role as keyof typeof SOLE];
     if (role === 'haushaelterin') return 'Haushälterin';
     if (role === 'kind') return sex === 'mann' ? 'Sohn' : 'Tochter';

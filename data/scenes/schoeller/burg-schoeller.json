@@ -1,0 +1,295 @@
+{
+  "id": "burg-schoeller",
+  "name": "Burg Schöller",
+  "kind": "hof",
+  "by": "hand",
+  "place": "schoeller",
+  "rank": "fronhof",
+  "landscape": "niederberg",
+  "reason": "Sitz der Herren von Schöller, 1265 zum ersten Mal genannt. Der Turm steht noch. Ringmauer, Wohnhaus und Ställe sind angenommen, einen Graben nennt keine Quelle.",
+  "things": [
+    {
+      "id": "bergfried",
+      "kind": "turm",
+      "name": "Bergfried",
+      "origin": "belegt",
+      "at": [362407.9, 5678931.9],
+      "angle": 0,
+      "size": [8, 8],
+      "height": 17,
+      "ridge": 21.5,
+      "hip": 1,
+      "roof": "schiefer",
+      "wall": "stein",
+      "reason": "Der Turm steht noch. Er ist aus Kalkstein und der einzige Bau aus der Frühzeit des Rittersitzes, wohl aus dem späten 12. Jahrhundert. Breite, Höhe und Dach um 1303 sind angenommen.",
+      "sources": ["kuladig-gut-schoeller", "clemen-1894-mettmann", "wikipedia-rittergut-schoeller"]
+    },
+    {
+      "id": "ringmauer-sued-west",
+      "kind": "mauer",
+      "origin": "erschlossen",
+      "line": [
+        [362412.5, 5678929],
+        [362417, 5678929]
+      ],
+      "width": 1.1,
+      "height": 4.5,
+      "reason": "Der Turm saß in einer Ecke einer fast quadratischen Ringmauer. In welcher Ecke, wie groß und wie hoch sie war, ist angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "ringmauer-ost",
+      "kind": "mauer",
+      "origin": "erschlossen",
+      "line": [
+        [362421, 5678929],
+        [362434, 5678929],
+        [362434, 5678958],
+        [362405, 5678958],
+        [362405, 5678936.6]
+      ],
+      "width": 1.1,
+      "height": 4.5,
+      "reason": "Der Turm saß in einer Ecke einer fast quadratischen Ringmauer. In welcher Ecke, wie groß und wie hoch sie war, ist angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "haupthaus",
+      "kind": "herrenhaus",
+      "origin": "ergaenzt",
+      "at": [362428.6, 5678944],
+      "angle": 90,
+      "size": [15, 7.4],
+      "height": 4.6,
+      "ridge": 9.2,
+      "hip": 0.4,
+      "roof": "schindel",
+      "wall": "stein"
+    },
+    {
+      "id": "stall",
+      "kind": "stall",
+      "origin": "ergaenzt",
+      "at": [362412.6, 5678953.2],
+      "angle": 0,
+      "size": [13, 6],
+      "height": 2.2,
+      "ridge": 5.6,
+      "hip": 0.4,
+      "roof": "schindel",
+      "wall": "holz"
+    },
+    {
+      "id": "scheune",
+      "kind": "scheune",
+      "origin": "ergaenzt",
+      "at": [362421, 5678970],
+      "angle": 0,
+      "size": [20, 8],
+      "height": 2.4,
+      "ridge": 7.2,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "hofplatz",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [362415, 5678941.5],
+      "angle": 0,
+      "size": [17, 15]
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [362402.8, 5678908],
+        [362412, 5678916],
+        [362419, 5678924],
+        [362419, 5678934],
+        [362417, 5678942]
+      ],
+      "width": 2.4
+    },
+    {
+      "id": "zugang-scheune",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [362392.5, 5678946.5],
+        [362398, 5678957],
+        [362403, 5678962],
+        [362412, 5678963.2],
+        [362421, 5678964.3]
+      ],
+      "width": 2.2
+    },
+    {
+      "id": "brunnen",
+      "kind": "brunnen",
+      "origin": "ergaenzt",
+      "at": [362421.6, 5678947],
+      "radius": 0.9,
+      "height": 0.8
+    },
+    {
+      "id": "backofen",
+      "kind": "backofen",
+      "origin": "ergaenzt",
+      "at": [362424.5, 5678932.4],
+      "radius": 1.2,
+      "height": 1.3
+    },
+    {
+      "id": "misthaufen",
+      "kind": "misthaufen",
+      "origin": "ergaenzt",
+      "at": [362408, 5678946.5],
+      "radius": 1.4,
+      "height": 1
+    },
+    {
+      "id": "karren",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [362414.5, 5678946.8],
+      "angle": 20,
+      "size": [3, 1.7],
+      "height": 1.2
+    },
+    {
+      "id": "holzstapel",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "at": [362430, 5678931.2],
+      "angle": 0,
+      "size": [4, 1],
+      "height": 1.1
+    },
+    {
+      "id": "garten",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [362440.5, 5678967],
+      "angle": 0,
+      "size": [9, 11]
+    },
+    {
+      "id": "pferd-1",
+      "kind": "pferd",
+      "origin": "ergaenzt",
+      "at": [362413, 5678938.5],
+      "angle": 30,
+      "size": [2.1, 0.7],
+      "height": 1.5
+    },
+    {
+      "id": "pferd-2",
+      "kind": "pferd",
+      "origin": "ergaenzt",
+      "at": [362421.5, 5678941],
+      "angle": 120,
+      "size": [2.1, 0.7],
+      "height": 1.5
+    },
+    {
+      "id": "pferd-3",
+      "kind": "pferd",
+      "origin": "ergaenzt",
+      "at": [362409.5, 5678941.5],
+      "angle": 200,
+      "size": [2.1, 0.7],
+      "height": 1.5
+    },
+    {
+      "id": "huhn-1",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362410.5, 5678943.2],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-2",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362411.2, 5678943.3],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-3",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362412, 5678943.3],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-4",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362412.8, 5678943.4],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-5",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362413.5, 5678943.5],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-6",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362414.2, 5678943.1],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-7",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362415, 5678944.1],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "huhn-8",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "at": [362415.8, 5678944.4],
+      "radius": 0.2,
+      "height": 0.35
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [362437, 5678978],
+      "radius": 1.8,
+      "height": 4.5
+    },
+    {
+      "id": "obstbaum-2",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [362442, 5678978.5],
+      "radius": 1.8,
+      "height": 4.5
+    },
+    {
+      "id": "obstbaum-3",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [362403.5, 5678970],
+      "radius": 1.8,
+      "height": 4.5
+    }
+  ]
+}

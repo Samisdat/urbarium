@@ -15,7 +15,7 @@ interface Region {
     neighbours: readonly string[];
 }
 
-type Known = Pick<Household, 'id' | 'residents' | 'away'> | DraftHousehold;
+type Known = Pick<Household, 'id' | 'residents' | 'away' | 'estate'> | DraftHousehold;
 
 /** Everybody has a number of their own for every choice, and the highest wins. Whoever is new changes nothing else. */
 function highest<T extends { id: string }>(chooser: string, candidates: readonly T[]): T | undefined {
@@ -31,7 +31,7 @@ function hire(house: DraftHousehold, others: readonly Known[], { names, year, ne
     const taken = new Set(others.flatMap(({ residents }) => residents.map(({ id }) => id)));
     for (const [index, sex] of house.open.entries()) {
         const leaving = others
-            .flatMap(({ away }) => away)
+            .flatMap(({ away, estate }) => (estate === undefined ? away : []))
             .filter(child => child.sex === sex && !taken.has(child.id) && year - child.born <= 26);
         const role = sex === 'mann' ? 'knecht' : 'magd';
         const found = highest(`${house.id} servant ${index}`, leaving);
@@ -52,14 +52,15 @@ function hire(house: DraftHousehold, others: readonly Known[], { names, year, ne
 /** A wife is the sister of somebody on another farm, or she comes from a parish nearby. */
 function marryIn(house: DraftHousehold, all: readonly Known[], { neighbours }: Region) {
     const wife = house.residents.find(({ role }) => role === 'frau');
-    if (wife === undefined) return;
+    // Knights marry among themselves, so there is nobody for them in the village.
+    if (wife === undefined || house.estate !== undefined) return;
     const lot = lotOf(`${house.id} wife`);
     const pairs = all.flatMap(({ id, residents }) =>
         residents.flatMap(({ id: person, sibling }) => (sibling === undefined ? [] : [{ house: id, person, sibling }]))
     );
     const busy = new Set(pairs.flatMap(({ person, sibling }) => [person, sibling]));
     const candidates = all
-        .filter(({ id }) => id !== house.id)
+        .filter(({ id, estate }) => id !== house.id && estate === undefined)
         .flatMap(({ residents }) => residents.map(person => ({ ...person, elders: residents })))
         .filter(({ id, role, born, parents, elders }) => {
             const old = elders.find(elder => elder.id === parents[0]);
@@ -73,8 +74,12 @@ function marryIn(house: DraftHousehold, all: readonly Known[], { neighbours }: R
 
 /** Every child has a godparent from another house. */
 function baptise(house: DraftHousehold, all: readonly Known[]) {
+    if (house.estate !== undefined) return;
     const adults = all
-        .filter(({ id, residents }) => id !== house.id && !residents.some(({ role }) => role === 'pfarrer'))
+        .filter(
+            ({ id, residents, estate }) =>
+                id !== house.id && estate === undefined && !residents.some(({ role }) => role === 'pfarrer')
+        )
         .flatMap(({ residents }) => residents)
         .filter(({ role }) => role !== 'kind');
     for (const child of house.residents) {

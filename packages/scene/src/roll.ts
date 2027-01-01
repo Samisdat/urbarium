@@ -9,10 +9,15 @@ interface Neighbour {
     person: Resident;
     house: Household;
 }
+/** The family itself. Their servants are like all others. */
+const FAMILY = new Set<string>(['mann', 'frau', 'kind', 'alt']);
 export interface Village {
+    id: string;
     households: readonly Household[];
     parts: readonly Pick<Part, 'id' | 'rank'>[];
     year: number;
+    /** Sentences that somebody in another village already tells, as `topic text`. They come only when nothing else fits. */
+    elsewhere: ReadonlySet<string>;
 }
 
 /** A trait makes a topic this much more or less likely. */
@@ -52,16 +57,28 @@ class Rolled {
         return this.#counts.get(key) ?? 0;
     }
 
-    suits({ person, house }: Neighbour, { ages, sex, ranks, roles }: Whom): boolean {
+    suits({ person, house }: Neighbour, { ages, sex, ranks, roles, village }: Whom): boolean {
         const age = this.#village.year - person.born;
         const rank = this.#village.parts.find(({ id }) => id === house.id)?.rank ?? 'pfarrhof';
         return (
             age >= ages[0] &&
             age <= ages[1] &&
+            (village ?? this.#village.id) === this.#village.id &&
             (sex ?? person.sex) === person.sex &&
             (ranks?.includes(rank) ?? true) &&
             (roles?.includes(person.role) ?? true)
         );
+    }
+
+    /** Sentences know knights from others, traits do not. */
+    speaksOf(neighbour: Neighbour, whom: Whom): boolean {
+        const { person, house } = neighbour;
+        const estate = FAMILY.has(person.role) ? house.estate : undefined;
+        return whom.estate === estate && this.suits(neighbour, whom);
+    }
+
+    isNew(key: string): boolean {
+        return !this.#village.elsewhere.has(key);
     }
 
     /** Whether the family is as the sentence says. */
@@ -90,7 +107,7 @@ class Rolled {
                     !isKnown &&
                     Math.abs(born - person.born) <= (other.gap ?? 99) &&
                     this.echoes(id) < REPEATS &&
-                    this.suits(candidate, other)
+                    this.speaksOf(candidate, other)
                 );
             })
             .map(candidate => candidate.person);
@@ -140,10 +157,12 @@ function rollTales(lot: Lot, neighbour: Neighbour, traits: readonly Trait[], top
             const others = rolled.others(neighbour, text).filter(({ id }) => !partners.has(id));
             // A sentence appears once in a village.
             const isFree = rolled.times(`${topic.id} ${text.id}`) === 0;
-            const suits = isFree && rolled.suits(neighbour, text) && rolled.has(neighbour, text.needs);
+            const suits = isFree && rolled.speaksOf(neighbour, text) && rolled.has(neighbour, text.needs);
             return suits && (text.other === undefined || others.length > 0) ? [{ id: text.id, others }] : [];
         });
-        const text = texts[Math.floor(lot() * texts.length)];
+        const unheard = texts.filter(({ id }) => rolled.isNew(`${topic.id} ${id}`));
+        const open = unheard.length > 0 ? unheard : texts;
+        const text = open[Math.floor(lot() * open.length)];
         if (text === undefined) continue;
         const other = text.others[Math.floor(lot() * text.others.length)]?.id;
         if (other !== undefined) partners.add(other);
@@ -185,7 +204,8 @@ function rollEvent(
         const suited = texts.filter(
             text =>
                 rolled.times(`${id} ${text.id}`) === 0 &&
-                rolled.suits(neighbour, text) &&
+                rolled.isNew(`${id} ${text.id}`) &&
+                rolled.speaksOf(neighbour, text) &&
                 rolled.has(neighbour, text.needs)
         );
         return suited.length > 0 ? [{ id, weight, suited }] : [];
@@ -217,3 +237,14 @@ export function rollCharacters(village: Village, characters: Characters): Househ
     }
     return households;
 }
+
+/** Every sentence these people tell, so the next village gets others. */
+export const toldIn = (households: readonly Household[]): Set<string> =>
+    new Set(
+        households
+            .flatMap(({ residents }) => residents)
+            .flatMap(({ tales, event }) => [
+                ...tales.map(({ topic, text }) => `${topic} ${text}`),
+                ...(event ? [`${event.id} ${event.text}`] : []),
+            ])
+    );

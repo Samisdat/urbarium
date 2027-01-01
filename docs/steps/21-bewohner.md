@@ -44,10 +44,11 @@ Das prüft der Test `people.test.ts` schon:
 
 ## Stand
 
-Düssel ist fertig, mit 69 Menschen.
+Düssel ist fertig mit 69 Menschen, Schöller mit 45. Auf Burg Schöller wohnt eine erfundene Ritterfamilie (ADR 0039).
 
 ## Was noch fehlt
 
-- Einige Sätze nennen den Holzer Bach oder Orte um Düssel.
-- Sätze dürfen sich zwischen Nachbardörfern noch wiederholen.
+- Sätze mit Orten aus einem Dorf tragen `village`. Ein drittes Dorf braucht dafür eigene.
+- Ein Satz aus einem anderen Dorf kommt nur, wenn kein unbenutzter passt. Der Vorrat reicht so für etwa zwei bis drei Dörfer.
+- Für Ritter gibt es erst rund 60 Sätze, das reicht für eine oder zwei Burgen.
 - Ein Startwert für die Stichprobe nach den Regeln der [Übersicht](README.md#stichprobe).

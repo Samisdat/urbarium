@@ -17,6 +17,8 @@ export const PLOUGH = {
     most: 13,
     /** Square metres. Less is not worth a bundle and stays grass. */
     smallest: 5000,
+    /** What has more corners than this is a scrap between ways and slopes, and stays grass as well. */
+    corners: 12,
 } as const;
 
 type Ring = Position[];
@@ -88,6 +90,7 @@ function divideAlong(ring: Ring, angle: number, slope: Slope): Bundle[] {
             .flatMap(part => cut(ring, angle, along, part))
             // Bends that a plough does not notice
             .map(corners => calm(corners, 2))
+            .filter(corners => corners.length <= PLOUGH.corners)
             .flatMap(corners => {
                 const { width } = stripsOf({ corners, angle, strips: 1 });
                 const isWorthIt = areaOf(corners) >= PLOUGH.smallest && areaOf(corners) / width >= PLOUGH.shortest;

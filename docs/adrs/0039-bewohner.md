@@ -61,6 +61,16 @@ Personen.
 - **Ergänzungen liegen getrennt** von `data/people`. Findet sich der echte Name,
   ersetzt er den erfundenen, und die übrige Familie bleibt.
 
+### Erfundene Familie auf einem belegten Sitz (Nachtrag vom 1.1.2027)
+
+Auf Burg Schöller wohnt eine erfundene Ritterfamilie. So hat Bastian es entschieden. Die Herren von
+Schöller sind 1265 und 1314 belegt, für 1303 ist kein Name gefunden. Vorschläge für die Regeln dazu:
+
+- **Auf der Karte steht es dabei:** Die Familie ist belegt, diese Menschen sind es nicht.
+- **Keine Verwandtschaft mit belegten Personen** und kein Rufname, den eine Quelle mit dem Ort verbindet.
+- **Eigene Sätze.** Ritter bekommen nur Sätze mit `estate: ritter`, alle anderen nie.
+- **Findet sich ein echter Name für 1303,** ersetzt er den erfundenen.
+
 ### Alltag: Freude und Not
 
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen

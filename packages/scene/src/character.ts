@@ -21,6 +21,10 @@ const whomSchema = z.strictObject({
     sex: sexSchema.optional(),
     ranks: z.array(z.string()).optional(),
     roles: z.array(z.enum(ROLES)).optional(),
+    /** Only for a family of knights. Without it a sentence is about everybody else. */
+    estate: z.literal('ritter').optional(),
+    /** Only there, because the sentence names something of this village. */
+    village: id.optional(),
 });
 /** Whom a sentence can be about. */
 export type Whom = z.infer<typeof whomSchema>;

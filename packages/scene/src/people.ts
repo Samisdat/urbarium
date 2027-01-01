@@ -41,6 +41,8 @@ export const householdSchema = z.strictObject({
     id,
     byname: z.string().min(1).optional(),
     trade: z.enum(TRADES).optional(),
+    /** The family itself, not its servants. */
+    estate: z.literal('ritter').optional(),
     married: z.number().int().optional(),
     residents: z.array(residentSchema).min(1),
     away: z.array(lifeSchema),
@@ -54,7 +56,13 @@ export const namesSchema = z.strictObject({
     source: id,
     men: z.array(nameSchema),
     women: z.array(nameSchema),
-    /** First names that a source already ties to the village. Nobody invented gets one (ADR 0039). */
-    taken: z.array(z.strictObject({ name: z.string(), who: z.string() })),
+    /** First names that a source already ties to a village, or to all of them. Nobody invented gets one (ADR 0039). */
+    taken: z.array(z.strictObject({ name: z.string(), who: z.string(), village: id.optional() })),
 });
 export type Names = z.infer<typeof namesSchema>;
+
+/** The same names, but only those of this village are taken. */
+export const namesFor = (names: Names, village: string): Names => ({
+    ...names,
+    taken: names.taken.filter(entry => entry.village === undefined || entry.village === village),
+});

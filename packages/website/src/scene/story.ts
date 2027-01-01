@@ -28,22 +28,39 @@ const WORK: Partial<Record<Role, string>> = {
     haushaelterin: 'Sie kocht und wirtschaftet für die Geistlichen.',
 };
 
-function workOf({ year, homes }: Pick<Scene, 'year' | 'homes'>, { person, house }: Neighbour): string {
-    const { role, sex, born } = person;
-    const special =
-        role === 'mann' || role === 'frau' ? homes.find(({ id }) => id === house.id)?.work?.[role] : undefined;
-    if (special !== undefined) return special;
-    if (role === 'mann' && house.trade !== undefined) return TRADES[house.trade];
+/** The family of a knight, as far as the village does not say it in its own words. */
+function nobleWork({ role, sex }: Resident, age: number): string {
+    if (role === 'alt')
+        return sex === 'mann'
+            ? 'Die Burg hat er abgegeben. Er redet trotzdem bei allem mit und sitzt am liebsten am Kamin.'
+            : 'Die Schlüssel hat sie abgegeben. Sie stickt, betet und weiß, wer mit wem verwandt ist.';
+    if (age < 3) return 'Zu lernen gibt es noch nichts.';
+    if (age < 7) return `${WORDS[sex].Er} spielt den ganzen Tag im Hof der Burg.`;
+    return sex === 'mann'
+        ? 'Er lernt reiten, fechten und bei Tisch bedienen.'
+        : 'Sie lernt spinnen, sticken und einen großen Haushalt führen.';
+}
+
+/** Whoever is too old or too young for the work of the farm, but helps with it. */
+function familyWork({ role, sex }: Resident, age: number): string {
     if (role === 'alt')
         return sex === 'mann'
             ? 'Den Hof hat er abgegeben. Er flickt Zäune und Geräte und passt auf die Kinder auf.'
             : 'Den Haushalt hat sie abgegeben. Sie spinnt und passt auf die Kinder auf.';
-    if (role !== 'kind') return WORK[role] ?? '';
-    const age = year - born;
     if (age < 3) return 'Zu arbeiten gibt es noch nichts.';
     if (age < 7) return `${WORDS[sex].Er} spielt viel und sammelt Eier und Reisig.`;
     if (age > 11) return `${WORDS[sex].Er} arbeitet schon im Stall und auf dem Feld mit.`;
     return `${WORDS[sex].Er} hütet Gänse, holt Wasser und verscheucht Vögel von den Feldern.`;
+}
+
+function workOf({ year, homes }: Pick<Scene, 'year' | 'homes'>, { person, house }: Neighbour): string {
+    const { role, born } = person;
+    const special =
+        role === 'mann' || role === 'frau' ? homes.find(({ id }) => id === house.id)?.work?.[role] : undefined;
+    if (special !== undefined) return special;
+    if (role === 'mann' && house.trade !== undefined) return TRADES[house.trade];
+    if (role !== 'kind' && role !== 'alt') return WORK[role] ?? '';
+    return house.estate === 'ritter' ? nobleWork(person, year - born) : familyWork(person, year - born);
 }
 
 const list = (words: readonly string[]) =>

@@ -195,6 +195,8 @@ const homeSchema = z.strictObject({
     trade: z.enum(TRADES).optional(),
     /** Names after farm or work like in the lists of Gerresheim. */
     byname: z.string().min(1).optional(),
+    /** A family of knights lives there, and the wife comes from the seat of another one. */
+    estate: z.strictObject({ kind: z.literal('ritter'), wifeFrom: z.string().min(1) }).optional(),
     /** In words, where the usual ones do not fit. */
     work: workSchema.optional(),
 });

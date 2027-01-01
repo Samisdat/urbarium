@@ -46,6 +46,8 @@ interface TiesProps {
 
 /** Priest and vicar stand in a source, though without a name. */
 const isAttested = ({ person: { role } }: Neighbour) => role === 'pfarrer' || role === 'vikar';
+const FAMILY = new Set(['mann', 'frau', 'kind', 'alt']);
+const isNoble = ({ person: { role }, house: { estate } }: Neighbour) => estate === 'ritter' && FAMILY.has(role);
 
 function Evidence({ neighbour, tales, world }: EvidenceProps) {
     const { sources, scene } = world;
@@ -76,7 +78,7 @@ function Evidence({ neighbour, tales, world }: EvidenceProps) {
                             />
                         </>
                     ) : (
-                        'Erschlossen. Solche Menschen muss es hier gegeben haben.'
+                        `Erschlossen. ${isNoble(neighbour) ? 'Die Familie ist belegt, diese Menschen sind es nicht.' : 'Solche Menschen muss es hier gegeben haben.'}`
                     )}
                 </dd>
                 <dt>Alter und Familie</dt>
