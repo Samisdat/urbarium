@@ -209,6 +209,30 @@ Dass Gräber nicht auf dem Weg liegen, steht dort nicht. Es folgt aus dem
 Grundsatz. Ein einziger Test prüft ihn für alle Arten zugleich: Überdecken sich
 zwei Dinge ohne Ausnahme, bricht der Lauf ab.
 
+## Reicht das Wasser für die Mühle?
+
+Ja, wenn der Ablauf die Stufe südlich der Straße nutzt. Gerechnet mit dem Höhenraster in
+`packages/tiles/input`, alles grob.
+
+| | Wert | Grundlage |
+| --- | --- | --- |
+| Einzugsgebiet oberhalb | etwa 15 km² | aus den Höhen gerechnet |
+| Wasser im Mittel, im trockenen August | 180 und 45 l/s | Annahme, kein Messwert für Düssel gefunden |
+| Wasserstand im Burggraben | etwa 148,3 m | das Ufer liegt an der tiefsten Stelle bei 148,5 m |
+| Fallhöhe mit Ablauf bis südlich der Straße | etwa 2,5 m | vorher 1 m |
+| Leistung am Rad | im Mittel 1,5 bis 2,2 kW, im August 0,4 bis 0,6 kW | Wirkungsgrad 35 bis 50 %, Annahme |
+| Mehl für das Dorf | etwa 45 kg am Tag | Annahme |
+
+- **Der Zulauf beginnt rund 500 m vor dem Burggraben.** An der Stelle, wo er vorher abzweigte, liegt der
+  Talboden tiefer als der Graben. Ein niedriges Wehr braucht er auch jetzt. Am Ende liegt er gut einen Meter tief im Boden.
+- **Belegt** sind nur Zulauf, Schütz und Mühle aus späterer Zeit. Dass Bach, Burggraben und Mühle schon
+  um 1303 so verbunden waren, ist angenommen. Bei Burg Morenhoven steht die Mühle zwischen
+  Burggraben und Bach, genannt ist sie aber erst 1381 oder 1386.
+- **Unsicher:** Die Höhen sind auf etwa 1 m genau, und südlich des Dorfs sind Steinbrüche
+  herausgerechnet.
+
+Quelle zu Morenhoven: [KuLaDig](https://www.kuladig.de/Objektansicht/O-136791-20150819-12), im Auszug gelesen.
+
 ## Baukasten je Landschaft
 
 Ein Hof in der Börde sieht anders aus als einer bei Düssel. Welche Bausteine
