@@ -50,4 +50,4 @@
 | [0046](0046-niederwald.md) | Niederwald in zwanzig Schlägen, Wald und Wiese als Flächen in den Daten | Akzeptiert |
 | [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Akzeptiert |
 | [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Akzeptiert |
-| [0049](0049-flurgaenger.md) | Ein Agent prüft und verbessert die Karte von selbst | Vorgeschlagen |
+| [0049](0049-flurgaenger.md) | Ein Agent prüft und verbessert die Karte von selbst | Akzeptiert |

@@ -1,6 +1,6 @@
 # ADR 0049: Ein Agent prüft und verbessert die Karte von selbst
 
-Datum: 2027-01-01 · Status: Vorgeschlagen
+Datum: 2027-01-01 · Status: Akzeptiert
 
 ## Kontext
 
@@ -114,7 +114,7 @@ Die Werte sind ein Startpunkt und werden nach fünf Läufen angepasst.
 | GitHub Actions mit der Kommandozeile von Claude | Grenze je Lauf mit `--max-budget-usd` | Schlüssel im öffentlichen Repo, eigene Abrechnung, ändert `.github` |
 | Mein Mac | feine Höhendaten liegen dort | läuft nur, wenn er an ist |
 
-**Vorschlag:** GitHub Actions, weil nur dort eine Grenze je Lauf belegt ist. Sie gilt in Dollar
+**Er läuft in GitHub Actions,** weil nur dort eine Grenze je Lauf belegt ist. Sie gilt in Dollar
 und beruht auf einer Schätzung. Ein Lauf kann etwas darüber liegen, deshalb bleibt ein Puffer. Für die ersten Läufe von Hand ist das egal.
 
 ### Tätigkeitsbericht
@@ -204,7 +204,6 @@ ich vorher absichtlich eingebaut habe.
 
 ## Offen
 
-- Wo er läuft: GitHub Actions oder geplante Aufgabe
 - Was ein Lauf wirklich kostet. Die Startwerte sind geschätzt
 - Ob die Berichte auf der Website stehen oder nur im Repo
 - Ob er die feinen Höhendaten bekommt. In der Cloud sind sie bisher nicht erreichbar
