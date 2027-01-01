@@ -38,6 +38,7 @@ import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Family } from './person.ts';
 import type { Place } from './place.ts';
+import type { Profile } from './profile.ts';
 import type { Projection } from './projection.ts';
 import type { Purse } from './purse.ts';
 import type { IsVerified } from './review.ts';
@@ -109,6 +110,8 @@ export interface Dataset {
     deliveries: Delivery[];
     /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
     crafts: Craft[];
+    /** Villages in one page each, before they are computed and drawn (ADR 0051). */
+    profiles: Profile[];
     /** Animals, money and days of every kind of house (step 20). */
     means: Means[];
     /** What families of knights get and spend in money (step 20). */

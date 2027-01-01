@@ -1,6 +1,7 @@
 export { FARMS, grainOf, harvestIn, MOUNTS, needOf, needOfKnights, PERSON, WAGE } from './economy.ts';
 export { loadDataset } from './load.ts';
 export { WORKDAYS } from './means.ts';
+export { previewOf } from './profile.ts';
 export { spentOf } from './purse.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Craft } from './craft.ts';

@@ -446,6 +446,19 @@ Was die Quelle sagt.
 - Für einen neuen Grundherrn kommt eine Datei in `lords` dazu. Ist er eine Adelsfamilie, verweist `family` auf ihre Datei.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
 
+## Einen Steckbrief anlegen
+
+In `profiles` steht je Dorf eine Seite, bevor etwas gerechnet oder gezeichnet wird
+([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)):
+
+- `households`: Häuser nach Rang, mit Zahl und Begründung
+- `lords`: wem das Land gehört, soweit bekannt
+- `crafts`: Gewerke, höchstens so viele wie Kötter
+- `ties`: was jedes Jahr hinein- oder hinausgeht, noch ohne Rechnung
+- `open`: was offen ist, immer mit einem Vorschlag
+
+`pnpm --filter @urbarium/data check` nennt dazu, wie viel Korn übrig ist und wie viel fehlt.
+
 ## Prüfen in solarsteinn
 
 ```sh
