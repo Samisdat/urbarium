@@ -135,7 +135,7 @@ export type Rank = (typeof RANKS)[number];
 export const partSchema = z.strictObject({
     id,
     name: z.string().min(1),
-    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'gewerbe', 'herde', 'umgebung']),
+    kind: z.enum(['kirche', 'hof', 'pfarrhof', 'rittersitz', 'gewerbe', 'herde', 'umgebung']),
     /** Whether somebody set it or the script drew it by lot. Both stay as they are from then on. */
     by: z.enum(['hand', 'los']),
     /** The place in data/places it belongs to, if a source knows it. */
@@ -143,6 +143,8 @@ export const partSchema = z.strictObject({
     /** The file in data/projections, for what must have been there although no source names it (ADR 0020). */
     projection: id.optional(),
     rank: z.enum(RANKS).optional(),
+    /** The farm a family of knights lives on. It has no land of its own there and eats from that farm. */
+    host: id.optional(),
     /** Farms that plough with it, one horse each, because none of them can feed two (ADR 0044). */
     team: z.array(id).min(1).optional(),
     landscape: z.string().optional(),

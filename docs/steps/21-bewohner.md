@@ -44,11 +44,11 @@ Das prüft der Test `people.test.ts` schon:
 
 ## Stand
 
-Düssel ist fertig mit 69 Menschen, Schöller mit 45. Auf Burg Schöller wohnt eine erfundene Ritterfamilie (ADR 0039).
+Düssel ist fertig mit 74 Menschen, Schöller mit 45. Auf Burg Schöller und auf dem Hof zu Düssel wohnt je eine erfundene Ritterfamilie (ADR 0039).
 
 ## Was noch fehlt
 
 - Sätze mit Orten aus einem Dorf tragen `village`. Ein drittes Dorf braucht dafür eigene.
 - Ein Satz aus einem anderen Dorf kommt nur, wenn kein unbenutzter passt. Der Vorrat reicht so für etwa zwei bis drei Dörfer.
-- Für Ritter gibt es erst rund 60 Sätze, das reicht für eine oder zwei Burgen.
+- Für Ritter gibt es erst rund 70 Sätze, ein Teil passt nur zu einer Burg mit Turm. Das reicht für die zwei Familien, für eine dritte braucht es neue.
 - Ein Startwert für die Stichprobe nach den Regeln der [Übersicht](README.md#stichprobe).

@@ -111,7 +111,8 @@
         "ages": [21, 99],
         "estate": "ritter",
         "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
-        "sex": "frau"
+        "sex": "frau",
+        "village": "schoeller"
       }
     ]
   },
@@ -350,7 +351,8 @@
         "text": "1301 stand ein Stern mit Schweif über dem Turm. {Er} glaubt, er habe der Burg gegolten.",
         "ages": [12, 99],
         "estate": "ritter",
-        "sources": ["nature-2002-komet"]
+        "sources": ["nature-2002-komet"],
+        "village": "schoeller"
       }
     ]
   },
@@ -468,7 +470,8 @@
         "text": "Im letzten Winter fror sogar das Wasser im Brunnen der Burg. {Er} schlief in allem, was {er} an Kleidern hat.",
         "ages": [7, 99],
         "estate": "ritter",
-        "sources": ["bauch-2020-duerren"]
+        "sources": ["bauch-2020-duerren"],
+        "village": "schoeller"
       }
     ]
   }

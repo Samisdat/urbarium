@@ -1,26 +1,38 @@
 import { lotOf } from './lot.ts';
 
 import type { Dead, Household, Life, Names, Resident, Role, Trade } from './people.ts';
-import type { Rank } from './thing.ts';
+import type { Part, Rank } from './thing.ts';
+
+/** What decides how many live in a house. Priests and knights have no rank among the farmers. */
+export type HouseRank = Rank | 'pfarrhof' | 'rittersitz';
 
 /** People of a household. The same numbers feed the balance of grain (step 20). */
-export const PEOPLE: Record<Rank | 'pfarrhof', number> = {
+export const PEOPLE: Record<HouseRank, number> = {
     koetter: 6,
     bauer: 6,
     'grosser-bauer': 6,
     fronhof: 15,
     pfarrhof: 6,
+    rittersitz: 5,
 };
 /** Servants from other houses, men first. */
-const SERVANTS: Record<Rank | 'pfarrhof', readonly [men: number, women: number]> = {
+const SERVANTS: Record<HouseRank, readonly [men: number, women: number]> = {
     koetter: [0, 0],
     bauer: [1, 0],
     'grosser-bauer': [1, 1],
     fronhof: [6, 4],
     pfarrhof: [1, 1],
+    // The servants belong to the farm around it.
+    rittersitz: [0, 0],
 };
 /** The age at which children leave. Cottagers cannot feed them for long. */
-const LEAVING: Record<Rank, number> = { koetter: 13, bauer: 17, 'grosser-bauer': 17, fronhof: 17 };
+const LEAVING: Record<Exclude<HouseRank, 'pfarrhof'>, number> = {
+    koetter: 13,
+    bauer: 17,
+    'grosser-bauer': 17,
+    fronhof: 17,
+    rittersitz: 17,
+};
 /** Share of children who die before they are 14. Assumed, sources give 29 to 50 percent. */
 const EARLY_DEATH = 0.4;
 /** Share of these who die before their first birthday, and before their sixth. */
@@ -50,8 +62,7 @@ export function drawName(lot: Lot, names: Names, sex: Life['sex'], born: number,
 
 export interface Home {
     id: string;
-    /** Undefined for the priest. */
-    rank: Rank | undefined;
+    rank: HouseRank;
     trade: Trade | undefined;
     byname: string | undefined;
     estate?: { kind: 'ritter'; wifeFrom: string } | undefined;
@@ -60,7 +71,7 @@ export interface Home {
 /** Somebody before character and links are drawn. */
 type Draft = Omit<Resident, 'traits' | 'tales'>;
 export interface DraftHousehold extends Omit<Household, 'residents'> {
-    rank: Rank | 'pfarrhof';
+    rank: HouseRank;
     residents: Draft[];
     /** Places for servants that are still free. */
     open: Life['sex'][];
@@ -73,7 +84,7 @@ interface Family {
     married: number;
 }
 
-function drawFamily(lot: Lot, { id, rank = 'koetter' }: Home, names: Names, year: number): Family {
+function drawFamily(lot: Lot, { id, rank }: Home & { rank: keyof typeof LEAVING }, names: Names, year: number): Family {
     let count = 0;
     const next = () => `${id}-${++count}`;
     const used = new Set<string>();
@@ -150,8 +161,7 @@ function drawPriests(lot: Lot, { id }: Home, names: Names, year: number): Draft[
 
 /** One household by itself, with chance from its id only. Draws again until it has the size of its rank. */
 export function drawHousehold(home: Home, names: Names, year: number): DraftHousehold {
-    const { id, byname, trade, estate } = home;
-    const rank: DraftHousehold['rank'] = home.rank ?? 'pfarrhof';
+    const { id, rank, byname, trade, estate } = home;
     const [men, women] = SERVANTS[rank];
     const open = [...Array<'mann'>(men).fill('mann'), ...Array<'frau'>(women).fill('frau')];
     const frame = {
@@ -166,11 +176,17 @@ export function drawHousehold(home: Home, names: Names, year: number): DraftHous
         return { ...frame, residents: drawPriests(lotOf(`${id} people`), home, names, year), away: [], dead: [] };
     }
     for (let attempt = 0; attempt < 5000; attempt++) {
-        const family = drawFamily(lotOf(`${id} people ${attempt}`), home, names, year);
+        const family = drawFamily(lotOf(`${id} people ${attempt}`), { ...home, rank }, names, year);
         if (family.residents.length + open.length !== PEOPLE[rank]) continue;
         const wife = family.residents.find(({ role }) => role === 'frau');
         if (estate !== undefined && wife !== undefined) wife.origin = estate.wifeFrom;
         return { ...frame, ...family };
     }
     throw new Error(`${id}: no family of that size`);
+}
+
+/** The kinds of parts where people live, and how many that means. */
+export function houseRankOf({ kind, rank }: Pick<Part, 'kind' | 'rank'>): HouseRank | undefined {
+    if (kind === 'pfarrhof' || kind === 'rittersitz') return kind;
+    return kind === 'hof' ? rank : undefined;
 }

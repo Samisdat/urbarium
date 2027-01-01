@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 
 import { FARMS } from '@urbarium/data/economy';
+import { PEOPLE } from '@urbarium/scene';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, test } from 'vitest';
 
@@ -70,9 +71,10 @@ describe.each(settlementIds(DATA))('the lives of %s', village => {
     });
 
     test('the farms have as many people as the balance of grain feeds', () => {
-        for (const { id, rank } of scene.parts) {
+        for (const { id, rank, host } of scene.parts) {
             const house = scene.households.find(other => other.id === id);
-            if (house !== undefined) expect(house.residents.length, id).toBe(FARMS[rank ?? 'bauer'].people);
+            const expected = host === undefined ? FARMS[rank ?? 'bauer'].people : PEOPLE.rittersitz;
+            if (house !== undefined) expect(house.residents.length, id).toBe(expected);
         }
     });
 });

@@ -6,7 +6,7 @@
   "place": "hof-duessel",
   "rank": "fronhof",
   "landscape": "niederberg",
-  "reason": "Oberhof des Stifts St. Gereon. Um 1303 ein Hof mit Graben, noch keine Burg. Dass er hier lag, ist erschlossen, Graben und Bauten sind angenommen.",
+  "reason": "Oberhof des Stifts St. Gereon. 1303 wohnen dort in unserer Annahme der Meier und die Herren von Düssel. Dass der Hof hier lag, ist erschlossen, Graben und Bauten sind angenommen.",
   "things": [
     {
       "id": "graben",
@@ -125,9 +125,9 @@
       "id": "garten",
       "kind": "garten",
       "origin": "ergaenzt",
-      "at": [364432.5, 5680752.8],
+      "at": [364433.2, 5680768.2],
       "angle": -8,
-      "size": [8, 11]
+      "size": [7.5, 6]
     },
     {
       "id": "misthaufen",
@@ -154,36 +154,12 @@
       "height": 1.3
     },
     {
-      "id": "obstbaum-1",
-      "kind": "obstbaum",
-      "origin": "ergaenzt",
-      "at": [364431.8, 5680769.1],
-      "radius": 1.9,
-      "height": 4.6
-    },
-    {
-      "id": "obstbaum-2",
-      "kind": "obstbaum",
-      "origin": "ergaenzt",
-      "at": [364436.2, 5680768.8],
-      "radius": 1.8,
-      "height": 4.4
-    },
-    {
-      "id": "obstbaum-3",
-      "kind": "obstbaum",
-      "origin": "ergaenzt",
-      "at": [364431.1, 5680764.3],
-      "radius": 1.9,
-      "height": 4.5
-    },
-    {
       "id": "linde",
       "kind": "baum",
       "origin": "ergaenzt",
-      "at": [364436.2, 5680761.4],
-      "radius": 4,
-      "height": 12
+      "at": [364438, 5680761.6],
+      "radius": 2.8,
+      "height": 9
     },
     {
       "id": "karren-1",

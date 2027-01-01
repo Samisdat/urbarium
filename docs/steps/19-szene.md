@@ -32,7 +32,8 @@ Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
 | `data/scenes/duessel.json` | Name, Mitte, Rand, Tag und die Stellen der Höfe |
 | `data/scenes/duessel/*.json` | je Teil eine Datei mit allen Dingen, ihrer Herkunft und dem Grund |
 
-- **Von Hand** (`by: hand`): Kirche, Hof zu Düssel, Pfarrhof, Wege und Bäche.
+- **Von Hand** (`by: hand`): Kirche, Hof zu Düssel, das Haus der Herren von Düssel darauf,
+  Pfarrhof, Wege und Bäche.
 - **Nach Regeln gewürfelt** (`by: los`): die übrigen zehn Höfe. Das Los hängt nur
   am Namen des Hofs, ein neuer Nachbar ändert also keinen anderen.
 - `pnpm --filter @urbarium/scene draw` zeichnet Höfe, die noch keine Datei haben.
@@ -43,7 +44,7 @@ Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
   Schrägsicht ist das Luftbild ohne Häuser und Bäume, so zeigen beide dieselben Felder.
 
 Die Tests prüfen: Nichts liegt auf etwas anderem, jeder Hof hat einen Zugang zum
-Weg, Steinhäuser gibt es nur bei Kirche und Fronhof, Belegtes nennt seine Quelle,
+Weg, Steinhäuser gibt es nur bei Kirche, Fronhof und Rittersitz, Belegtes nennt seine Quelle,
 Werkstätten sind als hochgerechnet markiert, und Feuer steht weit weg von Strohdächern.
 
 Noch nicht gemacht:

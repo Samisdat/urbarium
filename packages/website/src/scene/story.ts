@@ -32,10 +32,10 @@ const WORK: Partial<Record<Role, string>> = {
 function nobleWork({ role, sex }: Resident, age: number): string {
     if (role === 'alt')
         return sex === 'mann'
-            ? 'Die Burg hat er abgegeben. Er redet trotzdem bei allem mit und sitzt am liebsten am Kamin.'
+            ? 'Haus und Waffen hat er abgegeben. Er redet trotzdem bei allem mit und sitzt am liebsten am Kamin.'
             : 'Die Schlüssel hat sie abgegeben. Sie stickt, betet und weiß, wer mit wem verwandt ist.';
     if (age < 3) return 'Zu lernen gibt es noch nichts.';
-    if (age < 7) return `${WORDS[sex].Er} spielt den ganzen Tag im Hof der Burg.`;
+    if (age < 7) return `${WORDS[sex].Er} spielt den ganzen Tag im Hof.`;
     return sex === 'mann'
         ? 'Er lernt reiten, fechten und bei Tisch bedienen.'
         : 'Sie lernt spinnen, sticken und einen großen Haushalt führen.';

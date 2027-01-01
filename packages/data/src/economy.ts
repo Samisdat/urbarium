@@ -26,8 +26,8 @@ export const harvestOf = (hectares: number) => {
 };
 
 /** Tonnes of grain that the people and horses of a farm eat in a year. Farms that share a team keep fewer horses. */
-export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number =>
-    FARMS[rank].people * PERSON + horses * HORSE;
+export const needOf = (rank: Farm, horses: number = FARMS[rank].horses, guests = 0): number =>
+    (FARMS[rank].people + guests) * PERSON + horses * HORSE;
 
 /** What a farm of this rank can give away without going hungry. */
 export const surplusOf = (rank: Farm): number => Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank));

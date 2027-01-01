@@ -102,6 +102,8 @@ for (const id of settlementIds(DATA_DIR)) {
         part.kind === 'kirche' ||
         part.kind === 'gewerbe' ||
         part.kind === 'herde' ||
+        // Knights eat from the farm they live on.
+        part.kind === 'rittersitz' ||
         farms.find(farm => farm.id === part.id)?.alone === true
             ? []
             : [{ id: part.id, rank: part.rank ?? 'bauer' }]

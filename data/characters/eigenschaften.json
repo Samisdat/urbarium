@@ -1131,7 +1131,8 @@
     "texts": [
       "{Er} schaut jeden mit großen, wachen Augen an.",
       "{Er} schaut so lange, bis der andere zuerst wegsieht.",
-      "Alles Neue bestaunt {er} lange und ganz still."
+      "Alles Neue bestaunt {er} lange und ganz still.",
+      "Hält jemand ein Licht hoch, folgt {er} ihm mit den Augen durch den ganzen Raum."
     ],
     "ages": [0, 8]
   },
@@ -1154,7 +1155,8 @@
     "texts": [
       "{Er} schläft, auch wenn nebenan gedroschen wird.",
       "Einmal eingeschlafen, kann man {ihn} durchs ganze Dorf tragen.",
-      "Nicht einmal der Hahn bekommt {ihn} wach."
+      "Nicht einmal der Hahn bekommt {ihn} wach.",
+      "{Er} schläft beim Essen ein, den Mund noch offen."
     ],
     "ages": [0, 6],
     "more": ["schlaf"]
@@ -1166,7 +1168,8 @@
     "texts": [
       "{Er} lacht jeden an, der sich über {ihn} beugt.",
       "Ein Finger vor der Nase genügt, und {er} gluckst.",
-      "Morgens wacht {er} auf und lacht als Erstes."
+      "Morgens wacht {er} auf und lacht als Erstes.",
+      "Niest jemand, hält {er} das für den besten Witz der Welt."
     ],
     "ages": [0, 3]
   }

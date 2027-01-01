@@ -28,7 +28,7 @@ export const fullName = ({ person, house }: Neighbour): string =>
 
 const SOLE = { knecht: 'Knecht', magd: 'Magd', pfarrer: 'Pfarrer', vikar: 'Vikar', gloeckner: 'Glöckner' } as const;
 
-const KNIGHTS = { mann: 'Ritter', frau: 'Burgherrin' } as const;
+const KNIGHTS = { mann: 'Ritter', frau: 'Frau des Ritters' } as const;
 
 /** What somebody is in the house, in one or two words. */
 export function standingOf({ person: { role, sex }, house: { estate } }: Neighbour): string {

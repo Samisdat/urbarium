@@ -1,5 +1,5 @@
 import { grainOf, needOf } from '@urbarium/data';
-import { stripArea } from '@urbarium/scene';
+import { PEOPLE, stripArea } from '@urbarium/scene';
 
 import type { Delivery } from '@urbarium/data';
 import type { Furlong, Scene } from '@urbarium/scene';
@@ -24,13 +24,15 @@ const isFrom = ({ from }: Delivery, place: string | undefined) => 'place' in fro
 
 /** Grain of every farm with strips in the shared fields (step 20). */
 export function balancesOf({ parts, furlongs }: Pick<Scene, 'parts' | 'furlongs'>, deliveries: readonly Delivery[]) {
+    // Knights without land of their own eat from the farm they live on.
+    const guestsOf = (farm: string) => parts.filter(({ host }) => host === farm).length * PEOPLE.rittersitz;
     return parts.flatMap(({ id, kind, rank, place, team }) => {
         const hectares = hectaresOf(furlongs, id);
         if (hectares === 0) return [];
         const balance: Balance = {
             grown: grainOf(hectares),
             // The priest farms like everybody else.
-            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter'), team && 1),
+            needed: needOf(rank ?? (kind === 'pfarrhof' ? 'bauer' : 'koetter'), team && 1, guestsOf(id)),
             received: sum(deliveries.filter(({ to }) => to === place)),
             given: sum(deliveries.filter(delivery => isFrom(delivery, place))),
         };

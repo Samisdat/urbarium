@@ -71,6 +71,18 @@ Schöller sind 1265 und 1314 belegt, für 1303 ist kein Name gefunden. Vorschlä
 - **Eigene Sätze.** Ritter bekommen nur Sätze mit `estate: ritter`, alle anderen nie.
 - **Findet sich ein echter Name für 1303,** ersetzt er den erfundenen.
 
+Auch in Düssel wohnt seit dem 1.1.2027 eine erfundene Ritterfamilie, nach Bastians Bedingung
+„wenn die seit 1298 belegt sind". Nach denselben Regeln, dazu kommt:
+
+- **Belegt ist die Familie, nicht der Wohnsitz von 1303.** Clemen (S. 236) und das Gutachten von
+  1993 nennen sie für 1298, KuLaDig seit dem Ende des 13. Jahrhunderts (KLD-262070). Eine zweite
+  Seite von KuLaDig (KLD-245866) lässt ihren Besitz erst im 14. Jahrhundert beginnen.
+- **Sie hat ein eigenes Haus auf dem Hof.** Eberhard bleibt Meier, sein Haushalt bleibt, wie er ist.
+  Das Haus ist angenommen, ohne Turm, denn eine Burg ist für 1303 nicht belegt.
+- **Sie hat kein eigenes Land im Dorf** und isst vom Hof mit (Teil der Art `rittersitz` mit `host`).
+  Ob sie den Hof 1303 vom Stift hatte, ist offen. Später heißt er Lehen des Stifts.
+- **Nicht gerechnet** sind ihr Brennholz, ihre Pferde und was sie vom Grafen oder aus anderem Besitz hatte.
+
 ### Alltag: Freude und Not
 
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen

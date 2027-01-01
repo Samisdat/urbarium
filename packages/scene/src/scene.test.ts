@@ -98,10 +98,17 @@ describe.each(settlementIds(DATA))('the scene of %s', id => {
         }
     });
 
+    it('puts knights without land on a farm that feeds them', () => {
+        for (const { kind, host } of parts) {
+            expect(kind === 'rittersitz', host).toBe(host !== undefined);
+            if (host !== undefined) expect(farms.find(farm => farm.id === host)?.rank).toBe('fronhof');
+        }
+    });
+
     it('keeps stone houses for manors and the church', () => {
         for (const { kind, rank, things } of parts) {
             const hasStone = things.some(thing => isBox(thing) && thing.wall === 'stein');
-            if (hasStone) expect(kind === 'kirche' || rank === 'fronhof').toBe(true);
+            if (hasStone) expect(['kirche', 'rittersitz'].includes(kind) || rank === 'fronhof').toBe(true);
         }
     });
 

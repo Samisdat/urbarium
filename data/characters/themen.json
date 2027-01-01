@@ -101,7 +101,8 @@
         "id": "r2",
         "text": "Weißes Brot gibt es nur auf der Burg. {Er} isst trotzdem lieber das dunkle der Knechte.",
         "ages": [8, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
       }
     ]
   },
@@ -630,7 +631,8 @@
         "id": "r1",
         "text": "Zu Weihnachten sitzt das ganze Gesinde mit am Tisch im Haupthaus. {Er} mag diesen Abend lieber als jeden anderen.",
         "ages": [6, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
       }
     ]
   },
@@ -1435,6 +1437,13 @@
         "text": "{Er} schläft nur ein, wenn unten im Hof die Pferde zu hören sind.",
         "ages": [0, 3],
         "estate": "ritter"
+      },
+      {
+        "id": "d1",
+        "text": "Im Haus riecht es noch nach frischem Kalk. {Er} schläft trotzdem gut.",
+        "ages": [3, 99],
+        "estate": "ritter",
+        "village": "duessel"
       }
     ]
   },
@@ -1710,7 +1719,8 @@
         "text": "Abends erzählt {er} den Kindern auf dem Turm von Riesen und zeigt ihnen, wo sie wohnen.",
         "ages": [20, 99],
         "estate": "ritter",
-        "needs": "kinder-im-haus"
+        "needs": "kinder-im-haus",
+        "village": "schoeller"
       },
       {
         "id": "r2",
@@ -2626,7 +2636,8 @@
         "text": "Zweimal im Jahr sitzt {er} über Streit zwischen den Bauern. Am liebsten ist {ihm}, wenn sie sich vorher vertragen.",
         "ages": [25, 99],
         "estate": "ritter",
-        "roles": ["mann"]
+        "roles": ["mann"],
+        "village": "schoeller"
       }
     ]
   },
@@ -2769,7 +2780,16 @@
         "text": "Kein Pferd wirft {ihn} ab. Darauf ist {er} stolzer als auf den Turm.",
         "ages": [16, 99],
         "estate": "ritter",
-        "sex": "mann"
+        "sex": "mann",
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "{Er} kann auf dem Geländer der Brücke über den Graben balancieren. Gefallen ist {er} erst einmal.",
+        "ages": [7, 16],
+        "estate": "ritter",
+        "village": "duessel",
+        "roles": ["kind"]
       }
     ]
   },
@@ -2944,7 +2964,16 @@
         "text": "Im Herbst zählt {er} die Hühner, die als Abgabe kommen. Im letzten Jahr fehlten vier, und {er} hat nichts gesagt.",
         "ages": [20, 99],
         "estate": "ritter",
-        "roles": ["frau", "mann"]
+        "roles": ["frau", "mann"],
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "Mit dem Meier streitet {er} jedes Jahr um den Hafer. Der Meier gewinnt, denn das Korn gehört dem Stift.",
+        "ages": [20, 99],
+        "estate": "ritter",
+        "village": "duessel",
+        "roles": ["mann"]
       }
     ]
   },
@@ -2991,7 +3020,15 @@
         "text": "Lieber wäre {er} Mönch geworden. Dann starb der ältere Bruder, und {er} bekam die Burg.",
         "ages": [25, 99],
         "estate": "ritter",
-        "roles": ["mann"]
+        "roles": ["mann"],
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "{Er} wünscht sich einen Turm wie den in Schöller. Bis dahin muss der Graben reichen.",
+        "ages": [18, 99],
+        "estate": "ritter",
+        "village": "duessel"
       }
     ]
   },
@@ -3483,7 +3520,8 @@
         "id": "r1",
         "text": "Wenn die Dohlen um den Turm fliegen, zeigt {er} mit beiden Händen hinauf.",
         "ages": [0, 4],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
       }
     ]
   },
@@ -3604,7 +3642,8 @@
         "text": "Das Schwert an der Wand ist älter als der Turm, sagt {er}. Nachprüfen kann das keiner.",
         "ages": [25, 99],
         "estate": "ritter",
-        "sex": "mann"
+        "sex": "mann",
+        "village": "schoeller"
       }
     ]
   },
@@ -3874,7 +3913,16 @@
         "id": "r1",
         "text": "Einmal blieb ein Spielmann drei Tage auf der Burg. {Er} summt seine Lieder noch beim Gehen.",
         "ages": [7, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "Am Abend singt {er} am offenen Fenster, und drüben im Haus des Meiers wird es still.",
+        "ages": [14, 99],
+        "estate": "ritter",
+        "village": "duessel",
+        "sex": "frau"
       }
     ]
   },
@@ -4052,13 +4100,23 @@
         "text": "Die Treppe im Turm geht {er} nur mit Licht hinauf. Im zweiten Stock, sagt {er}, atmet jemand.",
         "ages": [4, 12],
         "estate": "ritter",
-        "roles": ["kind"]
+        "roles": ["kind"],
+        "village": "schoeller"
       },
       {
         "id": "r2",
         "text": "Im Turm ist es auch im Sommer kalt und dunkel. {Er} hält sich lieber im Haupthaus auf.",
         "ages": [20, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "Nachts hört {er} die Frösche im Graben und behauptet, sie redeten über {ihn}.",
+        "ages": [3, 14],
+        "estate": "ritter",
+        "village": "duessel",
+        "roles": ["kind"]
       }
     ]
   },
@@ -4131,7 +4189,15 @@
         "id": "r1",
         "text": "Ein Bote des Grafen übernachtet manchmal auf der Burg. {Er} fragt ihn aus, bis ihm die Augen zufallen.",
         "ages": [8, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "Kommt ein Kanoniker aus Köln, um den Hof zu prüfen, zieht {er} das gute Gewand an und sagt wenig.",
+        "ages": [18, 99],
+        "estate": "ritter",
+        "village": "duessel"
       }
     ]
   },
@@ -4189,7 +4255,16 @@
         "id": "r1",
         "text": "Bei Gewitter zählt {er}, wie weit der Donner weg ist. Der Turm ist das Höchste weit und breit.",
         "ages": [6, 99],
-        "estate": "ritter"
+        "estate": "ritter",
+        "village": "schoeller"
+      },
+      {
+        "id": "d1",
+        "text": "Bei Regen zählt {er} die Ringe auf dem Graben. Bis zwanzig kommt {er} selten, dann ruft jemand.",
+        "ages": [5, 12],
+        "estate": "ritter",
+        "village": "duessel",
+        "roles": ["kind"]
       }
     ]
   },

@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
 import { FARMS } from '@urbarium/data/economy';
+import { PEOPLE } from '@urbarium/scene';
 import { loadScene } from '@urbarium/scene/load';
 import { expect, test } from 'vitest';
 
@@ -60,6 +61,7 @@ test('the edge of a farm holds everything that stands on it', () => {
 test('the card of the village counts the same people as the farms', () => {
     const farms = scene.parts.filter(({ kind, id }) => kind === 'hof' && id !== 'hof-duesselaue');
     const priest = FARMS.bauer.people;
-    const people = farms.reduce<number>((sum, { rank }) => sum + FARMS[rank ?? 'bauer'].people, priest);
+    const knights = scene.parts.filter(({ host }) => host !== undefined).length * PEOPLE.rittersitz;
+    const people = farms.reduce<number>((sum, { rank }) => sum + FARMS[rank ?? 'bauer'].people, priest + knights);
     expect(villages.find(({ id }) => id === scene.id)?.people).toBe(people);
 });

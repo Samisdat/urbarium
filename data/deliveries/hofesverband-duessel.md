@@ -1,7 +1,7 @@
 ---
 name: Abgaben der abhängigen Höfe
 good: korn
-tonnes: 4.2
+tonnes: 4.8
 from:
   settlement: Ober- und Unterdüssel
   farms: { bauer: 5, grosser-bauer: 2 }
@@ -12,6 +12,6 @@ occurrence:
   reason: Der Hof gilt 1182 als Oberhof eines Hofesverbands. An einen Oberhof lieferten die abhängigen Höfe ihre Abgaben. Welche Höfe es waren und ob es 1303 noch so war, sagt keine gelesene Quelle.
   sources: [denkmalsatzung-duessel, kuladig-haus-duessel]
 amount:
-  reason: Angenommen. Mit den eigenen Feldern reicht es dem Hof dann für die Pacht und etwas Lohn. Das sind etwa 12 % der Ernte dieser Höfe und 74 % ihres Überschusses.
+  reason: Angenommen. Mit den eigenen Feldern reicht es dem Hof dann für die Pacht und für die Familie von Düssel, die auf dem Hof wohnt. Das sind etwa 14 % der Ernte dieser Höfe und 84 % ihres Überschusses.
   sources: []
 ---

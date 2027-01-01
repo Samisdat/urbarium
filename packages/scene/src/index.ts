@@ -1,6 +1,7 @@
 export { areaOf, furrowAt, stripArea, stripAt, stripCorners, stripsOf, turner } from './furlong.ts';
 export { groundAt } from './ground.ts';
 export { roofsOf, thingAt, yardAt } from './hit.ts';
+export { PEOPLE } from './household.ts';
 export { cornersOf, distanceToLine, footprint } from './shape.ts';
 export { toText } from './text.ts';
 export { BUILDINGS, GROUNDS, isBox, isLine, isRound, TRIFLES } from './thing.ts';

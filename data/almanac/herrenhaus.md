@@ -2,10 +2,10 @@
 name: Herrenhaus
 group: Haus und Hof
 kinds: [herrenhaus]
-summary: "Das größte Wohnhaus im Dorf. Von hier wird der Hof des Grundherrn geführt."
+summary: "Ein Wohnhaus, größer oder fester gebaut als die der Bauern. Hier wohnt, wer den Hof des Grundherrn führt, oder eine Ritterfamilie."
 sections:
   - title: "Wer wohnte hier?"
-    text: "Der Verwalter oder Pächter mit seinem Gesinde. Für den Hof zu Düssel sind 10 bis 20 Menschen angenommen."
+    text: "Auf dem Hof eines Grundherrn der Verwalter oder Pächter mit seinem Gesinde, auf einem Rittersitz die Familie des Ritters. In Düssel stehen in unserer Annahme beide Häuser auf demselben Hof."
     sources: []
 related: [grundherr, burggraben]
 ---

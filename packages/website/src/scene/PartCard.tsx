@@ -136,6 +136,7 @@ function Chain({ part, world: { projections, sources } }: { part: Part; world: C
 export function PartCard({ part, world }: { part: Part; world: CardWorld }) {
     const { scene, village, supplies, onOpen, onClose } = world;
     const { place, rank } = part;
+    const host = scene.parts.find(({ id }) => id === part.host);
     const lines = [farmlandOf(scene.furlongs)[part.id], ...(supplies[part.id] ?? [])].filter(
         line => line !== undefined
     );
@@ -151,6 +152,14 @@ export function PartCard({ part, world }: { part: Part; world: CardWorld }) {
                 toName={village.name}
             />
             {rank !== undefined && <p>{RANKS[rank]}</p>}
+            {host !== undefined && (
+                <Up
+                    onOpen={world.onOpen}
+                    title="Steht auf"
+                    to={{ kind: 'part', id: host.id }}
+                    toName={host.name}
+                />
+            )}
             <p>{part.reason}</p>
             {lines.map(line => (
                 <p key={line}>{line}</p>

@@ -332,6 +332,18 @@
       }
     },
     {
+      "id": "haus-duessel",
+      "byname": "von Düssel",
+      "estate": {
+        "kind": "ritter",
+        "wifeFrom": "Eller"
+      },
+      "work": {
+        "mann": "Er ist Ritter und dient dem Grafen von Berg. Um Korn und Abgaben kümmert sich der Meier, denn der Hof gehört dem Stift.",
+        "frau": "Sie führt den Haushalt der Familie. Mit der Frau des Meiers teilt sie sich Brunnen, Backofen und Mägde."
+      }
+    },
+    {
       "id": "kotten-bach",
       "trade": "schmied",
       "byname": "der Schmied"

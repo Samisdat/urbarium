@@ -1,7 +1,7 @@
 ---
 name: Düssel
 place: duessel
-people: 63
+people: 68
 powers:
   - role: Grundherr des größten Hofs
     name: Stift St. Gereon in Köln
@@ -15,8 +15,8 @@ powers:
     opens: { kind: place, id: stift-st-gereon }
   - role: Auf dem Hof
     name: Herren von Düssel
-    reason: Die Familie ist seit dem Ende des 13. Jahrhunderts nachweisbar und dient den Grafen von Berg.
-    sources: [kuladig-haus-duessel]
+    reason: Die Familie ist 1298 zum ersten Mal genannt und dient den Grafen von Berg. Ihr Haus auf dem Hof ist angenommen, denn KuLaDig nennt den Hof an anderer Stelle erst ab dem 14. Jahrhundert ihren Besitz.
+    sources: [clemen-1894-mettmann, kuladig-haus-duessel]
     opens: { kind: family, id: von-duessel }
   - role: Landesherr
     name: Graf Wilhelm I. von Berg

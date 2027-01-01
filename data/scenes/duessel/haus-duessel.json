@@ -1,0 +1,27 @@
+{
+  "id": "haus-duessel",
+  "name": "Haus der Herren von Düssel",
+  "kind": "rittersitz",
+  "by": "hand",
+  "host": "hof-zu-duessel",
+  "landscape": "niederberg",
+  "reason": "Die Herren von Düssel sind 1298 zum ersten Mal genannt, und Haus Düssel war ihr Stammsitz. Dass sie schon 1303 hier wohnten, ist angenommen.",
+  "things": [
+    {
+      "id": "wohnhaus",
+      "kind": "herrenhaus",
+      "name": "Haus der Herren",
+      "origin": "ergaenzt",
+      "at": [364431.6, 5680749.4],
+      "angle": 82,
+      "size": [13, 6.8],
+      "height": 4.6,
+      "ridge": 9,
+      "hip": 0.4,
+      "roof": "schindel",
+      "wall": "stein",
+      "reason": "KuLaDig schließt aus dem Rang der Familie auf einen frühen befestigten Bau. Ein Haus aus Stein ist die kleinste Form davon. Es steht, wo später die Herreninsel abgetrennt wurde. Größe und Aussehen sind angenommen.",
+      "sources": ["kuladig-haus-duessel"]
+    }
+  ]
+}

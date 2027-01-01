@@ -26,8 +26,8 @@ const WEIGHT = 3;
 const REPEATS = 2;
 /** Percent of the people whom an event of their time touched. The others only know it happened. */
 const TOUCHED = 35;
-/** Small children have few traits to choose from. */
-const repeatsOf = ({ ages }: Whom) => (ages[0] < 4 ? 3 : REPEATS);
+/** Small children have few traits to choose from, so each one goes as far as it has sentences. */
+const repeatsOf = ({ ages, texts }: Trait) => (ages[0] < 4 ? texts.length : REPEATS);
 /** Fewest and most topics by age. Whoever rolls something else rolls again. */
 const topicsAt = (age: number): readonly [number, number] => (age < 4 ? [1, 2] : age < 14 ? [2, 4] : [2, 5]);
 

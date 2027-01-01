@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { drawHousehold, PEOPLE } from './household.ts';
+import { drawHousehold, houseRankOf, PEOPLE } from './household.ts';
 import { loadCharacters, loadHouseholds, loadScene, settlementIds } from './load.ts';
 import { householdSchema, namesFor, namesSchema } from './people.ts';
 import { rollCharacters } from './roll.ts';
@@ -20,11 +20,11 @@ describe.each(settlementIds(DATA))('people of %s (ADR 0039)', village => {
     const person = (id: string | undefined) => all.find(other => other.id === id);
 
     it('live in every farm, as many as it feeds', () => {
-        const homes = parts.filter(({ kind }) => kind === 'hof' || kind === 'pfarrhof');
+        const homes = parts.flatMap(part => ({ id: part.id, rank: houseRankOf(part) })).filter(({ rank }) => rank);
         expect(houses.map(({ id }) => id).toSorted()).toEqual(homes.map(({ id }) => id).toSorted());
         for (const { id, rank } of homes) {
             const house = houses.find(other => other.id === id);
-            expect(house?.residents.length, id).toBe(PEOPLE[rank ?? 'pfarrhof']);
+            expect(house?.residents.length, id).toBe(rank && PEOPLE[rank]);
         }
         expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
     });
