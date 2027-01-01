@@ -37,12 +37,12 @@
       "traits": ["ungeschickt", "froehlich"],
       "tales": [
         {
-          "topic": "lieblingsessen",
-          "text": "b"
+          "topic": "mai",
+          "text": "1"
         },
         {
-          "topic": "bestohlen",
-          "text": "a"
+          "topic": "schlaf",
+          "text": "b"
         }
       ]
     },
@@ -57,12 +57,12 @@
       "traits": ["jaehzornig"],
       "tales": [
         {
-          "topic": "wolf",
-          "text": "a"
+          "topic": "weihnachten",
+          "text": "b"
         },
         {
-          "topic": "vogel",
-          "text": "a"
+          "topic": "gebet",
+          "text": "1"
         }
       ]
     },
@@ -77,12 +77,21 @@
       "traits": ["leichtsinnig"],
       "tales": [
         {
-          "topic": "fasten",
-          "text": "c"
+          "topic": "bruch",
+          "text": "b"
         },
         {
-          "topic": "wolf",
+          "topic": "vogel",
           "text": "a"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "1",
+          "other": "hof-nordwest-3"
+        },
+        {
+          "topic": "streich",
+          "text": "3"
         }
       ]
     },
@@ -98,11 +107,11 @@
       "tales": [
         {
           "topic": "geschwister",
-          "text": "b"
+          "text": "2"
         },
         {
           "topic": "hund",
-          "text": "b"
+          "text": "7"
         }
       ]
     },
@@ -117,12 +126,12 @@
       "traits": ["lacht-viel"],
       "tales": [
         {
-          "topic": "ganter",
-          "text": "b"
+          "topic": "lieblingstier",
+          "text": "8"
         },
         {
-          "topic": "spielzeug",
-          "text": "g"
+          "topic": "dunkelheit",
+          "text": "2"
         }
       ]
     }

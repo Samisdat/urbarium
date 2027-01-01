@@ -67,7 +67,7 @@ describe('people of Düssel (ADR 0039)', () => {
             for (const { topic, text } of rolled.tales)
                 counts.set(`${topic} ${text}`, (counts.get(`${topic} ${text}`) ?? 0) + 1);
         }
-        expect(Math.max(...counts.values())).toBeLessThanOrEqual(3);
+        expect(Math.max(...counts.values())).toBe(1);
     });
 
     it('roll on two tables of a hundred, whose links and sources exist', () => {

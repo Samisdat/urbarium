@@ -59,12 +59,16 @@
       "traits": ["sammelt-dinge"],
       "tales": [
         {
-          "topic": "erste-ernte",
-          "text": "a"
+          "topic": "heilige",
+          "text": "1"
         },
         {
-          "topic": "streich",
-          "text": "b"
+          "topic": "holzfrevel",
+          "text": "1"
+        },
+        {
+          "topic": "markt",
+          "text": "2"
         }
       ]
     },
@@ -79,12 +83,12 @@
       "traits": ["streitlustig", "redet-im-schlaf"],
       "tales": [
         {
-          "topic": "lieblingstier",
-          "text": "b"
+          "topic": "erntefest",
+          "text": "1"
         },
         {
           "topic": "streich",
-          "text": "a"
+          "text": "b"
         }
       ]
     },
@@ -99,12 +103,12 @@
       "traits": ["schlaeft-gut"],
       "tales": [
         {
-          "topic": "schlaf",
-          "text": "c"
+          "topic": "hund",
+          "text": "6"
         },
         {
-          "topic": "ganter",
-          "text": "b"
+          "topic": "trockenheit",
+          "text": "3"
         }
       ]
     },

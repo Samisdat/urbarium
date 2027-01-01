@@ -99,16 +99,17 @@
       "traits": ["vergesslich"],
       "tales": [
         {
-          "topic": "lieblingsessen",
-          "text": "d"
+          "topic": "wettstreit",
+          "text": "2",
+          "other": "hof-strasse-6"
         },
         {
-          "topic": "erste-ernte",
-          "text": "b"
+          "topic": "spielzeug",
+          "text": "a"
         },
         {
-          "topic": "vogel",
-          "text": "b"
+          "topic": "bachspiel",
+          "text": "2"
         }
       ]
     },
@@ -124,7 +125,7 @@
       "tales": [
         {
           "topic": "spielzeug",
-          "text": "b"
+          "text": "g"
         }
       ]
     },

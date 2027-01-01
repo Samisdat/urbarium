@@ -25,14 +25,14 @@ in zwei Schritten, wie bei der Figur in einem Rollenspiel.
 ### 2. Themen
 
 - `data/characters/themen.json` hat 100 Themen in elf Bereichen, jedes mit einer
-  Wahrscheinlichkeit und einem bis zehn Sätzen.
+  Wahrscheinlichkeit und mehreren Sätzen.
 - **Für jedes Thema wird einmal gewürfelt.** Lieblingsessen steht bei 14 %, Wilderei
   bei 2 %, eine Pilgerreise nach Rom bei 1 %.
 - **Eigenschaften verschieben die Chance** auf das Dreifache oder ein Drittel. Wer fromm
   ist, pilgert eher. Wer jähzornig ist, prügelt sich eher.
 - **Zwei bis fünf Themen** haben Erwachsene, zwei bis vier Kinder, ein bis zwei die
   Kleinsten. Mindestens eines ist schön. Sonst wird neu gewürfelt.
-- **Ein Satz kommt im Dorf nur einmal vor,** bei kleinen Kindern höchstens dreimal.
+- **Ein Satz kommt im Dorf nur einmal vor.**
 - **Jede Eigenschaft hat mindestens zwei Sätze.** Haben zwei Menschen im Dorf dieselbe, lesen sie
   sich verschieden.
 - **Widersprüche sind ausgeschlossen,** auch zwischen Eheleuten.
@@ -63,11 +63,25 @@ nach Lust aufs Weiterklicken geordnet.
 | Aus denselben Sätzen, kurz und mit dem Besonderen zuerst | 0 | 2,7 |
 
 - **Der Aufbau bleibt.** Kürzer und mit einem Aufhänger vorn war die schlechtere Idee.
-- **Ein Sprachmodell schreibt keine ganzen Biografien.** Ob es gute neue Sätze für die
-  Tabellen liefert, ist noch offen.
+- **Ein Sprachmodell schreibt keine ganzen Biografien.** Sätze für die Tabellen darf es
+  liefern, siehe unten.
 - **Grenzen:** ein Leser, und die Kartenfassung war an ihrer Länge zu erkennen. Ob die
   Länge oder der Aufbau den Ausschlag gab, zeigt der Test nicht.
 - **Das Alter steht ohne „etwa“ da.** Wer ganz erfunden ist, hat ein genaues Alter.
+
+## Neue Sätze schreibt Claude Sonnet
+
+Der Vorrat an Sätzen ist der Engpass. Am 1.1.2027 hat Sonnet 300 Sätze geschrieben, Opus
+hat sie geprüft, und ich habe 40 davon gelesen.
+
+- **Sonnet reicht.** Von den 38 Sätzen, zu denen ich geurteilt habe, wollte ich alle
+  behalten, auch 19, die Opus aussortiert hatte.
+- **Opus prüft nur noch, was sich nachprüfen lässt:** Sachfehler, unklare Bezüge, schiefe
+  Sprache und Ähnlichkeit mit anderen Sätzen. „Zu blass“ ist kein Grund mehr. Zehn
+  untergemischte Fehler hat es alle gefunden.
+- **Mein Geschmack ist damit nicht geeicht.** Dafür hätte ich auch etwas ablehnen müssen.
+- **Übernommen sind 257 Sätze** und zwei nachgebesserte. Im Repo sind es 260, weil einer je eine Fassung für
+  Männer und Frauen hat.
 
 ## Alternativen
 

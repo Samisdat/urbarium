@@ -82,11 +82,15 @@
       "tales": [
         {
           "topic": "narbe",
-          "text": "c"
+          "text": "1"
         },
         {
           "topic": "markt",
           "text": "b"
+        },
+        {
+          "topic": "tanz",
+          "text": "2"
         }
       ]
     },
@@ -101,12 +105,16 @@
       "traits": ["waehlerisch-beim-essen"],
       "tales": [
         {
-          "topic": "lieblingstier",
-          "text": "b"
+          "topic": "fieber",
+          "text": "3"
         },
         {
-          "topic": "spielzeug",
-          "text": "a"
+          "topic": "streich",
+          "text": "5"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "4"
         }
       ]
     },
@@ -121,8 +129,12 @@
       "traits": ["schlaeft-gut"],
       "tales": [
         {
-          "topic": "spielzeug",
-          "text": "g"
+          "topic": "husten",
+          "text": "3"
+        },
+        {
+          "topic": "schlaf",
+          "text": "6"
         }
       ]
     },

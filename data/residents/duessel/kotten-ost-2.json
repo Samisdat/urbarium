@@ -80,12 +80,20 @@
       "traits": ["naschhaft"],
       "tales": [
         {
-          "topic": "fasten",
-          "text": "d"
+          "topic": "beeren",
+          "text": "2"
         },
         {
-          "topic": "traum",
-          "text": "b"
+          "topic": "fasten",
+          "text": "c"
+        },
+        {
+          "topic": "vogel",
+          "text": "5"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "3"
         }
       ]
     },
@@ -101,7 +109,7 @@
       "tales": [
         {
           "topic": "lieblingsessen",
-          "text": "f"
+          "text": "4"
         }
       ]
     },
@@ -118,6 +126,10 @@
         {
           "topic": "schlaf",
           "text": "c"
+        },
+        {
+          "topic": "geschwister",
+          "text": "3"
         }
       ]
     }

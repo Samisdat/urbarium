@@ -19,8 +19,8 @@ export interface Village {
 const WEIGHT = 3;
 /** The same trait appears at most this often in a village, and nobody appears in more stories of others. */
 const REPEATS = 2;
-/** A sentence appears once in a village. For small children there are too few. */
-const repeatsOf = ({ ages }: Whom) => (ages[0] < 4 ? 3 : 1);
+/** Small children have few traits to choose from. */
+const repeatsOf = ({ ages }: Whom) => (ages[0] < 4 ? 3 : REPEATS);
 /** Fewest and most topics by age. Whoever rolls something else rolls again. */
 const topicsAt = (age: number): readonly [number, number] => (age < 4 ? [1, 2] : age < 14 ? [2, 4] : [2, 5]);
 
@@ -109,12 +109,7 @@ function rollTraits(lot: Lot, neighbour: Neighbour, traits: readonly Trait[], ag
     for (let attempt = 0; found.length < wanted && attempt < 1000; attempt++) {
         const number = hundred(lot);
         const trait = traits.find(({ roll }) => roll === number);
-        if (
-            trait === undefined ||
-            found.includes(trait) ||
-            rolled.times(trait.id) >= Math.max(REPEATS, repeatsOf(trait))
-        )
-            continue;
+        if (trait === undefined || found.includes(trait) || rolled.times(trait.id) >= repeatsOf(trait)) continue;
         const isContrary = found.some(({ id, against }) => against.includes(trait.id) || trait.against.includes(id));
         if (!isContrary && rolled.suits(neighbour, trait)) found.push(trait);
     }
@@ -140,7 +135,8 @@ function rollTales(lot: Lot, neighbour: Neighbour, traits: readonly Trait[], top
         if (!isHit || contrary.has(topic.id)) continue;
         const texts = topic.texts.flatMap(text => {
             const others = rolled.others(neighbour, text).filter(({ id }) => !partners.has(id));
-            const isFree = rolled.times(`${topic.id} ${text.id}`) < repeatsOf(text);
+            // A sentence appears once in a village.
+            const isFree = rolled.times(`${topic.id} ${text.id}`) === 0;
             const suits = isFree && rolled.suits(neighbour, text) && rolled.has(neighbour, text.needs);
             return suits && (text.other === undefined || others.length > 0) ? [{ id: text.id, others }] : [];
         });

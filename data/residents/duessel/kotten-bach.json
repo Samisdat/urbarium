@@ -57,11 +57,16 @@
       "tales": [
         {
           "topic": "lieblingsessen",
-          "text": "b"
+          "text": "d"
         },
         {
           "topic": "schulden",
-          "text": "b"
+          "text": "2",
+          "other": "hof-hintergasse-2"
+        },
+        {
+          "topic": "diebstahl",
+          "text": "2"
         },
         {
           "topic": "unwetter",
@@ -116,8 +121,8 @@
       "traits": ["rothaarig"],
       "tales": [
         {
-          "topic": "spielzeug",
-          "text": "g"
+          "topic": "lieblingsessen",
+          "text": "3"
         }
       ]
     }

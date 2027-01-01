@@ -38,6 +38,58 @@
         "id": "f",
         "text": "Haferbrei mit Honig ist für {ihn} das Schönste an einem Festtag.",
         "ages": [2, 14]
+      },
+      {
+        "id": "1",
+        "text": "Dicke Bohnen mit Bohnenkraut könnte {er} jeden Tag essen und schiebt beim Nachbarn gern die Nase in den Topf.",
+        "ages": [15, 99]
+      },
+      {
+        "id": "2",
+        "text": "Am liebsten ist {ihm} noch immer die Milch. Alles andere wird erst einmal ausgespuckt.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "3",
+        "text": "Reife Kirschen hätte {er} am liebsten den ganzen Tag. Im August gibt es nur noch wenige.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "4",
+        "text": "Erbsen isst {er} am liebsten roh, eine nach der anderen aus der Schote.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "5",
+        "text": "Eingeweichtes Brot in warmer Milch isst {er} mit den Fingern, und danach klebt alles.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "6",
+        "text": "Bei Brei aus Hirse und Milch sperrt {er} den Mund auf, bevor der Löffel da ist.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "7",
+        "text": "Wenn die Hausfrau den Rahmtopf auskratzen lässt, ist {er} schneller da als die Katze.",
+        "ages": [15, 30],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "8",
+        "text": "Frische Buttermilch trinkt {er} so gierig, dass ein weißer Bart stehen bleibt.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "9",
+        "text": "Wenn Äpfel im Herbst in der Glut liegen, verbrennt {er} sich jedes Mal die Finger, weil {er} nicht warten kann.",
+        "ages": [6, 11],
+        "roles": ["kind"]
+      },
+      {
+        "id": "10",
+        "text": "Die Kruste, die unten im Breitopf hängen bleibt, gehört {ihm}. Darauf wartet {er} neben dem Herd.",
+        "ages": [2, 6]
       }
     ]
   },
@@ -62,6 +114,43 @@
         "id": "c",
         "text": "Seit einer verdorbenen Suppe rührt {er} keine Bohnen mehr an.",
         "ages": [8, 99]
+      },
+      {
+        "id": "1",
+        "text": "Auf der Milch schwimmt Haut, und solange sie da ist, rührt {er} den Becher nicht an.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "2",
+        "text": "Ziegenmilch riecht {ihm} verdächtig. Erst hält {er} sich die Nase zu, dann den Mund.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "3",
+        "text": "Der erste Löffel Rübenbrei kam sofort zurück. Der zweite auch.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "4",
+        "text": "Am Hals kratzt die Wolle, und {er} zerrt daran, bis jemand nachgibt.",
+        "ages": [2, 6]
+      },
+      {
+        "id": "5",
+        "text": "Beim Gesinde steht jeden Abend Grütze auf dem Tisch. {Er} kann sie nicht mehr sehen und isst sie doch.",
+        "ages": [15, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "6",
+        "text": "Zwiebeln fischt {er} aus der Suppe und legt sie auf den Rand, bis einer der Großen sie nimmt.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "7",
+        "text": "Gewaschen werden mag {er} gar nicht. Schon beim Anblick des Zubers ist {er} verschwunden.",
+        "ages": [1, 4]
       }
     ]
   },
@@ -81,6 +170,21 @@
         "id": "b",
         "text": "{Er} kennt im Wald einen hohlen Baum mit wilden Bienen und verrät niemandem, wo er steht.",
         "ages": [14, 60]
+      },
+      {
+        "id": "1",
+        "text": "Bei der Honigernte stand {er} zu nah am Korb und hatte danach ein dickes Auge. Die Wabe war es wert.",
+        "ages": [6, 13],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Ein Stück Wabe von {wer} hat {er} so lange gekaut, bis nur noch ein graues Klümpchen übrig war.",
+        "ages": [15, 99],
+        "other": {
+          "ages": [25, 80]
+        },
+        "echo": "{Er} hat {wer} ein Stück Wabe zugesteckt und selten jemanden so zufrieden kauen sehen."
       }
     ]
   },
@@ -112,6 +216,12 @@
         "ages": [25, 99],
         "sex": "frau",
         "roles": ["frau", "alt", "haushaelterin"]
+      },
+      {
+        "id": "1",
+        "text": "Saures Bier erkennt {er} schon am Geruch und trinkt es trotzdem aus.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -134,6 +244,18 @@
         "ages": [20, 99],
         "roles": ["mann", "frau", "alt"],
         "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "1",
+        "text": "Seit einem schlechten Jahr streicht {er} die Brotkrümel vom Tisch in die Hand und isst sie.",
+        "ages": [20, 99]
+      },
+      {
+        "id": "2",
+        "text": "Im Frühling, als das Mehl knapp wurde, hat {er} im Wald junge Blätter gekaut, damit der Bauch Ruhe gibt.",
+        "ages": [8, 14],
+        "roles": ["kind"],
+        "ranks": ["koetter"]
       }
     ]
   },
@@ -154,6 +276,18 @@
         "text": "Im Herbst sammelt {er} Haselnüsse und versteckt einen Teil für den Winter.",
         "ages": [7, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Heidelbeeren trägt {er} im gerafften Saum nach Hause, und die Flecken gehen bis zum Winter nicht heraus.",
+        "ages": [8, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Von Schlehen zieht sich der Mund zusammen. {Er} probiert trotzdem jedes Jahr wieder eine.",
+        "ages": [6, 12],
+        "roles": ["kind"]
       }
     ]
   },
@@ -183,6 +317,23 @@
         "id": "d",
         "text": "In der Osternacht durfte {er} zum ersten Mal wach bleiben.",
         "ages": [6, 12]
+      },
+      {
+        "id": "1",
+        "text": "In den letzten Tagen vor Ostern zählt {er} an den Fingern, wie oft noch geschlafen werden muss.",
+        "ages": [8, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "In der Fastenzeit hat {er} {wer} mit einem Stück Käse erwischt und seitdem etwas gut.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [18, 99],
+          "roles": ["mann", "frau", "alt", "knecht", "magd"]
+        },
+        "echo": "Nur {wer} weiß von dem Käse mitten in der Fastenzeit. {Er} ist seitdem sehr hilfsbereit."
       }
     ]
   },
@@ -215,6 +366,22 @@
         "text": "Zur Kirchweih Ende Mai liest {er} die Messe für das ganze Kirchspiel.",
         "ages": [25, 99],
         "roles": ["pfarrer"]
+      },
+      {
+        "id": "1",
+        "text": "Auf der Kirchweih Ende Mai ging {er} im Gedränge verloren und fand sich neben den Pfeifern wieder.",
+        "ages": [4, 6]
+      },
+      {
+        "id": "2",
+        "text": "Von der Kirchweih Ende Mai hat {er} ein rotes Band mitgebracht, das inzwischen braun ist.",
+        "ages": [4, 6]
+      },
+      {
+        "id": "3",
+        "text": "Auf der Kirchweih stand {er} lange vor dem Stand mit den Bändern, obwohl das Geld für keines reichte.",
+        "ages": [7, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -235,6 +402,12 @@
         "id": "b",
         "text": "{Er} hat an Fastnacht so gelacht, dass {ihm} noch am Tag danach der Bauch wehtat.",
         "ages": [8, 99]
+      },
+      {
+        "id": "1",
+        "text": "An Fastnacht hat {er} eine Maske aus Rinde getragen und sich gewundert, dass alle {ihn} trotzdem erkannten.",
+        "ages": [6, 11],
+        "roles": ["kind"]
       }
     ]
   },
@@ -259,6 +432,12 @@
         "ages": [14, 35],
         "sex": "frau",
         "roles": ["magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Vom ersten warmen Tag im Mai an geht {er} barfuß, bis die Stoppeln auf dem Feld zu hart werden.",
+        "ages": [15, 45],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -280,6 +459,24 @@
         "text": "An Johannis sammelt {er} Kräuter und hängt sie über die Tür.",
         "ages": [25, 99],
         "sex": "frau"
+      },
+      {
+        "id": "1",
+        "text": "Beim Johannisfeuer durfte {er} nur zusehen. Nächstes Jahr will {er} springen, sagt {er} jedem.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Beim Johannisfeuer im Juni ist {ihm} ein Funke ins Haar geflogen. Die Stelle wächst erst langsam nach.",
+        "ages": [15, 50],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "3",
+        "text": "Am Morgen nach dem Johannisfeuer sucht {er} in der Asche nach Glut und pustet, bis die Augen tränen.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -300,6 +497,33 @@
         "text": "Letztes Jahr hat {er} die letzte Garbe gebunden und wurde damit durchs Dorf getragen.",
         "ages": [14, 40],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Beim letzten Erntemahl ist {er} mitten im Lärm unter dem Tisch eingeschlafen.",
+        "ages": [6, 10],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} schleppt einzelne Halme zur Scheune und ist sicher, dass ohne diese Hilfe nichts fertig wird.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "3",
+        "text": "Damit beim Erntemahl ein Strauß auf dem Tisch steht, pflückt {er} jetzt schon Kornblumen. Sie welken schnell.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "4",
+        "text": "Nach der letzten Fuhre will {er} einen ganzen Tag liegen bleiben. Das nimmt {er} sich jedes Jahr vor.",
+        "ages": [15, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "5",
+        "text": "{Er} fragt jeden Morgen, ob heute der Tag mit dem großen Essen nach der Ernte ist.",
+        "ages": [3, 6]
       }
     ]
   },
@@ -321,6 +545,18 @@
         "text": "Zu Martini wechselt mancher Knecht und manche Magd den Hof. {Er} überlegt noch.",
         "ages": [16, 45],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Wenn im Herbst geschlachtet wird, hält {er} sich die Ohren zu und isst später doch von der Wurst.",
+        "ages": [6, 13],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Beim Schlachten rührt {er} das Blut für die Wurst, damit es nicht gerinnt, und mag den Geruch nicht.",
+        "ages": [15, 70],
+        "roles": ["frau", "magd", "alt"]
       }
     ]
   },
@@ -341,6 +577,18 @@
         "id": "b",
         "text": "In der Christnacht trägt {er} das Licht vor den anderen her zur Kirche.",
         "ages": [8, 16]
+      },
+      {
+        "id": "1",
+        "text": "Zu Weihnachten gab es für das Gesinde einen Wecken aus hellem Mehl. {Er} hat drei Tage daran gegessen.",
+        "ages": [15, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} will sehen, ob das Vieh in der Christnacht wirklich redet, und ist bisher jedes Mal vorher eingeschlafen.",
+        "ages": [6, 12],
+        "roles": ["kind"]
       }
     ]
   },
@@ -375,6 +623,12 @@
         "ages": [17, 60],
         "sex": "mann",
         "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Den Ring aus Draht, den {gatte} {ihm} zur Hochzeit gab, trägt {er} noch immer an einer Schnur.",
+        "ages": [18, 60],
+        "roles": ["mann", "frau"]
       }
     ]
   },
@@ -400,6 +654,11 @@
         "id": "c",
         "text": "Im letzten Herbst ging {er} nach Werden zum heiligen Liudger. Drei Tage war {er} fort, länger als je zuvor.",
         "ages": [16, 65]
+      },
+      {
+        "id": "1",
+        "text": "Zu Pfingsten im letzten Jahr ist {er} barfuß nach Werden gegangen. Die letzte Meile ging nur noch auf den Fersen.",
+        "ages": [17, 60]
       }
     ]
   },
@@ -435,6 +694,18 @@
         "id": "b",
         "text": "{Er} fragt jeden Pilger nach Santiago aus und weiß genau, dass {er} selbst nie hinkommt.",
         "ages": [20, 99]
+      },
+      {
+        "id": "1",
+        "text": "Seit ein Pilger vom Meer erzählt hat, will {er} wissen, ob man wirklich nicht bis ans andere Ufer sehen kann.",
+        "ages": [9, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Wenn die Ernten gut sind, will {er} mit {gatte} nach Köln zu den Heiligen Drei Königen.",
+        "ages": [18, 60],
+        "roles": ["mann", "frau"]
       }
     ]
   },
@@ -456,6 +727,17 @@
         "id": "b",
         "text": "{Er} mag den Moment, wenn in der vollen Kirche alle still werden.",
         "ages": [20, 99]
+      },
+      {
+        "id": "1",
+        "text": "Beim Vaterunser kommt {er} an einer Stelle immer durcheinander und spricht dort einfach ganz leise.",
+        "ages": [6, 10],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Für jeden Toten, den {er} gekannt hat, spricht {er} abends ein Vaterunser. Es dauert jedes Jahr länger.",
+        "ages": [55, 99]
       }
     ]
   },
@@ -475,6 +757,17 @@
         "id": "b",
         "text": "{Er} trägt etwas Wachs von einer Kerze aus Köln bei sich. Es soll gegen Fieber helfen.",
         "ages": [18, 99]
+      },
+      {
+        "id": "1",
+        "text": "Bei Gewitter murmelt {er} den Namen der heiligen Barbara, so schnell es geht und immer dreimal.",
+        "ages": [7, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Mit dem heiligen Antonius redet {er} wie mit einem Nachbarn und schimpft auch mit ihm.",
+        "ages": [25, 99]
       }
     ]
   },
@@ -496,6 +789,18 @@
         "text": "Im Gewitter auf freiem Feld hat {er} eine Kerze versprochen, so lang wie {sein} Arm. Sie fehlt noch.",
         "ages": [18, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Als die Ziege verschwunden war, versprach {er} dem lieben Gott, nie wieder zu lügen. Die Ziege kam zurück, und jetzt ist es schwierig.",
+        "ages": [9, 14],
+        "roles": ["kind"],
+        "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "2",
+        "text": "Bevor {er} stirbt, soll in der Kirche eine Kerze auf {seinen} Namen brennen. Das Wachs spart {er} schon zusammen.",
+        "ages": [55, 99]
       }
     ]
   },
@@ -510,6 +815,18 @@
         "id": "a",
         "text": "{Er} fragt sich, warum Gott die einen Kinder nimmt und die anderen lässt. Laut sagt {er} das nicht.",
         "ages": [25, 99]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat Gott um etwas sehr Bestimmtes gebeten, und es ist nicht gekommen. Seitdem betet {er} vorsichtiger.",
+        "ages": [11, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Wenn gepredigt wird, dass Gott den Regen schickt, schaut {er} auf das dürre Feld und presst die Lippen zusammen.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -531,6 +848,17 @@
         "text": "{Er} fängt freitags nichts Neues an. Das hat {er} von der Großmutter.",
         "ages": [14, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Träumt {er} von trübem Wasser, darf {gatte} an dem Tag nicht allein in den Wald.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "2",
+        "text": "Fällt das Brot auf die obere Seite, legt {er} es schnell richtig herum und bekreuzigt sich.",
+        "ages": [15, 99]
       }
     ]
   },
@@ -553,6 +881,23 @@
         "text": "{Er} schwört, dass {er} einmal ein Licht über dem Bach gesehen hat, das {ihm} folgte.",
         "ages": [14, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Seit der Geschichte vom Mann ohne Kopf zieht {er} die Decke bis über die Ohren, auch im August.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Nachts redet {er} manchmal mit Leuten, die lange tot sind, und klingt dabei ganz vergnügt.",
+        "ages": [65, 99]
+      },
+      {
+        "id": "3",
+        "text": "{Er} erzählt den Kleineren von einer weißen Frau am Bach und traut sich danach selbst nicht mehr hin.",
+        "ages": [9, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -572,6 +917,27 @@
         "id": "b",
         "text": "Im Frühjahr lag {er} mit Fieber und sah Leute im Raum, die nicht da waren.",
         "ages": [4, 60]
+      },
+      {
+        "id": "1",
+        "text": "Im letzten Winter hatte {er} so hohes Fieber, dass der Pfarrer schon ins Haus kam. Zwei Tage später wollte {er} Brei.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Im letzten Winter lag {er} zwei Wochen mit Fieber. Seitdem friert {er} sogar in diesem heißen Sommer abends.",
+        "ages": [15, 99]
+      },
+      {
+        "id": "3",
+        "text": "Im Fieber wollte {er} nur getragen werden, immer rund um den Tisch.",
+        "ages": [1, 4]
+      },
+      {
+        "id": "4",
+        "text": "Die Stirn war zwei Nächte lang heiß, und {er} wollte nicht trinken. Seit heute Morgen saugt {er} wieder.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -591,6 +957,32 @@
         "id": "b",
         "text": "Der Rauch im Haus setzt {ihm} zu. Nachts hört man {ihn} husten.",
         "ages": [40, 99]
+      },
+      {
+        "id": "1",
+        "text": "Seit dem Dreschen im letzten Herbst sitzt {ihm} der Staub in der Brust und will nicht heraus.",
+        "ages": [18, 80],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "Wenn der Rauch niedrig im Haus hängt, hustet {er} und reibt sich mit beiden Fäusten die Augen.",
+        "ages": [1, 4]
+      },
+      {
+        "id": "3",
+        "text": "Der Staub vom Dreschen kitzelt {ihn} im Hals, deshalb trägt man {ihn} lieber nach draußen.",
+        "ages": [0, 3]
+      },
+      {
+        "id": "4",
+        "text": "Gegen den Husten gibt es warme Milch mit Honig. Seitdem hustet {er} manchmal auch zum Spaß.",
+        "ages": [2, 6]
+      },
+      {
+        "id": "5",
+        "text": "Seit ein paar Nächten hustet {er} trocken. Jemand sitzt dann auf und hält {ihn} aufrecht.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -616,6 +1008,42 @@
         "text": "Ein Backenzahn pocht seit Wochen. {Er} schiebt es auf, zum Schmied zu gehen, der ihn ziehen würde.",
         "ages": [18, 60],
         "roles": ["knecht", "magd", "frau", "vikar", "pfarrer", "gloeckner"]
+      },
+      {
+        "id": "1",
+        "text": "Neuerdings knirscht {er} mit den neuen Zähnen und freut sich über das Geräusch.",
+        "ages": [1, 2]
+      },
+      {
+        "id": "2",
+        "text": "Vorne fehlen zwei Zähne, und {er} spuckt seitdem weiter als alle anderen.",
+        "ages": [6, 8],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "Eine harte Brotrinde beruhigt {ihn} gerade mehr als jedes Lied.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "4",
+        "text": "Die harte Rinde weicht {er} in der Suppe ein und schimpft auf jeden, der dabei zusieht.",
+        "ages": [55, 99]
+      },
+      {
+        "id": "5",
+        "text": "Wer nachsehen will, wie viele Zähne schon da sind, wird gebissen.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "6",
+        "text": "Alles wandert in den Mund, seit die Zähne drücken, sogar der Zipfel vom Ärmel.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "7",
+        "text": "Die Backen sind rot und das Kinn ist immer nass. Im Haus heißt es, der erste Zahn sei unterwegs.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -636,6 +1064,11 @@
         "id": "b",
         "text": "An den Knien merkt {er} einen Tag vorher, dass Regen kommt.",
         "ages": [40, 99]
+      },
+      {
+        "id": "1",
+        "text": "Das Aufstehen vom Schemel geht nur in zwei Anläufen. Helfen darf {ihm} dabei keiner.",
+        "ages": [60, 99]
       }
     ]
   },
@@ -665,6 +1098,23 @@
         "id": "d",
         "text": "Seit einer Krankheit ist ein Ohr taub. {Er} setzt sich immer so, dass die anderen rechts von {ihm} sind.",
         "ages": [8, 99]
+      },
+      {
+        "id": "1",
+        "text": "Im Gegenlicht erkennt {er} die Leute erst am Gang und hat schon den Vikar für eine Magd gehalten.",
+        "ages": [30, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "Den Faden durchs Nadelöhr bringt {er} nicht mehr. Dafür wird ein Kind gerufen, das gerade wegrennen wollte.",
+        "ages": [55, 99]
+      },
+      {
+        "id": "3",
+        "text": "Weit hinten auf dem Feld sieht {er} nur Flecken. Dafür findet {er} jede Nadel, die ins Stroh gefallen ist.",
+        "ages": [6, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -685,6 +1135,18 @@
         "id": "b",
         "text": "Im letzten Sommer brach {er} sich den Arm beim Klettern. Er ist gut zusammengewachsen.",
         "ages": [6, 14]
+      },
+      {
+        "id": "1",
+        "text": "Die Rippen, die eine Kuh {ihm} eingedrückt hat, melden sich noch, wenn {er} lacht.",
+        "ages": [17, 80],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "Ein Finger steht krumm, seit ein Kalb {ihn} gegen das Gatter gedrückt hat. Beim Melken stört er kaum.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -711,6 +1173,12 @@
         "id": "c",
         "text": "Als Kind fiel {er} ins Herdfeuer. Der linke Arm ist seitdem vernarbt.",
         "ages": [6, 99]
+      },
+      {
+        "id": "1",
+        "text": "Über dem Knie hat {er} einen hellen Strich von einer Sichel, die im Gras lag. Den zeigt {er} gern.",
+        "ages": [6, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -730,6 +1198,12 @@
         "id": "b",
         "text": "{Er} hat oft Bauchweh. Die Großen sprechen von Würmern und geben {ihm} bitteren Tee.",
         "ages": [3, 12]
+      },
+      {
+        "id": "1",
+        "text": "Nach einem halben Korb unreifer Pflaumen lag {er} die ganze Nacht krumm und hat niemandem verraten, warum.",
+        "ages": [6, 13],
+        "roles": ["kind"]
       }
     ]
   },
@@ -805,6 +1279,12 @@
         "ages": [30, 99],
         "sex": "mann",
         "roles": ["mann", "alt", "knecht"]
+      },
+      {
+        "id": "1",
+        "text": "Auf jede Wunde legt {er} Spitzwegerich, gekaut und noch warm. Gefragt wird vorher nicht.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -831,6 +1311,64 @@
         "id": "c",
         "text": "Am besten schläft {er} auf dem Arm der Großen, wenn abends jemand singt.",
         "ages": [0, 3]
+      },
+      {
+        "id": "1",
+        "text": "Beim Einschlafen hält {er} einen fremden Daumen fest. Wer aufstehen will, muss sehr vorsichtig sein.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "2",
+        "text": "{Er} redet im Schlaf und hat neulich mitten in der Nacht laut nach den Gänsen gerufen.",
+        "ages": [6, 11],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "Im Korb am Feldrand verschläft {er} den halben Erntetag unter einem aufgespannten Tuch.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "4",
+        "text": "Das Lager auf dem Heuboden ist {ihm} lieber als jedes Bett. Dort schnarcht niemand neben {seinem} Ohr.",
+        "ages": [15, 45],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "5",
+        "text": "Morgens findet man {ihn} oft verkehrt herum auf dem Strohsack, die Füße dort, wo der Kopf war.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "6",
+        "text": "Mittags ist es so heiß, dass {er} nur auf dem kühlen Lehmboden neben der Tür zur Ruhe kommt.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "7",
+        "text": "In warmen Nächten darf {er} im Heu schlafen und schaut durch ein Loch im Dach, bis die Augen zufallen.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "8",
+        "text": "Abends will {er} noch nicht liegen und schläft dann mitten auf der Schwelle ein.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "9",
+        "text": "Tagsüber schläft {er} wie ein Stein. Munter wird {er} erst, wenn alle anderen ins Stroh wollen.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "10",
+        "text": "Sobald das Butterfass stampft, fallen {ihm} die Augen zu. Hört das Stampfen auf, ist {er} wieder wach.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "11",
+        "text": "Beim Essen sinkt {ihm} der Kopf fast in die Schüssel, den Löffel noch in der Faust.",
+        "ages": [1, 3]
       }
     ]
   },
@@ -880,6 +1418,34 @@
         "text": "{Er} hat sich noch einmal verliebt, mit grauen Haaren, und findet das selbst komisch.",
         "ages": [38, 60],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Beim Garbentragen stellt {er} sich so, dass {er} neben {wer} gehen kann.",
+        "ages": [16, 35],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [16, 35],
+          "roles": ["knecht", "magd"],
+          "gap": 8,
+          "sex": "frau"
+        },
+        "echo": "{Wer} läuft beim Garbentragen immer neben {ihm}. {Er} hat nichts dagegen.",
+        "sex": "mann"
+      },
+      {
+        "id": "2",
+        "text": "Beim Garbentragen stellt {er} sich so, dass {er} neben {wer} gehen kann.",
+        "ages": [16, 35],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [16, 35],
+          "roles": ["knecht", "magd"],
+          "gap": 8,
+          "sex": "mann"
+        },
+        "echo": "{Wer} läuft beim Garbentragen immer neben {ihm}. {Er} hat nichts dagegen.",
+        "sex": "frau"
       }
     ]
   },
@@ -895,6 +1461,20 @@
         "text": "{Er} wollte jemanden aus Wülfrath heiraten und wurde abgewiesen. Den Weg dorthin meidet {er} bis heute.",
         "ages": [20, 60],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat {wer} ein buntes Band geschenkt. Getragen wurde es nie.",
+        "ages": [16, 30],
+        "sex": "mann",
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [15, 30],
+          "sex": "frau",
+          "roles": ["magd"],
+          "gap": 8
+        },
+        "echo": "Das bunte Band von {wer} liegt unten im Bündel. Wegwerfen mag {er} es nicht."
       }
     ]
   },
@@ -917,6 +1497,18 @@
         "text": "Mit {gatte} lacht {er} viel. Das war am Anfang nicht zu erwarten, denn die Eltern hatten die Heirat ausgemacht.",
         "ages": [20, 99],
         "roles": ["mann", "frau"]
+      },
+      {
+        "id": "1",
+        "text": "Wenn {gatte} spät vom Feld kommt, hält {er} die Suppe am Rand der Glut warm.",
+        "ages": [18, 70],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "2",
+        "text": "{gatte} hebt {ihm} die Kruste vom Brei auf, ohne dass je darüber gesprochen wurde.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau"]
       }
     ]
   },
@@ -937,6 +1529,18 @@
         "id": "b",
         "text": "Beim Geld wird {er} sich mit {gatte} nie einig. Das halbe Dorf kann zuhören.",
         "ages": [20, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "1",
+        "text": "Seit dem Frühjahr schläft {er} näher an der Tür. {gatte} hat nicht gefragt, warum.",
+        "ages": [20, 70],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "2",
+        "text": "{gatte} schnarcht, sagt {er}. Das Gleiche sagt {gatte} über {ihn}, und darüber gab es schon Tränen.",
+        "ages": [18, 99],
         "roles": ["mann", "frau"]
       }
     ]
@@ -977,6 +1581,13 @@
         "sex": "mann",
         "roles": ["knecht"],
         "needs": "herkunft"
+      },
+      {
+        "id": "1",
+        "text": "Manchmal geht {er} allein die Felder ab und überlegt, was {er} anders machen würde, wenn der Hof {ihm} gehörte.",
+        "ages": [11, 14],
+        "roles": ["kind"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
       }
     ]
   },
@@ -1000,6 +1611,12 @@
         "ages": [7, 14],
         "roles": ["kind"],
         "needs": "juengere"
+      },
+      {
+        "id": "1",
+        "text": "Während alle auf dem Feld sind, wiegt {er} ein fremdes Wickelkind und schläft dabei selbst ein.",
+        "ages": [55, 99],
+        "roles": ["alt"]
       }
     ]
   },
@@ -1021,6 +1638,53 @@
         "id": "b",
         "text": "{Er} macht alles nach, was die Großen tun.",
         "ages": [2, 6],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "1",
+        "text": "Beim Versteckspiel stellt {er} sich mitten in den Hof und hält die Augen zu.",
+        "ages": [2, 5],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Die Großen lassen {ihn} beim Fangen mitlaufen, aber gefangen werden gilt bei {ihm} noch nicht.",
+        "ages": [4, 6],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "Wenn eines der älteren Geschwister Grimassen schneidet, quietscht {er} vor Vergnügen.",
+        "ages": [0, 1],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "4",
+        "text": "Was die älteren Geschwister in der Hand haben, will {er} sofort auch. Danach ist es schnell langweilig.",
+        "ages": [2, 4],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "5",
+        "text": "Die Großen streiten, wer {ihn} tragen darf, und nach zehn Schritten will keiner mehr.",
+        "ages": [0, 1],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "6",
+        "text": "{Er} läuft den älteren Geschwistern nach, fällt hin, steht auf und ist wieder viel zu spät.",
+        "ages": [1, 3],
+        "roles": ["kind"],
+        "needs": "geschwister"
+      },
+      {
+        "id": "7",
+        "text": "{Er} verrät den Eltern jedes Geheimnis der großen Geschwister, meist noch vor dem Abendbrot.",
+        "ages": [3, 6],
         "roles": ["kind"],
         "needs": "geschwister"
       }
@@ -1061,6 +1725,32 @@
         "text": "Bald ist {er} alt genug, um auf einem fremden Hof zu dienen.",
         "ages": [9, 16],
         "roles": ["kind"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} übt jetzt, ohne Murren aufzustehen, weil man auf einem fremden Hof nicht zweimal geweckt wird.",
+        "ages": [10, 14],
+        "roles": ["kind"],
+        "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} hat schon auf vier Höfen gedient und vergleicht überall die Suppe.",
+        "ages": [28, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "3",
+        "text": "Auf diesem Hof ist {er} erst seit Lichtmess und weiß noch nicht, welche Stufe knarrt.",
+        "ages": [15, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "4",
+        "text": "Vor dem Dienst bei fremden Leuten fürchtet {er} weniger die Arbeit als die erste Nacht.",
+        "ages": [11, 14],
+        "roles": ["kind"],
+        "ranks": ["koetter", "bauer"]
       }
     ]
   },
@@ -1108,6 +1798,63 @@
           "gap": 3
         },
         "echo": "Mit {wer} baut {er} Dämme im Bach, bis beide nass sind."
+      },
+      {
+        "id": "1",
+        "text": "Wenn {er} mit {wer} die Gänse hütet, vergeht der Tag so schnell, dass beide das Heimtreiben vergessen.",
+        "ages": [7, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [7, 14],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "{Er} hütet am liebsten mit {wer}, auch wenn dann eher eine Gans fehlt."
+      },
+      {
+        "id": "2",
+        "text": "Mit {wer} hat {er} eine Höhle im Haselgebüsch, von der die Großen nichts wissen sollen.",
+        "ages": [6, 12],
+        "roles": ["kind"],
+        "other": {
+          "ages": [6, 12],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "Das Versteck im Haselgebüsch gehört {ihm} und {wer}. Wer hinein will, muss ein Wort kennen."
+      },
+      {
+        "id": "3",
+        "text": "{Er} teilt mit {wer} den letzten Apfel und jede Neuigkeit vom Hof.",
+        "ages": [15, 35],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [15, 35],
+          "roles": ["knecht", "magd"],
+          "gap": 8
+        },
+        "echo": "Ohne {wer} erfährt {er} nichts. Die Neuigkeiten kommen meistens mit einem halben Apfel."
+      },
+      {
+        "id": "4",
+        "text": "{Er} sitzt mit {wer} in der Sonne. Die beiden streiten, in welchem Jahr der große Schnee war.",
+        "ages": [55, 99],
+        "other": {
+          "ages": [55, 99]
+        },
+        "echo": "Beim großen Schnee liegt {wer} um ein Jahr falsch, da ist {er} sicher. Morgen reden sie weiter."
+      },
+      {
+        "id": "5",
+        "text": "{Er} hat {wer} ein Stück Schnur mit einem Lochstein geschenkt und schaut jeden Tag nach, ob es noch getragen wird.",
+        "ages": [8, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [8, 14],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "Um den Hals trägt {er} einen Lochstein von {wer} und nimmt ihn nicht einmal zum Waschen ab."
       }
     ]
   },
@@ -1132,6 +1879,18 @@
           "ranks": ["koetter", "bauer", "grosser-bauer"]
         },
         "echo": "{Er} sagt, {wer} pflüge jedes Jahr eine Handbreit zu weit."
+      },
+      {
+        "id": "1",
+        "text": "Der Birnbaum steht genau zwischen {seinem} Land und dem von {wer}. Jeden Herbst wird um das Fallobst gestritten.",
+        "ages": [25, 99],
+        "roles": ["mann", "frau"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"],
+        "other": {
+          "ages": [25, 99],
+          "roles": ["mann", "frau"]
+        },
+        "echo": "Die Birnen fallen auf beide Seiten, aber {wer} sammelt auch drüben. Das sieht {er} genau."
       }
     ]
   },
@@ -1152,6 +1911,28 @@
           "roles": ["mann", "frau"]
         },
         "echo": "{Er} hat sich bei {wer} für die Schweine im Kohl entschuldigt. Gereicht hat es nicht."
+      },
+      {
+        "id": "1",
+        "text": "{Seine} Ziege hat bei {wer} die Wäsche angefressen. {Er} findet, man hätte sie eben höher hängen sollen.",
+        "ages": [20, 99],
+        "roles": ["mann", "frau"],
+        "other": {
+          "ages": [18, 99],
+          "roles": ["frau", "magd", "haushaelterin"]
+        },
+        "echo": "Die Ziege von {wer} hat ein Loch ins beste Hemd gefressen. Entschuldigt hat sich bisher nur keiner."
+      },
+      {
+        "id": "2",
+        "text": "Der Hund von {wer} hat {ihn} in die Wade gezwickt, und seitdem macht {er} einen großen Bogen um den Hof.",
+        "ages": [7, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [20, 60],
+          "roles": ["mann", "frau"]
+        },
+        "echo": "Seit der Hund {wer} gezwickt hat, ruft {er} ihn zurück, sobald Kinder am Zaun vorbeigehen."
       }
     ]
   },
@@ -1172,6 +1953,26 @@
           "ages": [35, 99]
         },
         "echo": "{Wer} geht {ihm} aus dem Weg. {Er} hat aufgehört, nach dem Grund zu fragen."
+      },
+      {
+        "id": "1",
+        "text": "Früher haben {er} und {wer} alles geteilt. Heute nicken sie sich zu und gehen weiter.",
+        "ages": [22, 99],
+        "other": {
+          "ages": [22, 99]
+        },
+        "echo": "Wenn {wer} vorbeigeht, nickt {er}. Manchmal möchte {er} stehen bleiben."
+      },
+      {
+        "id": "2",
+        "text": "{Er} darf nicht mit {wer} spielen, weil die Großen zerstritten sind, und tut es hinter der Scheune trotzdem.",
+        "ages": [10, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [10, 14],
+          "roles": ["kind"]
+        },
+        "echo": "Hinter der Scheune trifft {er} sich mit {wer}. Zu Hause erzählt {er} davon kein Wort."
       }
     ]
   },
@@ -1198,6 +1999,23 @@
         "text": "{Er} hat einem Händler in Mettmann ein Stück Tuch noch nicht bezahlt.",
         "ages": [18, 60],
         "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Von den drei Pfennigen beim Schmied weiß {gatte} noch nichts. {Er} wartet auf einen guten Abend.",
+        "ages": [20, 60],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} hat sich von {wer} ein Sieb geliehen und es zerrissen. Seitdem macht {er} einen Bogen um die Tür.",
+        "ages": [18, 80],
+        "roles": ["frau", "magd", "alt"],
+        "other": {
+          "ages": [18, 80],
+          "roles": ["frau", "alt"]
+        },
+        "echo": "{Wer} hat noch {sein} Sieb. Langsam braucht {er} es wirklich."
       }
     ]
   },
@@ -1225,6 +2043,39 @@
         "ages": [22, 99],
         "sex": "mann",
         "roles": ["mann", "alt"]
+      },
+      {
+        "id": "1",
+        "text": "Als {er} sich in die Hand geschnitten hatte, hat {wer} heimlich {seine} Arbeit mitgemacht.",
+        "ages": [15, 50],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [15, 50],
+          "roles": ["knecht", "magd"]
+        },
+        "echo": "{Er} hatte sich in die Hand geschnitten, da hat {wer} nichts gefragt. Die Arbeit wurde einfach für {ihn} mitgemacht."
+      },
+      {
+        "id": "2",
+        "text": "Als {wer} sich den Fuß verletzt hatte, hat {er} jeden Morgen das Wasser vor die Tür gestellt.",
+        "ages": [9, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [45, 85],
+          "roles": ["alt"]
+        },
+        "echo": "Solange der Fuß schlimm war, hat {wer} {ihm} jeden Morgen Wasser gebracht. {Er} hebt dafür jetzt Nüsse auf."
+      },
+      {
+        "id": "3",
+        "text": "Vor dem Regen im letzten Sommer hat {wer} {ihm} geholfen, das Heu einzubringen. Dafür steht noch etwas offen.",
+        "ages": [20, 75],
+        "roles": ["mann", "frau"],
+        "other": {
+          "ages": [18, 60],
+          "roles": ["mann", "knecht"]
+        },
+        "echo": "Beim Heu hat {er} {wer} ausgeholfen, bis es dunkel war. Der versprochene Krug Bier kommt sicher noch."
       }
     ]
   },
@@ -1245,6 +2096,21 @@
         "text": "{Er} weiß alles, was im Dorf passiert, oft bevor es passiert.",
         "ages": [30, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "haushaelterin", "gloeckner"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hört beim Wasserholen alles, was die Frauen reden, und gibt zu Hause die Hälfte falsch weiter.",
+        "ages": [10, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Über {wer} erzählt {er} eine Geschichte, die inzwischen viel größer ist als am Anfang.",
+        "ages": [18, 80],
+        "other": {
+          "ages": [18, 80]
+        },
+        "echo": "{Er} hat gehört, was {wer} herumerzählt. Das wird noch ein Gespräch geben."
       }
     ]
   },
@@ -1278,6 +2144,29 @@
           "sex": "frau"
         },
         "echo": "{Er} bringt {wer} das Spinnen bei."
+      },
+      {
+        "id": "1",
+        "text": "Wie {wer} mit zwei Fingern pfeift, will {er} auch können. Bisher kommt nur Luft.",
+        "ages": [15, 22],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [15, 45],
+          "roles": ["knecht", "magd"]
+        },
+        "echo": "{Er} will von {wer} das Pfeifen lernen. Bisher wird vor allem gespuckt."
+      },
+      {
+        "id": "2",
+        "text": "Wenn {wer} die Sense dengelt, setzt {er} sich daneben und merkt sich jeden Schlag.",
+        "ages": [8, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [30, 65],
+          "sex": "mann",
+          "roles": ["mann", "alt", "knecht"]
+        },
+        "echo": "Beim Dengeln hat {er} neuerdings Gesellschaft: {wer} sitzt daneben und fragt nach jedem Schlag warum."
       }
     ]
   },
@@ -1301,6 +2190,42 @@
           "gap": 8
         },
         "echo": "{Wer} will immer schneller mähen als {er}. Manchmal lässt {er} es zu."
+      },
+      {
+        "id": "1",
+        "text": "{Er} und {wer} zählen abends nach, wer mehr Garben gebunden hat. Einig werden sie selten.",
+        "ages": [15, 40],
+        "roles": ["knecht", "magd"],
+        "other": {
+          "ages": [15, 40],
+          "roles": ["knecht", "magd"],
+          "gap": 8
+        },
+        "echo": "{Wer} behauptet, beim Garbenbinden vorn zu liegen. {Er} hat mitgezählt und weiß es besser."
+      },
+      {
+        "id": "2",
+        "text": "Beim Steinewerfen über den Bach kommt {er} immer eine Elle kürzer als {wer} und übt deshalb heimlich.",
+        "ages": [9, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [9, 14],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "{Wer} will {ihn} beim Steinewerfen schlagen und fängt jeden Tag wieder davon an."
+      },
+      {
+        "id": "3",
+        "text": "{Er} und {wer} wollen wissen, wer länger die Luft anhalten kann. Bisher hat jedes Mal einer geschummelt.",
+        "ages": [7, 13],
+        "roles": ["kind"],
+        "other": {
+          "ages": [7, 13],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "Gegen {wer} hat {er} beim Luftanhalten angeblich gewonnen. Das wird bis heute bestritten."
       }
     ]
   },
@@ -1321,6 +2246,16 @@
           "ages": [25, 99]
         },
         "echo": "Mit {wer} ist seit letzter Weihnacht wieder Frieden. {Er} schläft seitdem besser."
+      },
+      {
+        "id": "1",
+        "text": "Nach einem lauten Streit hat {er} {wer} wortlos einen Korb Eier vor die Tür gestellt.",
+        "ages": [18, 99],
+        "other": {
+          "ages": [25, 99],
+          "roles": ["mann", "frau", "alt"]
+        },
+        "echo": "Ein Korb Eier vor der Tür, und {er} wusste, von wem. Seitdem ist mit {wer} wieder gut."
       }
     ]
   },
@@ -1345,6 +2280,18 @@
         "ages": [22, 60],
         "roles": ["mann", "frau"],
         "ranks": ["koetter"]
+      },
+      {
+        "id": "1",
+        "text": "Die Forellen im Bach gehören den Herren. {Er} greift sie trotzdem, wenn niemand auf dem Weg ist.",
+        "ages": [15, 50],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} hat am Waldrand eine Schlinge mit einem Hasen gefunden und weiß nicht, ob man darüber reden darf.",
+        "ages": [10, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1374,6 +2321,24 @@
         "roles": ["knecht", "magd"],
         "ranks": ["fronhof"],
         "sources": ["hirsch-1922-gericht"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat vom Baum des Pfarrers drei Birnen genommen und seitdem das Gefühl, dass der Pfarrer {ihn} lange ansieht.",
+        "ages": [6, 13],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Auf dem Heimweg nimmt {er} vom fremden Feld eine Handvoll Erbsen mit. Mehr wäre Diebstahl, findet {er}.",
+        "ages": [15, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "3",
+        "text": "Aus einem fremden Nest hat {er} zwei Eier genommen und sie roh getrunken. Die Schalen liegen im Bach.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1394,6 +2359,18 @@
         "id": "b",
         "text": "Einer, der auf der Durchreise im Stroh schlafen durfte, hat morgens {seinen} Mantel mitgenommen.",
         "ages": [18, 80]
+      },
+      {
+        "id": "1",
+        "text": "Jemand hat {ihm} den Beutel mit den gesammelten Nüssen ausgeräumt. {Er} hat einen Verdacht und schaut allen auf den Mund.",
+        "ages": [7, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Über Nacht war das Leinen von der Bleiche weg. {Er} schaut seitdem jedem fremden Hemd auf die Naht.",
+        "ages": [18, 99],
+        "roles": ["frau", "magd", "alt", "haushaelterin"]
       }
     ]
   },
@@ -1417,6 +2394,12 @@
         "text": "{Er} holt manchmal grünes Holz statt Reisig und deckt es mit Zweigen zu.",
         "ages": [10, 60],
         "roles": ["kind", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Beim Reisigsammeln läuft {er} davon, sobald jemand ruft, auch wenn im Korb nur erlaubtes Holz liegt.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1432,6 +2415,12 @@
         "text": "Als auf dem Hof Geld fehlte, zeigten alle auf {ihn}. Es lag später hinter der Truhe. Entschuldigt hat sich keiner.",
         "ages": [14, 60],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Als der Rahm vom Topf fehlte, bekam {er} die Schelte. Dass die Katze weiße Schnurrhaare hatte, sah keiner.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1454,6 +2443,24 @@
           "roles": ["mann", "knecht"]
         },
         "echo": "{Er} hat sich mit {wer} geprügelt und dabei einen halben Zahn verloren."
+      },
+      {
+        "id": "1",
+        "text": "{Er} wollte bei einem Streit nur dazwischengehen und hat als Einziger eine blutige Nase bekommen.",
+        "ages": [17, 60],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} hat sich mit {wer} im Dreck gewälzt, wegen eines Stocks, den am Ende keiner mehr haben wollte.",
+        "ages": [8, 14],
+        "roles": ["kind"],
+        "other": {
+          "ages": [8, 14],
+          "roles": ["kind"],
+          "gap": 3
+        },
+        "echo": "Wegen eines Stocks hat {er} mit {wer} gerauft. Das Hemd hat es schlechter überstanden als beide."
       }
     ]
   },
@@ -1475,6 +2482,12 @@
         "id": "b",
         "text": "Wegen einer Beleidigung musste {er} Buße zahlen. Das Wort war es {ihm} wert.",
         "ages": [22, 99],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} war nur zum Zusehen beim Gericht und hat dazwischengerufen. Zur Buße musste {er} ein Huhn abgeben.",
+        "ages": [20, 80],
         "roles": ["mann", "frau", "alt"]
       }
     ]
@@ -1512,6 +2525,24 @@
         "id": "b",
         "text": "In diesem Sommer hat {er} die erste eigene Sichel bekommen.",
         "ages": [11, 16]
+      },
+      {
+        "id": "1",
+        "text": "{Er} liest hinter den Schnittern Ähren auf und zeigt jede Handvoll vor, als wäre es ein ganzer Sack.",
+        "ages": [6, 9],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Dieses Jahr trägt {er} den Krug zu den Schnittern und hat gelernt, ihn unterwegs in den Schatten zu stellen.",
+        "ages": [8, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "{Er} steht in diesem August mit in der Reihe und will nicht zeigen, dass die Arme längst brennen.",
+        "ages": [12, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1556,6 +2587,30 @@
         "ages": [16, 99],
         "sex": "frau",
         "roles": ["frau", "alt", "magd", "haushaelterin"]
+      },
+      {
+        "id": "1",
+        "text": "Einem Kalb, das verkehrt liegt, hilft {er} auf die Welt. Dafür holt man {ihn} auch nachts.",
+        "ages": [25, 75],
+        "roles": ["mann", "frau", "alt", "knecht"]
+      },
+      {
+        "id": "2",
+        "text": "Beim Buttern hat {er} mehr Ausdauer als manche Große und singt dabei, damit der Takt bleibt.",
+        "ages": [8, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "{Er} kann Feuer aus fast erloschener Glut blasen, ohne dass es im ganzen Haus qualmt.",
+        "ages": [10, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "4",
+        "text": "Vögel verscheuchen kann {er} so laut, dass man {ihn} noch zwei Felder weiter hört.",
+        "ages": [6, 12],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1578,6 +2633,18 @@
         "text": "Im letzten Jahr kippte der volle Wagen um. {Er} sprang gerade noch zur Seite.",
         "ages": [14, 60],
         "roles": ["mann", "knecht", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Beim Abladen ist {er} durch die Luke vom Heuboden gerutscht und weich gelandet. Gezittert haben vor allem die Großen.",
+        "ages": [9, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Im letzten Herbst ist {ihm} beim Dreschen der Flegel an den Kopf geschlagen. Das Lachen der anderen hörte schnell auf.",
+        "ages": [15, 60],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -1599,6 +2666,18 @@
         "id": "b",
         "text": "Einmal im Jahr darf {er} mit nach Ratingen auf den Markt. Davor schläft {er} schlecht vor Freude.",
         "ages": [7, 16]
+      },
+      {
+        "id": "1",
+        "text": "Auf dem Markt in Ratingen fasst {er} jeden Stoff an und kauft am Ende Salz.",
+        "ages": [18, 80],
+        "roles": ["mann", "frau", "alt"]
+      },
+      {
+        "id": "2",
+        "text": "Auf dem Markt in Ratingen hat {er} auf die Körbe aufgepasst und vor lauter Schauen einen Käse aus den Augen verloren.",
+        "ages": [9, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1616,6 +2695,13 @@
         "sex": "mann",
         "roles": ["mann", "knecht"],
         "ranks": ["koetter", "bauer", "grosser-bauer"]
+      },
+      {
+        "id": "1",
+        "text": "Wenn die Großen für die Herren mähen müssen, bleibt {ihm} zu Hause alles, das Vieh, das Feuer und der Garten.",
+        "ages": [11, 14],
+        "roles": ["kind"],
+        "ranks": ["koetter", "bauer"]
       }
     ]
   },
@@ -1636,6 +2722,18 @@
         "id": "b",
         "text": "{Er} legt jeden Pfennig in ein Tuch unter dem Stroh. Es sind schon einundvierzig.",
         "ages": [16, 45],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat um etwas mehr Lohn gebeten und dafür ein Paar alte Schuhe bekommen.",
+        "ages": [18, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "Ein Teil vom Lohn ist ein neuer Kittel im Jahr. Der diesjährige kratzt am Hals.",
+        "ages": [15, 60],
         "roles": ["knecht", "magd"]
       }
     ]
@@ -1660,6 +2758,20 @@
         "ages": [25, 99],
         "roles": ["mann", "frau"],
         "ranks": ["fronhof"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat gesehen, wie die besten Hühner für den Zins eingefangen wurden, und eines davon schnell versteckt.",
+        "ages": [8, 13],
+        "roles": ["kind"],
+        "ranks": ["koetter", "bauer"]
+      },
+      {
+        "id": "2",
+        "text": "Für die Abgabe hat {er} die drei fettesten Hühner ausgesucht und dann eines heimlich getauscht.",
+        "ages": [20, 80],
+        "roles": ["mann", "frau"],
+        "ranks": ["koetter", "bauer", "grosser-bauer"]
       }
     ]
   },
@@ -1688,6 +2800,18 @@
         "text": "{Er} denkt darüber nach, nach Ratingen oder Düsseldorf zu gehen und dort neu anzufangen.",
         "ages": [17, 32],
         "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Eines Tages will {er} eine eigene Ziege haben, nur eine, die keinem Herrn gehört.",
+        "ages": [15, 40],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} spart auf ein Paar Stiefel, die vorher noch niemand getragen hat.",
+        "ages": [15, 45],
+        "roles": ["knecht", "magd"]
       }
     ]
   },
@@ -1710,6 +2834,18 @@
         "ages": [25, 99],
         "sex": "mann",
         "roles": ["pfarrer", "vikar"]
+      },
+      {
+        "id": "1",
+        "text": "Die Kerben im Holz zählt {er} schneller als der Herr und sagt lieber nichts, wenn eine Kerbe fehlt.",
+        "ages": [18, 60],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} kennt drei Buchstaben vom Stein an der Kirche und sucht überall nach einem vierten.",
+        "ages": [8, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1732,6 +2868,24 @@
         "ages": [20, 60],
         "sex": "frau",
         "roles": ["frau", "magd", "haushaelterin"]
+      },
+      {
+        "id": "1",
+        "text": "Auf dem Heimweg vom Feld geht {er} mit halb geschlossenen Augen und hält sich an einem Kleiderzipfel fest.",
+        "ages": [6, 10],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "In dieser Ernte ist {er} so müde, dass {er} gestern die Schuhe erst am Morgen ausgezogen hat.",
+        "ages": [15, 55],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "3",
+        "text": "In der Ernte will {er} noch mit aufs Feld und lässt sich nur schwer überreden, beim Herd zu bleiben.",
+        "ages": [65, 99],
+        "roles": ["alt"]
       }
     ]
   },
@@ -1788,6 +2942,59 @@
         "text": "Ein Lamm, das {er} mit der Hand aufgezogen hat, läuft {ihm} noch immer nach.",
         "ages": [7, 40],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Ein Marienkäfer auf dem Handrücken ist wichtiger als alles, was die Großen gerade rufen.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "2",
+        "text": "{Er} hat einen Igel unter dem Holzstoß und stellt ihm abends einen Rest Milch hin.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "{Er} sagt zu jedem Tier Kuh, auch zu den Hühnern.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "4",
+        "text": "{Er} bringt den Schweinen die Apfelreste und schaut zu, bis auch das letzte Stück weg ist.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "5",
+        "text": "Die Geiß lässt sich nur von {ihm} melken, ohne nach dem Eimer zu treten.",
+        "ages": [10, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "6",
+        "text": "Die kleine Ziege mit dem schiefen Ohr hat von {ihm} einen Namen bekommen, der sich täglich ändert.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "7",
+        "text": "Das Huhn, das immer durch die Stube läuft, bringt {ihn} jedes Mal zum Jauchzen.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "8",
+        "text": "Wenn die Katze an der Wiege vorbeistreicht, wird {er} ganz still und folgt ihr mit den Augen.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "9",
+        "text": "Eine dicke Kröte wohnt neben der Schwelle, und {er} lässt nicht zu, dass sie jemand wegjagt.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "10",
+        "text": "Beim Melken will {er} dicht danebenstehen und streckt der Kuh einen Grashalm hin.",
+        "ages": [1, 4]
       }
     ]
   },
@@ -1808,6 +3015,47 @@
         "id": "b",
         "text": "{Er} teilt das Brot heimlich mit dem Hofhund.",
         "ages": [3, 13]
+      },
+      {
+        "id": "1",
+        "text": "Wird {er} gesucht, sucht man zuerst den Hund. Meistens liegen beide hinter der Scheune.",
+        "ages": [2, 6]
+      },
+      {
+        "id": "2",
+        "text": "{Er} zieht den Hund am Ohr, und der Hund seufzt und bleibt liegen.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "3",
+        "text": "Das Brot in {seiner} Hand verschwindet jedes Mal im Hund. Danach ist das Geschrei groß.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "4",
+        "text": "Eine feuchte Hundenase am Fuß bringt {ihn} zum Strampeln und Lachen.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "5",
+        "text": "Wenn es donnert, kriecht der Hofhund zu {ihm}, und {er} tut so, als hätte nur der Hund Angst.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "6",
+        "text": "Der Hofhund hat sich angewöhnt, neben {seinem} Korb zu liegen und bei jedem Fremden zu knurren.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "7",
+        "text": "{Er} will dem Hund beibringen, sich hinzusetzen. Bisher setzt sich nur {er} selbst.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "8",
+        "text": "Der alte Hofhund und {er} brauchen für den Weg zum Brunnen gleich lang. Keiner drängt den anderen.",
+        "ages": [60, 99]
       }
     ]
   },
@@ -1828,6 +3076,19 @@
         "text": "Im vorletzten Winter stand {er} einem Wolf gegenüber. Beide sind weggelaufen.",
         "ages": [14, 70],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Seit ein Schaf gerissen wurde, schläft {er} mit dem Knüppel neben dem Lager.",
+        "ages": [18, 70],
+        "sex": "mann",
+        "roles": ["mann", "knecht"]
+      },
+      {
+        "id": "2",
+        "text": "Beim Hüten horcht {er} auf jedes Knacken, seit im Winter Wolfsspuren bis an den Zaun gingen.",
+        "ages": [9, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1847,6 +3108,34 @@
         "id": "b",
         "text": "{Er} lacht über die Gänse und will zu jedem Tier.",
         "ages": [1, 4]
+      },
+      {
+        "id": "1",
+        "text": "{Er} hat dem Ganter gedroht, mit einem Stock, von sehr weit weg.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "2",
+        "text": "Der Ganter hat {ihm} einmal das Brot aus der Hand geholt. Darüber klagt {er} noch immer.",
+        "ages": [2, 4]
+      },
+      {
+        "id": "3",
+        "text": "Der kleinsten Gans steckt {er} beim Hüten die besten Halme zu und hofft, dass sie den Herbst übersteht.",
+        "ages": [7, 11],
+        "roles": ["kind"]
+      },
+      {
+        "id": "4",
+        "text": "Gegen den Ganter hat {er} einen Haselstock, und seit ein paar Wochen weiß der Ganter das auch.",
+        "ages": [8, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "5",
+        "text": "Eine Gans ist {ihm} beim Hüten in den Hafer gelaufen, und {er} hat geheult, bevor überhaupt jemand geschimpft hat.",
+        "ages": [6, 10],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1871,6 +3160,20 @@
         "ages": [16, 99],
         "sex": "mann",
         "roles": ["mann", "frau", "alt", "knecht", "magd", "vikar"]
+      },
+      {
+        "id": "1",
+        "text": "{Er} darf das Pferd zur Tränke führen und geht dabei absichtlich den längeren Weg.",
+        "ages": [9, 14],
+        "roles": ["kind"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} redet leise mit den Pferden, und selbst das bissige lässt sich dann führen.",
+        "ages": [15, 70],
+        "roles": ["mann", "knecht"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"]
       }
     ]
   },
@@ -1890,6 +3193,53 @@
         "id": "b",
         "text": "{Er} erkennt jeden Vogel an der Stimme.",
         "ages": [10, 99]
+      },
+      {
+        "id": "1",
+        "text": "Eine Häherfeder, blau gestreift, steckt {er} überall hin und sucht sie dann verzweifelt.",
+        "ages": [2, 5]
+      },
+      {
+        "id": "2",
+        "text": "Fliegen die Schwalben durch die offene Tür ein und aus, rudert {er} mit beiden Armen.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "3",
+        "text": "{Er} hat unter dem Dach ein Nest entdeckt und erzählt es jedem, ganz leise.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "4",
+        "text": "Auf der Bank vor der Tür füttert {er} die Spatzen, obwohl jeder Krümel gezählt sein sollte.",
+        "ages": [55, 99]
+      },
+      {
+        "id": "5",
+        "text": "{Er} macht den Kuckuck so gut nach, dass der im Wald manchmal antwortet.",
+        "ages": [7, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "6",
+        "text": "Kräht der Hahn, kräht {er} zurück, nur höher und viel länger.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "7",
+        "text": "Auf dem Stoppelfeld rennt {er} den Krähen nach, bis alle oben sind.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "8",
+        "text": "Unter dem Dach brüten Schwalben, und {er} schimpft mit jedem, der dem Nest zu nahe kommt.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "9",
+        "text": "Die Tauben auf dem Dach begrüßt {er} jeden Morgen mit ausgestrecktem Finger.",
+        "ages": [1, 4]
       }
     ]
   },
@@ -1914,6 +3264,18 @@
         "sex": "mann",
         "roles": ["mann", "knecht", "alt"],
         "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "1",
+        "text": "Die Sau, auf die alle gezählt hatten, lag im Juli tot im Koben. {Er} rechnet seitdem den Winter durch.",
+        "ages": [18, 99],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "2",
+        "text": "Der Fuchs hat das Huhn geholt, das {ihm} immer auf den Schoß kam. Seitdem will {er} kein neues liebhaben.",
+        "ages": [6, 12],
+        "roles": ["kind"]
       }
     ]
   },
@@ -1978,6 +3340,13 @@
         "ages": [30, 99],
         "roles": ["mann", "frau", "alt"],
         "ranks": ["bauer", "grosser-bauer", "fronhof"]
+      },
+      {
+        "id": "1",
+        "text": "An {seinem} Gürtel hängt ein Wetzstein, den {er} beim Nachdenken mit dem Daumen reibt.",
+        "ages": [18, 80],
+        "sex": "mann",
+        "roles": ["mann", "knecht", "alt"]
       }
     ]
   },
@@ -2033,6 +3402,57 @@
         "id": "h",
         "text": "{Sein} liebstes Spielzeug ist ein Holzlöffel zum Kauen und Klopfen.",
         "ages": [0, 2]
+      },
+      {
+        "id": "1",
+        "text": "Aus Lehm knetet {er} Kühe mit sehr dicken Beinen und stellt sie zum Trocknen auf die Bank.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "2",
+        "text": "Jemand hat {ihm} eine Pfeife aus Weidenrinde geschnitzt. Das ganze Haus wünscht, er hätte es gelassen.",
+        "ages": [4, 6]
+      },
+      {
+        "id": "3",
+        "text": "Am Rand der Wiege hängt ein Ring aus Weidenholz, nach dem {er} immer wieder greift.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "4",
+        "text": "Ein alter Holzschuh wird an einer Schnur durch den Hof gezogen und heißt bei {ihm} Wagen.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "5",
+        "text": "Die Spindel, die zu Boden gefallen ist, gibt {er} freiwillig nicht mehr her.",
+        "ages": [1, 4]
+      },
+      {
+        "id": "6",
+        "text": "Wer {ihn} auf den Arm nimmt, dem zieht {er} an Haaren, Bändern und Ohren.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "7",
+        "text": "Kieselsteine in einen Krug werfen, auskippen, wieder hineinwerfen: Damit ist {er} lange beschäftigt.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "8",
+        "text": "{Er} sammelt Schneckenhäuser in einem Lappen und zählt sie, immer mit einem anderen Ergebnis.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "9",
+        "text": "Aus Binsen und Lehm baut {er} eine ganze Mühle am Bach, die sich beinahe dreht.",
+        "ages": [6, 9],
+        "roles": ["kind"]
+      },
+      {
+        "id": "10",
+        "text": "Eine getrocknete Schweinsblase mit Erbsen darin rasselt, und {er} schaut sich jedes Mal erschrocken um.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -2083,6 +3503,12 @@
         "sex": "mann",
         "roles": ["vikar", "gloeckner"],
         "sources": ["zeiler-2018-altenberg"]
+      },
+      {
+        "id": "1",
+        "text": "Beim Würfeln im Stall setzt {er} Nüsse statt Pfennige, seit der Lohn einmal fast weg war.",
+        "ages": [17, 45],
+        "roles": ["knecht", "magd"]
       }
     ]
   },
@@ -2106,6 +3532,23 @@
         "ages": [16, 70],
         "roles": ["mann", "frau", "alt", "knecht", "magd"],
         "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "1",
+        "text": "Beim letzten Tanz hat {wer} {ihm} zweimal auf den Fuß getreten. {Er} hat trotzdem weitergetanzt.",
+        "ages": [15, 50],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "other": {
+          "ages": [15, 50],
+          "roles": ["mann", "frau", "alt", "knecht", "magd"]
+        },
+        "echo": "Zweimal ist {er} {wer} beim Tanzen auf den Fuß getreten und hofft, dass es vergessen ist."
+      },
+      {
+        "id": "2",
+        "text": "Sobald eine Trommel zu hören ist, dreht {er} sich im Kreis, bis {er} umfällt.",
+        "ages": [6, 10],
+        "roles": ["kind"]
       }
     ]
   },
@@ -2127,6 +3570,18 @@
         "id": "b",
         "text": "{Er} singt bei der Arbeit, und die anderen fallen ein.",
         "ages": [10, 60]
+      },
+      {
+        "id": "1",
+        "text": "Beim Ausmisten singt {er} laut, weil außer den Kühen keiner zuhört. Dachte {er} jedenfalls.",
+        "ages": [15, 50],
+        "roles": ["knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "{Er} bläst auf einem Grashalm zwischen den Daumen, so lange, bis jemand {ihn} fortschickt.",
+        "ages": [6, 14],
+        "roles": ["kind"]
       }
     ]
   },
@@ -2148,6 +3603,22 @@
         "ages": [25, 99],
         "sex": "mann",
         "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Abends rückt {er} nah an {wer} heran und verlangt die Geschichte vom dummen Teufel, jedes Wort wie beim letzten Mal.",
+        "ages": [6, 11],
+        "roles": ["kind"],
+        "other": {
+          "ages": [50, 90],
+          "roles": ["alt"]
+        },
+        "echo": "{Wer} will immer dieselbe Geschichte hören und merkt sofort, wenn {er} etwas auslässt."
+      },
+      {
+        "id": "2",
+        "text": "{Er} weiß noch, wer welches Feld vor dreißig Jahren gerodet hat, aber nicht, wo der Löffel liegt.",
+        "ages": [55, 99]
       }
     ]
   },
@@ -2167,6 +3638,23 @@
         "id": "b",
         "text": "{Er} fängt mit bloßen Händen Fische und lässt die kleinen wieder frei.",
         "ages": [8, 16]
+      },
+      {
+        "id": "1",
+        "text": "{Er} patscht mit flachen Händen in die Pfütze am Brunnentrog, bis niemand in der Nähe trocken ist.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "2",
+        "text": "Flusskrebse packt {er} nur noch hinter den Scheren. Einmal hing einer am Daumen und ließ nicht los.",
+        "ages": [6, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "{Er} lässt Rindenstücke den Bach hinunterschwimmen und rennt nebenher, um zu sehen, welches gewinnt.",
+        "ages": [6, 11],
+        "roles": ["kind"]
       }
     ]
   },
@@ -2188,6 +3676,34 @@
         "text": "{Er} klettert im Juli in die Kirschbäume der Nachbarn und isst, bis der Bauch wehtut.",
         "ages": [6, 15],
         "sources": ["kaufmann-1888-caesarius"]
+      },
+      {
+        "id": "1",
+        "text": "Unter der Bank hat {er} zwei Schürzenbänder zusammengeknotet und dann ganz unschuldig nach Wasser gefragt.",
+        "ages": [4, 6]
+      },
+      {
+        "id": "2",
+        "text": "{Er} kann den Ruf der Nachbarin so nachmachen, dass deren Hühner angelaufen kommen.",
+        "ages": [9, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "3",
+        "text": "Während einer der Großen schlief, hat {er} ihm Strohhalme in die Haare gesteckt, einen nach dem anderen.",
+        "ages": [7, 13],
+        "roles": ["kind"]
+      },
+      {
+        "id": "4",
+        "text": "Ein Schuh vom Vikar lag im Wassereimer. {Er} stand daneben und sah sehr zufrieden aus.",
+        "ages": [2, 4],
+        "roles": ["kind"]
+      },
+      {
+        "id": "5",
+        "text": "{Er} hat den Hühnern die Tür aufgemacht, weil sie so traurig geschaut haben.",
+        "ages": [3, 6]
       }
     ]
   },
@@ -2202,6 +3718,27 @@
         "id": "a",
         "text": "{Er} schläft nur ein, wenn noch Glut im Herd zu sehen ist.",
         "ages": [2, 9]
+      },
+      {
+        "id": "1",
+        "text": "Solange {er} eine Stimme im Haus hört, ist die Nacht in Ordnung.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "2",
+        "text": "In der Nacht tastet {er} nach einem warmen Arm. Findet die Hand nichts, geht das Geschrei los.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "3",
+        "text": "Nachts geht {er} nicht allein vor die Tür und weckt lieber jemanden, der sehr schlecht geweckt werden will.",
+        "ages": [6, 10],
+        "roles": ["kind"]
+      },
+      {
+        "id": "4",
+        "text": "Der Mantel am Haken sieht im Dunkeln aus wie ein Mann. {Er} besteht darauf, dass man ihn abnimmt.",
+        "ages": [3, 6]
       }
     ]
   },
@@ -2221,6 +3758,17 @@
         "id": "b",
         "text": "{Er} will nie wieder nach Köln: zu laut, zu eng, und es stinkt.",
         "ages": [20, 99]
+      },
+      {
+        "id": "1",
+        "text": "{Er} glaubt nicht, dass es in Köln mehr Häuser gibt als Bäume im Wald, und streitet darüber.",
+        "ages": [9, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "In Köln hat {er} sich zwischen all den Gassen verlaufen und aus Scham lange niemanden gefragt.",
+        "ages": [15, 80]
       }
     ]
   },
@@ -2266,6 +3814,17 @@
         "id": "b",
         "text": "Ein Händler hat {ihm} einmal Pfeffer zu riechen gegeben. {Er} musste niesen und hat es nie vergessen.",
         "ages": [6, 99]
+      },
+      {
+        "id": "1",
+        "text": "Vor Fremden versteckt {er} sich hinter der Tür und schaut durch den Spalt, bis sie wieder fort sind.",
+        "ages": [6, 11],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Einem Bettler hat {er} Brot gegeben und dafür eine Muschel bekommen, angeblich vom Ende der Welt.",
+        "ages": [15, 99]
       }
     ]
   },
@@ -2286,6 +3845,38 @@
         "text": "Vor zwei Jahren hat Hagel in einer Viertelstunde den halben Roggen zerschlagen. {Er} sieht seitdem oft zum Himmel.",
         "ages": [20, 99],
         "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "1",
+        "text": "Beim letzten Gewitter hat {er} gezählt, wie lange es zwischen Blitz und Donner dauert, und ist nur bis zwei gekommen.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Beim letzten Gewitter hat {er} {gatte} im Dunkeln an der Hand gehalten und später behauptet, nur {gatte} habe sich gefürchtet.",
+        "ages": [18, 70],
+        "roles": ["mann", "frau"]
+      },
+      {
+        "id": "3",
+        "text": "Prasselt Regen auf das Strohdach, hört {er} mitten im Weinen auf und lauscht.",
+        "ages": [0, 1]
+      },
+      {
+        "id": "4",
+        "text": "Bei Gewitter kriecht {er} unter die Bank und kommt erst heraus, wenn es nur noch tropft.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "5",
+        "text": "{Er} glaubt, dass beim Donner oben jemand leere Fässer rollt.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "6",
+        "text": "Beim ersten Donner reißt {er} die Arme hoch und brüllt lauter als das Wetter.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -2308,6 +3899,27 @@
         "text": "Das Wasser im Bach steht niedrig, und {er} schleppt jeden Abend Eimer in den Garten.",
         "ages": [9, 60],
         "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "In diesem Sommer kann {er} an Stellen durch den Bach laufen, wo das Wasser sonst bis zum Bauch ging.",
+        "ages": [6, 12],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Mit einem kleinen Krug gießt {er} die Zwiebeln im Garten und trinkt unterwegs die Hälfte.",
+        "ages": [3, 6]
+      },
+      {
+        "id": "3",
+        "text": "In diesem heißen Sommer sitzt {er} am liebsten im Schatten unter dem Wagen und will ständig trinken.",
+        "ages": [1, 3]
+      },
+      {
+        "id": "4",
+        "text": "Die Hitze macht {ihn} quengelig. Erst ein nasses Tuch auf den Füßen bringt Ruhe.",
+        "ages": [0, 1]
       }
     ]
   },
@@ -2327,6 +3939,18 @@
         "id": "b",
         "text": "Als Kind sah {er} einen Hof brennen. Bis heute prüft {er} vor dem Schlafen zweimal die Glut.",
         "ages": [16, 99]
+      },
+      {
+        "id": "1",
+        "text": "Seit der Trockenheit muss {er} darauf achten, dass neben dem Herd immer ein voller Eimer steht, und nimmt das sehr ernst.",
+        "ages": [9, 14],
+        "roles": ["kind"]
+      },
+      {
+        "id": "2",
+        "text": "Als im Frühjahr der Backofen des Nachbarn brannte, hat {er} in der Eile die ganze Milch in die Flammen gekippt.",
+        "ages": [15, 60],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
       }
     ]
   },
@@ -2343,6 +3967,18 @@
         "ages": [12, 70],
         "sex": "mann",
         "roles": ["mann", "knecht", "kind"]
+      },
+      {
+        "id": "1",
+        "text": "Im trockenen Bachbett lag diesen Sommer ein Fingerring aus Kupfer. {Er} trägt ihn nur, wenn niemand schaut.",
+        "ages": [15, 45],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"]
+      },
+      {
+        "id": "2",
+        "text": "Im Bachkies hat {er} eine grüne Glasperle gefunden und hält sie für einen Edelstein.",
+        "ages": [6, 14],
+        "roles": ["kind"]
       }
     ]
   }

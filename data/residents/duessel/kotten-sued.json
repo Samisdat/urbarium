@@ -76,12 +76,13 @@
       "traits": ["traege"],
       "tales": [
         {
-          "topic": "dienst",
-          "text": "a"
+          "topic": "wettstreit",
+          "text": "3",
+          "other": "hof-strasse-6"
         },
         {
-          "topic": "spielzeug",
-          "text": "b"
+          "topic": "wolf",
+          "text": "a"
         }
       ]
     },
@@ -96,12 +97,12 @@
       "traits": ["waehlerisch-beim-essen"],
       "tales": [
         {
-          "topic": "kirchweih",
-          "text": "a"
+          "topic": "honig",
+          "text": "1"
         },
         {
-          "topic": "dunkelheit",
-          "text": "a"
+          "topic": "hungerfruehling",
+          "text": "2"
         }
       ]
     },
@@ -116,8 +117,12 @@
       "traits": ["schaut-mit-grossen-augen"],
       "tales": [
         {
-          "topic": "lieblingsessen",
-          "text": "f"
+          "topic": "zaehne",
+          "text": "5"
+        },
+        {
+          "topic": "vogel",
+          "text": "9"
         }
       ]
     }

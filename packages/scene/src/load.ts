@@ -62,15 +62,29 @@ export const loadCharacters = (root: string): Characters => ({
     traits: traitsSchema.parse(read(join(root, 'characters/eigenschaften.json'))),
 });
 
+/** Only what somebody here has, because the tables grow with every village and the browser loads this. */
+function usedBy(households: readonly Household[], { topics, traits }: Characters): Characters {
+    const people = households.flatMap(({ residents }) => residents);
+    const told = new Set(people.flatMap(({ tales }) => tales.map(({ topic, text }) => `${topic} ${text}`)));
+    const held = new Set(people.flatMap(person => person.traits));
+    return {
+        topics: topics
+            .map(topic => ({ ...topic, texts: topic.texts.filter(({ id }) => told.has(`${topic.id} ${id}`)) }))
+            .filter(({ texts }) => texts.length > 0),
+        traits: traits.filter(({ id }) => held.has(id)),
+    };
+}
+
 /** Everything that stands in a village. Nothing is drawn by lot here, that happened once (ADR 0038). */
 export function loadScene(root: string, id: string): Scene {
+    const households = loadHouseholds(root, id);
     const { farms: _, herds: _h, zones: _z, ...settlement } = loadSettlement(root, id);
     return {
         ...settlement,
         parts: loadParts(root, id),
         furlongs: loadFurlongs(root, id),
         grounds: loadGrounds(root, id),
-        households: loadHouseholds(root, id),
-        characters: loadCharacters(root),
+        households,
+        characters: usedBy(households, loadCharacters(root)),
     };
 }

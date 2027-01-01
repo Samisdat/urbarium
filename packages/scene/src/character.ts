@@ -27,7 +27,7 @@ export type Whom = z.infer<typeof whomSchema>;
 
 const textSchema = whomSchema.extend({
     /** Stays, because the lives refer to it. */
-    id: z.string().length(1),
+    id: z.string().min(1),
     /** With words like {er} or {sein} that change with man and woman, {wer} for somebody else and {gatte} for husband or wife. */
     text: z.string().min(1),
     needs: z.enum(['herkunft', 'geschwister', 'juengere', 'kinder-im-haus']).optional(),
@@ -76,6 +76,6 @@ export interface Characters {
     traits: Trait[];
 }
 
-export const taleSchema = z.strictObject({ topic: id, text: z.string().length(1), other: id.optional() });
+export const taleSchema = z.strictObject({ topic: id, text: z.string().min(1), other: id.optional() });
 /** What was rolled for somebody. Noted once, also if it is about two people (ADR 0030). */
 export type Tale = z.infer<typeof taleSchema>;

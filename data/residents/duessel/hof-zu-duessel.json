@@ -59,12 +59,20 @@
       "traits": ["neugierig"],
       "tales": [
         {
-          "topic": "honig",
+          "topic": "husten",
           "text": "a"
         },
         {
-          "topic": "dunkelheit",
-          "text": "a"
+          "topic": "koennen",
+          "text": "4"
+        },
+        {
+          "topic": "bachspiel",
+          "text": "3"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "1"
         }
       ]
     },
@@ -79,8 +87,8 @@
       "traits": ["rothaarig"],
       "tales": [
         {
-          "topic": "spielzeug",
-          "text": "b"
+          "topic": "erntefest",
+          "text": "2"
         }
       ]
     },
@@ -95,8 +103,12 @@
       "traits": ["lacht-viel"],
       "tales": [
         {
-          "topic": "schlaf",
-          "text": "c"
+          "topic": "lieblingsessen",
+          "text": "6"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "4"
         }
       ]
     },
