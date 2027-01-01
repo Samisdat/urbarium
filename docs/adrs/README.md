@@ -52,4 +52,4 @@
 | [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Akzeptiert |
 | [0049](0049-flurgaenger.md) | Ein Agent prüft und verbessert die Karte von selbst | Akzeptiert |
 | [0050](0050-wirtschaft.md) | Eine fünfte Ansicht zeigt, wer wovon lebt | Akzeptiert |
-| [0051](0051-doerfer-in-stufen.md) | Dörfer entstehen in Stufen, Wirtschaft vor Bildern | Vorgeschlagen |
+| [0051](0051-doerfer-in-stufen.md) | Dörfer entstehen in Stufen, Wirtschaft vor Bildern | Akzeptiert |

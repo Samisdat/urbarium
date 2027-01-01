@@ -1,6 +1,6 @@
 # ADR 0051: Dörfer entstehen in Stufen, Wirtschaft vor Bildern
 
-Datum: 2027-01-01 · Status: Vorgeschlagen
+Datum: 2027-01-01 · Status: Akzeptiert
 
 ## Kontext
 
@@ -26,6 +26,16 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst steht die Lücke im Test, bis Bastian entscheidet.
 - **Im Steckbrief steht zu jeder offenen Frage ein Vorschlag,** damit Bastian nur abweichen muss.
 
+### Stufe 2: Wirtschaft ohne Szene
+
+- **Der Steckbrief wird zur Liste der Häuser.** `stage: 2` schaltet ihn in der Ansicht Wirtschaft frei, dazu hat jedes
+  Haus einen Namen. Gerechnet wird mit demselben Code wie für Düssel und Schöller.
+- **Einzelhöfe hüten ihre Tiere selbst.** Ein Dorfhirte hätte dort keinen Lohn, Rützkausen hat deshalb keinen.
+- **Kleine Höfe pflügen gemeinsam** und halten je ein Pferd wie in Düssel, auch wenn sie verstreut liegen. Angenommen.
+  Mit zwei Pferden fehlten jedem etwa 0,1 t Korn, und für den Lohn der Kötter bliebe nichts.
+- **Zins aus einer Quelle geht vor.** Wo sie ihn je Hof nennt, steht er im Steckbrief statt des Werts nach Rang.
+- **Kirchdorf und Fronhof gehen noch nicht.** Sie brauchen den gemeinsamen Hirten, mehrere Grundherren und Frondienst.
+
 ## Alternativen
 
 - **Jedes Dorf für sich fertig bauen,** wie bisher. Zeigt schnell ein Bild, aber jede Regel wird dreimal geändert.
@@ -35,7 +45,6 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 
 - ADR 0044 rechnet zuerst den Acker und setzt danach die Zahl der Höfe. Im Steckbrief ist es umgekehrt.
   Passt der Acker in Stufe 4 nicht, ändert sich die Zahl der Haushalte noch einmal.
-- Die Ansicht Wirtschaft muss ohne Szene auskommen.
 - Je Dorf und Stufe werden Zeit, Handgriffe und Rückfragen notiert (#187).
 
 ## Offen

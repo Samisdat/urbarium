@@ -11,6 +11,18 @@ import type { Book, Flow, GrainEntry, GrainKind, Harvest, Ledger, Reason, Till }
 import type { Craft, Delivery, Means, Purse, Village } from '@urbarium/data';
 import type { Part, Scene } from '@urbarium/scene';
 
+/** What the economy needs of a village. Where no scene exists, the profile gives it (`outline.ts`). */
+export type Hamlet = Pick<Scene, 'name' | 'parts' | 'furlongs' | 'homes' | 'manor'>;
+
+/** What a profile knows and a scene does not. */
+export interface Outline {
+    kind: string;
+    landlord: string | undefined;
+    /** Pence by house, from a source. */
+    rents: Readonly<Record<string, number>>;
+    reasons: Readonly<Record<string, Reason>>;
+}
+
 /** Pence in a mark of Cologne. */
 const PENCE = 144;
 
@@ -45,7 +57,7 @@ const entry = (kind: GrainKind, name: string, amount: number): GrainEntry[] =>
     amount < 0.001 ? [] : [{ kind, name, amount }];
 
 /** Where the grain of every house comes from and where it goes. */
-function grainsOf(scene: Scene, { deliveries, crafts }: Records, grains: number): Map<string, Flow<GrainEntry>> {
+function grainsOf(scene: Hamlet, { deliveries, crafts }: Records, grains: number): Map<string, Flow<GrainEntry>> {
     const { wages, cottages } = labourOf(scene, deliveries, crafts, grains);
     const shares = sharesOf(scene, crafts);
     return new Map(
@@ -83,16 +95,21 @@ function grainsOf(scene: Scene, { deliveries, crafts }: Records, grains: number)
     );
 }
 
+const usualRentOf = ({ money, rent }: Means) => money?.out.find(({ name }) => name === rent)?.amount ?? 0;
+
 /** Knights get and spend silver, everybody else pence. */
-function moneyOf(means: Means, purse: Purse | undefined): Flow {
-    if (purse === undefined) return means.money ?? { in: [], out: [] };
+function moneyOf(means: Means, purse: Purse | undefined, rent: number): Flow {
+    if (purse === undefined) {
+        const { in: got = [], out = [] } = means.money ?? {};
+        return { in: got, out: out.map(entry => (entry.name === means.rent ? { ...entry, amount: rent } : entry)) };
+    }
     return {
         in: [{ name: purse.income.name, amount: purse.income.marks * PENCE }],
         out: purse.costs.map(({ name, marks, years }) => ({ name, amount: (marks / years) * PENCE })),
     };
 }
 
-function animalsOf(part: Part, scene: Scene): Book['animals'] {
+function animalsOf(part: Part, scene: Hamlet): Book['animals'] {
     const pferd = horsesOf(part, scene);
     return part.kind === 'rittersitz'
         ? { pferd, rind: 0, schwein: 0, schaf: 0 }
@@ -106,7 +123,7 @@ const reasonsOf = ({ herd, money, work }: Means): Reason[] => [
 ];
 
 /** What every house has, gets and gives, and what flows between the tills. */
-export function ledgerOf(scene: Scene, records: Records, village: Village | undefined): Ledger {
+export function ledgerOf(scene: Hamlet, records: Records, village: Village | undefined, outline?: Outline): Ledger {
     const { crafts, means, purses } = records;
     const grain = forHarvests(grains => grainsOf(scene, records, grains));
     const books = scene.parts.flatMap((part): Book[] => {
@@ -121,6 +138,8 @@ export function ledgerOf(scene: Scene, records: Records, village: Village | unde
         const home = scene.homes.find(({ id }) => id === part.id);
         const craft = crafts.find(({ trade }) => trade === home?.trade);
         const days = mean.work.days;
+        const rent = outline?.rents[part.id] ?? usualRentOf(mean);
+        const why = outline?.reasons[part.id];
         return [
             {
                 id: part.id,
@@ -136,9 +155,11 @@ export function ledgerOf(scene: Scene, records: Records, village: Village | unde
                 herd: { in: mean.herd.in, out: mean.herd.out },
                 money: moneyOf(
                     mean,
-                    purses.find(({ family }) => family === home?.estate?.family)
+                    purses.find(({ family }) => family === home?.estate?.family),
+                    rent
                 ),
-                rent: mean.money?.out.find(({ name }) => name === mean.rent)?.amount ?? 0,
+                rent,
+                ...(why && { why }),
                 work: {
                     all: mean.work.hands * WORKDAYS,
                     hired: forHarvests(
@@ -151,11 +172,14 @@ export function ledgerOf(scene: Scene, records: Records, village: Village | unde
             },
         ];
     });
-    const world = { scene, records, village, books };
+    const title = `${outline?.kind ?? 'Dorf'} ${scene.name}`;
+    const world = { scene, records, village, books, landlord: outline?.landlord, title };
     const streams = streamsOf(world);
     const open = forHarvests(grains => labourOf(scene, records.deliveries, crafts, grains).open);
     return {
         village: scene.name,
+        title,
+        isOutline: outline !== undefined,
         books: books.toSorted((a, b) => b.people - a.people || sizeOf(b) - sizeOf(a)),
         nodes: nodesOf(world, streams),
         streams,

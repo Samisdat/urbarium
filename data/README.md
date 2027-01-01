@@ -451,11 +451,12 @@ Was die Quelle sagt.
 In `profiles` steht je Dorf eine Seite, bevor etwas gerechnet oder gezeichnet wird
 ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)):
 
-- `households`: Häuser nach Rang, mit Zahl und Begründung
+- `stage`: 1 ist nur diese Seite, 2 zeigt das Dorf in der Ansicht Wirtschaft
+- `households`: Häuser nach Rang, mit Zahl und Begründung. Ab Stufe 2 in `houses` jedes mit Namen, dazu `rent` in Pfennigen, wenn eine Quelle den Zins nennt
 - `lords`: wem das Land gehört, soweit bekannt
 - `crafts`: Gewerke, höchstens so viele wie Kötter
 - `ties`: was jedes Jahr hinein- oder hinausgeht, noch ohne Rechnung
-- `open`: was offen ist, immer mit einem Vorschlag
+- `open`: was offen ist, immer mit einem Vorschlag. `accepted` ist der Tag, an dem Bastian ihm zugestimmt hat
 
 `pnpm --filter @urbarium/data check` nennt dazu, wie viel Korn übrig ist und wie viel fehlt.
 

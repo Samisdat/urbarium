@@ -2,11 +2,11 @@ import { styled } from '@linaria/react';
 
 import { amountOf, count, tonnes } from './amounts.ts';
 import { GOODS, COLOURS, Icon } from './Icon.tsx';
-import { arrowsOf, HEIGHT, placeOf, WIDTH } from './lanes.ts';
+import { arrowsOf, placeOf, planOf, WIDTH } from './lanes.ts';
 import { useEconomy } from './useEconomy.ts';
 
 import type { Node } from './book.ts';
-import type { Arrow } from './lanes.ts';
+import type { Arrow, Plan } from './lanes.ts';
 
 /** The boxes are real buttons over the drawing. Their size follows its width. */
 const Sheet = styled.div`
@@ -105,11 +105,11 @@ const labelOf = ({ good, amount, what }: Arrow): string => {
     return amountOf(good, amount).replace('Pfennige', 'Pf');
 };
 
-function Arrows({ arrows }: { arrows: readonly Arrow[] }) {
+function Arrows({ arrows, height }: { arrows: readonly Arrow[]; height: number }) {
     return (
         <svg
             aria-hidden="true"
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            viewBox={`0 0 ${WIDTH} ${height}`}
         >
             {arrows.map(({ key, good, width, path, head, isOpen }) => (
                 <g key={key}>
@@ -141,16 +141,16 @@ function Arrows({ arrows }: { arrows: readonly Arrow[] }) {
 
 interface NodeBoxProps {
     node: Node;
-    hasManor: boolean;
+    plan: Plan;
     onOpen: (() => void) | undefined;
 }
 
-function NodeBox({ node: { id, name, note, isOpen }, hasManor, onOpen }: NodeBoxProps) {
-    const [x, y] = placeOf(id, hasManor);
+function NodeBox({ node: { id, name, note, isOpen }, plan, onOpen }: NodeBoxProps) {
+    const [x, y] = placeOf(id, plan);
     return (
         <Box
             data-open={isOpen}
-            style={{ left: `${(x / WIDTH) * 100}%`, top: `${(y / HEIGHT) * 100}%` }}
+            style={{ left: `${(x / WIDTH) * 100}%`, top: `${(y / plan.height) * 100}%` }}
         >
             {onOpen === undefined ? (
                 <span>{name}</span>
@@ -171,8 +171,8 @@ function NodeBox({ node: { id, name, note, isOpen }, hasManor, onOpen }: NodeBox
 export function Tills({ onOpen }: { onOpen: (id: string) => void }) {
     const { ledger, harvest, setLevel } = useEconomy();
     const { nodes, streams, open, village } = ledger;
-    const hasManor = nodes.some(({ id }) => id === 'hof');
-    const arrows = arrowsOf(streams, harvest, hasManor);
+    const plan = planOf(nodes);
+    const arrows = arrowsOf(streams, harvest, plan);
     const opens = ({ id, book }: Node) => {
         if (id === 'dorf') return () => setLevel('dorf');
         return book === undefined ? undefined : () => onOpen(book);
@@ -189,11 +189,14 @@ export function Tills({ onOpen }: { onOpen: (id: string) => void }) {
                 ))}
             </Legend>
             <Sheet>
-                <Arrows arrows={arrows} />
+                <Arrows
+                    arrows={arrows}
+                    height={plan.height}
+                />
                 {nodes.map(node => (
                     <NodeBox
                         key={node.id}
-                        hasManor={hasManor}
+                        plan={plan}
                         node={node}
                         onOpen={opens(node)}
                     />

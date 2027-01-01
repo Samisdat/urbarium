@@ -1,8 +1,10 @@
-import type { Good, Harvest, NodeId, Stream } from './book.ts';
+import type { Good, Harvest, Node, NodeId, Stream } from './book.ts';
 
 /** The drawing, in units of its own. */
 export const WIDTH = 360;
-export const HEIGHT = 620;
+const HEIGHT = 620;
+/** What stays empty where nobody lives between the village and the lords. */
+const GAP = 230;
 
 type Point = readonly [x: number, y: number];
 
@@ -18,9 +20,25 @@ const PLACES: Record<NodeId, Point> = {
 };
 const HALF: Point = [56, 27];
 
-/** Without a manor the knights move to its place. */
-export const placeOf = (id: NodeId, hasManor: boolean): Point =>
-    id === 'ritter' && !hasManor ? [190, 262] : PLACES[id];
+/** Who is there decides how the drawing is laid out. */
+export interface Plan {
+    hasManor: boolean;
+    /** Only the village, without a manor or knights. */
+    isLone: boolean;
+    height: number;
+}
+export function planOf(nodes: readonly Pick<Node, 'id'>[]): Plan {
+    const has = (wanted: NodeId) => nodes.some(({ id }) => id === wanted);
+    const isLone = !has('hof') && !has('ritter');
+    return { hasManor: has('hof'), isLone, height: isLone ? HEIGHT - GAP : HEIGHT };
+}
+
+/** Without a manor the knights move to its place, and without both the village moves up. */
+export function placeOf(id: NodeId, { hasManor, isLone }: Plan): Point {
+    if (id === 'ritter' && !hasManor) return [190, 262];
+    const [x, y] = PLACES[id];
+    return isLone && y > 262 ? [x, y - GAP] : [x, y];
+}
 
 /** Everything of one kind that goes the same way is one arrow. */
 export interface Arrow {
@@ -104,7 +122,7 @@ function straight(
 }
 
 /** What is drawn in a year. Streams that run dry are left out. */
-export function arrowsOf(streams: readonly Stream[], harvest: Harvest, hasManor: boolean): Arrow[] {
+export function arrowsOf(streams: readonly Stream[], harvest: Harvest, plan: Plan): Arrow[] {
     const keyOf = ({ from, to, good }: Stream) => `${from}>${to}:${good}`;
     return [...new Set(streams.map(keyOf))].flatMap(key => {
         const group = streams.filter(stream => keyOf(stream) === key);
@@ -115,9 +133,9 @@ export function arrowsOf(streams: readonly Stream[], harvest: Harvest, hasManor:
         const width = widthOf(good, amount);
         const { shift = 0, at = 0.5 } = LANES[key] ?? {};
         const way =
-            from === 'dorf' && to === 'zehntherr'
+            from === 'dorf' && to === 'zehntherr' && !plan.isLone
                 ? aroundManor(width + 7)
-                : straight(placeOf(from, hasManor), placeOf(to, hasManor), shift, at, width + 7);
+                : straight(placeOf(from, plan), placeOf(to, plan), shift, at, width + 7);
         return [{ key, good, amount, isOpen, width, what: group.map(({ what }) => what), ...way }];
     });
 }

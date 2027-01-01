@@ -17,5 +17,13 @@
     "schoeller-hang": {
       "days": 25
     }
+  },
+  "ruetzkausen": {
+    "ruetzkausen-bauer-1": {
+      "pence": 5.5
+    },
+    "ruetzkausen-bauer-2": {
+      "pence": 2.5
+    }
   }
 }

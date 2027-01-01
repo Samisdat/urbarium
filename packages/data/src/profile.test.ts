@@ -5,13 +5,14 @@ import { describe, expect, it } from 'vitest';
 import { loadDataset } from './load.ts';
 import { previewOf, readProfiles } from './profile.ts';
 
-const write = ({ trade = 'schmied', lord = 'stift', cottages = 1 } = {}) => `---
+const write = ({ trade = 'schmied', lord = 'stift', cottages = 1, stage = 1, houses = '' } = {}) => `---
 name: Dorf
 place: dorf
 kind: weiler
+stage: ${stage}
 households:
   - { house: bauer, count: 2, reason: Darum., sources: [buch] }
-  - { house: koetter, count: ${cottages}, reason: Darum., sources: [] }
+  - { house: koetter, count: ${cottages}, ${houses}reason: Darum., sources: [] }
 lords: [{ lord: ${lord}, share: alles, reason: Darum., sources: [] }]
 crafts:
   - { trade: ${trade}, reason: Darum., sources: [] }
@@ -40,6 +41,11 @@ describe('readProfiles', () => {
 
     it('gives every craft a cottage', () => {
         expect(() => read(write())).toThrow('mehr Gewerke als Kötter');
+    });
+
+    it('wants a name for every house of a village with an economy', () => {
+        expect(() => read(write({ cottages: 2, stage: 2 }))).toThrow('braucht ab Stufe 2 Namen');
+        expect(() => read(write({ cottages: 2, houses: 'houses: [{ name: Kotten }], ' }))).toThrow('1 Namen für 2');
     });
 });
 
@@ -75,6 +81,6 @@ describe('previewOf', () => {
             const { left, lacking } = previewOf(profile);
             return left >= lacking ? [] : [[profile.id, Math.round((lacking - left) * 10) / 10]];
         });
-        expect(Object.fromEntries(gaps)).toEqual({ wuelfrath: 1 });
+        expect(Object.fromEntries(gaps)).toEqual({});
     });
 });

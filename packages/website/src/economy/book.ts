@@ -53,6 +53,8 @@ export interface Book {
     herd: Flow;
     /** Pence. */
     money: Flow;
+    /** Why this house is there, if it has no scene that says so. */
+    why?: Reason;
     /** Pence for the lord of the land. */
     rent: number;
     /** Days of all hands, what they go to, and the days of cottagers that the house pays for. */
@@ -94,6 +96,10 @@ export interface Reason {
 /** The economy of one village (ADR 0050). */
 export interface Ledger {
     village: string;
+    /** With what it is, such as „Dorf Düssel“. */
+    title: string;
+    /** Only computed so far: nobody can see the village in another view (ADR 0051). */
+    isOutline: boolean;
     books: readonly Book[];
     nodes: readonly Node[];
     streams: readonly Stream[];

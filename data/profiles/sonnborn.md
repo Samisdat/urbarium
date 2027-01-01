@@ -2,6 +2,7 @@
 name: Sonnborn
 place: sonnborn
 kind: fronhof
+stage: 1
 households:
   - house: fronhof
     count: 1
@@ -50,8 +51,10 @@ ties:
 open:
   - question: "Was geschieht mit dem Zehnt der 37 Häuser?"
     proposal: "Der Hof behält ein Drittel als Lohn für Einsammeln und Lagern, der Rest geht an das Stift. Der Anteil ist erfunden."
+    accepted: "2027-01-01"
   - question: "Galt der Frondienst 1303 noch?"
     proposal: "Ja, als Annahme. Der Beleg ist rund 80 Jahre alt, das ist näher als bei fast allem anderen."
+    accepted: "2027-01-01"
   - question: "Wer war der Landesherr?"
     proposal: "Offen lassen. Dafür ist noch nichts gelesen."
 ---

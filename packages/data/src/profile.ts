@@ -10,11 +10,15 @@ import type { ReadAll } from './society.ts';
 const householdSchema = linkSchema.extend({
     house: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof']),
     count: z.number().int().positive(),
+    /** One by one, as soon as the village gets an economy. The rent is in pence and comes from a source. */
+    houses: z.array(z.strictObject({ name: text, rent: z.number().positive().optional() })).optional(),
 });
 const profileSchema = z.strictObject({
     name: text,
     place: id,
     kind: z.enum(['weiler', 'kirchdorf', 'fronhof']),
+    /** How far the village is: 1 is this page, 2 has an economy (ADR 0051). */
+    stage: z.union([z.literal(1), z.literal(2)]),
     households: z.array(householdSchema).min(1),
     /** Who owns the land, as far as anybody knows. */
     lords: z.array(linkSchema.extend({ lord: id, share: text })),
@@ -22,8 +26,8 @@ const profileSchema = z.strictObject({
     crafts: z.array(linkSchema.extend({ trade: z.enum(['schmied', 'mueller', 'kalkbrenner', 'hirte']) })),
     /** What goes in or out every year and is not in the model yet. */
     ties: z.array(linkSchema.extend({ name: text })),
-    /** What is open, with the proposal that holds until somebody knows better. */
-    open: z.array(z.strictObject({ question: text, proposal: text })),
+    /** What is open, with the proposal that holds until somebody knows better, and the day Bastian agreed to it. */
+    open: z.array(z.strictObject({ question: text, proposal: text, accepted: z.iso.date().optional() })),
 });
 
 /** A village in one page, before anything is computed or drawn (ADR 0051). */
@@ -53,6 +57,12 @@ function parseProfile(id: string, markdown: string): Profile {
     const profile = { id, ...profileSchema.parse(data) };
     const cottages = profile.households.find(({ house }) => house === 'koetter')?.count ?? 0;
     if (profile.crafts.length > cottages) throw new Error('mehr Gewerke als Kötter');
+    for (const { house, count, houses } of profile.households) {
+        if (profile.stage === 2 && houses === undefined)
+            throw new Error(`„${house}“ braucht ab Stufe 2 Namen für die Häuser`);
+        if (houses !== undefined && houses.length !== count)
+            throw new Error(`„${house}“ hat ${houses.length} Namen für ${count} Häuser`);
+    }
     return profile;
 }
 

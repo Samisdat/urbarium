@@ -96,8 +96,8 @@ const COLUMNS: readonly Column[] = [
 ];
 const REST = '= Rest Korn';
 
-const TILLS: readonly { till: Till; title: (village: string) => string }[] = [
-    { till: 'dorf', title: village => `Dorf ${village}` },
+const TILLS: readonly { till: Till; title: (own: string) => string }[] = [
+    { till: 'dorf', title: own => own },
     { till: 'hof', title: () => 'Hof des Grundherrn' },
     { till: 'ritter', title: () => 'Ritter' },
 ];
@@ -118,7 +118,7 @@ const Cells = ({ values }: { values: readonly number[] }) =>
 /** All numbers at once, to check them. */
 export function AccountTable({ onOpen }: { onOpen: (id: string) => void }) {
     const { ledger, harvest } = useEconomy();
-    const { village, books } = ledger;
+    const { title: own, books } = ledger;
     const valuesOf = (book: Book) => COLUMNS.map(({ of }) => of(book, harvest));
     return (
         <>
@@ -150,7 +150,7 @@ export function AccountTable({ onOpen }: { onOpen: (id: string) => void }) {
                                         colSpan={COLUMNS.length + 1}
                                         scope="rowgroup"
                                     >
-                                        {title(village)}
+                                        {title(own)}
                                     </th>
                                 </tr>
                                 {mine.map(book => (

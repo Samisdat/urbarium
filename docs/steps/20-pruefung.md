@@ -265,12 +265,27 @@ Seit dem 1.1.2027 zählt für jeden Hof der Acker nach seinem Rang: 10, 20 und 4
   dem Lohn, den sie an die Kötter zahlen.
 - **Was noch nicht aufgeht,** steht in `data/estimates/open-grain.json`: Den Herren von Düssel fehlen 0,35 t, dem Hof
   östlich der Düssel 0,11 t, und drei Kötter müssten 2 bis 25 Tage mehr arbeiten, als sie haben. Das bleibt sichtbar.
-- **Wülfrath** fehlt als Steckbrief 1,0 t. Auch das hält ein Test fest, bis es entschieden ist.
 - **Im schlechten Jahr** fehlt überall Korn. Große Höfe stellen dann niemanden ein, und die Kötter kommen nur auf
   14 bis 52 %.
 - **Der größere Acker braucht fremde Hände.** Gerechnet sind rund 20 Tage je Hektar. Was ein großer Hof selbst
   nicht schafft, machen die Kötter, und die brauchen den Lohn.
 - **Wo der nicht gezeichnete Acker lag, ist offen.** In Düssel sind es rund 28 ha, in Schöller rund 19 ha.
+
+## Probe von Hand: Rützkausen
+
+Das erste Dorf ohne Szene ([ADR 0051](../adrs/0051-doerfer-in-stufen.md)). Acht Haushalte, 48 Menschen, 74 ha Acker.
+
+| Ernte | schlecht | mittel | gut |
+| --- | --- | --- | --- |
+| Korn übrig | −5,8 t | +0,9 t | +7,5 t |
+
+- **Im mittleren Jahr werden alle satt.** Die Bauern kommen auf 117 %, der große Bauer auf 145 %, die Kötter mit Lohn
+  auf 100 %. Die Prozente zählen vor dem Lohn, den die Höfe zahlen.
+- **Die Kötter leben fast nur vom Tagelohn.** Jeder braucht rund 250 Tage, das sind alle, die er hat.
+- **Der Zins ist zum ersten Mal echt,** je Hof aus der Liste von Werden um 1150, zusammen 158,5 Pfennige. Zwei Höfen
+  fehlen dafür 5,5 und 2,5 Pfennige, weniger als ein Schwein wert ist.
+- **Nach außen gehen** 3,0 t Zehnt an einen unbekannten Herrn, 0,8 t Mahllohn und 0,3 t an einen Schmied. Wer das ist,
+  klärt Stufe 3.
 
 ## Probe von Hand: Gewerke und Tagelohn
 

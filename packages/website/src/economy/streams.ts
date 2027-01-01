@@ -4,15 +4,17 @@ import { labourOf, sharesOf } from '../scene/labour.ts';
 import { HARVESTS, sumOf } from './book.ts';
 
 import type { Book, Harvest, Node, NodeId, Stream, Till } from './book.ts';
-import type { Records } from './ledger.ts';
+import type { Hamlet, Records } from './ledger.ts';
 import type { Village } from '@urbarium/data';
-import type { Scene } from '@urbarium/scene';
 
 interface World {
-    scene: Scene;
+    scene: Hamlet;
     records: Records;
     village: Village | undefined;
     books: readonly Book[];
+    /** Whoever owns all the land, if the profile knows him. */
+    landlord: string | undefined;
+    title: string;
 }
 
 const perHarvest = (amount: (harvest: Harvest, grains: number) => number): Record<Harvest, number> => ({
@@ -142,7 +144,7 @@ function labour({ scene, records, books }: World): Stream[] {
     ];
 }
 
-function dues({ scene, records, books }: World): Stream[] {
+function dues({ scene, records, books, landlord }: World): Stream[] {
     const purse = records.purses.find(({ family }) => scene.homes.some(({ estate }) => estate?.family === family));
     const service = books
         .find(({ till }) => till === 'ritter')
@@ -154,7 +156,7 @@ function dues({ scene, records, books }: World): Stream[] {
             good: 'geld',
             what: 'Zins',
             amount: always(inTill(books, 'dorf').reduce((sum, { rent }) => sum + rent, 0)),
-            isOpen: true,
+            isOpen: landlord === undefined,
         },
         {
             from: 'dorf',
@@ -168,7 +170,7 @@ function dues({ scene, records, books }: World): Stream[] {
                     )
                 )
             ),
-            isOpen: true,
+            isOpen: landlord === undefined,
         },
         ...(purse === undefined
             ? []
@@ -206,7 +208,7 @@ const nameOfRole = (village: Village | undefined, wanted: string) =>
     village?.powers.find(({ role }) => role === wanted)?.name;
 
 /** Somebody outside is only shown if something flows, so an empty name never gets on the page. */
-function outsiders({ scene, records, village }: World): Node[] {
+function outsiders({ scene, records, village, landlord: owner }: World): Node[] {
     const tithe = nameOfRole(village, 'Zehntherr');
     const landlord = nameOfRole(village, 'Grundherr des größten Hofs');
     // One box for both, as long as both are the same.
@@ -224,14 +226,14 @@ function outsiders({ scene, records, village }: World): Node[] {
         { id: 'zehntherr', name: tithe ?? 'Zehntherr', note: tithe ? '' : 'offen', isOpen: !tithe },
         { id: 'hoefe', name: farms.join(', '), note: 'Höfe', isOpen: false },
         { id: 'graf', name: counts.join(', '), note: '', isOpen: false },
-        { id: 'grundherr', name: 'Grundherr', note: 'offen', isOpen: true },
+        { id: 'grundherr', name: owner ?? 'Grundherr', note: owner ? 'Grundherr' : 'offen', isOpen: !owner },
         { id: 'aussen', name: 'Andere Orte', note: 'offen', isOpen: true },
     ];
 }
 
 /** Who stands at the ends of the streams. */
 export function nodesOf(world: World, streams: readonly Stream[]): Node[] {
-    const { scene, village, books } = world;
+    const { village, books, title } = world;
     const family = village?.powers.find(({ opens }) => opens?.kind === 'family')?.name;
     const house = (id: 'hof' | 'ritter', name?: string) =>
         inTill(books, id).map((book): Node => ({
@@ -245,6 +247,6 @@ export function nodesOf(world: World, streams: readonly Stream[]): Node[] {
         ...outsiders(world),
         ...house('hof'),
         ...house('ritter', family),
-        { id: 'dorf' as const, name: `Dorf ${scene.name}`, note: people(inTill(books, 'dorf')), isOpen: false },
+        { id: 'dorf' as const, name: title, note: people(inTill(books, 'dorf')), isOpen: false },
     ].filter(({ id }) => streams.some(({ from, to }) => from === id || to === id));
 }

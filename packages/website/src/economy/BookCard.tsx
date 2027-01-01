@@ -153,15 +153,17 @@ function Reasons({ book, sources }: { book: Book; sources: CardWorld['sources'] 
                     Ernte, Saat, Zehnt und Verbrauch sind aus Acker, Menschen und Pferden gerechnet. Lieferungen und
                     Löhne sind angenommen.
                 </dd>
-                {(ledger.reasons[book.house] ?? []).map(({ title, reason, sources: ids }) => (
-                    <div key={title}>
-                        <dt>{title}</dt>
-                        <dd>
-                            {reason}
-                            <SourceList {...{ ids, sources }} />
-                        </dd>
-                    </div>
-                ))}
+                {[...(book.why ? [book.why] : []), ...(ledger.reasons[book.house] ?? [])].map(
+                    ({ title, reason, sources: ids }) => (
+                        <div key={title}>
+                            <dt>{title}</dt>
+                            <dd>
+                                {reason}
+                                <SourceList {...{ ids, sources }} />
+                            </dd>
+                        </div>
+                    )
+                )}
             </dl>
         </details>
     );
@@ -210,14 +212,16 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
                 {house !== undefined && head !== undefined && `${fullName({ person: head, house })}, erfunden. `}
                 {book.people} Menschen, {animalsOf(book)}.
             </p>
-            <p>
-                <LinkButton
-                    onClick={() => onOpen({ kind: 'part', id })}
-                    type="button"
-                >
-                    Zum Haus und den Menschen
-                </LinkButton>
-            </p>
+            {!ledger.isOutline && (
+                <p>
+                    <LinkButton
+                        onClick={() => onOpen({ kind: 'part', id })}
+                        type="button"
+                    >
+                        Zum Haus und den Menschen
+                    </LinkButton>
+                </p>
+            )}
             <AccountOf
                 digits={2}
                 flow={grain[harvest]}

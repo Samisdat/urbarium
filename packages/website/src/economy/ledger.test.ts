@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { labourOf } from '../scene/labour.ts';
 import { coverOf, freeDays, HARVESTS, restOf, sumOf } from './book.ts';
 import { ledgerOf } from './ledger.ts';
+import { outlinesOf } from './outline.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
@@ -21,6 +22,8 @@ const open = (id: string) => {
         ),
     };
 };
+const outlines = outlinesOf(records.profiles, records);
+const ledgers = [...settlementIds(DATA).map(id => ({ id, ledger: open(id).ledger })), ...outlines];
 
 describe.each(settlementIds(DATA))('the ledger of %s', id => {
     const { scene, ledger } = open(id);
@@ -36,7 +39,9 @@ describe.each(settlementIds(DATA))('the ledger of %s', id => {
             }
         }
     });
+});
 
+describe.each(ledgers)('the ledger of $id, with or without a scene', ({ ledger }) => {
     it('gives each till what comes in over its border, and nothing twice', () => {
         for (const till of ['dorf', 'hof', 'ritter'] as const) {
             const books = ledger.books.filter(book => book.till === till);
@@ -92,18 +97,47 @@ describe('ledgerOf', () => {
     });
 });
 
+describe('outlinesOf', () => {
+    const ledger = outlines.find(({ id }) => id === 'ruetzkausen')?.ledger;
+
+    it('asks the rent of the list of Werden for the abbey', () => {
+        expect(ledger?.isOutline).toBe(true);
+        expect(ledger?.nodes).toContainEqual(expect.objectContaining({ id: 'grundherr', name: 'Abtei Werden' }));
+        expect(ledger?.streams).toContainEqual(
+            expect.objectContaining({ what: 'Zins', isOpen: false, amount: expect.objectContaining({ mittel: 170.5 }) })
+        );
+    });
+
+    it('takes only villages that have come so far, and only scattered farms', () => {
+        expect(outlines).toHaveLength(1);
+        const [profile] = records.profiles;
+        if (profile === undefined) throw new Error('no profile');
+        expect(() => outlinesOf([{ ...profile, kind: 'kirchdorf', stage: 2 }], records)).toThrow('nur Weiler');
+    });
+});
+
 /** What does not add up yet in a middling year. Update with `pnpm vitest run ledger -u`, and tell Bastian when it grows. */
 it('keeps the gaps of every house on record', async () => {
     const record = Object.fromEntries(
-        settlementIds(DATA).map(id => [
+        ledgers.map(({ id, ledger }) => [
             id,
             Object.fromEntries(
-                open(id).ledger.books.flatMap(book => {
+                ledger.books.flatMap(book => {
                     const tonnes = Math.round(Math.min(0, restOf(book.grain.mittel)) * -100) / 100;
                     const days = Math.round(Math.max(0, -freeDays(book, 'mittel')));
-                    return tonnes + days === 0
+                    const pence = Math.max(0, -restOf(book.money));
+                    return tonnes + days + pence === 0
                         ? []
-                        : [[book.id, { ...(tonnes > 0 && { tonnes }), ...(days > 0 && { days }) }]];
+                        : [
+                              [
+                                  book.id,
+                                  {
+                                      ...(tonnes > 0 && { tonnes }),
+                                      ...(days > 0 && { days }),
+                                      ...(pence > 0 && { pence }),
+                                  },
+                              ],
+                          ];
                 })
             ),
         ])

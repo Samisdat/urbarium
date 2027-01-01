@@ -2,6 +2,7 @@
 name: Wülfrath
 place: wuelfrath
 kind: kirchdorf
+stage: 1
 households:
   - house: pfarrhof
     count: 1
@@ -12,11 +13,11 @@ households:
     reason: "Angenommen. Das erste Gut zahlt um 1225 am meisten, 19 und einen halben Pfennig."
     sources: [harless-1868-heberegister]
   - house: bauer
-    count: 5
-    reason: "Zwei weitere Güter zahlen um 1225 an den Derner Hof. Die drei anderen Höfe sind angenommen."
+    count: 6
+    reason: "Zwei weitere Güter zahlen um 1225 an den Derner Hof. Die vier anderen Höfe sind angenommen, damit das Dorf im mittleren Jahr alle ernährt."
     sources: [harless-1868-heberegister]
   - house: koetter
-    count: 5
+    count: 4
     reason: "Angenommen. Um die Kirche stehen spätestens um 1400 Häuser. Wie viele es 1303 waren, ist offen."
     sources: [kuladig-ortskern-wuelfrath]
 lords:
@@ -44,6 +45,7 @@ ties:
 open:
   - question: "Gab es einen Markt?"
     proposal: "Nein. Freie Märkte bekam Wülfrath erst 1579."
+    accepted: "2027-01-01"
   - question: "Wem gehörte das übrige Land und wer hatte den Zehnt?"
     proposal: "Offen lassen und so zeigen."
   - question: "Gab es ein Wirtshaus?"

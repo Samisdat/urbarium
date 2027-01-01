@@ -17,6 +17,7 @@ import { useList } from './useList.ts';
 import { useSelection } from './useSelection.ts';
 
 import type { Ledger } from '../economy/book.ts';
+import type { Outlined } from '../economy/outline.ts';
 import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
 import type { Directory, Spot } from './directory.ts';
@@ -48,6 +49,8 @@ export interface VillageSite extends Site {
 export interface MapAppProps {
     /** The villages with a finished scene. */
     sites: readonly [VillageSite, ...VillageSite[]];
+    /** Villages that are only computed so far. */
+    outlines: readonly Outlined[];
     projections: readonly Projection[];
     almanac: readonly AlmanacEntry[];
     villages: readonly Village[];
@@ -86,7 +89,7 @@ export function MapApp(props: MapAppProps) {
     };
     const directory: Directory = { people, families, spots, shown, sources, open: isMap ? show : map.open };
     const { selected, close } = map;
-    const economy = useEconomyState(site.ledger, changeView, map.open);
+    const economy = useEconomyState(site, props.outlines, changeView, map.open);
     const { panel, isListOpen, closeList, toggleList } = useList(selected !== undefined, close);
     const isOpen = isListOpen || selected !== undefined;
 

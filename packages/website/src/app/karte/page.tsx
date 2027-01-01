@@ -5,6 +5,7 @@ import { loadDataset } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 
 import { ledgerOf } from '../../economy/ledger.ts';
+import { outlinesOf } from '../../economy/outline.ts';
 import { isCovered } from '../../map/camera.ts';
 import { MapApp } from '../../map/MapApp.tsx';
 import { worksOf } from '../../scene/labour.ts';
@@ -55,6 +56,7 @@ export default function MapPage() {
         means,
         almanac,
         villages,
+        profiles,
         errors,
     } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
@@ -74,6 +76,7 @@ export default function MapPage() {
         ...places.map(place => [place.id, place.name] as const),
         ...Object.entries(lords).map(([lord, { name: title }]) => [lord, title] as const),
     ]);
+    const records = { deliveries, crafts, means, purses, lords };
     const [first, ...others] = scenes.map(scene => {
         const { id, name, centre, bounds, parts } = scene;
         const village = villages.find(candidate => candidate.id === id);
@@ -87,13 +90,14 @@ export default function MapPage() {
                 worksOf(scene, deliveries, crafts),
                 moneyOf(scene, purses, names),
             ]),
-            ledger: ledgerOf(scene, { deliveries, crafts, means, purses, lords }, village),
+            ledger: ledgerOf(scene, records, village),
         };
     });
     if (first === undefined) throw new Error('no village has a scene');
     return (
         <MapApp
             sites={[first, ...others]}
+            outlines={outlinesOf(profiles, records)}
             corrections={corrections}
             projections={projections}
             almanac={almanac}

@@ -160,7 +160,7 @@ function Path({ selected, onClose }: Pick<EconomyViewProps, 'selected' | 'onClos
     };
     const steps: Step[] = [
         { name: 'Region', onGo: to('region') },
-        ...(level === 'dorf' ? [{ name: `Dorf ${ledger.village}`, onGo: to('dorf') }] : []),
+        ...(level === 'dorf' ? [{ name: ledger.title, onGo: to('dorf') }] : []),
         ...(book === undefined ? [] : [{ name: book.name, onGo: onClose }]),
     ];
     return (
@@ -187,8 +187,13 @@ function Path({ selected, onClose }: Pick<EconomyViewProps, 'selected' | 'onClos
 
 /** What is earned and used, and who gets a part of it (ADR 0050). */
 export function EconomyView({ sites, selected, onSelect, onClose, onTurn }: EconomyViewProps) {
-    const { ledger, harvest, setHarvest, level, isTable, setTable } = useEconomy();
+    const { ledger, harvest, setHarvest, level, isTable, setTable, outlines, showOutline } = useEconomy();
     const openBook = (id: string) => onSelect({ kind: 'book', id });
+    const turn = (outline: string | undefined) => {
+        // The card of a house says nothing about another village.
+        if (selected !== undefined) onClose();
+        showOutline(outline);
+    };
     return (
         <Page>
             <div>
@@ -198,9 +203,21 @@ export function EconomyView({ sites, selected, onSelect, onClose, onTurn }: Econ
                             <Option
                                 key={id}
                                 isOn={name === ledger.village}
-                                onClick={() => onTurn(id)}
+                                onClick={() => {
+                                    turn(undefined);
+                                    onTurn(id);
+                                }}
                             >
                                 {name}
+                            </Option>
+                        ))}
+                        {outlines.map(({ id, ledger: { village } }) => (
+                            <Option
+                                key={id}
+                                isOn={village === ledger.village}
+                                onClick={() => turn(id)}
+                            >
+                                {village}
                             </Option>
                         ))}
                     </Choice>
@@ -231,6 +248,7 @@ export function EconomyView({ sites, selected, onSelect, onClose, onTurn }: Econ
                         ))}
                     </Choice>
                 </Bar>
+                {ledger.isOutline && <p>{ledger.village} ist bisher nur gerechnet. Luftbild und Plan fehlen noch.</p>}
                 {isTable ? (
                     <AccountTable onOpen={openBook} />
                 ) : (
