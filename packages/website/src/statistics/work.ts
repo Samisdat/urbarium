@@ -26,10 +26,9 @@ const POSTS: readonly Post[] = [
     { name: 'Acker', days: ['Acker'], work: 'pfluegen', note: 'Vom Pflügen bis zum Dreschen.' },
     {
         name: 'Holz und Heu',
-        days: ['Holz und Heu', 'Holz'],
+        days: ['Holz und Heu'],
         work: 'holz',
         note: 'Niederwald, Brennholz und die Wiesen.',
-        isMixed: true,
     },
     { name: 'Kirche', days: ['Messe und Seelsorge'], work: 'kirche', note: 'Pfarrer, Vikar und Glöckner.' },
     {
@@ -61,6 +60,8 @@ const PICTURES: Partial<Record<ActivityId, Scene>> = {
     ernten: 'ernten',
     einfahren: 'fahren',
     dreschen: 'dreschen',
+    holz: 'holz',
+    heuen: 'heuen',
 };
 /** The days rest on a rate from a source (docs/arbeitszeit.md). */
 const isComputed = (id: ActivityId) => {

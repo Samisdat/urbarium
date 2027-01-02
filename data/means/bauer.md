@@ -2,11 +2,11 @@
 name: Bauer
 house: bauer
 herd:
-  in: [{ name: "Lämmer", amount: 2, cause: taetigkeit }, { name: "Kälber", amount: 1, cause: taetigkeit }, { name: "Ferkel", amount: 3, cause: taetigkeit }]
-  out: [{ name: "geschlachtet", amount: 2, cause: verbrauch }, { name: "verkauft", amount: 3, cause: tausch }, { name: "Schaf als Zins", amount: 1, cause: pflicht }]
-  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht so viel weg, wie dazukommt.", sources: [] }
+  in: [{ name: "Lämmer", animal: schaf, amount: 2, cause: taetigkeit }, { name: "Kälber", animal: rind, amount: 1, cause: taetigkeit }, { name: "Ferkel", animal: schwein, amount: 3, cause: taetigkeit }]
+  out: [{ name: "Rind geschlachtet", animal: rind, amount: 1, cause: verbrauch }, { name: "Schwein geschlachtet", animal: schwein, amount: 1, cause: verbrauch }, { name: "Schaf verkauft", animal: schaf, amount: 1, cause: tausch }, { name: "Schweine verkauft", animal: schwein, amount: 2, cause: tausch }, { name: "Schaf als Zins", animal: schaf, amount: 1, cause: pflicht }]
+  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt.", sources: [] }
 money:
-  in: [{ name: "ein Schaf und zwei Schweine", amount: 20, cause: tausch }, { name: "Butter, Wolle, Eier", amount: 9, cause: tausch }]
+  in: [{ name: "ein Schaf und zwei Schweine", amount: 20, cause: tausch, sells: vieh }, { name: "Butter, Käse, Eier", amount: 9, cause: tausch }]
   out: [{ name: "Zins", amount: 25, cause: pflicht }, { name: "Salz und Eisen", amount: 4, cause: tausch }]
   why: { reason: "Angenommen. Ein Schaf bringt 8 Pfennige und ein Schwein 6, so stehen sie um 1150 in den Listen von Werden. Zins nach Rützkausen um 1150, dort 20 bis 38 Pfennige je Hof. Für Düssel um 1303 ist beides nicht belegt.", sources: [lacomblet-1857-werden] }
 rent: Zins
@@ -17,7 +17,7 @@ work:
     - { name: Kleidung, amount: 139, parts: [{ activity: spinnen, amount: 107 }, { activity: weben, amount: 27 }, { activity: naehen, amount: 5 }] }
     - { name: Vieh, amount: 230 }
     - { name: Acker, amount: 200, parts: [{ activity: pfluegen, amount: 75 }, { activity: saeen, amount: 10 }, { activity: jaeten, amount: 15 }, { activity: mist, amount: 14 }, { activity: ernten, amount: 40 }, { activity: einfahren, amount: 15 }, { activity: dreschen, amount: 31 }] }
-    - { name: Holz und Heu, amount: 60 }
+    - { name: Holz und Heu, amount: 60, parts: [{ activity: holz, amount: 40 }, { activity: heuen, amount: 20 }] }
     - { name: Dienste und Fuhren, amount: 12, cause: pflicht }
   why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, gerechnet aus englischen Angaben für Pflügen, Ernten und Dreschen. Spinnen zählt zur Hälfte, weil es neben anderer Arbeit ging. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
 ---

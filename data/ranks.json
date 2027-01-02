@@ -32,6 +32,15 @@
         "sources": [],
         "accepted": "2026-12-29"
       }
+    },
+    "wood": {
+      "tonnes": 4,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr, Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
     }
   },
   "bauer": {
@@ -63,6 +72,15 @@
       "why": {
         "basis": "annahme",
         "reason": "Wert je Rang aus Schritt 18, bei den Kühen die Mitte von 2 bis 4. Wer mit Nachbarn pflügt, hält nur ein Pferd (ADR 0044).",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    },
+    "wood": {
+      "tonnes": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr, Wert je Rang aus Schritt 18.",
         "sources": [],
         "accepted": "2026-12-29"
       }
@@ -100,6 +118,15 @@
         "sources": [],
         "accepted": "2026-12-29"
       }
+    },
+    "wood": {
+      "tonnes": 9,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr, Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
     }
   },
   "fronhof": {
@@ -134,6 +161,15 @@
         "sources": [],
         "accepted": "2026-12-29"
       }
+    },
+    "wood": {
+      "tonnes": 20,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr, Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
     }
   },
   "pfarrhof": {
@@ -143,6 +179,14 @@
       "why": {
         "basis": "annahme",
         "reason": "Sechs Menschen, angenommen. Land und Vieh wie ein Bauer.",
+        "sources": []
+      }
+    },
+    "wood": {
+      "tonnes": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr wie ein Bauer, angenommen.",
         "sources": []
       }
     }
@@ -165,6 +209,14 @@
       "why": {
         "basis": "annahme",
         "reason": "Streitross, Reitpferd und Packpferd. Die Zahl ist angenommen.",
+        "sources": []
+      }
+    },
+    "wood": {
+      "tonnes": 9,
+      "why": {
+        "basis": "annahme",
+        "reason": "Brennholz im Jahr wie ein großer Bauer, angenommen (Schritt 20).",
         "sources": []
       }
     }

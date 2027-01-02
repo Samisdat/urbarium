@@ -54,7 +54,8 @@
   },
   "kuh": {
     "name": "Kuh",
-    "unit": "Stück"
+    "unit": "Stück",
+    "kind": "rind"
   },
   "kaese": {
     "name": "Käse",
@@ -107,5 +108,33 @@
   "vieh": {
     "name": "Vieh, Art offen",
     "unit": "Stück"
+  },
+  "rind": {
+    "name": "Rind",
+    "unit": "Stück"
+  },
+  "fleisch": {
+    "name": "Fleisch",
+    "unit": "kg"
+  },
+  "butter": {
+    "name": "Butter",
+    "unit": "kg"
+  },
+  "wolle": {
+    "name": "Wolle",
+    "unit": "kg"
+  },
+  "heu": {
+    "name": "Heu",
+    "unit": "kg"
+  },
+  "holz": {
+    "name": "Holz",
+    "unit": "kg"
+  },
+  "holzkohle": {
+    "name": "Holzkohle",
+    "unit": "kg"
   }
 }

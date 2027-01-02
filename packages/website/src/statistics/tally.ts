@@ -1,4 +1,5 @@
 import { sumOf } from '../economy/book.ts';
+import { storesIn } from '../economy/stores.ts';
 import { workOf } from './work.ts';
 
 import type { Book, Ledger } from '../economy/book.ts';
@@ -19,6 +20,8 @@ export interface Tally {
     souls: readonly Soul[];
     /** Tonnes that grow in a middling year. */
     grain: number;
+    /** Tonnes of firewood and wood for charcoal. */
+    wood: number;
     herd: Herd;
     work: readonly Done[];
     things?: Census['things'];
@@ -40,6 +43,7 @@ export function tallyOf(villages: readonly Counted[]): Tally {
         people: total(book => book.people),
         souls: censuses.flatMap(({ souls }) => souls),
         grain: total(({ grain }) => sumOf(grain.mittel.in.filter(({ kind }) => kind === 'ernte'))),
+        wood: (storesIn(houses).find(({ id }) => id === 'holz')?.used ?? 0) / 1000,
         herd: { pferd: herd('pferd'), rind: herd('rind'), schwein: herd('schwein'), schaf: herd('schaf') },
         work: workOf(houses),
         ...(censuses.length > 0 && {

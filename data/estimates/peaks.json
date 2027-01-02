@@ -1,0 +1,310 @@
+{
+  "duessel": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 98
+      },
+      "ernte": {
+        "lacking": 25,
+        "spare": 133
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 13,
+        "spare": 62
+      },
+      "ernte": {
+        "lacking": 134,
+        "spare": 73
+      }
+    }
+  },
+  "schoeller": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 64
+      },
+      "ernte": {
+        "lacking": 5,
+        "spare": 92
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 3,
+        "spare": 46
+      },
+      "ernte": {
+        "lacking": 85,
+        "spare": 62
+      }
+    }
+  },
+  "allerbaum": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "burg-hardenberg": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 53,
+        "spare": 76
+      }
+    }
+  },
+  "flandersbach": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 18,
+        "spare": 76
+      }
+    }
+  },
+  "haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "hetterscheidt": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 93
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 132
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 66
+      },
+      "ernte": {
+        "lacking": 57,
+        "spare": 87
+      }
+    }
+  },
+  "katernberg": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 6,
+        "spare": 0
+      }
+    }
+  },
+  "neviges": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 74
+      },
+      "ernte": {
+        "lacking": 25,
+        "spare": 100
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 13,
+        "spare": 47
+      },
+      "ernte": {
+        "lacking": 85,
+        "spare": 55
+      }
+    }
+  },
+  "rehfuss": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "ruetzkausen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 61,
+        "spare": 76
+      }
+    }
+  },
+  "schlingensiepen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 9,
+        "spare": 38
+      }
+    }
+  },
+  "sonnborn": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 125
+      },
+      "ernte": {
+        "lacking": 5,
+        "spare": 178
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 3,
+        "spare": 89
+      },
+      "ernte": {
+        "lacking": 79,
+        "spare": 118
+      }
+    }
+  },
+  "wuelfrath": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 124
+      },
+      "ernte": {
+        "lacking": 25,
+        "spare": 176
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 13,
+        "spare": 88
+      },
+      "ernte": {
+        "lacking": 90,
+        "spare": 116
+      }
+    }
+  }
+}

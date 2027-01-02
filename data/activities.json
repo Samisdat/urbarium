@@ -97,6 +97,26 @@
         "reason": "Die Monate sind angenommen.",
         "sources": []
       }
+    },
+    "days": {
+      "amount": 6.5,
+      "per": "Hektar Wiese",
+      "why": {
+        "basis": "annahme",
+        "reason": "Mähen zweieinhalb Tage je Hektar, denn einer schaffte etwa einen Acre am Tag. Wenden, Rechen und Einfahren sind mit vier Tagen angenommen.",
+        "sources": ["henham-farming"]
+      }
+    },
+    "recipe": {
+      "per": "Hektar Wiese",
+      "out": {
+        "heu": 1500
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "1,5 t je Hektar, angenommen (Schritt 18).",
+        "sources": []
+      }
     }
   },
   "ernten": {
@@ -256,6 +276,26 @@
         "reason": "Die Monate sind angenommen.",
         "sources": []
       }
+    },
+    "days": {
+      "amount": 6.7,
+      "per": "Tonne Holz",
+      "why": {
+        "basis": "annahme",
+        "reason": "Schlagen, Zerkleinern und Heimfahren. Der Wert folgt aus den 27 Tagen, die für die 4 t eines Kötters schon angenommen waren.",
+        "sources": []
+      }
+    },
+    "recipe": {
+      "per": "Hektar Niederwald im Jahr",
+      "out": {
+        "holz": 2000
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "2 t Zuwachs im Jahr, angenommen (Schritt 18).",
+        "sources": []
+      }
     }
   },
   "koehlern": {
@@ -266,6 +306,20 @@
         "basis": "annahme",
         "reason": "Die Monate sind angenommen.",
         "sources": []
+      }
+    },
+    "recipe": {
+      "per": "Meiler",
+      "in": {
+        "holz": 8000
+      },
+      "out": {
+        "holzkohle": 1600
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "16 Raummeter Holz ergeben etwa 1,6 t Kohle. Eine halbe Tonne je Raummeter ist angenommen, ebenso ein Meiler im Jahr je Schmiede (ADR 0047).",
+        "sources": ["kuladig-meiler-burgholz"]
       }
     }
   },
@@ -306,6 +360,17 @@
         "basis": "annahme",
         "reason": "Die Monate sind angenommen.",
         "sources": []
+      }
+    },
+    "recipe": {
+      "per": "Tag am Webstuhl",
+      "in": {
+        "wolle": 0.32
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Ein Haushalt braucht rund 8,7 kg Rohwolle für 18,75 m² Stoff, und dafür stehen 27 Tage Weben in der Rechnung. Leinen ist nicht abgezogen.",
+        "sources": ["devereaux-2025-spinnen"]
       }
     }
   },

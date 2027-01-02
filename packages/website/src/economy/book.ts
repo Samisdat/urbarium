@@ -1,7 +1,7 @@
 import { GRAINS, WAGE } from '@urbarium/data/economy';
 
 import type { Cause } from '@urbarium/data';
-import type { ActivityId } from '@urbarium/data/economy';
+import type { ActivityId, AnimalId } from '@urbarium/data/economy';
 
 /** How many grains one seed brings. */
 export const HARVESTS = [
@@ -23,6 +23,8 @@ export interface Entry {
     amount: number;
     /** Why it comes or goes. Grain says it with its kind. */
     cause?: Cause | undefined;
+    /** Only in the account of the herd. */
+    animal?: AnimalId | undefined;
     /** What it consists of, as far as that is known. */
     parts?: readonly (Entry & { activity: ActivityId })[] | undefined;
 }

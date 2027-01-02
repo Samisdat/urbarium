@@ -8,6 +8,7 @@ import { count, inMarks, signed } from './amounts.ts';
 import { freeDays, paidDays, restOf } from './book.ts';
 import { DaysOfWork } from './DaysOfWork.tsx';
 import { COLOURS, GOODS, Icon } from './Icon.tsx';
+import { Stores } from './Stores.tsx';
 import { useEconomy } from './useEconomy.ts';
 
 import type { CardWorld } from '../scene/cardParts.tsx';
@@ -261,6 +262,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             )}
             <LabourOf book={book} />
             <PartsOf entries={book.work.days} />
+            <Stores book={book} />
             {book.isCottage && (
                 <DaysOfWork
                     key={harvest}

@@ -1,13 +1,14 @@
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
-import { ACTIVITIES, FARMS } from '@urbarium/data/economy';
+import { ACTIVITIES, FARMS, FIREWOOD } from '@urbarium/data/economy';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
 import { freeDays, HARVESTS, restOf } from './book.ts';
 import { fromOutside, growthOf, movesOf } from './moves.ts';
 import { regionOf } from './region.ts';
+import { storesOf } from './stores.ts';
 
 import type { Good } from './book.ts';
 
@@ -78,6 +79,13 @@ it('gives farms the days that their fields and people take', () => {
             // Larger and poorer households do not follow the rate of six people.
             if (entry.days.per === 'Hektar Acker') {
                 expect(Math.abs(amount - entry.days.amount * hectares), `${house} ${name}`).toBeLessThanOrEqual(1.5);
+            } else if (entry.days.per === 'Tonne Holz') {
+                expect(Math.abs(amount - entry.days.amount * FIREWOOD[house]), `${house} ${name}`).toBeLessThan(1);
+            } else if (entry.days.per === 'Hektar Wiese') {
+                const same = books.find(book => book.house === house);
+                const hectares = same && storesOf(same).find(({ id }) => id === 'heu')?.hectares;
+                // A farm that ploughs alone keeps one horse more.
+                expect(Math.abs(amount - entry.days.amount * (hectares ?? 0)), `${house} ${name}`).toBeLessThan(5);
             } else if (house === 'bauer') expect(amount, name).toBe(entry.days.amount);
         }
     }

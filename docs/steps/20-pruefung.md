@@ -399,12 +399,12 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 
 | Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
 | --- | --- | --- | --- |
-| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 407 |
+| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 409 |
 | Bauer | 6 | 29 und 29 Pfennige | 875, davon 852 |
-| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1240 |
-| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3222 |
-| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 900 |
-| Ritter | keine | siehe unten | 750, davon 640 |
+| Großer Bauer | 14 | 82 und 60 Pfennige | 1125, davon 1258 |
+| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3170 |
+| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 910 |
+| Ritter | keine | siehe unten | 750, davon 714 |
 
 - **Alles hier ist angenommen.** Gestützt sind nur zwei Preise und die Höhe des Zinses, beide um 1150 und
   aus den Listen von Werden: ein Schaf für acht, ein Schwein für sechs Pfennige.
@@ -412,6 +412,47 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 - **Geprüft wird, dass es aufgeht:** Kein Haushalt gibt mehr Tiere, Geld oder Tage weg, als er hat.
 - **Wer den Zins bekam, ist offen.** Für das Dorf Düssel ist kein Grundherr belegt.
 - **Die Tage der Gewerke und der Lohnarbeit kommen dazu.** Sie stehen in `data/crafts` oder werden gerechnet.
+
+## Probe: Fleisch, Wolle, Heu und Holz
+
+Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die Annahmen stehen in `data/animals.json` und
+`data/activities.json`, das Ergebnis in `data/estimates/stores.json`.
+
+| Gut | Ergebnis | Urteil |
+| --- | --- | --- |
+| Fleisch | 8,7 t, rund 17 kg je Mensch im Jahr | reicht |
+| Käse und Butter | 6,0 und 0,8 t | eher zu hoch, die Husbandry nennt Sollwerte |
+| Wolle | 417 kg geschoren, 755 kg gebraucht | **deckt nur 55 %** |
+| Heu | 417 t von 278 ha Wiese, 3,3 ha je Haushalt | knapp: Auf dem Blatt sind 15 % Wiese angenommen, das sind 3,5 ha je Haushalt |
+| Holz | 575 t von 288 ha Niederwald, 3,4 ha je Haushalt | geht: 20 % Wald sind 4,6 ha je Haushalt, drei Viertel davon wären Niederwald |
+
+- **Zwei Fehler sind behoben.** Der große Bauer verkaufte neun Tiere und bekam Geld für sechs. Der Fronhof verkaufte 28 und
+  bekam Geld für 18. Jetzt geht jede Tierart für sich auf, und der Erlös muss zum Preis passen.
+- **Was der Fronhof nicht isst und nicht verkauft,** geht an seinen Herrn: 13 Schafe und vier Schweine im Jahr. Angenommen.
+- **Dem großen Bauern bleiben 22 Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
+- **Wolle:** Ein Teil der Kleidung war wohl aus Leinen, der Rest gekauft. Flachs ist im Modell noch nicht dabei. Ohne
+  Zukauf bräuchten die vierzehn Orte rund 480 Schafe mehr.
+- **Verkauft werden 272 Schafe und Schweine,** 158 Tiere gehen als Abgabe weg, darunter 27 Hühner. Wäre es überall so,
+  kämen auf jeden Städter im großen Quadrat rund 60 kg Fleisch im Jahr. Das ist viel. Der Viehbestand ist also eher zu groß,
+  das war schon in [Schritt 18](18-landnutzung.md) der Verdacht.
+- **Für die Mast** reicht der Wald neben dem Niederwald nicht, wenn jedes Schwein einen Hektar braucht. Auch das ist offen.
+- **Nicht gerechnet:** Holz zum Bauen, für Zäune und Kalk, dazu das Holz, das Rützkausen und Kalkhoven der Abtei schulden.
+
+## Probe: Ist die Arbeit in den Spitzen zu schaffen?
+
+Gerechnet am 2.1.2027, Ergebnis in `data/estimates/peaks.json`. Drei Wochen für das Heu, fünf für das Korn, sechs Tage
+in der Woche. Was jeden Tag anfällt, geht weiter: Kochen, Waschen, Wasser, Kinder, Garten, Vieh und Dienste. Spinnen,
+Weben, Holz und Dreschen warten. Die Brache wird vor oder nach dem Heu gepflügt.
+
+| | Heuernte | Kornernte |
+| --- | --- | --- |
+| **Zehn Stunden am Tag** | reicht überall: in acht Orten fehlt niemand, in sechs helfen die Kötter | **in sieben von vierzehn Orten fehlen Hände:** Düssel, Schöller, Neviges und die vier Orte ohne Kötter |
+| **Zwölf Stunden am Tag** | niemandem fehlt jemand | reicht überall: in acht Orten fehlt niemand, in sechs brauchen große Bauern 20 Tage Hilfe und Pfarrer fünf. Die Kötter haben genug frei |
+
+- **Es geht, aber nur mit längeren Tagen.** Zwölf Stunden sind angenommen. Ende Juli ist es rund 15 Stunden hell.
+- **Die Kornernte ist die Engstelle,** nicht das Heu.
+- **Düssel ist am knappsten besetzt:** Die Kötter haben in fünf Wochen 133 Tage frei, 25 davon werden gebraucht.
+- **Nicht gerechnet:** ein verregneter Sommer, Krankheit und Dienste, die der Herr gerade zur Ernte verlangt.
 
 ## Probe von Hand: Die Ritter und ihre Pferde
 
@@ -490,5 +531,5 @@ Korn allein kauft kein Streitross. Gerechnet ist in Mark Silber, rund 234 g
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
 - Wie weit ein Bauer Korn oder Vieh zum Markt brachte
-- Milch, Fleisch, Garten, Heu und Brennholz in der Bilanz, und ein Beleg für die Höhe des Zinses
+- Garten, Obst und Flachs in der Bilanz, und ein Beleg für die Höhe des Zinses
 - Bessere Quellen für Ertrag und Verbrauch, möglichst aus dem Rheinland

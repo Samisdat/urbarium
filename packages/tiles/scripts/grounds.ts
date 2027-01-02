@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 import { loadDataset } from '@urbarium/data';
+import { ACTIVITIES, FIREWOOD } from '@urbarium/data/economy';
 import { COVERAGE } from '@urbarium/grid';
 import { areaOf, isLine, toText } from '@urbarium/scene';
 import { loadFurlongs, loadParts, loadSettlement, settlementIds } from '@urbarium/scene/load';
@@ -17,15 +18,13 @@ import { loadSoil } from '../src/soil-hints.ts';
 
 import type { Ground, Part, Position } from '@urbarium/scene';
 
-/** Tonnes of firewood a year (step 18). A priest burns as much as a farmer, knights as much as a large one. */
-const FIREWOOD = { koetter: 4, bauer: 6, 'grosser-bauer': 9, fronhof: 20, rittersitz: 9 } as const;
 /**
  * Tonnes of wood a year for the charcoal of the smithy: one small kiln of 16 stacked cubic metres (KuLaDig), at half a
  * tonne each (ADR 0047). Wood for lime is no yearly need and comes from the high wood.
  */
-const CHARCOAL = 8;
+const CHARCOAL = ACTIVITIES.koehlern.recipe.in.holz / 1000;
 /** Tonnes that grow on one hectare in a year, and years until a plot is cut again (step 18). */
-const GROWTH = 2;
+const GROWTH = ACTIVITIES.holz.recipe.out.holz / 1000;
 const ROTATION = 20;
 /** Winters until the shoots are out of reach of the animals, and metres that a herd keeps from younger plots. */
 const SAFE = 6;
