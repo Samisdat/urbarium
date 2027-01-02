@@ -85,18 +85,16 @@ function divideAlong(ring: Ring, angle: number, slope: Slope): Bundle[] {
         );
     }
     const widths = Math.ceil((across[1] - across[0]) / (PLOUGH.strip * PLOUGH.most));
-    return (
-        slices(across, widths)
-            .flatMap(part => cut(ring, angle, along, part))
-            // Bends that a plough does not notice
-            .map(corners => calm(corners, 2))
-            .filter(corners => corners.length <= PLOUGH.corners)
-            .flatMap(corners => {
-                const { width } = stripsOf({ corners, angle, strips: 1 });
-                const isWorthIt = areaOf(corners) >= PLOUGH.smallest && areaOf(corners) / width >= PLOUGH.shortest;
-                return isWorthIt ? [{ corners, angle, strips: Math.max(1, Math.round(width / PLOUGH.strip)) }] : [];
-            })
-    );
+    return slices(across, widths)
+        .flatMap(part => cut(ring, angle, along, part))
+        // Bends that a plough does not notice
+        .map(corners => calm(corners, 2))
+        .filter(corners => corners.length <= PLOUGH.corners)
+        .flatMap(corners => {
+            const { width } = stripsOf({ corners, angle, strips: 1 });
+            const isWorthIt = areaOf(corners) >= PLOUGH.smallest && areaOf(corners) / width >= PLOUGH.shortest;
+            return isWorthIt ? [{ corners, angle, strips: Math.max(1, Math.round(width / PLOUGH.strip)) }] : [];
+        });
 }
 
 /**
