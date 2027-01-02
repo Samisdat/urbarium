@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { EXTENT, intersect } from '@urbarium/grid';
@@ -52,13 +52,14 @@ export const mapJob = ({ west, east, south, north }: Bounds, layer: string): Job
         '&FORMAT=image/jpeg',
 });
 
-/** The name of the map layer: the first layer without layers of its own. */
+/** The map itself. The first layer of the service only holds the outlines of its sheets, and looks empty. */
+const MAP_LAYER = 'nw_uraufnahme_rw';
+
+/** Makes sure that the service still has the layer, because it answers a wrong one with a white picture. */
 export function mapLayer(capabilities: string): string {
-    const layers = capabilities.split(/<Layer\b/).slice(1);
-    const leaf = layers.find((layer, index) => layer.includes('</Layer>') || index === layers.length - 1);
-    const name = leaf === undefined ? undefined : /<Name>([^<]+)<\/Name>/.exec(leaf)?.[1];
-    if (name === undefined) throw new Error('Der Kartendienst nennt keine Ebene');
-    return name;
+    const names = [...capabilities.matchAll(/<Name>([^<]+)<\/Name>/g)].map(([, name]) => name);
+    if (names.includes(MAP_LAYER)) return MAP_LAYER;
+    throw new Error(`Der Kartendienst hat keine Ebene „${MAP_LAYER}“, sondern: ${names.join(', ')}`);
 }
 
 export const heightBlocks = (): { bounds: Bounds; job: Job }[] =>
@@ -95,10 +96,17 @@ export const sheetBlocks = (area: Bounds) => ({
 
 const SIGNATURES: Record<string, readonly string[]> = { tif: ['49492a00', '4d4d002a'], jpg: ['ffd8ff'] };
 
+/** A map of 2000 × 2000 pixels has megabytes. What is white or nearly so stays far below this. */
+const EMPTY_MAP = 100_000;
+const isEmptyMap = (file: string, bytes: number) => file.endsWith('.jpg') && bytes < EMPTY_MAP;
+
 /** The services answer mistakes with status 200 and an XML text, so the first bytes have to be checked. */
 function checkContent(file: string, content: Uint8Array): void {
     const start = Buffer.from(content.subarray(0, 4)).toString('hex');
-    if ((SIGNATURES[file.slice(-3)] ?? []).some(signature => start.startsWith(signature))) return;
+    if ((SIGNATURES[file.slice(-3)] ?? []).some(signature => start.startsWith(signature))) {
+        if (isEmptyMap(file, content.length)) throw new Error('das Kartenbild ist leer');
+        return;
+    }
     const answer = Buffer.from(content.subarray(0, 600)).toString('utf8').replaceAll(/\s+/g, ' ');
     throw new Error(`kein Bild, sondern: ${answer}`);
 }
@@ -121,10 +129,10 @@ export async function request(url: string, net: Net): Promise<Uint8Array> {
     }
 }
 
-/** Fetches one file unless it is already there. It gets its name last, so a broken download never looks finished. */
+/** Fetches one file unless it is already there and no empty map. It gets its name last, so a broken download never looks finished. */
 export async function fetchJob({ file, url }: Job, folder: string, net: Net): Promise<void> {
     const target = join(folder, file);
-    if (existsSync(target)) return;
+    if (existsSync(target) && !isEmptyMap(file, statSync(target).size)) return;
     const content = await request(url, net);
     checkContent(file, content);
     mkdirSync(dirname(target), { recursive: true });

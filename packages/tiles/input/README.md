@@ -51,6 +51,8 @@ pnpm --filter @urbarium/tiles download blatt 360-5680
   ein Bild (16 Bit, Dezimeter, 0 heißt unbekannt), der Uraufnahme und den
   Prüfsummen aller geholten Dateien.
 - Steinbrüche, Halden und Dämme sind darin noch nicht herausgerechnet (#86).
+- Jedes Kartenbild hat mehrere hundert Kilobyte oder mehr. Ist eines fast weiß, bricht der Abruf ab und holt es beim
+  nächsten Mal neu.
 
 ## Höhen für die Übersicht
 
