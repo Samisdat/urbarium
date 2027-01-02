@@ -73,11 +73,18 @@ aussehen. Der Waldanteil insgesamt bleibt gleich (ADR 0015).
   Jahr, Kaufmann und Ort ist das kein Beleg für `data/trade`.
 - **Bergbau in Wülfrath:**
   - Drozdzewski, Juch und Heckmann, Hochmittelalterliches Bleibergwerk in
-    Wülfrath-Rützkausen entdeckt, 25 Jahre Archäologie im Rheinland, S. 162 bis 164.
+    Wülfrath-Rützkausen entdeckt: S. 164 ist gelesen, S. 162 und 163 fehlen online.
+    Offen sind Stelle, Zahl und Tiefe der Schächte.
   - Schächte des 13. Jahrhunderts, die beim Kalkabbau gefunden wurden (Gechter,
     S. 419). Welcher Steinbruch gemeint ist, steht dort nicht.
-  - Die Nennung eines Silberbergwerks von 1301: Urkunde suchen, Wesoly im
-    Rheinischen Städteatlas lesen.
+  - Die Nennung eines Silberbergwerks von 1301: Lütsch 1980, S. 28 lesen und die
+    Urkunde suchen. Lütsch nennt einen Hof Eigen. Wesoly sucht ihn 1996 im
+    Oberbergischen, ein Ort Eigen lag aber am Steinbruch Rohdenhaus, wo später das
+    Bergwerk zutage kam. Gegen 1301 spricht, dass der Bericht Aschenbergs Taschenbuch
+    für 1804 anführt. Aschenberg ist für erfundene bergische Geschichte bekannt. Ob
+    1301 auf ihn zurückgeht, ist ungeprüft.
+- **Fischteiche:** Vorbild für Größe, Staumauer und Flechtzaun ist der ausgegrabene
+  Teich der Abtei Werden (`brand-2012-werden`), rund 460 Jahre älter.
 - **Abgaben auswerten:** zuerst die Urbare der Abtei Werden.
 - **Quellen für die Annahmen** bei Schweinen, Schafen und Pferden.
 - Eigene Zeichnung für Niederwald und Hutewald.
