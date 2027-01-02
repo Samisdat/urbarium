@@ -477,8 +477,8 @@
       },
       "why": {
         "basis": "annahme",
-        "reason": "Angenommen sind 2,5 t Stroh je Hektar. Davon bleiben etwa 12 % als gehechelte Faser, nach einem Versuch aus dem 19. Jahrhundert.",
-        "sources": ["eb-1911-flax"]
+        "reason": "Flachs nennt um 1150 die Werdener Liste für Kalkhoven und Einern, noch ungeprüft, und 1387 eine Marktordnung für Rheindahlen und Bracht. Für unsere Höfe um 1303 ist er angenommen. Angenommen sind auch 2,5 t Stroh je Hektar. Davon bleiben etwa 12 % als gehechelte Faser, nach einem Versuch aus dem 19. Jahrhundert.",
+        "sources": ["lacomblet-1857-werden", "krueger-flachs", "eb-1911-flax"]
       }
     }
   }

@@ -431,13 +431,28 @@ Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die 
   bekam Geld für 18. Jetzt geht jede Tierart für sich auf, und der Erlös muss zum Preis passen.
 - **Was der Fronhof nicht isst und nicht verkauft,** geht an seinen Herrn: 13 Schafe und vier Schweine im Jahr. Angenommen.
 - **Dem großen Bauern bleiben 22 Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
-- **Flachs:** Belegt ist er in der Gegend, Kalkhoven und Einern schulden um 1150 zusammen 40 Bündel. Der Anteil von
-  Leinen, der Ertrag und die Arbeit sind angenommen. Nur aus Wolle hätten die Schafe 55 % der Kleidung gedeckt.
+- **Flachs ist für unsere Höfe um 1303 nicht belegt, sondern angenommen.** Davor und danach ist er in der weiteren Gegend
+  genannt, siehe unten. Der Anteil von Leinen, der Ertrag und die Arbeit sind ebenfalls angenommen. Nur aus Wolle hätten die
+  Schafe 55 % der Kleidung gedeckt.
 - **Wolle ist ungleich verteilt:** Kötter haben keine Schafe, den Bauern fehlt knapp ein Kilo im Jahr, die Fronhöfe haben
   übrig. Wer wem Wolle gab, ist offen.
 - **Für den Flachs fehlen den Köttern Tage,** in Düssel bis zu 27 im Jahr, in Neviges bis zu 39. Davor ging es dort fast auf.
 - **Für die Mast** reicht der Wald neben dem Niederwald nicht, wenn jedes Schwein einen Hektar braucht. Auch das ist offen.
 - **Nicht gerechnet:** Holz zum Bauen, für Zäune und Kalk, dazu das Holz, das Rützkausen und Kalkhoven der Abtei schulden.
+
+### Was spricht für Flachs?
+
+| Wann | Wo | Was | Gelesen |
+| --- | --- | --- | --- |
+| 1149 | Köln | Zunft der Weber von Bettzeug und Schleiern, also von Leinen | Hansisches Lexikon, Auszug |
+| um 1150 | Kalkhoven und Einern | „stipulas lini“ an die Abtei Werden. Dass es 40 Bündel sind, ist gedeutet | Lacomblet, noch nicht in solarsteinn geprüft |
+| 1387 | Rheindahlen und Bracht | Marktordnung mit Abgaben auf Flachs, Garn und Leinentuch | Krüger, Auszug |
+| 1387 | Dülken | Ein Pfennig Abgabe je Bund Flachs | Krüger, Auszug |
+
+- **Zwischen 1250 und 1350 ist in der Gegend nichts gefunden.** Die beiden jüngeren Belege liegen links des Rheins.
+- **Nach den [Regeln für Belege](#welcher-beleg-zählt)** stützt der ältere die Annahme, der jüngere ist nur ein Hinweis.
+- **Noch nachzusehen:** der ganze Aufsatz von Krüger, die Werdener Urbare bei Kötzschke und eine Latrine von etwa 1300 in einem
+  Kloster in Nordrhein-Westfalen (Kalis, Meurers-Balke und Zerl 2019). Ob dort Lein gefunden wurde, ist offen.
 
 ## Probe: Haben die Höfe zu viel Vieh?
 
