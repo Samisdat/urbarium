@@ -15,6 +15,8 @@ import type { Ground } from './ground.ts';
 import type { Household } from './people.ts';
 import type { Part, Rank, Scene, Settlement } from './thing.ts';
 
+export { drawFarm } from './farm.ts';
+
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
 
 export const settlementIds = (root: string): string[] =>

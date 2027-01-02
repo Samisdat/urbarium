@@ -58,6 +58,19 @@ Dazu kommen Pfarrhof, Hof zu Düssel und das Haus der Herren von Düssel. Die Ec
 - **Siedlungen** sind höchstens 600 m breit. Ihre Namen folgen der Lage und sind von uns.
 - **Woher die Zahl kommt** und was sie stützt, steht in `data/projections/einzelhof.md`.
 
+### Entwurf: Wege, Hofplätze und Felder
+
+`pnpm --filter @urbarium/tiles layout` zeichnet `plan-ecke.png` und zwei Ausschnitte nach `packages/tiles/download`. In den
+Daten steht davon noch nichts.
+
+- **Wege:** 44 Höfe bekommen zusammen 12,5 km. Der leichteste Weg zählt: Steigung, nasser Boden, Acker und Furten kosten
+  mehr. Wer später kommt, mündet in den Weg des Nachbarn, aber nie in dessen Hof.
+- **Hofplätze** kommen aus den Vorlagen der Szene, das Tor zeigt zum Weg.
+- **Felder:** ein zusammenhängender Block je Hof, höchstens 600 m vom Haus bis zur Mitte, im Schnitt 21 ha für große Bauern,
+  10 ha für Bauern und 2 ha für Kötter. Streifen nach den zehn Regeln aus [Schritt 18](18-landnutzung.md).
+- **Ersetzt wird** der Acker außerhalb der Dörfer, der bisher keinem Hof gehört. Die Streifen der Dörfer bleiben.
+- **Mühle:** Der Kotten am Mettmanner Bach ist eine, angenommen und von Bastian am 2. Januar 2027 bestätigt.
+
 ## Stand: die Szene von Düssel
 
 | Sache | Stelle | Warum dort |

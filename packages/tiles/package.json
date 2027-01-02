@@ -11,6 +11,7 @@
     "aerial": "tsx scripts/aerial.ts",
     "download": "tsx scripts/download.ts",
     "farmsteads": "tsx scripts/farmsteads.ts",
+    "layout": "tsx scripts/layout.ts",
     "grounds": "tsx scripts/grounds.ts",
     "furlongs": "tsx scripts/furlongs.ts",
     "model": "tsx scripts/model.ts",
