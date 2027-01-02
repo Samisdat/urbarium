@@ -39,17 +39,23 @@ const TO_PLOUGH = 1000;
 
 /**
  * A small farm without another one in its hamlet ploughs with the nearest one around, so it also keeps one horse and not
- * two. Large farms have a team of their own.
+ * two. Large farms have a team of their own. In a drawn village only the farm outside of its three fields is free to do so,
+ * the others plough together already.
  */
 function withTeams<T extends Settled>(villages: readonly T[]): T[] {
     const isSmall = ({ kind, rank }: Hamlet['parts'][number]) => kind === 'pfarrhof' || rank === 'bauer';
+    const partnerIn = ({ scene }: T) =>
+        scene.parts.find(part => isSmall(part) && part.team === undefined) ??
+        ('centre' in scene ? undefined : scene.parts.find(isSmall));
     return villages.map(village => {
-        const partner = villages
-            .filter(other => other !== village && other.scene.parts.some(isSmall))
-            .map(other => ({ other, away: Math.hypot(other.at[0] - village.at[0], other.at[1] - village.at[1]) }))
-            .filter(({ away }) => away <= TO_PLOUGH)
-            .toSorted((a, b) => a.away - b.away)[0]
-            ?.other.scene.parts.find(isSmall);
+        const [partner] = villages
+            .filter(other => other !== village)
+            .map(other => ({
+                id: partnerIn(other)?.id,
+                away: Math.hypot(other.at[0] - village.at[0], other.at[1] - village.at[1]),
+            }))
+            .toSorted((a, b) => a.away - b.away)
+            .flatMap(({ id, away }) => (id === undefined || away > TO_PLOUGH ? [] : [{ id }]));
         if (partner === undefined) return village;
         const parts = village.scene.parts.map(part =>
             isSmall(part) && part.team === undefined ? { ...part, team: [partner.id] } : part
@@ -68,15 +74,12 @@ export function regionOf({ scenes, villages, settlements, places, records }: Kno
             at: positionOf(settlement, places),
             ...sketchOf(settlement, records.lords),
         }));
-    const sketches = withTeams(alone);
-    const settled = connect(
-        [...scenes.map((scene: Hamlet & Scene) => ({ id: scene.id, at: scene.centre, scene })), ...sketches],
-        records
-    );
+    const drawn = scenes.map((scene: Hamlet & Scene) => ({ id: scene.id, at: scene.centre, scene }));
+    const settled = connect(withTeams([...drawn, ...alone]), records);
     const found = <T extends { id: string }>(list: readonly T[], id: string) => list.find(entry => entry.id === id);
     const withLedger = (village: (typeof settled)[number]) => {
         const { id, scene, links } = village;
-        const outline = found(sketches, id)?.outline;
+        const outline = found(alone, id)?.outline;
         const about = { village: found(villages, id), links, ...(outline && { outline }) };
         return { ...village, ledger: ledgerOf(scene, records, about) };
     };

@@ -58,5 +58,13 @@ describe('hamlets', () => {
             'id: hoefe-am-bach-zweiter-hof\n    name: Zweiter Hof\n    at: [3, 4]\n    rank: *bauer'
         );
         expect(text.match(/rule: einzelhof/g)).toHaveLength(2);
+        expect(text).not.toContain('placed');
+    });
+
+    it('say so when the lot put them there, and then 1846 is no reason', () => {
+        const text = settlementText('Höfe am Bach', [farm(1, 2), farm(5, 6, 'koetter')], 'aufgegebene-hoefe-1303');
+        expect(text.match(/lot: aufgegebene-hoefe-1303/g)).toHaveLength(1);
+        expect(text).toContain('at: [5, 6]\n    placed: *placed');
+        expect(text).not.toContain('1846 stand an dieser Stelle');
     });
 });

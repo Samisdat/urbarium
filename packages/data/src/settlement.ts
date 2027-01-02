@@ -23,6 +23,9 @@ const proven = {
     reason: text.optional(),
 };
 
+/** What the lot decided, with the name it was drawn from, so the same draw can be made again. */
+const drawn = { basis: z.literal('wurf'), lot: text, ...linkSchema.shape };
+
 const point = z.tuple([z.number(), z.number()]);
 const siteSchema = z.strictObject({
     /** East and north in metres. */
@@ -50,6 +53,8 @@ const houseSchema = z.strictObject({
     ]),
     /** East and north in metres, if the settlement has no place on the map. About 50 m exact. */
     at: point.optional(),
+    /** Why it stands at `at`, if it does not stand where a farm stood in 1846. */
+    placed: z.strictObject(drawn).optional(),
     /** In pence. */
     rent: z
         .discriminatedUnion('basis', [
@@ -142,8 +147,8 @@ export function previewOf({ houses }: { houses: readonly Pick<House, 'rank'>[] }
 
 /** Everything that rests on a statement or an assumption, with a name for messages. */
 const claimsOf = ({ houses, lords, estate }: Settlement) => [
-    ...houses.flatMap(({ id: house, rank, rent, lord, craft }) =>
-        Object.entries({ rank, rent, lord, craft }).flatMap(([field, claim]) =>
+    ...houses.flatMap(({ id: house, rank, placed, rent, lord, craft }) =>
+        Object.entries({ rank, placed, rent, lord, craft }).flatMap(([field, claim]) =>
             claim === undefined ? [] : [{ about: `${house}, ${field}`, claim }]
         )
     ),
@@ -174,6 +179,8 @@ function checkHouses({ id, place, houses }: Settlement): void {
     if (place === undefined && houses.some(({ at }) => at === undefined)) {
         throw new Error('ohne „place“ braucht jedes Haus „at“');
     }
+    const lost = houses.find(({ at, placed }) => placed !== undefined && at === undefined);
+    if (lost !== undefined) throw new Error(`„${lost.id}“: „placed“ braucht „at“`);
     const seen = new Set<string>();
     for (const { id: house, rank, craft, site, team = [] } of houses) {
         if (!OLD_IDS.has(id) && !house.startsWith(`${id}-`)) throw new Error(`„${house}“ muss mit „${id}-“ beginnen`);

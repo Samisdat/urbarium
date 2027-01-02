@@ -4,16 +4,16 @@ import { isLine } from '@urbarium/scene';
 import { loadFurlongs, loadParts } from '@urbarium/scene/load';
 import sharp from 'sharp';
 
-import { drawn as drawnByLot, likeness, resettle } from '../src/farmsteads/abandoned.ts';
+import { SAME } from '../src/farmsteads/abandoned.ts';
 import { closesOf, share } from '../src/farmsteads/closes.ts';
-import { AREA, isHere, loadCorner } from '../src/farmsteads/corner.ts';
+import { AREA, loadCorner } from '../src/farmsteads/corner.ts';
 import { drawLayout } from '../src/farmsteads/drawing.ts';
 import { bands, groundOf, hectaresOf, isBeside, joined, reachOf, settle, yardOf } from '../src/farmsteads/layout.ts';
 import { connect } from '../src/farmsteads/paths.ts';
 import { placeFarms } from '../src/farmsteads/place.ts';
 import { DATA_DIR } from '../src/fingerprint.ts';
 import { divide } from '../src/furlongs/split.ts';
-import { inside, toLines, toPoints as distanceTo } from '../src/geometry.ts';
+import { toPoints as distanceTo } from '../src/geometry.ts';
 import { sampler } from '../src/landuse.ts';
 
 import type { Home } from '../src/farmsteads/layout.ts';
@@ -25,7 +25,7 @@ const VERGE = 5;
 const MEADOW = 28;
 const OUT = new URL('../download/', import.meta.url).pathname;
 
-const { data, terrain, land, cells, plots, settled } = await loadCorner();
+const { data, terrain, land, cells, plots, sites, settled } = await loadCorner();
 const { at, gradient } = sampler(terrain);
 const isHome = <T extends { rank?: string }>(house: T): house is T & { rank: Home['rank'] } =>
     house.rank === 'koetter' || house.rank === 'bauer' || house.rank === 'grosser-bauer';
@@ -46,56 +46,13 @@ const roads = [
 const old = ['duessel', 'schoeller']
     .flatMap(id => loadFurlongs(DATA_DIR, id))
     .filter(({ owners }) => owners !== undefined);
-/** Households of each rank that lived on a place nobody lived on in 1846: 7 of 38, an assumption of our own. */
-const GONE = { 'grosser-bauer': 1, bauer: 3, koetter: 3 } as const;
-const SEED = 1303;
-/** Metres to a place of 1846. Closer than this it is the same place. */
-const SAME = 130;
-/** Metres to a way or a brook, so that there is room for the yard of a large farm. */
-const CLEAR = 35;
-/** Steeper ground has no room for a yard. */
-const LEVEL = 0.13;
-
-const places1846 = data.farms.map(([x, y]) => ({ x, y }));
-/** Metres above or below the ground around. Farms of 1846 stand in hollows a little more often. */
-const rise = ({ x, y }: Point) => {
-    const ring = Array.from({ length: 16 }, (_, step) => (step * Math.PI) / 8);
-    const mean = ring.reduce((sum, turn) => sum + at(x + 150 * Math.cos(turn), y + 150 * Math.sin(turn)), 0) / 16;
-    return at(x, y) - mean;
-};
-const weigh = likeness(places1846.filter(isHere), cells, [
-    { at: point => toLines(point, brooks), bounds: [25, 60, 120, 200, 300, 450] },
-    { at: rise, bounds: [-4, -2, -0.5, 0.5, 2] },
-]);
-const free = plots.filter(plot => {
-    const { x, y } = gradient(plot);
-    return (
-        Math.hypot(x, y) < LEVEL &&
-        distanceTo(plot, places1846) > SAME &&
-        toLines(plot, [...brooks, ...roads]) > CLEAR &&
-        !old.some(({ corners }) => inside(plot, toPoints(corners)))
-    );
-});
-const ruled = new Set(
-    data.settlements.flatMap(({ houses }) =>
-        // The mill needs its brook.
-        houses.flatMap(({ id, rank, craft }) => (rank.basis === 'regel' && craft === undefined ? [id] : []))
-    )
-);
-const leaving = drawnByLot(
-    settled.filter(({ id }) => ruled.has(id)),
-    GONE,
-    SEED
-);
 // Whoever needs most land chooses first, as when the places were found.
-const residents = resettle(settled, leaving, free, weigh, SEED).toSorted((a, b) => b.hectares - a.hectares);
+const residents = settled.toSorted((a, b) => b.hectares - a.hectares);
 const { owners } = placeFarms([], plots, residents, []);
-for (const { id, name, rank } of leaving) {
-    const { x = 0, y = 0 } = residents.find(resident => resident.id === id) ?? {};
-    process.stdout.write(
-        `verlegt: ${id} (${rank}, ${name}) nach ${x}, ${y}, ${Math.round(toLines({ x, y }, brooks))} m zum Bach\n`
-    );
-}
+/** Houses that the lot put on a place where nobody lived in 1846. */
+const gone = new Set(
+    data.settlements.flatMap(({ houses }) => houses.flatMap(({ id, placed }) => (placed === undefined ? [] : [id])))
+);
 
 const homes = residents
     .filter(isHome)
@@ -207,8 +164,8 @@ const plan = {
     ways,
     old,
     fields,
-    gone: residents.filter(({ id }) => leaving.some(house => house.id === id)),
-    left: leaving,
+    gone: residents.filter(({ id }) => gone.has(id)),
+    left: sites.filter(site => distanceTo(site, settled) > SAME),
     things: [...village, ...things],
 };
 /** One picture of the corner, and two places where somebody can see the yards. */

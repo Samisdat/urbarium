@@ -84,6 +84,15 @@ describe('readSettlements', () => {
         expect(() => read(farm('einzelhof', ''))).toThrow('braucht jedes Haus „at“');
     });
 
+    it('knows places that the lot chose, and only for houses that say where they stand', () => {
+        const placed = '\n    placed: { basis: wurf, lot: los-1303, reason: Gewürfelt., sources: [karte] }';
+        const spot = '\n    at: [360000, 5680000]';
+        const { references, errors } = read(write().replace('name: Hof', `name: Hof${spot}${placed}`));
+        expect(errors).toEqual([]);
+        expect(references).toContainEqual({ id: 'settlements/dorf', source: 'karte' });
+        expect(() => read(write().replace('name: Hof', `name: Hof${placed}`))).toThrow('„placed“ braucht „at“');
+    });
+
     it('gives a craft only to a cottager', () => {
         expect(() => read(write({ rank: 'bauer' }))).toThrow('ein Gewerk hat nur ein Kötter');
     });

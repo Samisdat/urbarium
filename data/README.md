@@ -481,6 +481,7 @@ ergänzt sie ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)).
 - `place`: der Ort auf der Karte. Er fehlt bei hochgerechneten Höfen, dann nennt jedes Haus seine Stelle in `at`
 - `houses`: jedes Haus einzeln, mit Name und fester Kennung. Sie beginnt mit der Siedlung, ändert sich nie und wird
   nie neu vergeben, denn aus ihr werden die Bewohner gewürfelt
+    - `placed`: nur bei Höfen, deren Platz gewürfelt ist. `lot` nennt das Los
     - `rank`: Art des Haushalts, immer eine Annahme
     - `rent`: Zins in Pfennigen, wenn eine Quelle ihn nennt
     - `lord`: nur wenn nicht alle denselben Herrn haben
@@ -502,6 +503,7 @@ Rang, Zins, Herr, Gewerk und `estate` nennen ihre Herkunft in `basis`:
 | `aussage` | `mention`, Ort und Jahr der Nennung wie `ruetzkausen#um 1150`. Beim Zins auch `payer`, der Zahler aus den Abgaben des Orts. Beträge und Herren müssen mit der Nennung übereinstimmen |
 | `annahme` | `reason` und `sources`, dazu `accepted`, sobald Bastian zugestimmt hat |
 | `regel` | `rule`, die Datei in `projections`, nach der ein Skript das Haus gesetzt hat. Bisher nur beim Rang |
+| `wurf` | `lot`, das Los, aus dem gewürfelt wurde. Bisher nur bei `placed` |
 
 Was dort gebaut ist, wo die Felder liegen und wo das Vieh weidet, steht in `scenes`. Name, Rang und Begründung eines
 Hofs stehen auch in seiner Zeichnung. Ein Test schlägt an, wenn sich nur eine der beiden Stellen ändert.

@@ -242,8 +242,9 @@ Datum: 2027-01-02 · Status: Vorgeschlagen
 - **`accepted` darf fehlen.** Übernommen ist nur, was nachweislich entschieden war. `check:data` zählt den Rest.
 - **Bei Zins und Herr schlägt der Build schon an,** wenn sie nicht zur genannten Nennung passen. Das ist der Anfang von Gate 3.
   Ob eine andere Nennung widerspricht, prüft noch niemand.
-- **`regel` gibt es für hochgerechnete Höfe.** Sie verweist auf eine Datei in `data/projections` (ADR 0020). `wurf` braucht
-  noch keine Siedlung.
+- **`regel` gibt es für hochgerechnete Höfe.** Sie verweist auf eine Datei in `data/projections` (ADR 0020).
+- **`wurf` gibt es für den Platz eines Hauses,** im Feld `placed`. `lot` nennt das Los, aus dem gewürfelt wurde. Ohne
+  `placed` steht ein hochgerechneter Hof auf einer Hofstelle von 1846.
 - **`ties` und `open` haben keine `basis`.** Mit ihnen wird nicht gerechnet.
 - **Düssel und Schöller:** Häuser mit Rang, Gewerk, Gespann und Stelle stehen in `settlements`. Gelände, Felder, Herden und
   alles Gebaute bleiben in `scenes`. Hat eine Siedlung eine Szene, rechnet die Wirtschaft mit den gezeichneten Feldern.

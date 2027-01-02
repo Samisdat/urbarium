@@ -1,13 +1,10 @@
 {
   "duessel": {
-    "hof-duesselaue": {
-      "tonnes": 0.11
-    },
     "haus-duessel": {
       "tonnes": 0.35
     },
     "kotten-bach": {
-      "days": 4
+      "days": 3
     }
   },
   "schoeller": {
@@ -27,18 +24,18 @@
       "pence": 7.5
     }
   },
-  "hoefe-am-mettmanner-bach": {},
-  "hoefe-an-der-landstrasse": {},
+  "hof-westlich-von-allerbaum": {},
+  "hof-westlich-von-schlingensiepen": {},
+  "hoefe-an-der-duessel": {},
   "hoefe-noerdlich-von-allerbaum": {},
-  "hoefe-noerdlich-von-schoellersheide": {},
   "hoefe-nordoestlich-von-haenschesheide": {},
   "hoefe-nordoestlich-von-mettmann": {},
   "hoefe-nordwestlich-von-allerbaum": {},
+  "hoefe-nordwestlich-von-hahnenfurth": {},
   "hoefe-nordwestlich-von-schoellersheide": {},
   "hoefe-suedlich-von-wuelfrath": {},
   "hoefe-suedwestlich-von-haenschesheide": {},
   "hoefe-suedwestlich-von-wuelfrath": {},
-  "hoefe-westlich-von-allerbaum": {},
   "hoefe-westlich-von-haenschesheide": {},
   "katernberg": {
     "katernberg-adalbert": {
@@ -48,9 +45,14 @@
       "pence": 6.5
     }
   },
+  "kotten-am-mettmanner-bach": {},
+  "kotten-an-der-landstrasse": {},
+  "kotten-noerdlich-von-schoellersheide": {},
   "kotten-nordwestlich-von-haenschesheide": {},
   "kotten-nordwestlich-von-schoeller": {},
   "kotten-oestlich-von-haenschesheide": {},
+  "kotten-oestlich-von-metzkausen": {},
+  "kotten-suedwestlich-von-schlingensiepen": {},
   "neviges": {
     "neviges-pfarrhof": {
       "days": 8

@@ -89,8 +89,22 @@ const REASON: Record<Rank, string> = {
     koetter: 'Hochgerechnet. Nah an einem Hof, der Arbeit gibt, und 1846 stand an dieser Stelle ein Haus.',
 };
 
-/** The file for data/settlements. */
-export function settlementText(name: string, farms: readonly Farmstead[]): string {
+/** For places that were given up later. The lot chose them, so nothing of 1846 speaks for them. */
+const DRAWN: Record<Rank, string> = {
+    'grosser-bauer': 'Hochgerechnet. Hier liegt Land für einen großen Hof.',
+    bauer: 'Hochgerechnet. Hier liegt Land für einen ganzen Hof.',
+    koetter: 'Hochgerechnet. Höchstens 600 m von einem Hof, der Arbeit gibt.',
+};
+const PLACED =
+    'Gewürfelt. 1846 stand hier nichts, der Hof wurde später aufgegeben. Nähe zum Bach und Mulden erhöhten nur die Chance.';
+
+/** The file for data/settlements. With `lot` the farms stand where the lot put them. */
+export function settlementText(
+    name: string,
+    farms: readonly Pick<Farmstead, 'x' | 'y' | 'rank'>[],
+    lot?: string
+): string {
+    const reasons = lot === undefined ? REASON : DRAWN;
     const houses = farms.map((farm, index) => {
         const same = farms.filter(({ rank }) => rank === farm.rank);
         const house = numbered(HOUSE[farm.rank], same.indexOf(farm), same.length);
@@ -101,14 +115,25 @@ export function settlementText(name: string, farms: readonly Farmstead[]): strin
                   `      value: ${farm.rank}`,
                   '      basis: regel',
                   '      rule: einzelhof',
-                  `      reason: ${JSON.stringify(REASON[farm.rank])}`,
-                  '      sources: [uraufnahme-1846, bodenkarte-bk50]',
+                  `      reason: ${JSON.stringify(reasons[farm.rank])}`,
+                  `      sources: [${lot === undefined ? 'uraufnahme-1846, ' : ''}bodenkarte-bk50]`,
               ]
             : [`    rank: *${farm.rank}`];
         return [
             `  - id: ${slug(`${name} ${house}`)}`,
             `    name: ${house}`,
             `    at: [${farm.x}, ${farm.y}]`,
+            ...(lot === undefined
+                ? []
+                : index === 0
+                  ? [
+                        `    placed:${farms.length > 1 ? ' &placed' : ''}`,
+                        '      basis: wurf',
+                        `      lot: ${lot}`,
+                        `      reason: ${JSON.stringify(PLACED)}`,
+                        '      sources: [uraufnahme-1846, geobasis-dgm]',
+                    ]
+                  : ['    placed: *placed']),
             ...rank,
         ].join('\n');
     });

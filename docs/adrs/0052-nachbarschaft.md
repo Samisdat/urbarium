@@ -74,6 +74,8 @@ zweiten Bauern in seiner Siedlung hielt zwei Pferde, und die fraßen das Korn, d
 
 - **Wer allein liegt, pflügt mit dem nächsten Bauern,** höchstens 1 km weit, und hält ein Pferd. ADR 0051 sagt das schon für
   verstreute Höfe eines Ortes. Die Entfernung ist angenommen, gut eine Viertelstunde mit dem Pferd.
+- **Das gilt auch für den Hof östlich der Düssel,** der außerhalb der drei Felder liegt. Er pflügt mit dem Hof an der
+  Düssel, rund 920 m entfernt. Beiden fehlten allein je 110 kg Korn.
 - **Ergebnis im mittleren Jahr:** Alle neuen Höfe und Kotten werden satt. Auch Allerbaum und Hänschesheide geht jetzt auf.
 - **Die Ernte zählt über eine Stunde Weg,** wie der Tagelohn. Vorher musste jede Siedlung mit eigenen Köttern auskommen.
 - **Die neuen Höfe leben nicht ganz aus sich selbst:** Vor Abgaben und Lohn bleiben auf den einen 15,6 t übrig, den anderen

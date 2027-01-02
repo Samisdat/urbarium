@@ -38,6 +38,9 @@ interface House extends Point {
     rank?: string;
 }
 
+/** Metres to a place of 1846. Closer than this it is the same place. */
+export const SAME = 130;
+
 /** Metres to the next house, and for a large farm to the next large one (see place.ts). */
 const APART: Record<Rank, number> = { 'grosser-bauer': 180, bauer: 180, koetter: 60 };
 const LARGE = 1000;

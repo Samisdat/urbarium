@@ -7,7 +7,7 @@
       },
       "ernte": {
         "lacking": 25,
-        "spare": 131
+        "spare": 130
       }
     },
     "usual": {
@@ -17,7 +17,7 @@
       },
       "ernte": {
         "lacking": 134,
-        "spare": 71
+        "spare": 70
       }
     }
   },
@@ -153,46 +153,68 @@
       }
     }
   },
-  "hoefe-am-mettmanner-bach": {
+  "hof-westlich-von-allerbaum": {
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 21
+        "spare": 0
       },
       "ernte": {
         "lacking": 0,
-        "spare": 27
+        "spare": 0
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 0,
-        "spare": 12
+        "spare": 0
       },
       "ernte": {
         "lacking": 3,
-        "spare": 12
+        "spare": 0
       }
     }
   },
-  "hoefe-an-der-landstrasse": {
+  "hof-westlich-von-schlingensiepen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-an-der-duessel": {
     "long": {
       "heuernte": {
         "lacking": 0,
         "spare": 36
       },
       "ernte": {
-        "lacking": 20,
+        "lacking": 0,
         "spare": 53
       }
     },
     "usual": {
       "heuernte": {
-        "lacking": 10,
+        "lacking": 0,
         "spare": 27
       },
       "ernte": {
-        "lacking": 47,
+        "lacking": 3,
         "spare": 38
       }
     }
@@ -214,30 +236,8 @@
         "spare": 55
       },
       "ernte": {
-        "lacking": 9,
+        "lacking": 6,
         "spare": 76
-      }
-    }
-  },
-  "hoefe-noerdlich-von-schoellersheide": {
-    "long": {
-      "heuernte": {
-        "lacking": 0,
-        "spare": 36
-      },
-      "ernte": {
-        "lacking": 0,
-        "spare": 53
-      }
-    },
-    "usual": {
-      "heuernte": {
-        "lacking": 0,
-        "spare": 27
-      },
-      "ernte": {
-        "lacking": 3,
-        "spare": 38
       }
     }
   },
@@ -304,6 +304,28 @@
       "ernte": {
         "lacking": 47,
         "spare": 38
+      }
+    }
+  },
+  "hoefe-nordwestlich-von-hahnenfurth": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 50,
+        "spare": 0
       }
     }
   },
@@ -395,28 +417,6 @@
       }
     }
   },
-  "hoefe-westlich-von-allerbaum": {
-    "long": {
-      "heuernte": {
-        "lacking": 0,
-        "spare": 36
-      },
-      "ernte": {
-        "lacking": 0,
-        "spare": 53
-      }
-    },
-    "usual": {
-      "heuernte": {
-        "lacking": 0,
-        "spare": 27
-      },
-      "ernte": {
-        "lacking": 3,
-        "spare": 38
-      }
-    }
-  },
   "hoefe-westlich-von-haenschesheide": {
     "long": {
       "heuernte": {
@@ -461,6 +461,72 @@
       }
     }
   },
+  "kotten-am-mettmanner-bach": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 22
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 28
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 13
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 13
+      }
+    }
+  },
+  "kotten-an-der-landstrasse": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-noerdlich-von-schoellersheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
   "kotten-nordwestlich-von-haenschesheide": {
     "long": {
       "heuernte": {
@@ -487,21 +553,21 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 73
+        "spare": 36
       },
       "ernte": {
         "lacking": 0,
-        "spare": 106
+        "spare": 53
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 0,
-        "spare": 55
+        "spare": 27
       },
       "ernte": {
         "lacking": 0,
-        "spare": 76
+        "spare": 38
       }
     }
   },
@@ -509,21 +575,65 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 73
+        "spare": 36
       },
       "ernte": {
         "lacking": 0,
-        "spare": 106
+        "spare": 53
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 0,
-        "spare": 55
+        "spare": 27
       },
       "ernte": {
         "lacking": 0,
-        "spare": 76
+        "spare": 38
+      }
+    }
+  },
+  "kotten-oestlich-von-metzkausen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-suedwestlich-von-schlingensiepen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
       }
     }
   },
