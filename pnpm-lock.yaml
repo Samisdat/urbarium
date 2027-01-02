@@ -213,8 +213,8 @@ importers:
   packages/website:
     dependencies:
       '@fontsource/almendra':
-        specifier: ^5.0.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/uncial-antiqua':
         specifier: ^5.0.0
         version: 5.3.1
@@ -558,8 +558,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/almendra@5.3.1':
-    resolution: {integrity: sha512-WIu8qconVVViSYaIM2xTR0kgmW6jL1p+xYueYXdQ7kaW+Rf/FT2KUSuyXX5z60hziQs12DJo5K6fsn5ZxtHCrg==}
+  '@fontsource/almendra@6.0.0':
+    resolution: {integrity: sha512-PHAHwY9UQSSW3jsF44XIFdUB+ImusCuG6Z9rNiiDORy30hh2rHZgJw+WzgK4Zl8QulBTPFBHFwff0Dgoxv+A5A==}
 
   '@fontsource/uncial-antiqua@5.3.1':
     resolution: {integrity: sha512-qEB8rox0diVqAHkH3wjWx13CHdXQiRlsCHnY0N4pYwuo9SyWhtPNzsLH3nz2gvt/gc+t/m60ivWxQQaVAaJtbg==}
@@ -3988,7 +3988,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/almendra@5.3.1': {}
+  '@fontsource/almendra@6.0.0': {}
 
   '@fontsource/uncial-antiqua@5.3.1': {}
 
