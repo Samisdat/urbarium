@@ -212,6 +212,11 @@ const GROUNDS = {
     /** Of a churchyard: people were buried here around the time of the map (ADR 0034). */
     kirchhof: { probability: 80, reason: 'An der alten Kirche ist ein Kirchhof überliefert.' },
     pfarrkirche: { probability: 70, reason: 'Zu einer Pfarrkirche gehörte in der Regel ein Kirchhof.' },
+    /** Of the patron of a church, and of the day of its yearly feast (ADR 0042). */
+    zeitgenoessisch: { probability: 90, reason: 'Eine Quelle bis 1350 nennt den Patron.' },
+    spaeter: { probability: 60, reason: 'Der Patron ist erst nach 1350 genannt.' },
+    inschrift: { probability: 80, reason: 'Der Tag der Weihe ist überliefert.' },
+    patronstag: { probability: 30, reason: 'Nur aus dem Patron erschlossen.' },
     /** Of ground that people changed later: the height is right to about ten metres. */
     altkarte: { probability: 80, reason: 'Höhen nach einer Karte von vor dem Eingriff.' },
     umgebung: { probability: 50, reason: 'Höhen aus dem unveränderten Gelände ringsum geschätzt.' },
@@ -257,3 +262,9 @@ export function groundStatement(
         method,
     };
 }
+
+/** The link of a section leads to its first source. */
+export const withLink = (statement: Statement, link: string | undefined): Statement => ({
+    ...statement,
+    references: statement.references.map((reference, index) => (index === 0 ? { ...reference, link } : reference)),
+});

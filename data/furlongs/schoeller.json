@@ -1,0 +1,1929 @@
+[
+  {
+    "id": "winterfeld-1",
+    "field": "winterfeld",
+    "corners": [
+      [362668.8, 5678245.7],
+      [362713.3, 5678192.9],
+      [362828.5, 5678410.5],
+      [362685.1, 5678423.7]
+    ],
+    "angle": 62.1,
+    "strips": 8,
+    "owners": [
+      "schoeller-sued",
+      "schoeller-hang",
+      "pfarrhof-schoeller",
+      "schoeller-kehre",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-strasse"
+    ],
+    "states": ["stoppeln", "garben", "stoppeln", "garben", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-2",
+    "field": "winterfeld",
+    "corners": [
+      [362818.2, 5678391.1],
+      [362827.6, 5678146.3],
+      [362940, 5678150],
+      [362930, 5678410],
+      [362832.9, 5678418.9]
+    ],
+    "angle": 92.2,
+    "strips": 7,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller"
+    ],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "garben", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-3",
+    "field": "winterfeld",
+    "corners": [
+      [362713.3, 5678192.9],
+      [362754.7, 5678143.8],
+      [362827.6, 5678146.3],
+      [362818.2, 5678391.1]
+    ],
+    "angle": 92.2,
+    "strips": 7,
+    "owners": [
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse"
+    ],
+    "states": ["stoppeln", "garben", "garben", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-4",
+    "field": "winterfeld",
+    "corners": [
+      [362572.9, 5678460.2],
+      [362621.3, 5678385.6],
+      [362650.6, 5678267.3],
+      [362668.8, 5678245.7],
+      [362687.5, 5678449.7]
+    ],
+    "angle": 84.8,
+    "strips": 7,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller"
+    ],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-5",
+    "field": "winterfeld",
+    "corners": [
+      [362446.1, 5678677.6],
+      [362466.1, 5678647.7],
+      [362518.4, 5678545.5],
+      [362572.9, 5678460.2],
+      [362687.5, 5678449.7],
+      [362705.8, 5678653.8]
+    ],
+    "angle": 174.8,
+    "strips": 12,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse"
+    ],
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "garben",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "winterfeld-6",
+    "field": "winterfeld",
+    "corners": [
+      [362436.2, 5678762.2],
+      [362437.4, 5678698.2],
+      [362446.1, 5678677.6],
+      [362705.8, 5678653.8],
+      [362700, 5678860],
+      [362560, 5678820],
+      [362469.4, 5678783.5],
+      [362464.4, 5678762.2]
+    ],
+    "angle": 174.8,
+    "strips": 12,
+    "owners": [
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-kehre",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-hang"
+    ],
+    "states": [
+      "garben",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "garben",
+      "stoppeln",
+      "garben",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "winterfeld-7",
+    "field": "winterfeld",
+    "corners": [
+      [362565.8, 5678276.1],
+      [362640, 5678140],
+      [362742, 5678143.4],
+      [362641.8, 5678261.4],
+      [362629.5, 5678310.9]
+    ],
+    "angle": 118.6,
+    "strips": 5,
+    "owners": ["burg-schoeller", "burg-schoeller", "schoeller-sued", "burg-schoeller", "schoeller-strasse"],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-8",
+    "field": "winterfeld",
+    "corners": [
+      [362480.6, 5678458.5],
+      [362520, 5678360],
+      [362565.8, 5678276.1],
+      [362629.5, 5678310.9],
+      [362612.4, 5678380],
+      [362541, 5678491.5]
+    ],
+    "angle": 122.6,
+    "strips": 6,
+    "owners": [
+      "burg-schoeller",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller"
+    ],
+    "states": ["stoppeln", "stoppeln", "garben", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "winterfeld-9",
+    "field": "winterfeld",
+    "corners": [
+      [362438, 5678664.1],
+      [362440, 5678560],
+      [362480.6, 5678458.5],
+      [362541, 5678491.5]
+    ],
+    "angle": 120.1,
+    "strips": 4,
+    "owners": ["schoeller-strasse", "burg-schoeller", "burg-schoeller", "burg-schoeller"],
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "sommerfeld-1",
+    "field": "sommerfeld",
+    "corners": [
+      [361800, 5679460],
+      [361804.1, 5679434.1],
+      [361922.6, 5679496.4],
+      [361995.3, 5679539.6],
+      [362011.4, 5679568.6],
+      [361960, 5679560]
+    ],
+    "angle": 32,
+    "strips": 2,
+    "owners": ["schoeller-kehre", "pfarrhof-schoeller"],
+    "states": ["reif", "reif"]
+  },
+  {
+    "id": "sommerfeld-2",
+    "field": "sommerfeld",
+    "corners": [
+      [362175.8, 5679194.2],
+      [362201.3, 5679174.9],
+      [362250, 5679180],
+      [362350, 5679200],
+      [362400, 5679300],
+      [362391.2, 5679414.9],
+      [362292.6, 5679421.6],
+      [362218.6, 5679434.8]
+    ],
+    "angle": 79.9,
+    "strips": 12,
+    "owners": [
+      "schoeller-sued",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-hang",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued"
+    ],
+    "states": ["reif", "reif", "garben", "reif", "garben", "reif", "reif", "reif", "garben", "garben", "reif", "garben"]
+  },
+  {
+    "id": "sommerfeld-3",
+    "field": "sommerfeld",
+    "corners": [
+      [361968.1, 5679180.9],
+      [362060, 5679160],
+      [362171.9, 5679171.8],
+      [362174, 5679184.1],
+      [362095.4, 5679247.9],
+      [362017.1, 5679325.9],
+      [361999.6, 5679358.1]
+    ],
+    "angle": 6,
+    "strips": 12,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-sued"
+    ],
+    "states": ["reif", "reif", "reif", "reif", "garben", "reif", "garben", "reif", "reif", "reif", "reif", "garben"]
+  },
+  {
+    "id": "sommerfeld-4",
+    "field": "sommerfeld",
+    "corners": [
+      [362002.1, 5679372.3],
+      [362016, 5679346.7],
+      [362197.2, 5679314.5],
+      [362218.6, 5679434.8],
+      [362019.4, 5679470.2]
+    ],
+    "angle": 169.9,
+    "strips": 7,
+    "owners": [
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller"
+    ],
+    "states": ["reif", "reif", "reif", "reif", "reif", "garben", "reif"]
+  },
+  {
+    "id": "sommerfeld-5",
+    "field": "sommerfeld",
+    "corners": [
+      [362016, 5679346.7],
+      [362023.7, 5679332.7],
+      [362103, 5679253.4],
+      [362175.8, 5679194.2],
+      [362197.2, 5679314.5]
+    ],
+    "angle": 169.9,
+    "strips": 7,
+    "owners": [
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "pfarrhof-schoeller"
+    ],
+    "states": ["reif", "reif", "reif", "garben", "reif", "reif", "reif"]
+  },
+  {
+    "id": "sommerfeld-6",
+    "field": "sommerfeld",
+    "corners": [
+      [361830, 5679272.4],
+      [361840, 5679210],
+      [361968.1, 5679180.9],
+      [361999.6, 5679358.1],
+      [361998.1, 5679360.7]
+    ],
+    "angle": 27.7,
+    "strips": 9,
+    "owners": [
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse"
+    ],
+    "states": ["garben", "garben", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "sommerfeld-7",
+    "field": "sommerfeld",
+    "corners": [
+      [361805.8, 5679423.7],
+      [361830, 5679272.4],
+      [361998.1, 5679360.7],
+      [361955, 5679439.8],
+      [361962.9, 5679444.1],
+      [362002.1, 5679372.3],
+      [362019.4, 5679470.2],
+      [361926, 5679486.8]
+    ],
+    "angle": 27.7,
+    "strips": 9,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-hang",
+      "schoeller-kehre",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued"
+    ],
+    "states": ["reif", "garben", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "sommerfeld-8",
+    "field": "sommerfeld",
+    "corners": [
+      [361939.1, 5679494.6],
+      [362171.9, 5679453.2],
+      [362148.9, 5679591.5],
+      [362024.1, 5679570.7],
+      [362002.2, 5679531.4]
+    ],
+    "angle": 169.9,
+    "strips": 8,
+    "owners": [
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller"
+    ],
+    "states": ["reif", "reif", "reif", "garben", "reif", "garben", "reif", "reif"]
+  },
+  {
+    "id": "sommerfeld-9",
+    "field": "sommerfeld",
+    "corners": [
+      [362148.9, 5679591.5],
+      [362171.9, 5679453.2],
+      [362291.7, 5679432],
+      [362390.4, 5679424.9],
+      [362380, 5679560],
+      [362200, 5679600]
+    ],
+    "angle": 167.5,
+    "strips": 9,
+    "owners": [
+      "schoeller-strasse",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "burg-schoeller"
+    ],
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "garben", "reif"]
+  },
+  {
+    "id": "brache-1",
+    "field": "brache",
+    "corners": [
+      [362724, 5678695.4],
+      [362728, 5678440],
+      [362920, 5678420],
+      [362917, 5678698.4]
+    ],
+    "angle": 90.9,
+    "strips": 11,
+    "owners": [
+      "schoeller-kehre",
+      "schoeller-sued",
+      "pfarrhof-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-hang",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "schoeller-sued",
+      "pfarrhof-schoeller"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "brache-2",
+    "field": "brache",
+    "corners": [
+      [362917, 5678698.4],
+      [362921.3, 5678421],
+      [363110, 5678560],
+      [363110, 5678701.4]
+    ],
+    "angle": 90.9,
+    "strips": 11,
+    "owners": [
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "brache-3",
+    "field": "brache",
+    "corners": [
+      [362720, 5678950],
+      [362724, 5678695.4],
+      [362918.8, 5678698.4],
+      [362914.5, 5678971.9],
+      [362900, 5678975],
+      [362800, 5678975]
+    ],
+    "angle": 90.9,
+    "strips": 11,
+    "owners": [
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-strasse"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "brache-4",
+    "field": "brache",
+    "corners": [
+      [362914.5, 5678971.9],
+      [362918.8, 5678698.4],
+      [363110, 5678701.4],
+      [363110, 5678930]
+    ],
+    "angle": 90.9,
+    "strips": 11,
+    "owners": [
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "pfarrhof-schoeller",
+      "burg-schoeller",
+      "burg-schoeller",
+      "schoeller-sued",
+      "burg-schoeller",
+      "schoeller-strasse",
+      "burg-schoeller"
+    ],
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-1",
+    "field": "winterfeld",
+    "corners": [
+      [362675.6, 5679842.4],
+      [362686.9, 5679720],
+      [362760, 5679664.6],
+      [362838.3, 5679688],
+      [362851, 5679707.8],
+      [362847.8, 5679846.4]
+    ],
+    "angle": 1.3,
+    "strips": 11,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-2",
+    "field": "brache",
+    "corners": [
+      [362584.9, 5680020.1],
+      [362672.1, 5679880],
+      [362675.6, 5679842.4],
+      [362847.8, 5679846.4],
+      [362843.6, 5680026.2]
+    ],
+    "angle": 1.3,
+    "strips": 11,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-3",
+    "field": "sommerfeld",
+    "corners": [
+      [362572.5, 5680040],
+      [362584.9, 5680020.1],
+      [362843.6, 5680026.2],
+      [362839.3, 5680205.9],
+      [362588, 5680200]
+    ],
+    "angle": 1.3,
+    "strips": 11,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-4",
+    "field": "winterfeld",
+    "corners": [
+      [362845.9, 5679924.2],
+      [362851, 5679707.8],
+      [362948.1, 5679858.2]
+    ],
+    "angle": 91.3,
+    "strips": 6,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-5",
+    "field": "brache",
+    "corners": [
+      [362845.2, 5679956.8],
+      [362845.9, 5679924.2],
+      [362948.1, 5679858.2],
+      [362982.9, 5679912],
+      [363116.4, 5679936],
+      [363115.8, 5679963.2]
+    ],
+    "angle": 1.3,
+    "strips": 6,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
+  },
+  {
+    "id": "eigen-6",
+    "field": "sommerfeld",
+    "corners": [
+      [362842.3, 5680081.4],
+      [362845.2, 5679956.8],
+      [363115.8, 5679963.2],
+      [363112.9, 5680087.7],
+      [363103.1, 5680087.5],
+      [363097.4, 5680072],
+      [363048, 5680049.8],
+      [363026.3, 5680085.7]
+    ],
+    "angle": 1.3,
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-7",
+    "field": "winterfeld",
+    "corners": [
+      [362839.3, 5680205.9],
+      [362842.3, 5680081.4],
+      [363026.3, 5680085.7],
+      [362952, 5680208.5]
+    ],
+    "angle": 1.3,
+    "strips": 7,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben"]
+  },
+  {
+    "id": "eigen-8",
+    "field": "brache",
+    "corners": [
+      [363112.3, 5680112.1],
+      [363116.4, 5679936],
+      [363144, 5679941],
+      [363224.7, 5680072],
+      [363236.5, 5680075.5],
+      [363124.4, 5680144.5]
+    ],
+    "angle": 91.3,
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-9",
+    "field": "sommerfeld",
+    "corners": [
+      [363124.4, 5680144.5],
+      [363236.5, 5680075.5],
+      [363336, 5680104.7],
+      [363355.2, 5680182.8],
+      [363381, 5680200],
+      [363145, 5680200]
+    ],
+    "angle": 0,
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-10",
+    "field": "winterfeld",
+    "corners": [
+      [363080, 5679818],
+      [363112, 5679707.5],
+      [363210.1, 5679688],
+      [363267.3, 5679785.8],
+      [363270.8, 5679803.4],
+      [363265.7, 5679848],
+      [363176, 5679867]
+    ],
+    "angle": 106.2,
+    "strips": 11,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-11",
+    "field": "brache",
+    "corners": [
+      [362756.2, 5679432],
+      [362769.2, 5679383.9],
+      [362848.1, 5679371],
+      [362876.6, 5679374.5],
+      [362888, 5679430.7],
+      [362784.4, 5679464]
+    ],
+    "angle": 162.2,
+    "strips": 5,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-12",
+    "field": "sommerfeld",
+    "corners": [
+      [363496.3, 5679370.4],
+      [363650.6, 5679336],
+      [363653.3, 5679552.9],
+      [363498.6, 5679554.8]
+    ],
+    "angle": 89.3,
+    "strips": 9,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-13",
+    "field": "winterfeld",
+    "corners": [
+      [363343.8, 5679551.8],
+      [363363.8, 5679400],
+      [363496.3, 5679370.4],
+      [363498.6, 5679554.8],
+      [363345.9, 5679556.7]
+    ],
+    "angle": 89.3,
+    "strips": 9,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-14",
+    "field": "brache",
+    "corners": [
+      [363499.6, 5679554.8],
+      [363653.3, 5679552.9],
+      [363656, 5679769.8],
+      [363502.1, 5679755.8]
+    ],
+    "angle": 89.3,
+    "strips": 9,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-15",
+    "field": "sommerfeld",
+    "corners": [
+      [363345.9, 5679556.7],
+      [363499.6, 5679554.8],
+      [363502.1, 5679755.8],
+      [363400, 5679746.4],
+      [363379.4, 5679694.7],
+      [363360.1, 5679597.1],
+      [363362.2, 5679596.2],
+      [363355.8, 5679574.9],
+      [363353.6, 5679575.3]
+    ],
+    "angle": 89.3,
+    "strips": 9,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-16",
+    "field": "winterfeld",
+    "corners": [
+      [361116.8, 5679400],
+      [361160, 5679341.1],
+      [361257.6, 5679400],
+      [361235.6, 5679496],
+      [361298.2, 5679553.3],
+      [361118.1, 5679554.8]
+    ],
+    "angle": 179.5,
+    "strips": 13,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-17",
+    "field": "brache",
+    "corners": [
+      [361118.1, 5679554.8],
+      [361298.2, 5679553.3],
+      [361330, 5679582.4],
+      [361278.6, 5679766.3],
+      [361192, 5679767.5],
+      [361119.5, 5679720]
+    ],
+    "angle": 105.6,
+    "strips": 12,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
+  },
+  {
+    "id": "eigen-18",
+    "field": "sommerfeld",
+    "corners": [
+      [361320, 5679618.2],
+      [361330, 5679582.4],
+      [361352, 5679602.6],
+      [361480, 5679475.6],
+      [361600.9, 5679558.6],
+      [361565.1, 5679686.7]
+    ],
+    "angle": 15.6,
+    "strips": 11,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-19",
+    "field": "winterfeld",
+    "corners": [
+      [361278.6, 5679766.3],
+      [361320, 5679618.2],
+      [361565.1, 5679686.7],
+      [361516.5, 5679860.6],
+      [361480, 5679850.4],
+      [361352, 5679765.3]
+    ],
+    "angle": 15.6,
+    "strips": 11,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-20",
+    "field": "brache",
+    "corners": [
+      [361535.3, 5679336],
+      [361544, 5679287.5],
+      [361590.4, 5679293.9],
+      [361660.4, 5679345.8],
+      [361634, 5679440],
+      [361614, 5679426.2]
+    ],
+    "angle": 48.9,
+    "strips": 5,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-21",
+    "field": "sommerfeld",
+    "corners": [
+      [361634, 5679440],
+      [361660.4, 5679345.8],
+      [361710.5, 5679385.4],
+      [361804.1, 5679434.1],
+      [361800, 5679460],
+      [361878.9, 5679509.3],
+      [361869.4, 5679543],
+      [361666.4, 5679486.2],
+      [361642.3, 5679458.7],
+      [361648.4, 5679449.9]
+    ],
+    "angle": 15.6,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-22",
+    "field": "winterfeld",
+    "corners": [
+      [361588.4, 5679603.2],
+      [361600.9, 5679558.6],
+      [361608, 5679563.4],
+      [361672, 5679552.5],
+      [361674.9, 5679496],
+      [361666.4, 5679486.2],
+      [361869.4, 5679543],
+      [361833.5, 5679671.7]
+    ],
+    "angle": 15.6,
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-23",
+    "field": "brache",
+    "corners": [
+      [361639, 5679894.8],
+      [361711, 5679637.4],
+      [361833.5, 5679671.7],
+      [361776.9, 5679874],
+      [361704, 5679913]
+    ],
+    "angle": 105.6,
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-24",
+    "field": "sommerfeld",
+    "corners": [
+      [361516.5, 5679860.6],
+      [361588.4, 5679603.2],
+      [361711, 5679637.4],
+      [361639, 5679894.8]
+    ],
+    "angle": 105.6,
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-25",
+    "field": "winterfeld",
+    "corners": [
+      [361827.9, 5679691.7],
+      [361878.9, 5679509.3],
+      [361960, 5679560],
+      [362011.4, 5679568.6],
+      [362087.3, 5679708.8],
+      [362046.7, 5679752.8]
+    ],
+    "angle": 15.6,
+    "strips": 11,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-26",
+    "field": "brache",
+    "corners": [
+      [361776.9, 5679874],
+      [361827.9, 5679691.7],
+      [362046.7, 5679752.8],
+      [361992, 5679811.9],
+      [361896, 5679810.4]
+    ],
+    "angle": 15.6,
+    "strips": 11,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
+  },
+  {
+    "id": "eigen-27",
+    "field": "sommerfeld",
+    "corners": [
+      [361611, 5679296.7],
+      [361768, 5679318.4],
+      [361827.9, 5679285.4],
+      [361805.8, 5679423.7],
+      [361714.9, 5679375.9]
+    ],
+    "angle": 7.9,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-28",
+    "field": "winterfeld",
+    "corners": [
+      [362175.4, 5679905.7],
+      [362214, 5680022.9],
+      [362286.4, 5680153.1],
+      [362365.7, 5680198.5],
+      [362176.8, 5680199.5]
+    ],
+    "angle": 89.7,
+    "strips": 11,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-29",
+    "field": "brache",
+    "corners": [
+      [361988.9, 5680021.9],
+      [361990.3, 5679976],
+      [362154.2, 5679842.5],
+      [362175.4, 5679905.7],
+      [362176, 5680020.9]
+    ],
+    "angle": 140.8,
+    "strips": 9,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-30",
+    "field": "sommerfeld",
+    "corners": [
+      [361987.3, 5680072],
+      [361988.9, 5680021.9],
+      [362176, 5680020.9],
+      [362176.8, 5680199.5],
+      [362068.4, 5680200]
+    ],
+    "angle": 179.7,
+    "strips": 11,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-31",
+    "field": "winterfeld",
+    "corners": [
+      [362413.2, 5680036.4],
+      [362541.8, 5679919.8],
+      [362551.2, 5679944],
+      [362493.6, 5680072.6]
+    ],
+    "angle": 137.8,
+    "strips": 5,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-32",
+    "field": "brache",
+    "corners": [
+      [362293.8, 5680144.8],
+      [362413.2, 5680036.4],
+      [362493.6, 5680072.6],
+      [362504, 5680197.9],
+      [362385.6, 5680198.4]
+    ],
+    "angle": 137.8,
+    "strips": 11,
+    "states": [
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut",
+      "unkraut"
+    ]
+  },
+  {
+    "id": "eigen-33",
+    "field": "sommerfeld",
+    "corners": [
+      [362402.5, 5679878.2],
+      [362567.5, 5679652.8],
+      [362569.5, 5679688],
+      [362501.3, 5679816],
+      [362541.8, 5679919.8],
+      [362505, 5679953.2]
+    ],
+    "angle": 126.2,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-34",
+    "field": "winterfeld",
+    "corners": [
+      [362256.5, 5680077.8],
+      [362402.5, 5679878.2],
+      [362505, 5679953.2],
+      [362293.8, 5680144.8]
+    ],
+    "angle": 137.8,
+    "strips": 7,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-35",
+    "field": "brache",
+    "corners": [
+      [362389.1, 5679506.5],
+      [362405.5, 5679464],
+      [362399.3, 5679424.3],
+      [362632.5, 5679406.1],
+      [362562.2, 5679560],
+      [362566.2, 5679630.9],
+      [362398.9, 5679642.9]
+    ],
+    "angle": 175.9,
+    "strips": 13,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-36",
+    "field": "sommerfeld",
+    "corners": [
+      [362398.9, 5679642.9],
+      [362566.2, 5679630.9],
+      [362567.5, 5679652.8],
+      [362414.5, 5679861.9]
+    ],
+    "angle": 175.9,
+    "strips": 13,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-37",
+    "field": "winterfeld",
+    "corners": [
+      [362205.7, 5679800.5],
+      [362225.9, 5679784],
+      [362356.3, 5679592],
+      [362367.5, 5679562.8],
+      [362380, 5679560],
+      [362382.9, 5679522.8],
+      [362389.1, 5679506.5],
+      [362409, 5679786]
+    ],
+    "angle": 85.9,
+    "strips": 12,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-38",
+    "field": "brache",
+    "corners": [
+      [362180.9, 5679820.7],
+      [362205.7, 5679800.5],
+      [362409, 5679786],
+      [362414.5, 5679861.9],
+      [362352.6, 5679946.4]
+    ],
+    "angle": 36.2,
+    "strips": 10,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-39",
+    "field": "sommerfeld",
+    "corners": [
+      [362162.1, 5679836],
+      [362180.9, 5679820.7],
+      [362352.6, 5679946.4],
+      [362256.5, 5680077.8],
+      [362222.6, 5680017]
+    ],
+    "angle": 36.2,
+    "strips": 10,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-40",
+    "field": "winterfeld",
+    "corners": [
+      [362393.4, 5679386.5],
+      [362400, 5679300],
+      [362396.6, 5679293.1],
+      [362504, 5679220.7],
+      [362672.6, 5679240],
+      [362679.1, 5679304],
+      [362637.5, 5679395.1],
+      [362397.7, 5679414.4]
+    ],
+    "angle": 175.9,
+    "strips": 11,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-41",
+    "field": "brache",
+    "corners": [
+      [362933.5, 5679025.3],
+      [363161, 5678976.6],
+      [363092.8, 5679128.7],
+      [363016, 5679112.5]
+    ],
+    "angle": 167.9,
+    "strips": 8,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-42",
+    "field": "sommerfeld",
+    "corners": [
+      [362911.3, 5678972.6],
+      [363110, 5678930],
+      [363110, 5678850],
+      [363199.7, 5678890.2],
+      [363161, 5678976.6],
+      [362933.5, 5679025.3],
+      [362924.6, 5679016]
+    ],
+    "angle": 167.9,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-43",
+    "field": "winterfeld",
+    "corners": [
+      [363207.6, 5679153.1],
+      [363304.4, 5678937.1],
+      [363409.1, 5678984],
+      [363304, 5679173.5]
+    ],
+    "angle": 114.1,
+    "strips": 7,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-44",
+    "field": "brache",
+    "corners": [
+      [363092.8, 5679128.7],
+      [363199.7, 5678890.2],
+      [363304.4, 5678937.1],
+      [363207.6, 5679153.1]
+    ],
+    "angle": 114.1,
+    "strips": 7,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-45",
+    "field": "sommerfeld",
+    "corners": [
+      [361635.2, 5678728],
+      [361683.7, 5678638.1],
+      [361789.3, 5678812.3],
+      [361768, 5678842.4],
+      [361704, 5678838.8],
+      [361640.7, 5678792]
+    ],
+    "angle": -121.2,
+    "strips": 7,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-46",
+    "field": "winterfeld",
+    "corners": [
+      [361683.7, 5678638.1],
+      [361704, 5678600.6],
+      [361784.7, 5678600],
+      [361835.7, 5678664],
+      [361826.2, 5678760],
+      [361789.3, 5678812.3]
+    ],
+    "angle": -121.2,
+    "strips": 7,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben"]
+  },
+  {
+    "id": "eigen-47",
+    "field": "brache",
+    "corners": [
+      [361514.1, 5678369.2],
+      [361672, 5678358.2],
+      [361715.9, 5678472],
+      [361711.5, 5678488.6],
+      [361515.7, 5678491.1]
+    ],
+    "angle": 179.3,
+    "strips": 8,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
+  },
+  {
+    "id": "eigen-48",
+    "field": "sommerfeld",
+    "corners": [
+      [361312.1, 5678245.5],
+      [361336.5, 5678248],
+      [361416, 5678376],
+      [361514.1, 5678369.2],
+      [361515.7, 5678491.1],
+      [361439.9, 5678492.1],
+      [361384, 5678413.3],
+      [361342.7, 5678440],
+      [361346.5, 5678493.2],
+      [361315.2, 5678493.6]
+    ],
+    "angle": 89.3,
+    "strips": 12,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-49",
+    "field": "winterfeld",
+    "corners": [
+      [361112.5, 5678312],
+      [361160, 5678229.8],
+      [361312.1, 5678245.5],
+      [361315.2, 5678493.6],
+      [361114.8, 5678496.2]
+    ],
+    "angle": 89.3,
+    "strips": 12,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-50",
+    "field": "brache",
+    "corners": [
+      [361317.2, 5678493.6],
+      [361346.5, 5678493.2],
+      [361347.3, 5678504],
+      [361514.1, 5678696],
+      [361523, 5678756.8],
+      [361320.6, 5678759.4]
+    ],
+    "angle": 89.3,
+    "strips": 12,
+    "states": [
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt",
+      "gepfluegt"
+    ]
+  },
+  {
+    "id": "eigen-51",
+    "field": "sommerfeld",
+    "corners": [
+      [361114.8, 5678496.2],
+      [361317.2, 5678493.6],
+      [361320.6, 5678759.4],
+      [361118.2, 5678761.9]
+    ],
+    "angle": 89.3,
+    "strips": 12,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-52",
+    "field": "winterfeld",
+    "corners": [
+      [361439.9, 5678492.1],
+      [361711.5, 5678488.6],
+      [361699.1, 5678536],
+      [361608, 5678563.2],
+      [361448, 5678503.4]
+    ],
+    "angle": 20.5,
+    "strips": 6,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-53",
+    "field": "brache",
+    "corners": [
+      [361324.6, 5678892.2],
+      [361500.1, 5678890],
+      [361482.3, 5678952],
+      [361423.3, 5679023.9],
+      [361325.3, 5678946.9]
+    ],
+    "angle": 179.3,
+    "strips": 8,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-54",
+    "field": "sommerfeld",
+    "corners": [
+      [361322.9, 5678759.3],
+      [361523, 5678756.8],
+      [361528.1, 5678792],
+      [361500.1, 5678890],
+      [361324.6, 5678892.2]
+    ],
+    "angle": 179.3,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-55",
+    "field": "winterfeld",
+    "corners": [
+      [361118.2, 5678761.9],
+      [361322.9, 5678759.3],
+      [361325.3, 5678946.9],
+      [361118.5, 5678789.9]
+    ],
+    "angle": 179.3,
+    "strips": 11,
+    "states": [
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben",
+      "garben"
+    ]
+  },
+  {
+    "id": "eigen-56",
+    "field": "brache",
+    "corners": [
+      [361118.7, 5678802.5],
+      [361269.1, 5678915.5],
+      [361170.1, 5679041.4],
+      [361121, 5678984]
+    ],
+    "angle": 89.3,
+    "strips": 9,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-57",
+    "field": "sommerfeld",
+    "corners": [
+      [361170.1, 5679041.4],
+      [361269.1, 5678915.5],
+      [361417, 5679031.6],
+      [361320, 5679149.8],
+      [361230.5, 5679112]
+    ],
+    "angle": 38.1,
+    "strips": 10,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-58",
+    "field": "winterfeld",
+    "corners": [
+      [361915.9, 5678312],
+      [361960, 5678224.2],
+      [362088, 5678184.2],
+      [362145.7, 5678216],
+      [362088, 5678346.5],
+      [361928, 5678408.2]
+    ],
+    "angle": 158.9,
+    "strips": 9,
+    "states": ["garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben", "garben"]
+  },
+  {
+    "id": "eigen-59",
+    "field": "brache",
+    "corners": [
+      [363075, 5678069],
+      [363245.5, 5678030.5],
+      [363125, 5678290.3]
+    ],
+    "angle": 114.9,
+    "strips": 8,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
+  },
+  {
+    "id": "eigen-60",
+    "field": "sommerfeld",
+    "corners": [
+      [362913.9, 5678149.1],
+      [362920, 5678104],
+      [363075, 5678069],
+      [363124.6, 5678291.1],
+      [363016, 5678253.4],
+      [362939, 5678177.2],
+      [362940, 5678150]
+    ],
+    "angle": 77.3,
+    "strips": 10,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-61",
+    "field": "winterfeld",
+    "corners": [
+      [363186.8, 5678157.1],
+      [363245.5, 5678030.5],
+      [363274.3, 5678024],
+      [363492.9, 5678125.4],
+      [363426.6, 5678268.3]
+    ],
+    "angle": 24.9,
+    "strips": 9,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-62",
+    "field": "brache",
+    "corners": [
+      [363124.6, 5678291.1],
+      [363186.8, 5678157.1],
+      [363426.6, 5678268.3],
+      [363360.3, 5678411.3],
+      [363272, 5678342.3]
+    ],
+    "angle": 24.9,
+    "strips": 9,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-63",
+    "field": "sommerfeld",
+    "corners": [
+      [363424.2, 5678273.5],
+      [363492.9, 5678125.4],
+      [363656, 5678201.1],
+      [363656, 5678381.1]
+    ],
+    "angle": 24.9,
+    "strips": 10,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-64",
+    "field": "winterfeld",
+    "corners": [
+      [363360.3, 5678411.3],
+      [363424.2, 5678273.5],
+      [363656, 5678381.1],
+      [363656, 5678402],
+      [363521.2, 5678435.2],
+      [363505.5, 5678459.5],
+      [363400, 5678442.4]
+    ],
+    "angle": 24.9,
+    "strips": 10,
+    "states": [
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln",
+      "stoppeln"
+    ]
+  },
+  {
+    "id": "eigen-65",
+    "field": "brache",
+    "corners": [
+      [361224, 5677915.1],
+      [361276.4, 5677736],
+      [361352, 5677676.5],
+      [361408.3, 5677704],
+      [361318.9, 5677896]
+    ],
+    "angle": 115,
+    "strips": 6,
+    "states": ["gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt", "gepfluegt"]
+  },
+  {
+    "id": "eigen-66",
+    "field": "sommerfeld",
+    "corners": [
+      [361539.5, 5677864],
+      [361673.6, 5677672],
+      [361749.3, 5677736],
+      [361745.7, 5677832],
+      [361672, 5677910.7],
+      [361571.4, 5677928]
+    ],
+    "angle": 124.9,
+    "strips": 9,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-67",
+    "field": "winterfeld",
+    "corners": [
+      [361819, 5677704],
+      [361896, 5677657.6],
+      [362028.5, 5677660.1],
+      [361958.7, 5677783.2]
+    ],
+    "angle": 29.6,
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-68",
+    "field": "brache",
+    "corners": [
+      [361958.7, 5677783.2],
+      [362028.5, 5677660.1],
+      [362102.2, 5677661.5],
+      [362098.4, 5677862.5]
+    ],
+    "angle": 91.1,
+    "strips": 8,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-69",
+    "field": "sommerfeld",
+    "corners": [
+      [362098.4, 5677862.5],
+      [362102.2, 5677661.5],
+      [362307.9, 5677665.4],
+      [362113.8, 5677871.2]
+    ],
+    "angle": 91.1,
+    "strips": 12,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  },
+  {
+    "id": "eigen-70",
+    "field": "winterfeld",
+    "corners": [
+      [362215.4, 5677763.5],
+      [362307.9, 5677665.4],
+      [362384.4, 5677666.8],
+      [362381.7, 5677809.1],
+      [362373, 5677812.3]
+    ],
+    "angle": 17.2,
+    "strips": 8,
+    "states": ["stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln", "stoppeln"]
+  },
+  {
+    "id": "eigen-71",
+    "field": "brache",
+    "corners": [
+      [362113.8, 5677871.2],
+      [362215.4, 5677763.5],
+      [362373, 5677812.3],
+      [362152, 5677892.9]
+    ],
+    "angle": 17.2,
+    "strips": 8,
+    "states": ["unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut", "unkraut"]
+  },
+  {
+    "id": "eigen-72",
+    "field": "sommerfeld",
+    "corners": [
+      [362381.7, 5677809.1],
+      [362384.4, 5677666.8],
+      [362662.9, 5677672],
+      [362665.4, 5677736],
+      [362600, 5677790.4],
+      [362440, 5677787.8]
+    ],
+    "angle": 1.1,
+    "strips": 8,
+    "states": ["reif", "reif", "reif", "reif", "reif", "reif", "reif", "reif"]
+  }
+]

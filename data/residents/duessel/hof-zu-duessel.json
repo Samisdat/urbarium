@@ -1,0 +1,409 @@
+{
+  "id": "hof-zu-duessel",
+  "byname": "der Meier",
+  "married": 1295,
+  "residents": [
+    {
+      "id": "hof-zu-duessel-1",
+      "name": "Eberhard",
+      "sex": "mann",
+      "born": 1267,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-zu-duessel-2",
+      "traits": ["schmaechtig", "ortskundig"],
+      "tales": [
+        {
+          "topic": "geister",
+          "text": "b"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-2",
+      "name": "Walburga",
+      "sex": "frau",
+      "born": 1276,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-zu-duessel-1",
+      "origin": "Schöller",
+      "traits": ["schwimmt", "kann-mit-tieren"],
+      "tales": [
+        {
+          "topic": "heilige",
+          "text": "a"
+        },
+        {
+          "topic": "schlechte-ehe",
+          "text": "a"
+        },
+        {
+          "topic": "erbe",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-3",
+      "name": "Alverad",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-2",
+      "traits": ["neugierig"],
+      "tales": [
+        {
+          "topic": "husten",
+          "text": "a"
+        },
+        {
+          "topic": "koennen",
+          "text": "4"
+        },
+        {
+          "topic": "bachspiel",
+          "text": "3"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-5",
+      "name": "Matthias",
+      "sex": "mann",
+      "born": 1301,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-3",
+      "traits": ["rothaarig"],
+      "tales": [
+        {
+          "topic": "erntefest",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-6",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "role": "kind",
+      "godparent": "hof-hintergasse-2",
+      "traits": ["lacht-viel"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "6"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g1",
+      "name": "Pilgrim",
+      "sex": "mann",
+      "born": 1281,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["muerrisch", "gleichgueltig"],
+      "tales": [
+        {
+          "topic": "wettstreit",
+          "text": "a",
+          "other": "pfarrhof-g1"
+        },
+        {
+          "topic": "lohn",
+          "text": "a"
+        },
+        {
+          "topic": "besitz",
+          "text": "b"
+        },
+        {
+          "topic": "weggezogen",
+          "text": "c"
+        }
+      ],
+      "event": {
+        "id": "graf-adolf",
+        "text": "2"
+      }
+    },
+    {
+      "id": "hof-zu-duessel-g2",
+      "name": "Jakob",
+      "sex": "mann",
+      "born": 1282,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Wülfrath",
+      "traits": ["laut", "ordnungsliebend", "streitlustig"],
+      "tales": [
+        {
+          "topic": "martini",
+          "text": "b"
+        },
+        {
+          "topic": "hochzeit",
+          "text": "d"
+        }
+      ],
+      "event": {
+        "id": "falscher-kaiser",
+        "text": "3"
+      }
+    },
+    {
+      "id": "hof-zu-duessel-g3",
+      "name": "Rutger",
+      "sex": "mann",
+      "born": 1277,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["ausdauernd", "eifersuechtig", "zaehlt-alles"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "c"
+        },
+        {
+          "topic": "lohn",
+          "text": "1"
+        },
+        {
+          "topic": "besitz",
+          "text": "a"
+        },
+        {
+          "topic": "kegeln",
+          "text": "a"
+        },
+        {
+          "topic": "tanz",
+          "text": "1",
+          "other": "kotten-ost-2-2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g4",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1285,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Wülfrath",
+      "traits": ["frech", "eitel", "rothaarig"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "b"
+        },
+        {
+          "topic": "beeren",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g5",
+      "name": "Herbord",
+      "sex": "mann",
+      "born": 1277,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["hoert-gut", "waehlerisch-beim-essen"],
+      "tales": [
+        {
+          "topic": "verliebt",
+          "text": "1",
+          "other": "hof-nordwest-g2"
+        },
+        {
+          "topic": "buchstaben",
+          "text": "1"
+        },
+        {
+          "topic": "feuer",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1288,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Schöller",
+      "traits": ["friedfertig", "laut", "zaehlt-alles"],
+      "tales": [
+        {
+          "topic": "fasten",
+          "text": "a"
+        },
+        {
+          "topic": "buchstaben",
+          "text": "a"
+        },
+        {
+          "topic": "bachspiel",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "flandern",
+        "text": "1"
+      }
+    },
+    {
+      "id": "hof-zu-duessel-g7",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1280,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "traits": ["sammelt-dinge", "leichtsinnig"],
+      "tales": [
+        {
+          "topic": "wilderei",
+          "text": "1"
+        },
+        {
+          "topic": "unfall",
+          "text": "2"
+        },
+        {
+          "topic": "wuerfeln",
+          "text": "1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g8",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1285,
+      "parents": [],
+      "role": "magd",
+      "origin": "Schöller",
+      "traits": ["ungeduldig", "aengstlich"],
+      "tales": [
+        {
+          "topic": "dienst",
+          "text": "3"
+        },
+        {
+          "topic": "vorbild",
+          "text": "1",
+          "other": "haus-duessel-g1"
+        },
+        {
+          "topic": "koennen",
+          "text": "b"
+        },
+        {
+          "topic": "musik",
+          "text": "1"
+        }
+      ],
+      "event": {
+        "id": "koenig-vor-koeln",
+        "text": "1"
+      }
+    },
+    {
+      "id": "hof-zu-duessel-g9",
+      "name": "Berta",
+      "sex": "frau",
+      "born": 1265,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "traits": ["vergisst-nichts", "eigensinnig", "ortskundig"],
+      "tales": [
+        {
+          "topic": "koennen",
+          "text": "c"
+        },
+        {
+          "topic": "lohn",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-zu-duessel-g10",
+      "name": "Delye",
+      "sex": "frau",
+      "born": 1268,
+      "parents": [],
+      "role": "magd",
+      "origin": "Mettmann",
+      "traits": ["neidisch", "rechnet-gut", "auffallend-gross"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "a"
+        },
+        {
+          "topic": "heilkunde",
+          "text": "a"
+        },
+        {
+          "topic": "korb",
+          "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "komet",
+        "text": "2"
+      }
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-zu-duessel-4",
+      "name": "Ida",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["hof-zu-duessel-1", "hof-zu-duessel-2"],
+      "died": 1301
+    }
+  ]
+}

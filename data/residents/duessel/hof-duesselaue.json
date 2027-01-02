@@ -1,0 +1,182 @@
+{
+  "id": "hof-duesselaue",
+  "byname": "jenseits der Düssel",
+  "married": 1291,
+  "residents": [
+    {
+      "id": "hof-duesselaue-1",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1262,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-duesselaue-2",
+      "traits": ["spoettisch", "kraenklich", "eitel"],
+      "tales": [
+        {
+          "topic": "kirchweih",
+          "text": "b"
+        },
+        {
+          "topic": "zeichen",
+          "text": "b"
+        },
+        {
+          "topic": "nachbarhilfe",
+          "text": "a",
+          "other": "hof-zu-duessel-1"
+        },
+        {
+          "topic": "tanz",
+          "text": "b"
+        },
+        {
+          "topic": "unwetter",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-duesselaue-2",
+      "name": "Adelheid",
+      "sex": "frau",
+      "born": 1274,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-duesselaue-1",
+      "sibling": "kotten-bach-1",
+      "traits": ["fromm", "gutglaeubig"],
+      "tales": [
+        {
+          "topic": "fastnacht",
+          "text": "b"
+        },
+        {
+          "topic": "pilger-traum",
+          "text": "a"
+        },
+        {
+          "topic": "tierstreit",
+          "text": "a",
+          "other": "hof-nordwest-1"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "d"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-duesselaue-4",
+      "name": "Thomas",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g5",
+      "traits": ["sommersprossig", "flink"],
+      "tales": [
+        {
+          "topic": "narbe",
+          "text": "1"
+        },
+        {
+          "topic": "markt",
+          "text": "b"
+        },
+        {
+          "topic": "tanz",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-duesselaue-5",
+      "name": "Anton",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-1",
+      "traits": ["waehlerisch-beim-essen"],
+      "tales": [
+        {
+          "topic": "fieber",
+          "text": "3"
+        },
+        {
+          "topic": "streich",
+          "text": "5"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-duesselaue-6",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-2",
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "husten",
+          "text": "3"
+        },
+        {
+          "topic": "schlaf",
+          "text": "6"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-2-4",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "knecht",
+      "traits": ["friedfertig", "spricht-mit-tieren"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "a"
+        },
+        {
+          "topic": "verliebt",
+          "text": "c"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "c"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-duesselaue-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1292,
+      "parents": ["hof-duesselaue-1", "hof-duesselaue-2"],
+      "died": 1292
+    }
+  ]
+}

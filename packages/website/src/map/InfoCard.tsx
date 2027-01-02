@@ -1,12 +1,24 @@
 import { styled } from '@linaria/react';
-import { useEffect, useRef } from 'react';
+import { createContext, useContext, useEffect, useRef } from 'react';
 
 import { Initial } from './Initial.tsx';
 
 import type { KeyboardEvent, ReactNode } from 'react';
 
 export interface Selection {
-    kind: 'place' | 'line' | 'person' | 'family';
+    kind:
+        | 'place'
+        | 'line'
+        | 'person'
+        | 'family'
+        | 'field'
+        | 'thing'
+        | 'part'
+        | 'village'
+        | 'entry'
+        | 'land'
+        | 'resident'
+        | 'book';
     id: string;
 }
 
@@ -66,13 +78,22 @@ const Card = styled.dialog`
         margin: 0 0 0.6rem;
     }
 
+    h3 {
+        margin: 1rem 0 0.35rem;
+        color: var(--ink-madder);
+        font:
+            400 1.2rem/1.2 'Uncial Antiqua',
+            Georgia,
+            serif;
+    }
+
     small {
         display: block;
         font-size: 1rem;
     }
 `;
 
-const Close = styled.button`
+export const Close = styled.button`
     flex: none;
     width: 44px;
     height: 44px;
@@ -94,6 +115,27 @@ const Close = styled.button`
     }
 `;
 
+const Back = styled.button`
+    min-height: 44px;
+    margin: -0.5rem 0 0.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-link);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 3px solid var(--ink-lapis);
+        outline-offset: 2px;
+    }
+`;
+
+/** Opens the card from before, or undefined on the first one. */
+export const BackContext = createContext<(() => void) | undefined>(undefined);
+
 interface InfoCardProps {
     name: string;
     onClose: () => void;
@@ -102,6 +144,7 @@ interface InfoCardProps {
 
 /** Lies over the list and tells about the selected thing. The map stays usable, so it is not modal. */
 export function InfoCard({ name, onClose, children }: InfoCardProps) {
+    const onBack = useContext(BackContext);
     const heading = useRef<HTMLHeadingElement>(null);
     useEffect(() => {
         heading.current?.focus({ preventScroll: true });
@@ -115,6 +158,14 @@ export function InfoCard({ name, onClose, children }: InfoCardProps) {
             onKeyDown={onKeyDown}
             open
         >
+            {onBack !== undefined && (
+                <Back
+                    onClick={onBack}
+                    type="button"
+                >
+                    ← Zurück
+                </Back>
+            )}
             <header>
                 <Initial name={name} />
                 <h2

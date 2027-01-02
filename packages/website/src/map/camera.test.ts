@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cameraAt, fromHash, intersect, toHash, toWorld, visibleBounds } from './camera.ts';
+import { cameraAt, fromHash, toHash, toWorld, visibleBounds } from './camera.ts';
 
 const phone = { width: 390, height: 500 };
 const farm = { east: 364_429, north: 5_680_777 };
@@ -37,16 +37,5 @@ describe('camera', () => {
     it('pulls a far away link back onto the map', () => {
         const camera = fromHash('#0,0,1000', phone);
         expect(camera?.scale).toBe(1 / 160);
-    });
-
-    it('finds no shared area for separate bounds', () => {
-        const a = { west: 0, east: 1, south: 0, north: 1 };
-        expect(intersect(a, { west: 2, east: 3, south: 0, north: 1 })).toBeUndefined();
-        expect(intersect(a, { west: 0.5, east: 3, south: -1, north: 0.5 })).toEqual({
-            west: 0.5,
-            east: 1,
-            south: 0,
-            north: 0.5,
-        });
     });
 });

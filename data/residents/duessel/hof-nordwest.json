@@ -1,0 +1,194 @@
+{
+  "id": "hof-nordwest",
+  "byname": "von der Westgasse",
+  "married": 1292,
+  "residents": [
+    {
+      "id": "hof-nordwest-1",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1266,
+      "parents": ["hof-nordwest-3"],
+      "role": "mann",
+      "spouse": "hof-nordwest-2",
+      "traits": ["ausdauernd", "aberglaeubisch", "neugierig"],
+      "tales": [
+        {
+          "topic": "martini",
+          "text": "a"
+        },
+        {
+          "topic": "handdienst",
+          "text": "a"
+        },
+        {
+          "topic": "koeln",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "1"
+      }
+    },
+    {
+      "id": "hof-nordwest-2",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1272,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-nordwest-1",
+      "origin": "Mettmann",
+      "traits": ["handelt-gern", "verschwiegen"],
+      "tales": [
+        {
+          "topic": "zeichen",
+          "text": "a"
+        },
+        {
+          "topic": "geister",
+          "text": "a"
+        },
+        {
+          "topic": "feuer",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-nordwest-3",
+      "name": "Hadwig",
+      "sex": "frau",
+      "born": 1238,
+      "parents": [],
+      "role": "alt",
+      "traits": ["vergesslich", "nachtragend"],
+      "tales": [
+        {
+          "topic": "altes-schweigen",
+          "text": "a",
+          "other": "kotten-ost-2-3"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "falscher-kaiser",
+        "text": "1"
+      }
+    },
+    {
+      "id": "hof-nordwest-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1299,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-g1",
+      "traits": ["froehlich"],
+      "tales": [
+        {
+          "topic": "beeren",
+          "text": "a"
+        },
+        {
+          "topic": "spielzeug",
+          "text": "2"
+        },
+        {
+          "topic": "streich",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-nordwest-g1",
+      "name": "Engelbert",
+      "sex": "mann",
+      "born": 1286,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["schuechtern", "verschwiegen"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "b"
+        },
+        {
+          "topic": "erntefest",
+          "text": "a"
+        },
+        {
+          "topic": "pferd",
+          "text": "b"
+        },
+        {
+          "topic": "kegeln",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-nordwest-g2",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1281,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "traits": ["handelt-gern", "muerrisch", "mutig"],
+      "tales": [
+        {
+          "topic": "markt",
+          "text": "a"
+        },
+        {
+          "topic": "vogel",
+          "text": "b"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "c"
+        }
+      ],
+      "event": {
+        "id": "nasser-sommer",
+        "text": "1"
+      }
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "hof-nordwest-4",
+      "name": "Segard",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1293
+    },
+    {
+      "id": "hof-nordwest-5",
+      "name": "Daniel",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1300
+    },
+    {
+      "id": "hof-nordwest-7",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["hof-nordwest-1", "hof-nordwest-2"],
+      "died": 1302
+    }
+  ]
+}

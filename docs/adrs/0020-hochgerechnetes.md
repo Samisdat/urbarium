@@ -83,6 +83,17 @@ als Ganzes, nicht jede Stelle.
 - Die 110 Einzelhöfe von 1846 sind ein ähnlicher Fall und könnten später
   denselben Vermerk bekommen.
 
+## Stand
+
+Seit dem 31.12.2026 stehen Mühle, Schmiede und Kalkofen in der Szene von Düssel.
+Bastian hat das mit dem Vermerk „hochgerechnet“ freigegeben. Abweichungen vom
+Entwurf oben:
+
+- Die Glieder in `data/projections` haben je einen Satz und Quellen. Zahlen und
+  Prozente fehlen noch.
+- Dazu kommt ein viertes Glied: warum das Ding so aussieht.
+- Die Stellen sind von Hand gesetzt, ein Skript gibt es noch nicht.
+
 ## Offen
 
 - Wie Hochgerechnetes auf der Karte aussieht. Der Schalter „Nur Belegtes

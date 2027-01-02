@@ -14,7 +14,18 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `trade` | Was eine Quelle über Handel sagt, ohne Route (ADR 0028) |
 | `houses` | Häuser in der Stadt, eine Datei je Viertel (ADR 0033) |
 | `places`, `lines`, `areas`, `farms` | Was auf der Karte liegt oder das Modell braucht |
+| `scenes` | Dörfer mit allen Häusern, Zäunen und Wegen für Luftbild, Schrägsicht und Plan ([Schritt 19](../docs/steps/19-szene.md)) |
+| `furlongs` | Ackerbündel und Streifen, gerechnet ([Schritt 18](../docs/steps/18-landnutzung.md)) |
+| `residents` | Erfundene Bewohner je Hof, einmal gewürfelt ([ADR 0039](../docs/adrs/0039-bewohner.md)) |
+| `names.json` | Namen um 1300 (ADR 0039) |
+| `characters` | 100 Themen und 100 Eigenschaften, aus denen erfundene Bewohner gewürfelt werden ([ADR 0048](../docs/adrs/0048-charaktere.md)) |
+| `grounds` | Wald, Schläge im Niederwald und Wiesen um ein Dorf, gerechnet ([ADR 0046](../docs/adrs/0046-niederwald.md)) |
+| `deliveries` | Wer wem Korn schuldete, wenn keine Quelle die Menge nennt. Der Zahler muss sie übrig haben ([Schritt 20](../docs/steps/20-pruefung.md)) |
+| `almanac` | Wozu etwas gut war und was heute anders ist, je Absatz mit Quellen ([ADR 0045](../docs/adrs/0045-almanach.md)) |
+| `villages` | Wer in einem Dorf mit eigener Szene etwas zu sagen hatte (ADR 0045) |
+| `projections` | Was es gegeben haben muss, obwohl keine Quelle es nennt, mit Belegkette (ADR 0020) |
 | `terrain` | Wo die Karte vom heutigen Gelände abweicht und warum (ADR 0021) |
+| `fixes` | Korrekturen von Hand an dem, was ein Schritt berechnet (ADR 0038) |
 | `findings` | Was eine Quelle über die Nutzung einer Stelle sagt (ADR 0016) |
 | `rules` | Wie viel Land eine Tätigkeit braucht (ADR 0016) |
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
@@ -22,6 +33,36 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
 | `model` | Annahmen für Einwohner und Berufe im großen Quadrat ([Erklärung](../docs/modell-einwohner-und-berufe.md)) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
+
+## Berechnetes korrigieren
+
+Bäche in `lines` mit `method: baeche` schreibt das Skript bei jedem Lauf neu. Wer einen ändern will, legt eine Datei in `fixes` an, zum Beispiel `fixes/bach-beispiel.md`:
+
+```md
+---
+step: 04-baeche
+at: [362301, 5677954]
+name: Bach am Beispiel
+---
+
+Warum das so sein muss. Der Text ist Pflicht.
+```
+
+- Der Dateiname wird zum Namen der Linie.
+- `at`: eine Stelle auf dem Bach, am besten in seiner Mitte. Es gilt der nächste berechnete Bach, höchstens 100 m entfernt. Gibt es dort keinen mehr, bricht der Lauf ab und schreibt nichts.
+- `drop: true` streicht den Bach. Sonst mindestens eins von `name`, `note` und `course`.
+- `name` gilt als Behelfsbezeichnung. Steht ein alter Name in einer Quelle, kommt `nameSource` mit ihrer Kennung dazu.
+- `note`: ein Satz, der auf der Karte steht.
+- `course` ersetzt den Lauf, etwa nach der Uraufnahme:
+
+```yaml
+course:
+  ground: tal
+  sources: [uraufnahme-1846]
+  points: [[362888, 5677538], [362613, 5677855]]
+```
+
+Danach `pnpm --filter @urbarium/tiles streams` und die Kacheln neu rendern.
 
 ## Eine Nutzung eintragen
 
@@ -93,6 +134,38 @@ rights:
     mention: '1276'
 ```
 
+## Abgaben und Dienste eintragen
+
+Was ein Hof zahlen und leisten musste, steht im Kopf der Datei unter der Nennung, die es belegt (ADR 0018). Der Text der Nennung bleibt daneben stehen und wird geprüft.
+
+```yaml
+dues:
+  um 1150:
+    - { good: roggen, amount: 30, unit: scheffel }
+    - { good: eber, amount: 1, every: 2 }
+    - good: schwein
+      amount: 1
+      or: { good: geld, amount: 6, unit: pfennig }
+      from: [Rutbert in Lobeke, Hermann in Lobeke]
+      to: hetterscheidt
+services:
+  um 1150:
+    - { service: beherbergen, times: 3 }
+    - { service: fuhren, times: jederzeit, from: alle Leute des Hofs }
+```
+
+- **Ohne weitere Angabe** zahlt der Hof selbst, jedes Jahr, an den Grundherrn der Nennung.
+- `good`: geld, zehnt oder eine Ware. Die Liste steht in `packages/data/src/obligation.ts` und wächst, sobald eine Quelle eine neue nennt.
+- `amount` und `unit`: Tiere, Eier und Schüsseln zählen ohne Einheit. `brau` ist Malz für einen Brauvorgang, `pfennigwert` so viel, wie ein Pfennig kauft. Geld steht in `schilling` oder `pfennig`, ein halber Pfennig ist 0.5. Fehlt die Menge in der Quelle, fehlt sie auch hier.
+- `from`: wer zahlt. Mehrere Namen heißt, dass jeder dasselbe schuldet.
+- `to`: ein Grundherr aus `lords` oder ein Ort aus `places`.
+- `every: 2` heißt jedes zweite Jahr. `or` ist der Ersatz, den die Quelle erlaubt.
+- `instead`: was Geld ersetzt, also frondienst, hofdienst oder fisch. `for`: wofür es erhoben wird, also koenigsdienst, schiff oder hof.
+- `unsure`: `good`, `amount` oder `unit`, wenn die Lesung oder Deutung offen ist. Darauf baut keine Prüfung.
+- `service`: beherbergen, fuhren, holz-liefern, pferd-fuettern, schweinehirt-stellen oder bauen, dazu `times` im Jahr oder `jederzeit`, `amount` und `months`. Holz zählt in Wagen.
+- `per: woche` heißt jede Woche, `during` nennt die Zeit im Jahr mit den Festen der Quelle.
+- **Zahler mit eigenem Ort** stehen in der Datei ihres Orts, mit dem Hof als Empfänger. Schulden mehrere etwas gemeinsam, steht das in `from` als ein Eintrag, etwa `Kalkhoven und Einern zusammen`.
+
 ## Einen Kirchhof eintragen
 
 Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 0034). Hat die Kirche keine eigene Datei, steht er beim Dorf. Im Kopf gehört `statements: churchyard` dazu.
@@ -106,6 +179,28 @@ Ein Kirchhof ist kein eigener Ort, sondern ein Abschnitt bei seiner Kirche (ADR 
 
 - `link` ist freiwillig und führt zur ersten Quelle.
 - Bei einer Kapelle nur eintragen, wenn eine Quelle das Begräbnis dort nennt.
+
+## Patron und Kirchweih eintragen
+
+Beide sind Abschnitte bei der Kirche (ADR 0042). Hat die Kirche keine eigene Datei, stehen sie beim Dorf. Im Kopf gehört `statements: patron` dazu, bei einem bekannten Weihetag auch `statements: dedication`.
+
+```md
+## Patron
+
+- saints: maximin
+- reason: Wer den Patron nennt und wann.
+- link: https://example.org/seite-der-quelle
+
+## Kirchweih
+
+- day: 4. August
+- reason: Woher der Tag bekannt ist.
+```
+
+- `saints` ist der Name einer Datei in `data/saints`. Dort steht der Festtag, einmal für alle Kirchen.
+- Heilige mit gemeinsamem Tag teilen sich eine Datei, etwa `chrysanthus-und-daria`.
+- „Kirchweih“ nur eintragen, wenn eine Quelle den Tag der Weihe nennt. Fehlt der Abschnitt, nimmt der Build den Festtag des Patrons an.
+- Wochentag und Abstand zu Ostern rechnet der Build aus.
 
 ## Eine Straße eintragen
 
@@ -286,6 +381,8 @@ statements:
 
 - `position`, Pflicht: bau, nachfolger, ortskern, karte oder ungefaehr
 - `churchyard`, wenn es den Abschnitt „Kirchhof“ gibt: kirchhof (eine Quelle beschreibt ihn) oder pfarrkirche (nur aus dem Rang der Kirche erschlossen)
+- `patron`, wenn es den Abschnitt „Patron“ gibt: zeitgenoessisch (eine Quelle bis 1350 nennt ihn) oder spaeter
+- `dedication`, wenn es den Abschnitt „Kirchweih“ gibt: inschrift
 - `residents`, wenn es den Abschnitt gibt: gezaehlt, abgeleitet, geschaetzt oder angenommen (dann `sources: []`)
 - `existence` und `lord`, freiwillig: Nennungen, die es nur indirekt sagen
 - Bei Linien steht `ground` neben `sources`: ueberrest, tal, rekonstruktion (nach Forschung), verlauf, annahme (nach dem heutigen Gelände) oder stationen (nur Orte am Weg bekannt, ADR 0027)
@@ -319,7 +416,7 @@ kind:
 
 - Möglich bei `kind`, bei `position`, `residents` und `churchyard` unter `statements` und in `properties` von Linien und Gelände.
 - `from` zählt mit, `until` nicht mehr. Eines von beiden reicht.
-- Ohne `valid` gilt die Angabe nur für die Karte von 1300.
+- Ohne `valid` gilt die Angabe nur für die Karte von 1303.
 - Endet ein Ort, bekommt seine letzte `kind` ein `until`.
 - Eine Burg, die zerstört wurde und deren Reste zu sehen blieben, wird ab diesem Jahr zur `ruine`.
 
@@ -348,6 +445,22 @@ Was die Quelle sagt.
 - `householdSize` (Personen je Haushalt) ist freiwillig, sonst gelten 5 bis 7.
 - Für einen neuen Grundherrn kommt eine Datei in `lords` dazu. Ist er eine Adelsfamilie, verweist `family` auf ihre Datei.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
+
+## Einen Steckbrief anlegen
+
+In `profiles` steht je Dorf eine Seite, bevor etwas gerechnet oder gezeichnet wird
+([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)):
+
+- `stage`: 1 ist nur diese Seite, 2 zeigt das Dorf in den Ansichten Wirtschaft und Statistik
+- `households`: Häuser nach Rang, mit Zahl und Begründung. Ab Stufe 2 in `houses` jedes mit Namen, dazu `rent` in Pfennigen, wenn eine Quelle den Zins nennt, und `lord`, wenn nicht alle denselben Herrn haben
+- `lords`: wem das Land gehört, soweit bekannt
+- `estate`: nur beim Fronhof, was er aus Dorf und Umland bekommt: Zehnt, Zins und Dienste
+- `family`: nur bei einer Burg, die Ritterfamilie aus `families`
+- `crafts`: Gewerke, höchstens so viele wie Kötter
+- `ties`: was jedes Jahr hinein- oder hinausgeht, noch ohne Rechnung
+- `open`: was offen ist, immer mit einem Vorschlag. `accepted` ist der Tag, an dem Bastian ihm zugestimmt hat
+
+`pnpm --filter @urbarium/data check` nennt dazu, wie viel Korn übrig ist und wie viel fehlt.
 
 ## Prüfen in solarsteinn
 

@@ -2,8 +2,9 @@ import matter from 'gray-matter';
 import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
-import { id as idSchema, roadMentionSchema, text } from './schema.ts';
+import { roadMentionSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
+import { id as idSchema, text } from './words.ts';
 
 import type { Mention } from './mention.ts';
 import type { Section } from './sections.ts';

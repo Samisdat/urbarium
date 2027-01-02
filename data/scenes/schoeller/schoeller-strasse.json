@@ -1,0 +1,220 @@
+{
+  "id": "schoeller-strasse",
+  "name": "Hof an der Straße",
+  "kind": "hof",
+  "by": "los",
+  "rank": "bauer",
+  "landscape": "niederberg",
+  "reason": "Stelle frei angenommen. Sechs Haushalte sind nach der Uraufnahme geschätzt, belegt ist die Zahl nicht.",
+  "team": ["schoeller-sued", "pfarrhof-schoeller"],
+  "things": [
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [362559, 5678911.5],
+        [362559, 5678922.5],
+        [362558.5, 5678928],
+        [362557, 5678934]
+      ],
+      "width": 2
+    },
+    {
+      "id": "zaun-1",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "line": [
+        [362556.6, 5678922.5],
+        [362541, 5678922.5],
+        [362540.6, 5678949],
+        [362571, 5678949.4],
+        [362571, 5678922.5],
+        [362561.4, 5678922.5]
+      ],
+      "width": 0.3,
+      "height": 1.1
+    },
+    {
+      "id": "wohnstallhaus-1",
+      "kind": "wohnstallhaus",
+      "origin": "ergaenzt",
+      "height": 2,
+      "at": [362553, 5678943],
+      "angle": 2,
+      "size": [17, 7.4],
+      "ridge": 6.9,
+      "hip": 0.6,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "scheune-1",
+      "kind": "scheune",
+      "origin": "ergaenzt",
+      "height": 1.9,
+      "at": [362565.8, 5678933.5],
+      "angle": 92,
+      "size": [9, 6.2],
+      "ridge": 5.4,
+      "hip": 0.6,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "hofplatz-1",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [362557, 5678935.6],
+      "angle": 0,
+      "size": [13, 9]
+    },
+    {
+      "id": "garten-1",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [362546.6, 5678929.4],
+      "angle": 0,
+      "size": [7.4, 7.6]
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "height": 4.5,
+      "at": [362567.3, 5678945],
+      "radius": 1.8,
+      "angle": 0
+    },
+    {
+      "id": "obstbaum-2",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "height": 4.5,
+      "at": [362567.6, 5678925.8],
+      "radius": 1.8,
+      "angle": 0
+    },
+    {
+      "id": "misthaufen-1",
+      "kind": "misthaufen",
+      "origin": "ergaenzt",
+      "height": 0.9799999999999999,
+      "at": [362560.4, 5678936.6],
+      "radius": 1.4,
+      "angle": 0
+    },
+    {
+      "id": "garbenhaufen-1",
+      "kind": "garbenhaufen",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "height": 2.2,
+      "at": [362560.6, 5678929.8],
+      "radius": 1.5,
+      "angle": 0
+    },
+    {
+      "id": "karren-1",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "height": 1.2,
+      "at": [362553.7, 5678933.2],
+      "angle": 70,
+      "size": [3, 1.7]
+    },
+    {
+      "id": "holzstapel-1",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "height": 1.1,
+      "at": [362542.8, 5678942],
+      "angle": 90,
+      "size": [3, 1]
+    },
+    {
+      "id": "bienenstand-1",
+      "kind": "bienenstand",
+      "origin": "ergaenzt",
+      "height": 0.9,
+      "at": [362544, 5678947.8],
+      "radius": 0.9,
+      "angle": 0
+    },
+    {
+      "id": "baum-1",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "height": 9,
+      "at": [362543, 5678937],
+      "radius": 3.2,
+      "angle": 0
+    },
+    {
+      "id": "schwein-1",
+      "kind": "schwein",
+      "origin": "ergaenzt",
+      "height": 0.7,
+      "at": [362560.7, 5678925.7],
+      "angle": 247.8,
+      "size": [1.1, 0.396]
+    },
+    {
+      "id": "huhn-1",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362554.7, 5678931.5],
+      "radius": 0.2,
+      "angle": 187.6
+    },
+    {
+      "id": "huhn-2",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362555.9, 5678927.8],
+      "radius": 0.2,
+      "angle": 233.5
+    },
+    {
+      "id": "huhn-3",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362554.5, 5678930.2],
+      "radius": 0.2,
+      "angle": 52.1
+    },
+    {
+      "id": "huhn-4",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362554.9, 5678932.6],
+      "radius": 0.2,
+      "angle": 235.5
+    },
+    {
+      "id": "huhn-5",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362558.8, 5678933.8],
+      "radius": 0.2,
+      "angle": 165
+    },
+    {
+      "id": "huhn-6",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [362555.6, 5678933],
+      "radius": 0.2,
+      "angle": 162.2
+    }
+  ]
+}

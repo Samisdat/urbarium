@@ -6,7 +6,19 @@ import { fileURLToPath } from 'node:url';
 
 import { EXTENT } from '@urbarium/grid';
 
-import { allJobs, CAPABILITIES, checksums, fetchJob, heightBlocks, mapLayer, request } from '../src/download.ts';
+import {
+    allJobs,
+    CAPABILITIES,
+    checksums,
+    fetchJob,
+    HEIGHT_CELL,
+    heightBlocks,
+    mapJob,
+    mapLayer,
+    request,
+    sheetArea,
+    sheetBlocks,
+} from '../src/download.ts';
 import { joinHeights } from '../src/mosaic.ts';
 import { cutSoil, packSoil, SOIL_URL } from '../src/soil.ts';
 
@@ -82,14 +94,46 @@ async function fetchSoil(): Promise<void> {
     say(`Fertig: ${target} (${(statSync(target).size / 1e6).toFixed(1)} MB)\n`);
 }
 
+const askLayer = async () => {
+    const layer = mapLayer(Buffer.from(await request(CAPABILITIES, net)).toString('utf8'));
+    say(`Kartenebene: ${layer}\n`);
+    return layer;
+};
+
+/** One sheet in one archive: heights at 10 m as a single picture, and the map of 1846. */
+async function fetchSheet(name: string): Promise<void> {
+    const area = sheetArea(name);
+    const { heights, maps } = sheetBlocks(area);
+    const layer = await askLayer();
+    const mapJobs = maps.map(block => mapJob(block, layer));
+    await fetchAll(
+        'Höhen',
+        heights.map(({ job }) => job)
+    );
+    await fetchAll('Uraufnahme', mapJobs);
+
+    const picture = `heights-${name}.png`;
+    const files = heights.map(({ bounds, job }) => ({ bounds, file: join(FOLDER, job.file) }));
+    writeFileSync(join(FOLDER, picture), await joinHeights(files, area, HEIGHT_CELL));
+    const sums = `SHA256SUMS-${name}`;
+    writeFileSync(join(FOLDER, sums), checksums([...heights.map(({ job }) => job), ...mapJobs], FOLDER));
+    const archive = `blatt-${name}.tar.gz`;
+    const env = { ...process.env, COPYFILE_DISABLE: '1' };
+    const inside = [picture, sums, ...mapJobs.map(({ file }) => file)];
+    execFileSync('tar', ['-czf', archive, ...inside], { cwd: FOLDER, env });
+    say(`Fertig: ${join(FOLDER, archive)} (${(statSync(join(FOLDER, archive)).size / 1e6).toFixed(1)} MB)\n`);
+}
+
 const mode = process.argv[2] ?? 'alles';
-if (!['alles', 'boden', 'hoehen', 'probe'].includes(mode)) {
-    throw new Error(`Unbekannt: ${mode}. Möglich sind probe, hoehen und boden.`);
+if (!['alles', 'blatt', 'boden', 'hoehen', 'probe'].includes(mode)) {
+    throw new Error(`Unbekannt: ${mode}. Möglich sind probe, blatt, hoehen und boden.`);
 }
 mkdirSync(FOLDER, { recursive: true });
 
 if (mode === 'boden') {
     await fetchSoil();
+} else if (mode === 'blatt') {
+    await fetchSheet(process.argv[3] ?? '');
 } else if (mode === 'hoehen') {
     const blocks = heightBlocks();
     const [first, ...rest] = blocks;
@@ -106,9 +150,7 @@ if (mode === 'boden') {
     writeFileSync(target, await joinHeights(blocks.map(fileOf), EXTENT));
     say(`Fertig: ${target}\n`);
 } else {
-    const layer = mapLayer(Buffer.from(await request(CAPABILITIES, net)).toString('utf8'));
-    say(`Kartenebene: ${layer}\n`);
-    const { heights, maps } = allJobs(layer);
+    const { heights, maps } = allJobs(await askLayer());
     if (mode === 'probe') {
         await fetchAll('Höhen', heights.slice(0, 1));
         await fetchAll('Uraufnahme', maps.slice(0, 1));

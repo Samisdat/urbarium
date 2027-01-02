@@ -7,7 +7,8 @@ Aus den Daten wird eine Liste von Dingen mit Ort, Maßen und Herkunft. Luftbild,
 | Art | Rechnen. Gleiche Eingaben ergeben gleiche Dateien. |
 | Gebiet | Je Blatt von 10 × 10 km |
 | Braucht | alle Schritte von [01](01-gelaende.md) bis [18](18-landnutzung.md) |
-| Ergebnis | Eine Teilszene je Hof, Burg, Kirche und Dorf. Das Format ist noch offen. |
+| Ergebnis | Eine Teilszene je Hof, Burg, Kirche und Dorf in `data/scenes` |
+| Stand | Fertig für die Dörfer Düssel und Schöller. Der Rest des Urblatts fehlt. |
 
 ## Was in der Szene steht
 
@@ -16,10 +17,93 @@ lassen. Zum Beispiel: Haus, Stelle, 16 × 7,5 m, First 7 m, Stroh, ergänzt.
 
 | Ansicht | Was sie aus den Daten macht |
 | --- | --- |
-| 3D | Körper auf dem Gelände |
+| Schrägsicht in 3D | Körper auf dem Gelände |
 | Luftbild | dieselben Körper von oben, mit Schatten |
 | Plan | Umrisse von oben wie in einem Grabungsbericht, das heutige Dorf blass darunter |
 | Karte | eigene Zeichen an denselben Stellen, nicht aus der Szene abgeleitet |
+
+Nur der Plan zeigt bei Gebäuden, was belegt und was erfunden ist. Luftbild und
+Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
+
+## Stand: Düssel
+
+| Datei | Inhalt |
+| --- | --- |
+| `data/scenes/duessel.json` | Name, Mitte, Rand, Tag und die Stellen der Höfe |
+| `data/scenes/duessel/*.json` | je Teil eine Datei mit allen Dingen, ihrer Herkunft und dem Grund |
+
+- **Von Hand** (`by: hand`): Kirche, Hof zu Düssel, das Haus der Herren von Düssel darauf,
+  Pfarrhof, Wege und Bäche.
+- **Nach Regeln gewürfelt** (`by: los`): die übrigen zehn Höfe. Das Los hängt nur
+  am Namen des Hofs, ein neuer Nachbar ändert also keinen anderen.
+- `pnpm --filter @urbarium/scene draw` zeichnet Höfe, die noch keine Datei haben.
+  Mit einem Namen dahinter wird genau dieser Hof neu gezeichnet.
+- `pnpm --filter @urbarium/tiles aerial` rechnet daraus das Luftbild. Es braucht
+  einen C++-Compiler. Ein Test wird rot, wenn Bild und Szene nicht zusammenpassen.
+- Schrägsicht und Plan entstehen erst im Browser aus derselben Szene. Der Boden der
+  Schrägsicht ist das Luftbild ohne Häuser und Bäume, so zeigen beide dieselben Felder.
+
+Die Tests prüfen: Nichts liegt auf etwas anderem, jeder Hof hat einen Zugang zum
+Weg, Steinhäuser gibt es nur bei Kirche, Fronhof und Rittersitz, Belegtes nennt seine Quelle,
+Werkstätten sind als hochgerechnet markiert, und Feuer steht weit weg von Strohdächern.
+
+Noch nicht gemacht:
+
+- Wald und einzelne Bäume draußen legt noch das Luftbild selbst fest. Sie stehen
+  nicht als Dinge in der Szene, und der Plan zeigt sie nicht. Die Felder stehen in
+  `data/furlongs` ([Schritt 18](18-landnutzung.md)).
+- Das heutige Dorf blass im Plan. Dafür fehlen die Gebäudedaten des Landes.
+- Nummern an den belegten Personen. Sie stehen nur in der Liste.
+
+### Schöller, das zweite Dorf
+
+Gebaut am 1.1.2027 mit denselben Regeln. Sechs Haushalte hat Bastian gewählt, in den Daten stehen 4 bis 7.
+
+| Teil | Wie sicher | Grundlage |
+| --- | --- | --- |
+| Bergfried | belegt, Maße angenommen | Der Turm steht noch. KuLaDig, Clemen 1894, S. 255 |
+| Ringmauer | erschlossen | Clemen: Der Turm saß in einer Ecke einer fast quadratischen Mauer. Welche Ecke, ist angenommen |
+| Kirchturm | belegt, Maße angenommen | 12. Jahrhundert, fünf Geschosse. Clemen 1894, S. 254 |
+| Langhaus | erschlossen | Wikipedia nennt es höchstwahrscheinlich romanisch, Clemen setzt es ins 18. Jahrhundert |
+| Straßen, Bach | erschlossen | von heute abgelesen, TopPlusOpen |
+| Haupthaus, Ställe, Höfe, Felder, Herden | ergänzt | frei angenommen |
+
+- **Kein Graben,** denn keine gelesene Quelle nennt einen.
+- **Keine Mühle.** Die Schöller Mühle ist erst 1688 genannt ([KuLaDig](https://www.kuladig.de/Objektansicht/KLD-298055)).
+- **Korn:** Rund 59 ha in drei Feldern. Burg 135 %, Bauern und Pfarrer 106 bis 115 %, Kötter 31 bis 35 %
+  des Bedarfs, ähnlich wie in Düssel.
+- **Südlich und östlich** liegen heute Steinbrüche. Die Höhen dort sind geschätzt.
+
+### Das Vieh
+
+Die Tiere des Dorfs weiden in drei Herden, jede mit einem Hirten. Wie viele es sind,
+folgt aus dem Rang der Höfe ([Schritt 18](18-landnutzung.md)). Was auf den Hofplätzen
+steht, zählt mit.
+
+| Herde | Tiere | Ort am 12. August | Warum dort |
+| --- | --- | --- | --- |
+| Kühe | 23 | Wiese östlich der Düssel | Das Heu ist eingebracht, das Gras wächst nach |
+| Schafe | 90 | Brache im Norden | Sie fressen Unkraut und düngen |
+| Schweine | 41 | am Wald im Nordwesten | Auf Wiesen wühlen sie zu viel, Eicheln gibt es erst im Herbst |
+
+- Die Orte stehen von Hand in `herds` in `data/scenes/duessel.json`.
+  `pnpm --filter @urbarium/scene draw` legt die Herde einmal aus. Ändert sich ein Hof,
+  wird ein Test rot. Dann die Datei der Herde löschen und neu zeichnen.
+- Keine Herde steht im stehenden Korn, auch das prüft ein Test.
+- Die zufälligen Tiere, die das Luftbild früher auf die Weide streute, sind weg.
+- **Stoppeln:** Das Roggenfeld liegt fast ganz außerhalb des Bilds, deshalb weidet dort
+  niemand.
+- **Fehlt noch:** Pferde und Gänse außerhalb der Höfe, das Vieh des Einzelhofs, Hunde
+  und der Pferch auf der Brache.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Fronhöfe stellten zum Hüten eigene Leute ab, später gab es Dorfhirten je Tierart. Vieh kam auf Wiesen, Weiden und Brache, sein Dung war geschätzt. Schweine gingen morgens in den Laubwald. Ohne Jahrhundert | [Mittelalter-Lexikon, Hirt](https://www.mittelalter-lexikon.de/wiki/Hirt) | Zusammenfassung |
+| Dorfherden weideten unter Gemeindehirten auch auf den Wiesen, Schweine durften dort nicht hin. Mittelalter und frühe Neuzeit | [Naturschutz und Landschaftsplanung 2020](https://www.nul-online.de/magazin/e-paper-archiv/article-1594854-202007/mittelalterlich-fruehneuzeitliche-beweidung-der-wiesen-mitteleuropas-.html) | nur Suchtreffer |
+| Rinder in Höxter im 12. Jahrhundert: 94 bis 107 cm hoch, für die Zeit eher klein | [Archäologische Informationen](https://journals.ub.uni-heidelberg.de/index.php/arch-inf/article/download/15759/9627) | nur Suchtreffer |
+| Schweine: 65 bis 75 cm hoch, im Aussehen dem Wildschwein nah | [Burg Vechta](http://www.mittelalter-zentrum.eu/PDF/knochenfunde.pdf) | nur Suchtreffer |
+
+Ob Düssel 1303 schon gemeinsame Hirten hatte, ist angenommen.
 
 ## Der Plan
 
@@ -47,12 +131,12 @@ Grabungsberichten.
 - **Ohne Nummer:** Die Person ist belegt, ihre Stelle ist unbekannt. Sie steht nur
   in der Liste, nie an einem ergänzten Haus.
 - **Immer mit Jahr.** Personen aus anderer Zeit sind erlaubt, das Jahr zeigt den
-  Abstand zu 1300.
+  Abstand zu 1303.
 - **Erfundene Bewohner** (ADR 0039) stehen nicht in dieser Liste.
 
 ### Probe: Dorf Düssel
 
-![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Neun angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
+![Schematischer Plan von Düssel um 1300. In der Mitte die Kirche St. Maximin mit rundem Kirchhof, östlich davon der Hof zu Düssel mit einem Graben und einem Speicher aus Stein. Sieben angenommene Höfe und der Pfarrhof liegen an den Wegen, Nachbarn teilen sich eine Zaunlinie. Eine Mühle an der Düssel und eine Schmiede am Holzer Bach sind hochgerechnet. Darunter stehen Legende und fünf Einträge zu belegten Personen.](plan-duessel.svg)
 
 | Person | Jahr | Quelle | Gelesen |
 | --- | --- | --- | --- |
@@ -62,8 +146,9 @@ Grabungsberichten.
 | Gerhard „aufm Eigen“, gibt vier Malter Getreide an den Hof Kalkofen | Nachtrag im Urbar des 12. Jh. | Buhlmann, [Der Hof Galp](http://www.michael-buhlmann.de/PDF_Texte/mbhp_bgw21_pdf.pdf), S. 9. Den Ort Düssel hat Buhlmann ergänzt | Übersetzung |
 | Pfarrer und Vikar, ohne Namen | um 1300 | Liber valoris, siehe `data/places/duessel.md` | im Repo |
 
-- **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind elf
-  Haushalte, passend zu den 9 bis 13 in den Daten.
+- **Frei gewählt:** die Stellen aller Höfe und des Pfarrhofs. Es sind neun
+  Haushalte, weil der Acker kaum mehr ernährt
+  ([ADR 0044](../adrs/0044-neun-haushalte.md)). In den Daten stehen 9 bis 13.
 - **Hof zu Düssel um 1300:** ein Hof mit Graben, noch keine Burg (Entscheidung vom
   29.12.2026, #96). Der Speicher aus Stein steht in der Südwestecke, wo später die
   Herreninsel abgetrennt wurde. [KuLaDig](https://www.kuladig.de/Objektansicht/KLD-262070)
@@ -76,7 +161,9 @@ Grabungsberichten.
 - **Bäche und Wege** sind von heute abgelesen (TopPlusOpen).
 - **Kein heutiges Dorf im Bild,** weil Kartenbilder von TopPlusOpen nicht ins Repo
   gehören. Dafür braucht es die Gebäudedaten des Landes.
-- **Von Hand gezeichnet:** Die Probe kommt noch nicht aus der Szene.
+- **Von Hand gezeichnet:** Die Probe war die Vorlage. Der Plan auf der Website kommt
+  aus der Szene. Am 31.12.2026 ist die Probe an die Szene angeglichen, der Kalkofen liegt
+  außerhalb des Ausschnitts.
 
 ## Regeln
 
@@ -101,6 +188,7 @@ Erlaubt ist nur, was als Ausnahme eingetragen ist:
 | Ausnahme | Warum |
 | --- | --- |
 | Brücke, Furt und Fähre auf Wasser und Weg | Dort treffen sich beide |
+| Wehr im Bach | Es staut das Wasser für einen Graben |
 | Wassermühle und Steg am Ufer | Das Mühlrad braucht das Wasser |
 | Schiffsmühle auf dem Fluss | Sie schwimmt |
 | Baumkrone über Weg, Zaun oder Dach | Der Stamm steht daneben |
@@ -108,6 +196,12 @@ Erlaubt ist nur, was als Ausnahme eingetragen ist:
 
 `meidet` braucht es nur noch, wenn etwas mehr Abstand halten soll: Bienen vom
 Weg, der Kalkofen vom Strohdach, die Gerberei oberhalb eines Brunnens.
+
+**Gräber meiden den Kirchweg:** Neben ihm bleiben auf jeder Seite 3 m frei, vor der
+Kirchentür 5 m. Das ganze Kirchspiel geht hier zur Messe, trägt Särge und steht danach
+zusammen. Die Maße sind meine Annahme, ein Test prüft sie. Auch dass die Tür im Turm lag, ist
+angenommen. Das Luftbild zeigt genau die Gräber und den Weg aus der Szene. Bis zum
+1.1.2027 malte es eigene.
 
 - **Reihenfolge:** Festes zuerst, Füllendes zuletzt: Wasser, Gebäude, Wege,
   Zäune und Mauern, Gärten, Gräber und Bäume. Was schon liegt, hat Vorrang, und
@@ -117,7 +211,7 @@ Weg, der Kalkofen vom Strohdach, die Gerberei oberhalb eines Brunnens.
 - **Findet etwas keinen Platz, fällt es weg** und steht im Protokoll. Es wird
   nicht hineingezwängt.
 - **Gewohnheit ist kein Gesetz.** Eine Regel kann „immer“ oder „meistens“
-  sagen. Gräber liegen immer neben dem Weg, aber nur meistens nach Osten.
+  sagen. Gräber halten immer Abstand vom Weg, aber nur meistens nach Osten.
 - **Jede Regel hat eine Begründung**, mit Quelle oder als eigene Annahme, wie
   die Regeln in `data/rules`.
 
@@ -135,6 +229,30 @@ steps:
 Dass Gräber nicht auf dem Weg liegen, steht dort nicht. Es folgt aus dem
 Grundsatz. Ein einziger Test prüft ihn für alle Arten zugleich: Überdecken sich
 zwei Dinge ohne Ausnahme, bricht der Lauf ab.
+
+## Reicht das Wasser für die Mühle?
+
+Ja, wenn der Ablauf die Stufe südlich der Straße nutzt. Gerechnet mit dem Höhenraster in
+`packages/tiles/input`, alles grob.
+
+| | Wert | Grundlage |
+| --- | --- | --- |
+| Einzugsgebiet oberhalb | etwa 15 km² | aus den Höhen gerechnet |
+| Wasser im Mittel, im trockenen August | 180 und 45 l/s | Annahme, kein Messwert für Düssel gefunden |
+| Wasserstand im Burggraben | etwa 148,3 m | das Ufer liegt an der tiefsten Stelle bei 148,5 m |
+| Fallhöhe mit Ablauf bis südlich der Straße | etwa 2,5 m | vorher 1 m |
+| Leistung am Rad | im Mittel 1,5 bis 2,2 kW, im August 0,4 bis 0,6 kW | Wirkungsgrad 35 bis 50 %, Annahme |
+| Mehl für das Dorf | etwa 45 kg am Tag | Annahme |
+
+- **Der Zulauf beginnt rund 500 m vor dem Burggraben.** An der Stelle, wo er vorher abzweigte, liegt der
+  Talboden tiefer als der Graben. Ein niedriges Wehr aus Brettern hebt das Wasser dort um etwa einen halben Meter, auch das ist angenommen. Am Ende liegt er gut einen Meter tief im Boden.
+- **Belegt** sind nur Zulauf, Schütz und Mühle aus späterer Zeit. Dass Bach, Burggraben und Mühle schon
+  um 1303 so verbunden waren, ist angenommen. Bei Burg Morenhoven steht die Mühle zwischen
+  Burggraben und Bach, genannt ist sie aber erst 1381 oder 1386.
+- **Unsicher:** Die Höhen sind auf etwa 1 m genau, und südlich des Dorfs sind Steinbrüche
+  herausgerechnet.
+
+Quelle zu Morenhoven: [KuLaDig](https://www.kuladig.de/Objektansicht/O-136791-20150819-12), im Auszug gelesen.
 
 ## Baukasten je Landschaft
 
@@ -239,8 +357,9 @@ Plan**.
 
 1. **Der Rang entscheidet.** Der Kötter hat Hühner und ein Beet, der große Bauer
    Pferde und Wagen.
-2. **Ein fester Tag im Jahr.** Sonst stehen Garben neben Apfelblüten. Vorschlag:
-   Anfang September, mit reifem Obst und Stoppelfeldern.
+2. **Ein fester Tag im Jahr:** der 12. August 1303
+   ([ADR 0043](../adrs/0043-tag-im-jahr.md)). Sonst stehen Garben neben Apfelblüten.
+   Was nicht das ganze Jahr da ist, nennt seinen Zeitraum.
 3. **Nähe hat Gründe.** Der Backofen steht weg vom Strohdach, die Bienen stehen
    weg vom Weg, der Mist liegt nah am Stall.
 4. **Nicht jeder hat alles.** Jeder Hof würfelt für sich, und manches ist kaputt
@@ -336,8 +455,8 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - [ ] **Regel:** Jedes Ding nennt seine Herkunft.
 - [ ] **Regel:** Jeder Hof hat eine Landschaft und einen Rang.
 - [ ] **Regel:** Ganze Steinbauten stehen nur auf einem Fronhof oder Rittersitz. Fundamente und Keller aus Stein gibt es auch auf kleineren Höfen.
-- [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist als ergänzt gekennzeichnet.
-- [ ] **Regel:** Alles in der Szene passt zur selben Jahreszeit.
+- [ ] **Regel:** Keine Kleinigkeit steht im Plan, und jede ist in den Daten als ergänzt eingetragen.
+- [ ] **Regel:** Alles in der Szene passt zum 12. August. Was nicht das ganze Jahr da ist, nennt seinen Zeitraum.
 - [ ] **Regel:** Benachbarte Höfe haben eine gemeinsame Zaunlinie.
 - [ ] **Regel:** Im Plan passt jede Linienart zur Herkunft des Dings.
 - [ ] **Regel:** Keine belegte Person steht an einem ergänzten Haus.
@@ -357,9 +476,5 @@ Was aus der Koordinate folgt, ändert sich nur, wenn der Renderer sich ändert.
 - Regeln für Dörfer und Höfe (#101)
 - Geprüfte Anteile der Ränge und ein ausgegrabener Hof in Niederberg
 - Die Berechnung der Landschaften im Repo, bisher nur ein Entwurf
-- Regeln für die Fiktion (#95)
-- Der feste Tag im Jahr ist noch nicht entschieden
+- Die Zeiträume im Jahr und der Regler mit zehn Tagen (ADR 0043)
 - Heutige Gebäude des Landes als Eingabe für den Plan, mit Lizenz geprüft
-- Der Plan gefällt Bastian besser als „Belegt“ und „Rekonstruiert“ (29.12.2026).
-  Ob seine Linien den Schalter „Nur Belegtes zeigen“ ersetzen, muss in ADR 0022
-  entschieden werden

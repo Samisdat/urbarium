@@ -29,6 +29,8 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 | 17 | [Kleine Wege](17-kleine-wege.md) | Rechnen | je Blatt | 06, 10, 11, 13, 16 |
 | 18 | [Landnutzung](18-landnutzung.md) | Rechnen | je Blatt | 01, 02, 04, 05, 10, 11, 12, 16 |
 | 19 | [Szene](19-szene.md) | Rechnen | je Blatt | 01 bis 18 |
+| 20 | [Wirtschaft prüfen](20-pruefung.md) | Rechnen | je Blatt | 15, 18, 19 |
+| 21 | [Bewohner](21-bewohner.md) | Rechnen | je Blatt | 19, 20 |
 
 - **Rechnen** heißt: Gleiche Eingaben ergeben gleiche Dateien.
 - **Lesen** heißt: Welche Quellen in welcher Reihenfolge durchgesehen werden,
@@ -41,10 +43,11 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 1. **Nur bauen, was vorher fertig ist.** „Braucht“ nennt die Schritte, deren
    Ergebnis vorliegen muss.
 2. **Belegtes vor Ergänztem.** Bis Schritt 15 ist alles belegt, erschlossen
-   oder aus Messdaten berechnet. Lücken schließt erst Schritt 16.
+   oder aus Messdaten berechnet. Lücken schließt erst Schritt 16,
+   Menschen erfindet erst Schritt 21.
 3. **Korrekturen liegen getrennt.** Berechnetes entsteht bei jedem Lauf neu.
-   Eine Korrektur von Hand steht mit Begründung in einer eigenen Datei und
-   wird danach angewendet.
+   Eine Korrektur von Hand steht mit Begründung in einer eigenen Datei in
+   `data/fixes` und wird danach angewendet.
 4. **Die Quellenliste ist die Grenze.** Eine neue Quelle bekommt eine neue
    Fassung der Liste und löst einen neuen Lauf aus.
 5. **Nichts selbst als geprüft markieren** (ADR 0010).
@@ -67,7 +70,29 @@ dieses Vorgehen steht in [ADR 0038](../adrs/0038-karte-in-schritten.md).
 Zur Einordnung: Sind 60 geprüfte Einträge ohne Fehler, liegt die wahre
 Fehlerquote mit 95 % Sicherheit unter 5 %. Bei 20 sind es unter 14 %.
 
-Die Grenze von 3 Fehlern und die Stufen 40, 30 und 20 sind Vorschläge.
+Die Grenze von 3 Fehlern und die Stufen 40, 30 und 20 sind Vorschläge. Beim
+Bau des Skripts kamen drei Auslegungen dazu, auch sie sind Vorschläge:
+
+- **Kleinere Stichproben:** Es gilt derselbe Anteil, abgerundet. Bei 40 sind
+  2 Fehler erlaubt, bei 30 und 20 je einer, unter 20 keiner.
+- **Jede Stufe** braucht zwei weitere bestandene Blätter hintereinander.
+- **Ein neuer Lauf auf demselben Blatt** zieht neu. Sonst würde nur geprüft, was
+  beim ersten Mal schon berichtigt wurde. Er ist erst möglich, wenn das Ergebnis
+  des letzten eingetragen ist.
+
+### Ziehen
+
+```sh
+pnpm --filter @urbarium/data sample 04 360-5680   # je Blatt
+pnpm --filter @urbarium/data sample 07            # ganzes Gebiet
+```
+
+Das Skript legt in `docs/steps/runs` das Protokoll und die Liste für
+solarsteinn an und nennt den Befehl zum Prüfen. Als geprüft markiert es nichts.
+Ein Eintrag ist ein Ort, eine Hofstelle, eine Straße, ein Befund, ein Bach, ein
+Weg oder eine Waldfläche. GeoJSON kann solarsteinn nicht lesen. Was dort liegt,
+steht als Karten in einer eigenen Datei `…-stichprobe.md`. Eine Linie gehört zu dem Blatt,
+in dem ihre Mitte liegt.
 
 ## Referenzgebiete
 
@@ -84,18 +109,22 @@ Ergebnis von Kaiserswerth dient nur zum Messen, nicht zum Anpassen.
 ## Protokoll
 
 Jeder Lauf bekommt eine Datei in `docs/steps/runs`, zum Beispiel
-`04-baeche-360-5680.md`:
+`04-baeche-360-5680.md`. Das Skript für die Stichprobe legt sie an:
 
 ```md
 # Schritt 04, Blatt 360-5680
 
+- Lauf: Nummer unter allen Läufen des Schritts
+- Gebiet: 360-5680 oder gesamt
 - Datum:
 - Commit:
 - Rohdaten: Datum des Abrufs
 - Quellenliste: Fassung
 - Eingetragen, geändert, verworfen:
 - Treffer in Düssel und in Kaiserswerth:
-- Stichprobe: Startwert, geprüft, Fehler
+- Stichprobe: Startwert, gezogen
+- Geprüft: Anzahl
+- Fehler: Anzahl
 - Gesucht und nicht gefunden:
 - Offene Fragen:
 ```
@@ -105,8 +134,10 @@ Lauf dasselbe noch einmal.
 
 ## Was für alle Schritte noch fehlt
 
-- Skript, das die Stichprobe zieht
-- Ablage und Anwendung von Korrekturen. Das Skript für die Bäche schreibt heute
-  nur Vorschläge, die ich von Hand übernehme
-- Einteilung in Blätter (#84). Fein gerechnet wird bisher nur `COVERAGE`
+- Stichprobe für die Schritte 16, 18 und 19. Sie haben noch keine Einträge
+- Korrekturen für andere Schritte als die Bäche. Das Format in `data/fixes` gilt
+  für alle, angewendet wird es bisher nur in Schritt 04
+- Weitere Blätter in `packages/grid/src/finished.json`, dazu fehlen feine Höhen
+  (#85). Fein gerechnet wird bisher nur `COVERAGE`
+- Übergang von Wald und Äckern an der Grenze zweier Blätter
 - Kopie der Rohdaten in R2 (#83)

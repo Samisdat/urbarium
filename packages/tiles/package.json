@@ -8,7 +8,10 @@
     "./embroidery": "./src/embroidery/index.ts"
   },
   "scripts": {
+    "aerial": "tsx scripts/aerial.ts",
     "download": "tsx scripts/download.ts",
+    "grounds": "tsx scripts/grounds.ts",
+    "furlongs": "tsx scripts/furlongs.ts",
     "model": "tsx scripts/model.ts",
     "prototype": "tsx scripts/prototype.ts",
     "render": "tsx scripts/render.ts",
@@ -18,10 +21,12 @@
     "@resvg/resvg-js": "^2.6.2",
     "@urbarium/data": "workspace:*",
     "@urbarium/grid": "workspace:*",
+    "@urbarium/scene": "workspace:*",
     "culori": "^4.0.2",
     "d3-array": "^3.2.4",
     "d3-contour": "^4.0.2",
     "d3-delaunay": "^6.0.4",
+    "polygon-clipping": "^0.15.7",
     "sharp": "^0.35.5"
   },
   "devDependencies": {

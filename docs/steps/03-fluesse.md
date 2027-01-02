@@ -11,6 +11,8 @@ Rhein, Ruhr, Wupper und die anderen Flüsse liegen so, wie sie um 1300 vermutlic
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Straßer 1989 (`strasser-1989`) für den Rhein

@@ -1,0 +1,287 @@
+{
+  "id": "kirche",
+  "name": "Kirche St. Vitus",
+  "kind": "kirche",
+  "by": "hand",
+  "reason": "Die Kirche steht noch an derselben Stelle. Um 1300 führt sie der Liber valoris. Der Patron Vitus steht bei Wikipedia, er war auch der Patron der Abtei Corvey.",
+  "things": [
+    {
+      "id": "langhaus",
+      "kind": "langhaus",
+      "origin": "erschlossen",
+      "at": [362456.3, 5678930],
+      "angle": 0,
+      "size": [14, 8.6],
+      "height": 6.4,
+      "ridge": 9.6,
+      "hip": 0,
+      "roof": "schiefer",
+      "wall": "stein",
+      "reason": "Das Schiff ist nach Wikipedia höchstwahrscheinlich noch romanisch. Clemen setzt es 1894 ins 18. Jahrhundert. Die Kirche ist genau nach Osten gerichtet, die Maße sind angenommen.",
+      "sources": ["clemen-1894-mettmann", "wikipedia-pfarrkirche-schoeller"]
+    },
+    {
+      "id": "turm",
+      "kind": "turm",
+      "name": "Kirchturm",
+      "origin": "belegt",
+      "at": [362446.3, 5678930],
+      "angle": 0,
+      "size": [6, 6],
+      "height": 16,
+      "ridge": 21,
+      "hip": 1,
+      "roof": "schiefer",
+      "wall": "stein",
+      "reason": "Der Turm aus dem 12. Jahrhundert steht noch. Er hat fünf Geschosse. Breite und Höhe sind angenommen.",
+      "sources": ["clemen-1894-mettmann", "wikipedia-pfarrkirche-schoeller"]
+    },
+    {
+      "id": "apsis",
+      "kind": "apsis",
+      "origin": "ergaenzt",
+      "at": [362464, 5678930],
+      "radius": 2.8,
+      "height": 4.8
+    },
+    {
+      "id": "kirchhof",
+      "kind": "kirchhof",
+      "origin": "erschlossen",
+      "at": [362456.5, 5678930],
+      "radius": 18,
+      "reason": "Um die Kirche liegt noch heute ein alter Kirchhof. Größe und Form um 1303 sind angenommen.",
+      "sources": ["wikipedia-pfarrkirche-schoeller"]
+    },
+    {
+      "id": "mauer-1",
+      "kind": "mauer",
+      "origin": "ergaenzt",
+      "line": [
+        [362464.4, 5678913.8],
+        [362466.6, 5678915.1],
+        [362468.5, 5678916.6],
+        [362470.3, 5678918.4],
+        [362471.8, 5678920.5],
+        [362472.9, 5678922.7],
+        [362473.8, 5678925],
+        [362474.3, 5678927.5],
+        [362474.5, 5678930],
+        [362474.3, 5678932.5],
+        [362473.8, 5678935],
+        [362472.9, 5678937.3],
+        [362471.8, 5678939.5],
+        [362470.3, 5678941.6],
+        [362468.5, 5678943.4],
+        [362466.6, 5678944.9],
+        [362464.4, 5678946.2],
+        [362462.1, 5678947.1],
+        [362459.6, 5678947.7],
+        [362457.1, 5678948],
+        [362454.6, 5678947.9],
+        [362452.1, 5678947.5],
+        [362449.8, 5678946.7],
+        [362447.5, 5678945.6],
+        [362445.4, 5678944.2],
+        [362443.6, 5678942.5],
+        [362441.9, 5678940.6],
+        [362440.6, 5678938.5],
+        [362439.6, 5678936.2],
+        [362438.9, 5678933.7],
+        [362438.5, 5678931.3],
+        [362438.5, 5678928.7],
+        [362438.9, 5678926.3],
+        [362439.6, 5678923.8],
+        [362440.6, 5678921.5],
+        [362441.9, 5678919.4],
+        [362443.6, 5678917.5],
+        [362445.4, 5678915.8],
+        [362447.5, 5678914.4],
+        [362449.8, 5678913.3],
+        [362452.1, 5678912.5],
+        [362454.6, 5678912.1],
+        [362457.1, 5678912]
+      ],
+      "width": 0.6,
+      "height": 1.3
+    },
+    {
+      "id": "linde-kirchhof",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "at": [362447, 5678941.5],
+      "radius": 3.4,
+      "height": 12
+    },
+    {
+      "id": "eibe-kirchhof",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "at": [362468, 5678939],
+      "radius": 2.4,
+      "height": 7
+    },
+    {
+      "id": "grab-1",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362445.3, 5678922.1],
+      "angle": 1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-2",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362469.2, 5678921.6],
+      "angle": 7.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-3",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362456.7, 5678945.6],
+      "angle": -6.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-4",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362464.7, 5678916.9],
+      "angle": -4.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-5",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362451.7, 5678937.4],
+      "angle": 5.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-6",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362451.5, 5678944.7],
+      "angle": -6.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-7",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362453.7, 5678938.7],
+      "angle": -2.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-8",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362452.7, 5678942.6],
+      "angle": -6.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-9",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362466.2, 5678942.4],
+      "angle": 4.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-10",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362469.7, 5678928.3],
+      "angle": -5.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-11",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362461.9, 5678944.8],
+      "angle": 0.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-12",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362469.1, 5678931.8],
+      "angle": 6.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-13",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362465.5, 5678922.2],
+      "angle": 2.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-14",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362447.1, 5678919.6],
+      "angle": 5.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-15",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362447.9, 5678924.1],
+      "angle": -3.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-16",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362458.7, 5678936.7],
+      "angle": -0.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-17",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362462.5, 5678941.1],
+      "angle": 2.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-18",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [362464.7, 5678919.3],
+      "angle": 7.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    }
+  ]
+}

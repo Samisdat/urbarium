@@ -16,14 +16,14 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 
 ## Entscheidung
 
-- **19 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
+- **21 Schritte und einer für die Rohdaten**, immer in derselben Reihenfolge.
   Die Anleitungen stehen in [`docs/steps`](../steps/README.md), eine Datei je
   Schritt, alle gleich aufgebaut.
 - **Der Wald entsteht in zwei Schritten.** Schritt 5 sammelt Hinweise. Schritt
   18 berechnet Wald, Acker, Wiese und Weide, wenn alle Höfe bekannt sind.
 - **Reproduzierbar heißt zweierlei.** Gerechnetes ist bei gleichen Eingaben
   gleich. Bei Gelesenem stehen Quellenliste und Vorgehen fest.
-- **Eine Szene für Luftbild und 3D** entsteht im letzten Schritt. Sie ist eine
+- **Eine Szene für Luftbild und 3D** entsteht in Schritt 19. Sie ist eine
   Liste von Dingen mit Maßen und Herkunft, kein fertiges Modell. Die Karte
   behält ihre eigenen Zeichen (ADR 0006).
 - **Änderungen bleiben klein.** Jeder Hof ist eine eigene Teilszene mit eigenem
@@ -36,6 +36,10 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
   zur Kirche, Gräber umgeben sie. Auf einer Fläche liegt grundsätzlich nur ein
   Ding, Ausnahmen wie eine Brücke sind eingetragen. Ein Test prüft das für
   alles, auch für Arten, die später dazukommen.
+- **Erst prüfen, dann rendern.** Schritt 20 fragt, ob die Landwirtschaft eines
+  Blatts ihre Menschen ernährt, Abgaben und Dienste leistet und ihren Überschuss
+  loswird, und ob seine Rechte in der Szene zu sehen sind. Bei einem Fehler wird
+  nicht gerendert. Die Fehler sind die Rückmeldung für die nächste Runde.
 - **Mengen je Blatt.** Der Anteil Wald gilt je Blatt, nicht für das ganze
   Gebiet. Sonst verschiebt ein neuer Hof weit entfernt den Wald.
 - **Gebiet:** Zusammenhängendes wie Flüsse und Fernstraßen für die ganze
@@ -69,8 +73,8 @@ fehlten Kirchen, Grundherren, kleine Wege und die offene Flur.
 - ADR 0035 ändert sich: Ein von Hand berichtigter Bach wird eine Korrektur. Das
   Skript überspringt ihn nicht mehr.
 - Einige Schritte haben noch kein Skript. Jede Anleitung nennt, was fehlt.
-- Die Quellenlisten sind Fassung 1. Ich muss sie prüfen, bevor der erste Lauf
-  beginnt.
+- Die Quellenlisten in Fassung 1 sind seit dem 2026-12-31 freigegeben. Eine neue
+  Quelle heißt neue Fassung und neue Freigabe.
 
 ## Offen
 

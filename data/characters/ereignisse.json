@@ -1,0 +1,478 @@
+[
+  {
+    "id": "falscher-kaiser",
+    "title": "Der falsche Kaiser in Neuss",
+    "year": 1284,
+    "tone": "hell",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "1284 hielt in Neuss ein alter Mann Hof und sagte, er sei der tote Kaiser Friedrich. {Er} hat ihn gesehen und glaubt es bis heute.",
+        "ages": [29, 99],
+        "sources": ["adb-holzschuh", "wikipedia-tile-kolup"]
+      },
+      {
+        "id": "2",
+        "text": "Als man 1285 den falschen Kaiser aus Neuss verbrannte, fragte {er} sich, ob es nicht doch der richtige war.",
+        "ages": [30, 99],
+        "sources": ["adb-holzschuh", "wikipedia-tile-kolup"]
+      },
+      {
+        "id": "3",
+        "text": "Von der Großmutter hat {er} die Geschichte vom alten Kaiser, der 1284 plötzlich in Neuss saß. Dass der Mann ein Betrüger war, lässt {er} beim Erzählen weg.",
+        "ages": [14, 28],
+        "told": true,
+        "sources": ["adb-holzschuh", "wikipedia-tile-kolup"]
+      }
+    ]
+  },
+  {
+    "id": "altenberg",
+    "title": "Der neue Chor in Altenberg",
+    "year": 1287,
+    "tone": "hell",
+    "weight": 2,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Als in Altenberg 1287 der neue Chor geweiht wurde, stand {er} ganz hinten und sah vor allem Rücken.",
+        "ages": [24, 99],
+        "sources": ["kuladig-altenberg-chor"]
+      },
+      {
+        "id": "2",
+        "text": "In jungen Jahren hat {er} Steine für die große Kirche in Altenberg gefahren. 1287 war der Chor fertig, und einer der Steine darin ist {seiner}, sagt {er}.",
+        "ages": [33, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["kuladig-altenberg-chor"]
+      }
+    ]
+  },
+  {
+    "id": "worringen",
+    "title": "Die Schlacht von Worringen",
+    "year": 1288,
+    "tone": "dunkel",
+    "weight": 7,
+    "texts": [
+      {
+        "id": "1",
+        "text": "1288 war {er} bei Worringen dabei, auf der Seite des Grafen von Berg. Darüber redet {er} nur, wenn {er} getrunken hat.",
+        "ages": [33, 75],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"]
+      },
+      {
+        "id": "2",
+        "text": "{Sein} Vater kam 1288 nicht aus Worringen zurück.",
+        "ages": [16, 45],
+        "roles": ["knecht", "magd", "frau", "gloeckner", "vikar"],
+        "needs": "herkunft",
+        "told": true,
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"]
+      },
+      {
+        "id": "3",
+        "text": "1288 zogen die Männer nach Worringen. Tagelang wusste hier keiner, wer wiederkommt, und {er} hat jeden Abend auf der Straße gestanden.",
+        "ages": [23, 99],
+        "sex": "frau",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"]
+      },
+      {
+        "id": "4",
+        "text": "Aus Worringen hat {er} 1288 einen guten Gürtel mitgebracht. Von wem der war, sagt {er} nicht.",
+        "ages": [33, 75],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"]
+      },
+      {
+        "id": "5",
+        "text": "Für Worringen war {er} 1288 noch zu klein. Die Alten erzählen jeden Winter davon, und die Zahl der Feinde wächst.",
+        "ages": [17, 29],
+        "sex": "mann",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
+        "told": true
+      },
+      {
+        "id": "r1",
+        "text": "1288 ritt {er} bei Worringen für den Grafen von Berg. Zurück kam {er} ohne Pferd.",
+        "ages": [33, 75],
+        "estate": "ritter",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
+        "sex": "mann"
+      },
+      {
+        "id": "r2",
+        "text": "1288 stand {er} auf dem Turm und hielt nach den Reitern aus Worringen Ausschau. Es kamen weniger zurück, als losgeritten waren.",
+        "ages": [21, 99],
+        "estate": "ritter",
+        "sources": ["weaponsandwarfare-worringen", "wikipedia-worringen-schlacht"],
+        "sex": "frau",
+        "village": "schoeller"
+      }
+    ]
+  },
+  {
+    "id": "erzbischof-in-burg",
+    "title": "Der gefangene Erzbischof",
+    "year": 1288,
+    "tone": "hell",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "{Er} hat 1288 Hafer nach Burg gefahren, als der Erzbischof von Köln dort gefangen saß. Zu sehen bekam {er} nur die Mauer.",
+        "ages": [31, 99],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["wikipedia-siegfried-westerburg", "dewiki-adolf-berg"]
+      },
+      {
+        "id": "2",
+        "text": "Dass der Graf von Berg 1288 einen Erzbischof einsperrte, erzählt {er} gern. Dass der Graf später selbst in der Haft eines Erzbischofs starb, lässt {er} weg.",
+        "ages": [28, 99],
+        "sources": ["wikipedia-siegfried-westerburg", "dewiki-adolf-berg"]
+      },
+      {
+        "id": "r1",
+        "text": "Als der Erzbischof 1288 auf Schloss Burg gefangen saß, hat {er} einmal eine Nacht lang die Tür bewacht.",
+        "ages": [33, 75],
+        "estate": "ritter",
+        "sources": ["wikipedia-siegfried-westerburg", "dewiki-adolf-berg"],
+        "sex": "mann"
+      }
+    ]
+  },
+  {
+    "id": "burg-zons",
+    "title": "Die Burg in Zons fällt",
+    "year": 1288,
+    "tone": "hell",
+    "weight": 1,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Nach der Schlacht von 1288 half {er} beim Abbruch der Burg in Zons. Ein Türband von dort hängt jetzt am Hühnerstall.",
+        "ages": [31, 75],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["duesseldorf-bauten-1904"]
+      }
+    ]
+  },
+  {
+    "id": "stadt-duesseldorf",
+    "title": "Düsseldorf wird Stadt",
+    "year": 1288,
+    "tone": "hell",
+    "weight": 4,
+    "texts": [
+      {
+        "id": "1",
+        "text": "{Er} kannte Düsseldorf noch als Dorf. Seit 1288 ist es eine Stadt, und {er} findet, man merkt es vor allem an den Preisen.",
+        "ages": [27, 99],
+        "sources": ["duesseldorf-zeitleiste-1288"]
+      },
+      {
+        "id": "2",
+        "text": "Ein Vetter zog nach Düsseldorf, als der Ort 1288 Stadt wurde. Seitdem nennt er sich Bürger und grüßt von oben herab.",
+        "ages": [22, 99],
+        "sources": ["duesseldorf-zeitleiste-1288"]
+      }
+    ]
+  },
+  {
+    "id": "akkon",
+    "title": "Akkon geht verloren",
+    "year": 1291,
+    "tone": "dunkel",
+    "weight": 2,
+    "texts": [
+      {
+        "id": "1",
+        "text": "{Er} predigt noch immer über Akkon. Die Stadt im Heiligen Land fiel 1291, und im Dorf weiß keiner, wo sie liegt.",
+        "ages": [35, 99],
+        "roles": ["pfarrer"],
+        "sources": ["wikiwand-akkon"]
+      },
+      {
+        "id": "2",
+        "text": "Vor der Kirche bettelte einmal ein Mann, der 1291 in Akkon gekämpft haben wollte. {Er} gab dem Fremden Brot und glaubte kein Wort.",
+        "ages": [20, 99],
+        "sources": ["wikiwand-akkon"]
+      }
+    ]
+  },
+  {
+    "id": "kroenung-1292",
+    "title": "Königskrönung in Aachen",
+    "year": 1292,
+    "tone": "hell",
+    "weight": 1,
+    "texts": [
+      {
+        "id": "1",
+        "text": "1292 kam {er} mit einem Fuhrwerk nach Aachen, gerade als König Adolf gekrönt wurde. Die Betten waren teuer, also schlief {er} unter dem Wagen.",
+        "ages": [28, 75],
+        "sex": "mann",
+        "roles": ["mann", "alt", "knecht"],
+        "sources": ["resikom-adolf-nassau"]
+      }
+    ]
+  },
+  {
+    "id": "graf-adolf",
+    "title": "Graf Adolf stirbt in Haft",
+    "year": 1296,
+    "tone": "dunkel",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "1296 hat {er} für den toten Grafen Adolf geläutet. Vier Jahre lang hatte der Erzbischof ihn gefangen gehalten.",
+        "ages": [30, 99],
+        "roles": ["gloeckner"],
+        "sources": ["dewiki-adolf-berg"]
+      },
+      {
+        "id": "2",
+        "text": "Als Graf Adolf 1296 in der Haft des Erzbischofs starb, hat {er} geweint. Gesehen hatte {er} den Grafen nie.",
+        "ages": [17, 99],
+        "sources": ["dewiki-adolf-berg"]
+      },
+      {
+        "id": "r1",
+        "text": "Seit Graf Adolf 1296 in der Haft des Erzbischofs starb, trinkt {er} nicht mehr auf das Wohl von Köln.",
+        "ages": [22, 99],
+        "estate": "ritter",
+        "sources": ["dewiki-adolf-berg"]
+      }
+    ]
+  },
+  {
+    "id": "kroenung-1298",
+    "title": "Noch ein neuer König",
+    "year": 1298,
+    "tone": "hell",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "1298 stand {er} in Aachen in der Menge, als König Albrecht gekrönt wurde. Vom König sah {er} einen Ärmel.",
+        "ages": [19, 70],
+        "sources": ["habsburger-albrecht"]
+      },
+      {
+        "id": "2",
+        "text": "In {seinem} Leben gab es schon drei Könige: Rudolf, Adolf und Albrecht. Die Abgaben sind gleich geblieben.",
+        "ages": [16, 29],
+        "told": true,
+        "sources": ["habsburger-albrecht"]
+      },
+      {
+        "id": "r1",
+        "text": "1298 ritt {er} im Gefolge des Grafen nach Aachen, als König Albrecht gekrönt wurde. Bezahlt hat {er} die Kleider dafür zwei Jahre lang.",
+        "ages": [23, 70],
+        "estate": "ritter",
+        "sources": ["habsburger-albrecht"],
+        "sex": "mann"
+      }
+    ]
+  },
+  {
+    "id": "heiliges-jahr",
+    "title": "Das Heilige Jahr in Rom",
+    "year": 1300,
+    "tone": "hell",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Im Jahr 1300 war {er} in Rom. Der Papst versprach allen Pilgern Vergebung, und {er} brauchte fast ein halbes Jahr hin und zurück.",
+        "ages": [23, 65],
+        "sex": "mann",
+        "sources": ["kas-2025-rom"]
+      },
+      {
+        "id": "2",
+        "text": "1300 hat {er} in Rom den Papst gesehen, von sehr weit weg. Es kann auch ein Kardinal gewesen sein.",
+        "ages": [25, 65],
+        "sex": "mann",
+        "roles": ["vikar", "pfarrer", "knecht"],
+        "sources": ["kas-2025-rom"]
+      },
+      {
+        "id": "3",
+        "text": "Ein Pilger schlief im Jahr 1300 hier in der Scheune und erzählte von Rom, bis {ihm} die Augen zufielen.",
+        "ages": [9, 99],
+        "sources": ["kas-2025-rom"]
+      }
+    ]
+  },
+  {
+    "id": "komet",
+    "title": "Der Stern mit Schweif",
+    "year": 1301,
+    "tone": "hell",
+    "weight": 5,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Im Herbst 1301 stand wochenlang ein Stern mit Schweif am Himmel. {Er} sah jeden Abend nach, ob der Stern näher kommt.",
+        "ages": [8, 99],
+        "sources": ["nature-2002-komet"]
+      },
+      {
+        "id": "2",
+        "text": "Als 1301 der Stern mit dem Schweif kam, hat {er} vorsichtshalber alle Schulden bezahlt. Ein wenig ärgert {er} sich darüber.",
+        "ages": [22, 99],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["nature-2002-komet"]
+      },
+      {
+        "id": "3",
+        "text": "1301 hat {er} vor allen anderen im Dorf den Stern mit dem Schweif gesehen. Geglaubt hat es zuerst niemand.",
+        "ages": [10, 40],
+        "sources": ["nature-2002-komet"]
+      },
+      {
+        "id": "4",
+        "text": "In dem Jahr, in dem {er} geboren wurde, stand ein Stern mit Schweif am Himmel. Was das heißen soll, darüber streiten die Nachbarinnen noch.",
+        "ages": [2, 2],
+        "sources": ["nature-2002-komet"],
+        "told": true
+      },
+      {
+        "id": "r1",
+        "text": "1301 stand ein Stern mit Schweif über dem Turm. {Er} glaubt, er habe der Burg gegolten.",
+        "ages": [12, 99],
+        "estate": "ritter",
+        "sources": ["nature-2002-komet"],
+        "village": "schoeller"
+      }
+    ]
+  },
+  {
+    "id": "nasser-sommer",
+    "title": "Der nasse Sommer",
+    "year": 1302,
+    "tone": "dunkel",
+    "weight": 3,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Im letzten Sommer regnete es wochenlang. {Er} hat dasselbe Heu dreimal gewendet, und am Ende war es grau.",
+        "ages": [12, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd", "kind"],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "2",
+        "text": "Der Regen vom letzten Jahr steckt {ihm} noch in den Knochen. Über diesen trockenen Sommer klagt {er} deshalb nicht.",
+        "ages": [25, 99],
+        "sources": ["bauch-2020-duerren"]
+      }
+    ]
+  },
+  {
+    "id": "koenig-vor-koeln",
+    "title": "Der König lagert vor Köln",
+    "year": 1302,
+    "tone": "hell",
+    "weight": 4,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Im Oktober 1302 lagerte König Albrecht mit seinen Leuten vor Köln. {Er} verkaufte dort Käse und sagt, so gut habe nie wieder jemand bezahlt.",
+        "ages": [18, 70],
+        "sources": ["monasterium-1302-koeln"]
+      },
+      {
+        "id": "2",
+        "text": "Leute des Königs nahmen {ihm} im Herbst 1302 auf der Straße nach Köln ein Pferd ab. Bezahlt hat es keiner.",
+        "ages": [22, 70],
+        "sex": "mann",
+        "roles": ["mann"],
+        "ranks": ["bauer", "grosser-bauer", "fronhof"],
+        "sources": ["monasterium-1302-koeln"]
+      },
+      {
+        "id": "r1",
+        "text": "Im Herbst 1302 lagerte König Albrecht vor Köln. {Er} erzählt gern, der König habe {ihm} zugenickt.",
+        "ages": [20, 70],
+        "estate": "ritter",
+        "sources": ["monasterium-1302-koeln"],
+        "sex": "mann"
+      }
+    ]
+  },
+  {
+    "id": "flandern",
+    "title": "Weber schlagen Ritter",
+    "year": 1302,
+    "tone": "hell",
+    "weight": 2,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Ein Fuhrmann hat erzählt, dass in Flandern 1302 Handwerker ein Heer von Rittern geschlagen haben. {Er} will die Geschichte immer wieder hören.",
+        "ages": [8, 99],
+        "sources": ["historytoday-kortrijk"]
+      },
+      {
+        "id": "2",
+        "text": "Seit {er} gehört hat, dass 1302 in Flandern einfache Leute gegen Ritter gewonnen haben, geht {er} ein wenig aufrechter am Herrenhof vorbei.",
+        "ages": [18, 70],
+        "roles": ["knecht", "magd"],
+        "sources": ["historytoday-kortrijk"]
+      }
+    ]
+  },
+  {
+    "id": "eiswinter",
+    "title": "Der Rhein friert zu",
+    "year": 1303,
+    "tone": "hell",
+    "weight": 7,
+    "texts": [
+      {
+        "id": "1",
+        "text": "Im letzten Winter fror der Rhein zu. {Er} ging hinüber, blieb in der Mitte stehen und horchte.",
+        "ages": [16, 60],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "2",
+        "text": "Im letzten Winter lief {er} jeden Tag über die zugefrorene Düssel, bis sie im März unter {ihm} knackte.",
+        "ages": [6, 14],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "3",
+        "text": "Im letzten Winter war es so kalt, dass alle dicht neben dem Vieh schliefen. {Er} lag neben der Kuh und will seitdem nirgendwo anders liegen.",
+        "ages": [4, 9],
+        "roles": ["kind"],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "4",
+        "text": "Nach dem langen Winter kam das Gras in diesem Jahr spät. {Er} hat das letzte Heu halmweise verteilt.",
+        "ages": [16, 70],
+        "roles": ["mann", "frau", "alt", "knecht", "magd"],
+        "sources": ["bauch-2020-duerren"]
+      },
+      {
+        "id": "r1",
+        "text": "Im letzten Winter fror sogar das Wasser im Brunnen der Burg. {Er} schlief in allem, was {er} an Kleidern hat.",
+        "ages": [7, 99],
+        "estate": "ritter",
+        "sources": ["bauch-2020-duerren"],
+        "village": "schoeller"
+      }
+    ]
+  }
+]

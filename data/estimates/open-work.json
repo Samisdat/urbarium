@@ -1,0 +1,20 @@
+{
+  "duessel": {
+    "needed": 374,
+    "open": 0,
+    "cottages": {
+      "kotten-bach": 0,
+      "kotten-ost-1": 0,
+      "kotten-ost-2": 0,
+      "kotten-sued": 0
+    }
+  },
+  "schoeller": {
+    "needed": 287,
+    "open": 0,
+    "cottages": {
+      "schoeller-hang": 0,
+      "schoeller-kehre": 0
+    }
+  }
+}

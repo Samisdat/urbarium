@@ -1,0 +1,133 @@
+{
+  "id": "kotten-sued",
+  "byname": "der Müller",
+  "trade": "mueller",
+  "married": 1290,
+  "residents": [
+    {
+      "id": "kotten-sued-1",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1265,
+      "parents": ["kotten-sued-3"],
+      "role": "mann",
+      "spouse": "kotten-sued-2",
+      "traits": ["vorsichtig", "redet-im-schlaf"],
+      "tales": [
+        {
+          "topic": "gute-ehe",
+          "text": "a"
+        },
+        {
+          "topic": "zins",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-sued-2",
+      "name": "Goda",
+      "sex": "frau",
+      "born": 1269,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-sued-1",
+      "sibling": "hof-strasse-1",
+      "traits": ["unbekuemmert", "troestet-gut", "gemaechlich"],
+      "tales": [
+        {
+          "topic": "weihnachten",
+          "text": "a"
+        },
+        {
+          "topic": "schulden",
+          "text": "a",
+          "other": "kotten-ost-1-1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-sued-3",
+      "name": "Thomas",
+      "sex": "mann",
+      "born": 1244,
+      "parents": [],
+      "role": "alt",
+      "traits": ["sparsam", "riecht-alles"],
+      "tales": [
+        {
+          "topic": "hochzeit",
+          "text": "b"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-sued-6",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1295,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "role": "kind",
+      "godparent": "kotten-ost-2-2",
+      "traits": ["waehlerisch-beim-essen"],
+      "tales": [
+        {
+          "topic": "honig",
+          "text": "1"
+        },
+        {
+          "topic": "hungerfruehling",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-sued-8",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1301,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g8",
+      "traits": ["schaut-mit-grossen-augen"],
+      "tales": [
+        {
+          "topic": "zaehne",
+          "text": "5"
+        },
+        {
+          "topic": "vogel",
+          "text": "9"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "kotten-sued-4",
+      "name": "Hildeburg",
+      "sex": "frau",
+      "born": 1291,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "died": 1295
+    },
+    {
+      "id": "kotten-sued-7",
+      "name": "Walburga",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["kotten-sued-1", "kotten-sued-2"],
+      "died": 1299
+    }
+  ]
+}

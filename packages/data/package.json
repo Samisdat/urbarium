@@ -5,10 +5,12 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./economy": "./src/economy.ts"
   },
   "scripts": {
-    "check": "tsx scripts/check.ts"
+    "check": "tsx scripts/check.ts",
+    "sample": "tsx scripts/sample.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.5.1",

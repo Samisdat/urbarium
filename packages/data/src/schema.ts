@@ -2,15 +2,12 @@ import { EXTENT } from '@urbarium/grid';
 import { z } from 'zod';
 
 import { LEVELS } from './level.ts';
-
-export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'nur Kleinbuchstaben, Ziffern und Bindestriche');
-export const text = z.string().trim().min(1);
+import { obligations } from './obligation.ts';
+import { id, mentionTitle, text } from './words.ts';
 
 /** A right that a place was given or had, for example the one of a town (ADR 0018). */
 export const rightSchema = z.enum(['stadt', 'oberhof', 'gericht']);
 
-/** A year as in the title of a mention. */
-export const mentionTitle = z.string().regex(/^(?:um )?\d+$/, 'ein Jahr in Anführungszeichen, etwa "1276"');
 const hints = z.strictObject({ indirect: z.array(mentionTitle).min(1) });
 
 /** "1400" or "um 1400" */
@@ -19,7 +16,7 @@ const boundary = z
     .transform(value => Number(String(value).replace('um ', '')))
     .pipe(z.number().min(500).max(2100));
 
-/** When an assumption holds. Without it, it only holds for the map of 1300 (ADR 0023). */
+/** When an assumption holds. Without it, it only holds for the map of 1303 (ADR 0041). */
 const validitySchema = z
     .strictObject({ from: boundary.optional(), until: boundary.optional(), reason: text })
     .refine(({ from, until }) => from !== undefined || until !== undefined, 'mindestens „from“ oder „until“ ist nötig')
@@ -28,26 +25,6 @@ const validitySchema = z
         '„from“ muss vor „until“ liegen'
     );
 export type Validity = z.infer<typeof validitySchema>;
-
-/** The values that depend on the time a map shows (ADR 0023). */
-export const periodSchema = z
-    .strictObject({
-        year: z.number().int(),
-        window: z.tuple([z.number().int(), z.number().int()]),
-        lateAfter: z.number().int(),
-        landUse: z.strictObject({
-            woodShare: z.number().min(0).max(1),
-            plainWoodShare: z.number().min(0).max(1),
-            arablePerFarm: z.number().positive(),
-            sources: z.array(id).min(1),
-            /** The article that explains what of it is assumed (ADR 0031). */
-            method: id,
-        }),
-    })
-    .refine(
-        ({ year, window: [from, to], lateAfter }) => from <= year && year <= to && to <= lateAfter,
-        '„year“ muss im „window“ liegen und „lateAfter“ dahinter'
-    );
 
 /** What the statements about a place rest on, as far as its mentions do not say it (ADR 0019). */
 const statementsSchema = z.strictObject({
@@ -80,6 +57,9 @@ const statementsSchema = z.strictObject({
             valid: validitySchema.optional(),
         })
         .optional(),
+    /** To whom the church is dedicated, and the day it was (ADR 0042). */
+    patron: z.strictObject({ ground: z.enum(['zeitgenoessisch', 'spaeter']), sources: z.array(id).min(1) }).optional(),
+    dedication: z.strictObject({ ground: z.enum(['inschrift']), sources: z.array(id).min(1) }).optional(),
     /** Mentions that only hint at it, for example because they name a family and not its farm. */
     existence: hints.optional(),
     lord: hints.optional(),
@@ -156,10 +136,11 @@ const headSchema = z.strictObject({
             })
         )
         .default([]),
+    ...obligations,
     statements: statementsSchema,
     /** For every mention: how exact it is in time and space. */
     precision: precisionSchema,
-    /** Ornament on the map instead of the usual houses, says nothing about 1300 (ADR 0008). */
+    /** Ornament on the map instead of the usual houses, says nothing about the time of the map (ADR 0008). */
     symbol: z.enum(['turm']).optional(),
 });
 
@@ -248,7 +229,7 @@ export const mentionSchema = z.strictObject({
     stillStanding: z.enum(['ja', 'nein']).optional(),
 });
 
-const coordinate = z.tuple([
+export const coordinate = z.tuple([
     z.number().min(EXTENT.west).max(EXTENT.east),
     z.number().min(EXTENT.south).max(EXTENT.north),
 ]);

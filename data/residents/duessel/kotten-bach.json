@@ -1,0 +1,124 @@
+{
+  "id": "kotten-bach",
+  "byname": "der Schmied",
+  "trade": "schmied",
+  "married": 1295,
+  "residents": [
+    {
+      "id": "kotten-bach-1",
+      "name": "Heidenreich",
+      "sex": "mann",
+      "born": 1266,
+      "parents": ["kotten-bach-3"],
+      "role": "mann",
+      "spouse": "kotten-bach-2",
+      "traits": ["sparsam", "klein", "nachgiebig"],
+      "tales": [
+        {
+          "topic": "versoehnung",
+          "text": "a",
+          "other": "kotten-sued-2"
+        },
+        {
+          "topic": "wilderei",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-bach-2",
+      "name": "Mechthild",
+      "sex": "frau",
+      "born": 1276,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-bach-1",
+      "sibling": "hof-nordwest-1",
+      "traits": ["ehrlich", "gelassen"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "a"
+        },
+        {
+          "topic": "zweifel",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "altenberg",
+        "text": "1"
+      }
+    },
+    {
+      "id": "kotten-bach-3",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1246,
+      "parents": [],
+      "role": "alt",
+      "traits": ["neidisch", "fleissig"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "d"
+        },
+        {
+          "topic": "schulden",
+          "text": "2",
+          "other": "hof-hintergasse-2"
+        },
+        {
+          "topic": "diebstahl",
+          "text": "2"
+        },
+        {
+          "topic": "unwetter",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-bach-4",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["kotten-bach-1", "kotten-bach-2"],
+      "role": "kind",
+      "godparent": "hof-strasse-2",
+      "traits": ["froehlich"],
+      "tales": [
+        {
+          "topic": "bachspiel",
+          "text": "a"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-bach-5",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["kotten-bach-1", "kotten-bach-2"],
+      "role": "kind",
+      "godparent": "hof-duesselaue-2",
+      "traits": ["sommersprossig"],
+      "tales": [
+        {
+          "topic": "geschwister",
+          "text": "b"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": []
+}

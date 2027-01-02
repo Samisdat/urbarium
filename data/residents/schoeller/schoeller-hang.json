@@ -1,0 +1,170 @@
+{
+  "id": "schoeller-hang",
+  "byname": "der Hirte",
+  "trade": "hirte",
+  "married": 1282,
+  "residents": [
+    {
+      "id": "schoeller-hang-1",
+      "name": "Friedrich",
+      "sex": "mann",
+      "born": 1253,
+      "parents": [],
+      "role": "mann",
+      "spouse": "schoeller-hang-2",
+      "traits": ["hoehenaengstlich", "eifersuechtig", "frueh-ergraut"],
+      "tales": [
+        {
+          "topic": "altes-schweigen",
+          "text": "1",
+          "other": "schoeller-kehre-1"
+        },
+        {
+          "topic": "handdienst",
+          "text": "a"
+        },
+        {
+          "topic": "zins",
+          "text": "2"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "a"
+        }
+      ],
+      "event": {
+        "id": "stadt-duesseldorf",
+        "text": "1"
+      }
+    },
+    {
+      "id": "schoeller-hang-2",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1259,
+      "parents": [],
+      "role": "frau",
+      "spouse": "schoeller-hang-1",
+      "origin": "Gruiten",
+      "traits": ["kann-gaertnern", "grosszuegig"],
+      "tales": [
+        {
+          "topic": "johannis",
+          "text": "2"
+        },
+        {
+          "topic": "pilger-nah",
+          "text": "c"
+        },
+        {
+          "topic": "schulden",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "3"
+      }
+    },
+    {
+      "id": "schoeller-hang-6",
+      "name": "Gripswalt",
+      "sex": "mann",
+      "born": 1292,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-3",
+      "traits": ["flink"],
+      "tales": [
+        {
+          "topic": "muede",
+          "text": "a"
+        },
+        {
+          "topic": "ganter",
+          "text": "3"
+        },
+        {
+          "topic": "bachspiel",
+          "text": "v"
+        }
+      ],
+      "event": {
+        "id": "komet",
+        "text": "3"
+      }
+    },
+    {
+      "id": "schoeller-hang-8",
+      "name": "Margarete",
+      "sex": "frau",
+      "born": 1297,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "role": "kind",
+      "godparent": "schoeller-sued-2",
+      "traits": ["schmaechtig"],
+      "tales": [
+        {
+          "topic": "weihnachten",
+          "text": "2"
+        },
+        {
+          "topic": "zaehne",
+          "text": "2"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-hang-9",
+      "name": "Gottschalk",
+      "sex": "mann",
+      "born": 1300,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-1",
+      "traits": ["rothaarig"],
+      "tales": [
+        {
+          "topic": "fieber",
+          "text": "3"
+        },
+        {
+          "topic": "hund",
+          "text": "1"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [
+    {
+      "id": "schoeller-hang-3",
+      "name": "Engelbert",
+      "sex": "mann",
+      "born": 1283,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"]
+    },
+    {
+      "id": "schoeller-hang-4",
+      "name": "Johann",
+      "sex": "mann",
+      "born": 1285,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"]
+    }
+  ],
+  "dead": [
+    {
+      "id": "schoeller-hang-5",
+      "name": "Adelheid",
+      "sex": "frau",
+      "born": 1289,
+      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
+      "died": 1289
+    }
+  ]
+}

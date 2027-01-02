@@ -1,6 +1,11 @@
+export { goose, hen, horse, ox, pig, sheep } from './beasts.ts';
 export { church, cottage, hall, ruin, synagogue, tower } from './buildings.ts';
 export { FRIEZE, frieze, rider, tenant } from './creatures.ts';
+export { boy, girl, man, oldMan, oldWoman, priest, woman } from './folk.ts';
+export { apples, cabbage, hive, lime, logs, sheaf } from './goods.ts';
 export { hill, tree } from './land.ts';
 export { drawArms, emptyShield, shield } from './shield.ts';
 export { DEFS, INK, place, satin } from './stitch.ts';
+export { WORK } from './work.ts';
 export type { Dye, Outline } from './stitch.ts';
+export type { Work } from './work.ts';

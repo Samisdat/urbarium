@@ -1,0 +1,76 @@
+import matter from 'gray-matter';
+import { z } from 'zod';
+
+import { linkSchema } from './projection.ts';
+import { text } from './words.ts';
+
+import type { ReadAll } from './society.ts';
+
+const amount = z.number().positive();
+const list = z.array(z.strictObject({ name: text, amount }));
+/** Days for one kind of work, and what they consist of as far as it is known. */
+const labour = z.array(z.strictObject({ name: text, amount, parts: list.min(1).optional() }));
+const account = z.strictObject({ in: list, out: list, why: linkSchema });
+
+/** Working days in a year, without Sundays and feasts. */
+export const WORKDAYS = 250;
+
+const meansSchema = z.strictObject({
+    /** What this kind of house is called on its card. */
+    name: text,
+    house: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof', 'rittersitz']),
+    /** Animals that come and go in a year. What stays is not in here. */
+    herd: account,
+    /** Pence. Knights have a purse of their own. */
+    money: account.optional(),
+    /** The entry of the money that goes to the lord of the land. */
+    rent: text.optional(),
+    work: z.strictObject({
+        /** Grown people who can work the whole year, children count in part. */
+        hands: amount,
+        /** Days a year, without crafts and wages. */
+        days: labour.min(1),
+        /** Days that have to be hired, because the land is more than the house can work. */
+        hired: amount.optional(),
+        why: linkSchema,
+    }),
+});
+
+/** Animals, money and days of a house, where no source of ours gives them (step 20). */
+export type Means = z.infer<typeof meansSchema> & { id: string };
+
+const sum = (entries: readonly { amount: number }[]) => entries.reduce((total, entry) => total + entry.amount, 0);
+
+/** Nobody sells more animals than are born, spends more than he gets or works more days than there are. */
+function parseMeans(id: string, markdown: string): Means {
+    const { data, content } = matter(markdown);
+    if (content.trim() !== '') throw new Error('alles steht im Kopf der Datei, darunter kommt kein Text');
+    const means = { id, ...meansSchema.parse(data) };
+    const { name, herd, money, rent, work } = means;
+    if (sum(herd.out) > sum(herd.in)) throw new Error(`${name}: mehr Tiere gehen, als dazukommen`);
+    if (money !== undefined && sum(money.out) > sum(money.in)) throw new Error(`${name}: gibt mehr Geld aus als ein`);
+    const wrong = work.days.find(({ amount: whole, parts }) => parts !== undefined && sum(parts) !== whole);
+    if (wrong !== undefined) throw new Error(`${name}: die Teile von „${wrong.name}“ ergeben nicht die Summe`);
+    if (sum(work.days) > work.hands * WORKDAYS + (work.hired ?? 0))
+        throw new Error(`${name}: arbeitet mehr Tage, als es gibt`);
+    if (work.hired !== undefined && sum(work.days) < work.hands * WORKDAYS)
+        throw new Error(`${name}: braucht keinen Lohn`);
+    if (rent !== undefined && !money?.out.some(entry => entry.name === rent)) {
+        throw new Error(`${name}: „${rent}“ steht nicht bei den Ausgaben`);
+    }
+    return means;
+}
+
+export function readMeans(readAll: ReadAll) {
+    const means = readAll('means', '.md', parseMeans);
+    const twice = means.filter(({ house }, index) => means.findIndex(other => other.house === house) !== index);
+    return {
+        means,
+        errors: twice.map(({ id, house }) => `means/${id}: „${house}“ gibt es schon`),
+        references: means.flatMap(({ id, herd, money, work }) =>
+            [herd.why, ...(money === undefined ? [] : [money.why]), work.why].flatMap(({ sources }) =>
+                sources.map(source => ({ id: `means/${id}`, source }))
+            )
+        ),
+    };
+}

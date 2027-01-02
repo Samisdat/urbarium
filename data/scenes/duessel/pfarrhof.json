@@ -1,0 +1,59 @@
+{
+  "id": "pfarrhof",
+  "name": "Pfarrhof",
+  "kind": "pfarrhof",
+  "by": "hand",
+  "reason": "Der Liber valoris nennt um 1300 einen Pfarrer und einen Vikar. Wo sie wohnten, ist unbekannt.",
+  "team": ["hof-hintergasse", "hof-strasse"],
+  "things": [
+    {
+      "id": "pfarrhaus",
+      "kind": "pfarrhaus",
+      "origin": "ergaenzt",
+      "at": [364384.1, 5680799.1],
+      "angle": 4,
+      "size": [12, 6.4],
+      "height": 2.2,
+      "ridge": 6.4,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "garten",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [364397.7, 5680799.1],
+      "angle": 4,
+      "size": [7, 6]
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364413.8, 5680802],
+        [364405.5, 5680802.6],
+        [364397, 5680804.9],
+        [364391, 5680805]
+      ],
+      "width": 1.3
+    },
+    {
+      "id": "obstbaum",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [364373.7, 5680797],
+      "radius": 1.8,
+      "height": 4.4
+    },
+    {
+      "id": "bienenstand",
+      "kind": "bienenstand",
+      "origin": "ergaenzt",
+      "at": [364373.3, 5680802.5],
+      "radius": 0.8,
+      "height": 0.9
+    }
+  ]
+}

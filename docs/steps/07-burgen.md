@@ -11,6 +11,8 @@ Eingetragen sind die festen Sitze, die es um 1300 gab oder gegeben haben kann.
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. KuLaDig, Schlagworte Burg, Wasserburg, Motte, Rittersitz

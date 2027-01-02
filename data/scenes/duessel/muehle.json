@@ -1,0 +1,97 @@
+{
+  "id": "muehle",
+  "name": "Mühle",
+  "kind": "gewerbe",
+  "by": "hand",
+  "projection": "muehle",
+  "landscape": "niederberg",
+  "reason": "Eine Mühle südlich von Haus Düssel ist erst viel später belegt, sie brannte 1902 ab. Ob hier 1303 schon eine stand, ist unbekannt.",
+  "things": [
+    {
+      "id": "muehle",
+      "kind": "muehle",
+      "origin": "ergaenzt",
+      "at": [364489.3, 5680711.2],
+      "angle": -19.5,
+      "size": [7, 5.5],
+      "height": 2.4,
+      "ridge": 6,
+      "hip": 0.4,
+      "roof": "stroh",
+      "wall": "holz"
+    },
+    {
+      "id": "muehlrad",
+      "kind": "muehlrad",
+      "origin": "ergaenzt",
+      "at": [364488, 5680707.4],
+      "angle": -19.5,
+      "size": [2.6, 0.7],
+      "height": 2.2
+    },
+    {
+      "id": "muehlgraben",
+      "kind": "muehlgraben",
+      "origin": "ergaenzt",
+      "line": [
+        [364471, 5680717],
+        [364476, 5680712.4],
+        [364482, 5680709.5],
+        [364488, 5680707.4],
+        [364490.4, 5680706],
+        [364490.9, 5680703.6],
+        [364489.6, 5680701],
+        [364486.4, 5680698],
+        [364484, 5680694.5],
+        [364483.4, 5680689],
+        [364484.2, 5680680],
+        [364485.6, 5680668],
+        [364487, 5680656],
+        [364491.5, 5680645]
+      ],
+      "width": 1.4,
+      "reason": "Vom Graben des Hofs zurück in die Düssel. Vor dem Platz der späteren Mühle steht noch ein Schütz. Der Lauf ist angenommen. Er mündet erst südlich der Straße, weil das Tal dort abfällt: So hat das Rad nach grober Rechnung 2 bis 3 m Fallhöhe statt 1 m.",
+      "sources": ["denkmalsatzung-duessel"]
+    },
+    {
+      "id": "steg",
+      "kind": "bruecke",
+      "origin": "ergaenzt",
+      "at": [364482.4, 5680709.4],
+      "angle": 76,
+      "size": [3.6, 2],
+      "height": 0.3
+    },
+    {
+      "id": "bruecke-ablauf",
+      "kind": "bruecke",
+      "origin": "ergaenzt",
+      "at": [364483.7, 5680692.8],
+      "angle": -9.5,
+      "size": [3.2, 4.6],
+      "height": 0.3
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364480.5, 5680695.5],
+        [364481.2, 5680704],
+        [364483.2, 5680712.5],
+        [364485.5, 5680716],
+        [364488.5, 5680716.2]
+      ],
+      "width": 1.6
+    },
+    {
+      "id": "karren",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [364477.8, 5680701.4],
+      "angle": 80,
+      "size": [3, 1.7],
+      "height": 1.2
+    }
+  ]
+}

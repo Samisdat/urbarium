@@ -1,0 +1,144 @@
+{
+  "id": "pfarrhof",
+  "residents": [
+    {
+      "id": "pfarrhof-1",
+      "name": "Rudolf",
+      "sex": "mann",
+      "born": 1257,
+      "parents": [],
+      "role": "pfarrer",
+      "traits": ["geschickt-mit-den-haenden", "pfeift-gut", "unbekuemmert"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "c"
+        },
+        {
+          "topic": "kirchweih",
+          "text": "d"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-2",
+      "name": "Daniel",
+      "sex": "mann",
+      "born": 1271,
+      "parents": [],
+      "role": "vikar",
+      "traits": ["fromm", "gleichgueltig", "hoehenaengstlich"],
+      "tales": [
+        {
+          "topic": "pilger-traum",
+          "text": "b"
+        },
+        {
+          "topic": "wuerfeln",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-3",
+      "name": "Wolbero",
+      "sex": "mann",
+      "born": 1249,
+      "parents": [],
+      "role": "gloeckner",
+      "traits": ["steht-frueh-auf", "schnarcht"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "a"
+        },
+        {
+          "topic": "husten",
+          "text": "b"
+        },
+        {
+          "topic": "begraebnisse",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-4",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1250,
+      "parents": [],
+      "role": "haushaelterin",
+      "traits": ["steht-frueh-auf", "nachgiebig"],
+      "tales": [
+        {
+          "topic": "geburt",
+          "text": "b"
+        },
+        {
+          "topic": "besitz",
+          "text": "c"
+        }
+      ],
+      "event": {
+        "id": "nasser-sommer",
+        "text": "2"
+      }
+    },
+    {
+      "id": "pfarrhof-g1",
+      "name": "Anton",
+      "sex": "mann",
+      "born": 1277,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Schöller",
+      "traits": ["geizig", "geduldig"],
+      "tales": [
+        {
+          "topic": "heimweh",
+          "text": "b"
+        },
+        {
+          "topic": "wettstreit",
+          "text": "1",
+          "other": "hof-zu-duessel-g3"
+        },
+        {
+          "topic": "traum",
+          "text": "c"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "pfarrhof-g2",
+      "name": "Heilwig",
+      "sex": "frau",
+      "born": 1286,
+      "parents": [],
+      "role": "magd",
+      "origin": "Gruiten",
+      "traits": ["schwindelt-manchmal", "traeumt-mit-offenen-augen"],
+      "tales": [
+        {
+          "topic": "traum",
+          "text": "2"
+        },
+        {
+          "topic": "besitz",
+          "text": "d"
+        }
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "2"
+      }
+    }
+  ],
+  "away": [],
+  "dead": []
+}

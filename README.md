@@ -1,6 +1,6 @@
 # urbarium
 
-Eine Karte des Jahres 1300 zwischen Köln, Düssel und Essen: Siedlungen,
+Eine Karte des Jahres 1303 zwischen Köln, Düssel und Essen: Siedlungen,
 Städte, Gewerbe, Straßen, Flüsse, Topographie und die großen Grundherren.
 Bedienbar wie ein heutiger Kartendienst, gestaltet wie eine gestickte
 Buchseite.
@@ -12,7 +12,7 @@ Grundherrn. Aus solchen Listen entsteht diese Karte.
 
 | | |
 | --- | --- |
-| Zeit | 1300 |
+| Zeit | 1303, mit Belegen von 1250 bis 1350 (ADR 0041) |
 | Ausschnitt | 60 × 60 km, ETRS89 / UTM 32N (EPSG:25832) |
 | Ost | 335 000 – 395 000 m |
 | Nord | 5 643 000 – 5 703 000 m |

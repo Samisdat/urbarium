@@ -116,7 +116,7 @@ function spotOf(raw: RawFinding, { places, period, placeExists }: Context): Spot
 }
 
 /** Connects a finding with its place and its rule. Leaves it out if its place is missing in this period. */
-export function addFinding(findings: Findings, raw: RawFinding, context: Context): void {
+function addFinding(findings: Findings, raw: RawFinding, context: Context): void {
     const spot = spotOf(raw, context);
     if (spot === undefined) return;
     const { head, position } = raw;
@@ -129,6 +129,23 @@ export function addFinding(findings: Findings, raw: RawFinding, context: Context
     const rule = context.rules.find(({ id }) => id === head.activity);
     if (rule === undefined) throw new Error(`für „${head.activity}“ fehlt eine Datei in data/rules`);
     findings.activities.push({ ...spot, rule });
+}
+
+/** All findings with their places. What does not fit is reported, the others still count. */
+export function collectFindings(
+    raw: readonly RawFinding[],
+    context: Context
+): { findings: Findings; errors: string[] } {
+    const findings: Findings = { usages: [], activities: [] };
+    const errors = raw.flatMap(finding => {
+        try {
+            addFinding(findings, finding, context);
+            return [];
+        } catch (error) {
+            return [`findings/${finding.id}.md: ${error instanceof Error ? error.message : String(error)}`];
+        }
+    });
+    return { findings, errors };
 }
 
 /** Whether land of the second use is always land of the first: every coppice is a wood, not the other way round. */

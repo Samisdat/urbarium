@@ -11,6 +11,8 @@ Eingetragen sind Pfarrkirchen, Kapellen, Klöster und Stifte um 1300. Sie sind a
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Liber valoris (`binterim-mooren-1828`), Dekanat für Dekanat

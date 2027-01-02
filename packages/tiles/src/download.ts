@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { EXTENT } from '@urbarium/grid';
+import { EXTENT, intersect } from '@urbarium/grid';
 
 import type { Bounds } from '@urbarium/grid';
 
@@ -12,7 +12,7 @@ export const CAPABILITIES = `${WMS}?SERVICE=WMS&REQUEST=GetCapabilities`;
 
 /** The service hands out at most 2000 × 2000 cells of one metre, so a block of heights is 2 km wide. */
 const HEIGHT_BLOCK = 2000;
-const HEIGHT_CELL = 10;
+export const HEIGHT_CELL = 10;
 const MAP_BLOCK = 5000;
 const MAP_PIXEL = 2.5;
 /** Hof zu Düssel. The blocks around it come first, so a mistake shows at once. */
@@ -67,6 +67,30 @@ export const heightBlocks = (): { bounds: Bounds; job: Job }[] =>
 export const allJobs = (layer: string): { heights: Job[]; maps: Job[] } => ({
     heights: heightBlocks().map(({ job }) => job),
     maps: blocksOf(EXTENT, MAP_BLOCK).map(block => mapJob(block, layer)),
+});
+
+const SHEET = 10_000;
+/** Brooks and contour lines need the land around a sheet. Düssel also lies only 750 m from the edge of its own. */
+const SHEET_MARGIN = 3000;
+
+/** "360-5680" with a margin on every side, as far as the square reaches. */
+export function sheetArea(name: string): Bounds {
+    const [, column, row] = /^(\d{2}0)-(\d{3}0)$/.exec(name) ?? [];
+    const [west, south] = [Number(column) * 1000, Number(row) * 1000];
+    const area = intersect(EXTENT, {
+        west: west - SHEET_MARGIN,
+        east: west + SHEET + SHEET_MARGIN,
+        south: south - SHEET_MARGIN,
+        north: south + SHEET + SHEET_MARGIN,
+    });
+    if (area === undefined) throw new Error(`„${name}“ ist kein Blatt im Quadrat, richtig wäre zum Beispiel 360-5680`);
+    return area;
+}
+
+/** The blocks of the whole square that a sheet needs. What is already on the disk is not fetched again. */
+export const sheetBlocks = (area: Bounds) => ({
+    heights: heightBlocks().filter(({ bounds }) => intersect(bounds, area) !== undefined),
+    maps: blocksOf(EXTENT, MAP_BLOCK).filter(block => intersect(block, area) !== undefined),
 });
 
 const SIGNATURES: Record<string, readonly string[]> = { tif: ['49492a00', '4d4d002a'], jpg: ['ffd8ff'] };

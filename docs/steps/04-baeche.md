@@ -16,14 +16,14 @@ Kleine Bäche liegen dort, wo Höhen und Talböden sie erwarten lassen.
 
 ## Ablauf
 
-1. Vorschläge rechnen:
+1. Rechnen. Das Skript wendet die Korrekturen aus `data/fixes` an und schreibt nach `data/lines`:
 
    ```sh
    pnpm --filter @urbarium/tiles streams
    ```
-2. Jeden Vorschlag mit der Uraufnahme vergleichen. Zeigt sie den Bach, wird der Grund zu `tal`.
-3. Falsche Bäche und andere Läufe als Korrektur festhalten, nicht im Vorschlag ändern.
-4. Bäche benennen. Ohne alten Namen bleibt eine Behelfsbezeichnung.
+2. Jeden Bach mit der Uraufnahme vergleichen. Zeigt sie ihn, kommt ihr Lauf als Korrektur mit `ground: tal` dazu.
+3. Falsche Bäche streichen und Bäche benennen, auch das als Korrektur (Format in [`data/README.md`](../../data/README.md#berechnetes-korrigieren)). Ohne alten Namen bleibt eine Behelfsbezeichnung.
+4. Noch einmal rechnen. Meldet das Skript eine Korrektur ohne Bach, erst klären, was sich geändert hat.
 
 ## Fertig, wenn
 

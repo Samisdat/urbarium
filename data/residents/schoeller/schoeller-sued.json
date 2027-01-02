@@ -1,0 +1,146 @@
+{
+  "id": "schoeller-sued",
+  "byname": "unter der Straße",
+  "married": 1295,
+  "residents": [
+    {
+      "id": "schoeller-sued-1",
+      "name": "Johann",
+      "sex": "mann",
+      "born": 1267,
+      "parents": [],
+      "role": "mann",
+      "spouse": "schoeller-sued-2",
+      "traits": ["naschhaft", "fleissig"],
+      "tales": [
+        {
+          "topic": "hochzeit",
+          "text": "a"
+        },
+        {
+          "topic": "wettstreit",
+          "text": "a",
+          "other": "burg-schoeller-g6"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "c"
+        },
+        {
+          "topic": "weggezogen",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-sued-2",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1274,
+      "parents": [],
+      "role": "frau",
+      "spouse": "schoeller-sued-1",
+      "sibling": "schoeller-strasse-1",
+      "traits": ["sommersprossig", "schwimmt"],
+      "tales": [
+        {
+          "topic": "abneigung",
+          "text": "a"
+        },
+        {
+          "topic": "hochzeit",
+          "text": "1"
+        },
+        {
+          "topic": "koennen",
+          "text": "d"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-sued-3",
+      "name": "Nikolaus",
+      "sex": "mann",
+      "born": 1296,
+      "parents": ["schoeller-sued-1", "schoeller-sued-2"],
+      "role": "kind",
+      "godparent": "schoeller-strasse-g1",
+      "traits": ["pfeift-gut", "klettert-gut"],
+      "tales": [
+        {
+          "topic": "wettstreit",
+          "text": "3",
+          "other": "schoeller-kehre-3"
+        },
+        {
+          "topic": "koennen",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-sued-4",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["schoeller-sued-1", "schoeller-sued-2"],
+      "role": "kind",
+      "godparent": "schoeller-hang-2",
+      "traits": ["froehlich"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "10"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-sued-5",
+      "name": "Delye",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["schoeller-sued-1", "schoeller-sued-2"],
+      "role": "kind",
+      "godparent": "schoeller-kehre-2",
+      "traits": ["schaut-mit-grossen-augen"],
+      "tales": [
+        {
+          "topic": "geschwister",
+          "text": "5"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-sued-g1",
+      "name": "Peter",
+      "sex": "mann",
+      "born": 1277,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["trinkfest", "geduldig", "geschickt-mit-den-haenden"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "a"
+        },
+        {
+          "topic": "kegeln",
+          "text": "a"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": []
+}

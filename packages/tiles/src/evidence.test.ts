@@ -1,9 +1,10 @@
 import { loadDataset } from '@urbarium/data';
+import { COVERAGE } from '@urbarium/grid';
 import { describe, expect, it } from 'vitest';
 
 import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from './fingerprint.ts';
 import { loadTerrain } from './heights.ts';
-import { estimateLandUse } from './landuse.ts';
+import { estimateLandUse, sharesOf } from './landuse.ts';
 import { loadSoil } from './soil-hints.ts';
 
 import type { LandUse } from './landuse.ts';
@@ -13,7 +14,8 @@ const terrain = await loadTerrain(HEIGHTS_FILE);
 const soil = await loadSoil(SOIL_FILE);
 const data = loadDataset(DATA_DIR);
 const estimate = (findings: Partial<Findings>) =>
-    estimateLandUse(terrain, soil, { ...data, findings: { usages: [], activities: [], ...findings } });
+    estimateLandUse(terrain, soil, { ...data, findings: { usages: [], activities: [], ...findings } }, COVERAGE);
+const sharesIn = (land: LandUse) => sharesOf([{ area: COVERAGE, land }]);
 const before = estimate({});
 
 /** Invented on purpose, in the middle of the Osterholz. Never copy this into data/. */
@@ -60,7 +62,7 @@ describe('a settled finding', () => {
         for (const cell of around(after, OSTERHOLZ, 100)) {
             expect(cell).toEqual({ use: 'orchard', reason: 'befund:obstwiese' });
         }
-        expect(after.shares.wood).toBeCloseTo(before.shares.wood, 3);
+        expect(sharesIn(after).wood).toBeCloseTo(sharesIn(before).wood, 3);
     });
 
     it('can also rule a use out', () => {
@@ -100,7 +102,7 @@ describe('an activity', () => {
         const reserved = around(after, horses, 1000).filter(({ reason }) => reason?.startsWith('regel:') === true);
         expect(reserved.length * 0.1024).toBeCloseTo(20, 0);
         expect(reserved.every(({ use }) => use === 'pasture')).toBe(true);
-        expect(after.shares.arable).toBeCloseTo(before.shares.arable, 3);
+        expect(sharesIn(after).arable).toBeCloseTo(sharesIn(before).arable, 3);
     });
 
     it('takes its charcoal from woods and keeps their total share', () => {
@@ -111,6 +113,6 @@ describe('an activity', () => {
         );
         expect(reserved.length * 0.1024).toBeCloseTo(8, 0);
         expect(reserved.every(({ use, was }) => use === 'wood' && was === 'wood')).toBe(true);
-        expect(after.shares.wood).toBeCloseTo(before.shares.wood, 3);
+        expect(sharesIn(after).wood).toBeCloseTo(sharesIn(before).wood, 3);
     });
 });

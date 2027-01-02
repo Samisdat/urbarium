@@ -3,9 +3,10 @@ import { z } from 'zod';
 
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { id as idSchema, mentionTitle, precisionSchema, roadMentionSchema, text } from './schema.ts';
+import { precisionSchema, roadMentionSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { existenceStatement } from './statement.ts';
+import { id as idSchema, mentionTitle, text } from './words.ts';
 
 import type { Mention } from './mention.ts';
 import type { Period } from './period.ts';

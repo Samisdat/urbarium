@@ -11,6 +11,8 @@ Eingetragen sind die Mühlen, die bis 1350 genannt werden.
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 1. Lacomblet, Urkundenbuch, Sachregister Mühle
@@ -20,7 +22,7 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 ## Ablauf
 
-1. Nennungen bis 1350 sammeln. Eine spätere Mühle ist kein Beleg für 1300, auch wenn das Gebäude alt wirkt.
+1. Nennungen bis 1350 sammeln. Eine spätere Mühle ist kein Beleg für 1303, auch wenn das Gebäude alt wirkt.
 2. Lage am Bach oder Fluss aus Schritt 3 und 4 bestimmen.
 3. Mühle mit Grundherr eintragen, denn oft bestand Mahlzwang.
 4. Windmühlen und Schiffsmühlen getrennt festhalten.
@@ -36,4 +38,5 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
 ## Was noch fehlt
 
-- Noch keine Mühle ist eingetragen (#48)
+- Noch keine belegte Mühle ist eingetragen (#48). In der Szene von Düssel steht eine
+  hochgerechnete ([Schritt 16](16-ergaenzen.md))

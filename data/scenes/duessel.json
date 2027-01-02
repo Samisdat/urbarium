@@ -1,0 +1,379 @@
+{
+  "id": "duessel",
+  "name": "Düssel",
+  "year": 1303,
+  "day": "12. August",
+  "landscape": "niederberg",
+  "bounds": {
+    "west": 363928,
+    "east": 364952,
+    "south": 5680216,
+    "north": 5681496
+  },
+  "centre": [364385, 5680760],
+  "farms": [
+    {
+      "id": "hof-nordwest",
+      "name": "Großer Hof an der Westgasse",
+      "at": [364311, 5680802],
+      "angle": -28,
+      "rank": "grosser-bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364300, 5680774.6],
+        [364303.6, 5680781.2],
+        [364306.2, 5680786.1],
+        [364310.1, 5680795.7]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt."
+    },
+    {
+      "id": "hof-hintergasse",
+      "name": "Hof an der Hintergasse",
+      "at": [364383, 5680827],
+      "angle": 7,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364408, 5680816],
+        [364399.5, 5680816],
+        [364389, 5680817.5],
+        [364384.5, 5680823]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt.",
+      "team": ["hof-strasse", "pfarrhof"]
+    },
+    {
+      "id": "kotten-ost-1",
+      "name": "Kotten an der Kirchgasse",
+      "at": [364424.5, 5680826],
+      "angle": -8,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364404.6, 5680828],
+        [364411, 5680828],
+        [364419, 5680828.6]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt."
+    },
+    {
+      "id": "kotten-ost-2",
+      "name": "Kotten im Osten",
+      "at": [364421, 5680844],
+      "angle": -8,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": false,
+      "access": [
+        [364399.4, 5680847],
+        [364407, 5680847],
+        [364415, 5680847.4]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt."
+    },
+    {
+      "id": "hof-strasse",
+      "name": "Hof an der Straße",
+      "at": [364340, 5680714],
+      "angle": 137,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364357, 5680744],
+        [364348.7, 5680727.7],
+        [364345, 5680723.7],
+        [364341.9, 5680720.4]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt.",
+      "team": ["hof-hintergasse", "pfarrhof"]
+    },
+    {
+      "id": "kotten-bach",
+      "name": "Kotten am Bach",
+      "at": [364268, 5680694],
+      "angle": 65,
+      "rank": "koetter",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364293, 5680693],
+        [364278.8, 5680691.2],
+        [364273.8, 5680693.5]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt."
+    },
+    {
+      "id": "kotten-sued",
+      "name": "Kotten im Süden",
+      "at": [364433, 5680680],
+      "angle": 172,
+      "rank": "koetter",
+      "mirror": true,
+      "fenced": true,
+      "access": [
+        [364436, 5680699.6],
+        [364436.5, 5680690.6],
+        [364435.7, 5680685.2]
+      ],
+      "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt."
+    },
+    {
+      "id": "hof-duesselaue",
+      "name": "Hof östlich der Düssel",
+      "at": [364637, 5680666],
+      "angle": 180,
+      "rank": "bauer",
+      "mirror": false,
+      "fenced": true,
+      "access": [
+        [364641, 5680740],
+        [364636, 5680712],
+        [364634, 5680682],
+        [364634, 5680676.5],
+        [364634, 5680672]
+      ],
+      "reason": "Hofstelle der Uraufnahme von 1846. Ob es sie 1303 schon gab, ist unbekannt.",
+      "alone": true
+    }
+  ],
+  "herds": [
+    {
+      "id": "herde-kuehe",
+      "name": "Kühe des Dorfs",
+      "kind": "rind",
+      "at": [364619, 5680818],
+      "reach": [62, 34],
+      "heading": 65,
+      "season": {
+        "from": "25. Juli",
+        "until": "11. November"
+      },
+      "reason": "Sie weiden nach der Heuernte auf der Wiese an der Düssel. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "herde-schafe",
+      "name": "Schafe des Dorfs",
+      "kind": "schaf",
+      "at": [364442, 5680985],
+      "reach": [26, 15],
+      "heading": 70,
+      "season": {
+        "from": "1. Mai",
+        "until": "14. September"
+      },
+      "reason": "Sie fressen das Unkraut auf der Brache und düngen sie dabei. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    },
+    {
+      "id": "herde-schweine",
+      "name": "Schweine des Dorfs",
+      "kind": "schwein",
+      "at": [364308, 5680952],
+      "reach": [24, 14],
+      "heading": 130,
+      "season": {
+        "from": "1. Mai",
+        "until": "11. November"
+      },
+      "reason": "Der Hirte treibt sie zum Wald. Eicheln gibt es erst im Herbst, im August wühlen sie nach Wurzeln und Würmern. Zahl nach dem Rang der Höfe, Ort und Hirte angenommen."
+    }
+  ],
+  "zones": [
+    {
+      "id": "nordfeld",
+      "field": "brache",
+      "corners": [
+        [364356, 5681246],
+        [364440, 5681224],
+        [364528, 5681224],
+        [364688, 5681268],
+        [364608, 5681152],
+        [364536, 5681016],
+        [364524, 5680928],
+        [364316, 5680928],
+        [364292, 5680976],
+        [364324, 5681136]
+      ],
+      "reason": "Rücken zwischen Holzer Bach und Düssel, gleich hinter den Höfen. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "ostrand-westfeld",
+      "field": "sommerfeld",
+      "corners": [
+        [363800, 5681326],
+        [363926, 5681384],
+        [363900, 5681316],
+        [363892, 5681196],
+        [363984, 5681096],
+        [364072, 5680992],
+        [364136, 5680856],
+        [364212, 5680776],
+        [364208, 5680672],
+        [364144, 5680630],
+        [363964, 5680568],
+        [363904, 5680808],
+        [363852, 5681024]
+      ],
+      "reason": "Hang östlich des alten Wegs, bis an die Wiese am Holzer Bach. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "westfeld",
+      "field": "winterfeld",
+      "corners": [
+        [363640, 5681286],
+        [363792, 5681340],
+        [363836, 5681016],
+        [363888, 5680804],
+        [363948, 5680562],
+        [363704, 5680460],
+        [363664, 5680596],
+        [363612, 5680736],
+        [363624, 5680856],
+        [363612, 5680904],
+        [363684, 5681076],
+        [363704, 5681128]
+      ],
+      "reason": "Rücken westlich des alten Wegs. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedwestfeld",
+      "field": "brache",
+      "corners": [
+        [363964, 5680540],
+        [364144, 5680604],
+        [364184, 5680536],
+        [364144, 5680444],
+        [364028, 5680392],
+        [363904, 5680292],
+        [363776, 5680248],
+        [363736, 5680392],
+        [363716, 5680436]
+      ],
+      "reason": "Südlich der Straße, bis an die Wiese an der Düssel. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld-ost",
+      "field": "brache",
+      "corners": [
+        [364352, 5680192],
+        [364496, 5680212],
+        [364512, 5680056],
+        [364612, 5680004],
+        [364732, 5679816],
+        [364732, 5679712],
+        [364512, 5679712],
+        [364452, 5679844],
+        [364468, 5680028]
+      ],
+      "reason": "Jenseits der Düssel, östlich des Wegs nach Süden. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld",
+      "field": "winterfeld",
+      "corners": [
+        [364276, 5680268],
+        [364316, 5680200],
+        [364420, 5680056],
+        [364412, 5679984],
+        [364138, 5679996],
+        [364088, 5680052],
+        [364088, 5680136],
+        [364152, 5680200]
+      ],
+      "reason": "Jenseits der Düssel, am Weg nach Süden. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    },
+    {
+      "id": "suedfeld-hinten",
+      "field": "sommerfeld",
+      "corners": [
+        [364138, 5679996],
+        [364412, 5679984],
+        [364322, 5679928],
+        [364240, 5679816],
+        [364028, 5679720],
+        [363864, 5679720],
+        [363864, 5680024],
+        [364088, 5680052]
+      ],
+      "reason": "Flacher Rücken im Süden, der weiteste Weg vom Dorf. Lage angenommen, Form nach Bächen, Wegen und Wald."
+    }
+  ],
+  "neighbours": ["Wülfrath", "Gruiten", "Schöller", "Mettmann"],
+  "homes": [
+    {
+      "id": "hof-hintergasse",
+      "byname": "von der Hintergasse"
+    },
+    {
+      "id": "hof-nordwest",
+      "byname": "von der Westgasse"
+    },
+    {
+      "id": "hof-strasse",
+      "byname": "von der Straße"
+    },
+    {
+      "id": "hof-duesselaue",
+      "byname": "jenseits der Düssel",
+      "work": {
+        "mann": "Er bewirtschaftet Land, das für sich liegt, und muss sich nicht nach den drei Feldern des Dorfs richten."
+      }
+    },
+    {
+      "id": "hof-zu-duessel",
+      "byname": "der Meier",
+      "work": {
+        "mann": "Er leitet den Hof für das Stift St. Gereon, teilt die Arbeit ein und sammelt die Abgaben.",
+        "frau": "Sie leitet das Haus, teilt die Mägde ein und verwahrt die Schlüssel zu den Vorräten."
+      }
+    },
+    {
+      "id": "haus-duessel",
+      "byname": "von Düssel",
+      "estate": {
+        "kind": "ritter",
+        "family": "von-duessel",
+        "wifeFrom": "Eller"
+      },
+      "work": {
+        "mann": "Er ist Ritter und dient dem Grafen von Berg. Einige Wochen im Jahr hält er Wache auf einer Burg des Grafen. Dafür bekommt er Geld und die Abgaben von zwei Höfen. Den Hof, auf dem er wohnt, führt der Meier für das Stift.",
+        "frau": "Sie führt den Haushalt der Familie. Mit der Frau des Meiers teilt sie sich Brunnen, Backofen und Mägde.",
+        "knecht": "Er ist Pferdeknecht. Er füttert und putzt die drei Pferde, hält Sattelzeug und Waffen in Ordnung und schläft im Stall. Zieht der Ritter fort, führt er das Packpferd."
+      }
+    },
+    {
+      "id": "kotten-bach",
+      "trade": "schmied",
+      "byname": "der Schmied"
+    },
+    {
+      "id": "kotten-sued",
+      "trade": "mueller",
+      "byname": "der Müller"
+    },
+    {
+      "id": "kotten-ost-1",
+      "trade": "kalkbrenner",
+      "byname": "der Kalkbrenner"
+    },
+    {
+      "id": "kotten-ost-2",
+      "trade": "hirte",
+      "byname": "der Hirte"
+    }
+  ],
+  "outlying": "einer davon liegt für sich östlich der Düssel",
+  "manor": {
+    "id": "hof-zu-duessel",
+    "lord": "Stift St. Gereon in Köln. Das ist 1182 für den Hof belegt, nicht für diesen Streifen."
+  },
+  "tithe": {
+    "text": "1324 gehört er in Düssel dem Stift St. Gereon.",
+    "source": "denkmalsatzung-duessel",
+    "page": "S. 8"
+  }
+}

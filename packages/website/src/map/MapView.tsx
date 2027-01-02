@@ -1,15 +1,19 @@
 import { styled } from '@linaria/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { FrameLayer } from './FrameLayer.tsx';
-import { LineLayer } from './LineLayer.tsx';
-import { PlaceLayer } from './PlaceLayer.tsx';
-import { RiderLayer } from './RiderLayer.tsx';
-import { TileLayer } from './TileLayer.tsx';
+import { MissingNote } from '../scene/MissingNote.tsx';
+import { PlanLegend } from '../scene/PlanLegend.tsx';
+import { selectionAt } from '../scene/things.ts';
+import { isOnSite, siteNear } from '../scene/views.ts';
+import { middleOf, visibleBounds } from './camera.ts';
+import { MapLayers } from './MapLayers.tsx';
+import { pill } from './pill.ts';
+import { startOn, CLOSEST } from './start.ts';
 import { useCamera } from './useCamera.ts';
 
-import type { Selection } from './InfoCard.tsx';
-import type { Line, Place } from '@urbarium/data';
+import type { Sites } from '../scene/views.ts';
+import type { MapContent } from './MapLayers.tsx';
+import type { Position } from '@urbarium/scene';
 import type { KeyboardEvent, MouseEvent } from 'react';
 
 const DOUBLE_CLICK_MS = 280;
@@ -17,7 +21,8 @@ const KEY_STEP = 90;
 const ZOOM_STEP = 1.6;
 
 const Frame = styled.div`
-    position: relative;
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     background: var(--surface-map);
 `;
@@ -43,6 +48,14 @@ const Surface = styled.div`
     touch-action: none;
     user-select: none;
 
+    &[data-view='luftbild'] {
+        background: var(--yarn-verdigris);
+    }
+
+    &[data-view='plan'] {
+        background: var(--surface-card);
+    }
+
     &:active {
         cursor: grabbing;
     }
@@ -58,26 +71,29 @@ const Zoom = styled.div`
     right: 12px;
     bottom: 12px;
     display: grid;
-    gap: 8px;
 
-    button {
-        width: 44px;
-        height: 44px;
-        border: 2.5px solid var(--yarn-iron-gall);
-        border-radius: 6px;
-        background: var(--surface-card);
-        box-shadow: inset 0 0 0 2.5px var(--yarn-gilt);
-        color: var(--ink-madder);
-        font:
-            700 26px/1 Almendra,
-            Georgia,
-            serif;
-        cursor: pointer;
-    }
+    @media (width >= 800px) {
+        gap: 8px;
 
-    button:focus-visible {
-        outline: 3px solid var(--ink-lapis);
-        outline-offset: 2px;
+        button {
+            width: 44px;
+            height: 44px;
+            border: 2.5px solid var(--yarn-iron-gall);
+            border-radius: 6px;
+            background: var(--surface-card);
+            box-shadow: inset 0 0 0 2.5px var(--yarn-gilt);
+            color: var(--ink-madder);
+            font:
+                700 26px/1 Almendra,
+                Georgia,
+                serif;
+            cursor: pointer;
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--ink-lapis);
+            outline-offset: 2px;
+        }
     }
 `;
 
@@ -86,26 +102,37 @@ export interface MapTarget {
     north: number;
 }
 
-interface MapViewProps {
-    places: readonly Place[];
-    lines: readonly Line[];
-    selected: Selection | undefined;
-    /** The ground is estimated, so it goes when only attested things are shown. */
-    showGround: boolean;
+interface MapViewProps extends MapContent {
+    /** Somebody looks at another village now. */
+    onSite: (id: string) => void;
     /** Moves the map whenever a new object arrives. */
     target: MapTarget | undefined;
-    onSelect: (selection: Selection) => void;
 }
 
-export function MapView({ places, lines, selected, showGround, target, onSelect }: MapViewProps) {
-    const [surface, setSurface] = useState<HTMLElement | null>(null);
-    const { camera, size, actions } = useCamera(surface);
-    const pendingClick = useRef(0);
+function ZoomButtons({ onZoom }: { onZoom: (factor: number) => void }) {
+    return (
+        <Zoom className={pill}>
+            <button
+                aria-label="Vergrößern"
+                onClick={() => onZoom(ZOOM_STEP)}
+                type="button"
+            >
+                +
+            </button>
+            <button
+                aria-label="Verkleinern"
+                onClick={() => onZoom(1 / ZOOM_STEP)}
+                type="button"
+            >
+                −
+            </button>
+        </Zoom>
+    );
+}
 
-    useEffect(() => {
-        if (target !== undefined) actions.showPoint(target.east, target.north);
-    }, [actions, target]);
+type Actions = ReturnType<typeof useCamera>['actions'];
 
+const onKeys = (actions: Actions) => (event: KeyboardEvent) => {
     const moves: Partial<Record<string, () => void>> = {
         ArrowLeft: () => actions.panBy(-KEY_STEP, 0),
         ArrowRight: () => actions.panBy(KEY_STEP, 0),
@@ -114,12 +141,39 @@ export function MapView({ places, lines, selected, showGround, target, onSelect 
         '+': () => actions.zoomBy(ZOOM_STEP),
         '-': () => actions.zoomBy(1 / ZOOM_STEP),
     };
-    const onKeyDown = (event: KeyboardEvent) => {
-        const move = event.ctrlKey || event.metaKey || event.altKey ? undefined : moves[event.key];
-        if (move === undefined) return;
-        event.preventDefault();
-        move();
-    };
+    const move = event.ctrlKey || event.metaKey || event.altKey ? undefined : moves[event.key];
+    if (move === undefined) return;
+    event.preventDefault();
+    move();
+};
+
+/** Reports the village somebody looks at. Returns the nearest one if there is no scene here. */
+function useNearest(middle: { east: number; north: number } | undefined, sites: Sites, onSite: (id: string) => void) {
+    const site = middle && siteNear(sites, middle.east, middle.north);
+    const id = site?.id;
+    useEffect(() => {
+        if (id !== undefined) onSite(id);
+    }, [id, onSite]);
+    return middle === undefined || site === undefined || isOnSite(site, middle.east, middle.north) ? undefined : site;
+}
+
+export function MapView(props: MapViewProps) {
+    const { view, sites, scene, target, onSelect, onSite } = props;
+    const [surface, setSurface] = useState<HTMLElement | null>(null);
+    const isMap = view === 'karte';
+    const options = useMemo(() => (isMap ? {} : { most: CLOSEST, start: startOn(sites) }), [isMap, sites]);
+    const { camera, size, actions } = useCamera(surface, options);
+    const middle = camera && size && middleOf(camera, size);
+    const missing = useNearest(isMap ? undefined : middle, sites, onSite);
+    const pendingClick = useRef(0);
+
+    /** A new view stays where the last one was and does not go back to what was opened before. */
+    const oldTarget = useRef(target);
+    useEffect(() => {
+        if (target !== undefined && target !== oldTarget.current) actions.showPoint(target.east, target.north);
+    }, [actions, target]);
+
+    const onKeyDown = onKeys(actions);
 
     // A single tap centres that point: the way to pan without dragging (WCAG 2.5.7).
     const onClick = (event: MouseEvent<HTMLElement>) => {
@@ -132,10 +186,24 @@ export function MapView({ places, lines, selected, showGround, target, onSelect 
                 onSelect({ kind: 'line', id: line });
                 return;
             }
+            const part = event.target.closest('[data-part]')?.getAttribute('data-part');
+            if (part != null) {
+                onSelect({ kind: 'part', id: part });
+                return;
+            }
         }
         const { left, top } = event.currentTarget.getBoundingClientRect();
         const offset = { x: event.clientX - left - size.width / 2, y: event.clientY - top - size.height / 2 };
-        pendingClick.current = window.setTimeout(() => actions.panBy(offset.x, offset.y), DOUBLE_CLICK_MS);
+        const { west, north } = visibleBounds(camera, size);
+        const spot: Position = [
+            west + (event.clientX - left) / camera.scale,
+            north - (event.clientY - top) / camera.scale,
+        ];
+        const found = isMap || scene === undefined ? undefined : selectionAt(scene, spot, 1 / camera.scale);
+        pendingClick.current = window.setTimeout(() => {
+            actions.panBy(offset.x, offset.y);
+            if (found !== undefined) onSelect(found);
+        }, DOUBLE_CLICK_MS);
     };
 
     return (
@@ -146,52 +214,27 @@ export function MapView({ places, lines, selected, showGround, target, onSelect 
                 onClick={onClick}
                 onKeyDown={onKeyDown}
                 role="application"
+                data-view={view}
                 style={camera && { backgroundPosition: `${camera.x}px ${camera.y}px` }}
                 tabIndex={0}
             >
                 {camera !== undefined && size !== undefined && size.width > 0 && (
-                    <>
-                        {showGround && (
-                            <TileLayer
-                                camera={camera}
-                                size={size}
-                            />
-                        )}
-                        <LineLayer
-                            camera={camera}
-                            lines={lines}
-                            selected={selected?.kind === 'line' ? selected.id : undefined}
-                        />
-                        <RiderLayer
-                            camera={camera}
-                            lines={lines}
-                        />
-                        <FrameLayer camera={camera} />
-                        <PlaceLayer
-                            camera={camera}
-                            onSelect={id => onSelect({ kind: 'place', id })}
-                            places={places}
-                            selected={selected?.kind === 'place' ? selected.id : undefined}
-                        />
-                    </>
+                    <MapLayers
+                        {...props}
+                        camera={camera}
+                        size={size}
+                    />
                 )}
             </Surface>
-            <Zoom>
-                <button
-                    aria-label="Vergrößern"
-                    onClick={() => actions.zoomBy(ZOOM_STEP)}
-                    type="button"
-                >
-                    +
-                </button>
-                <button
-                    aria-label="Verkleinern"
-                    onClick={() => actions.zoomBy(1 / ZOOM_STEP)}
-                    type="button"
-                >
-                    −
-                </button>
-            </Zoom>
+            {view === 'plan' && camera !== undefined && missing === undefined && <PlanLegend scale={camera.scale} />}
+            {missing !== undefined && (
+                <MissingNote
+                    onGo={() => actions.showPoint(...missing.centre)}
+                    site={missing}
+                    sites={sites}
+                />
+            )}
+            <ZoomButtons onZoom={actions.zoomBy} />
         </Frame>
     );
 }

@@ -1,0 +1,189 @@
+{
+  "id": "hof-strasse",
+  "byname": "von der Straße",
+  "married": 1283,
+  "residents": [
+    {
+      "id": "hof-strasse-1",
+      "name": "Friedrich",
+      "sex": "mann",
+      "born": 1256,
+      "parents": [],
+      "role": "mann",
+      "spouse": "hof-strasse-2",
+      "traits": ["schmaechtig", "laut"],
+      "tales": [
+        {
+          "topic": "fieber",
+          "text": "a"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "koenig-vor-koeln",
+        "text": "2"
+      }
+    },
+    {
+      "id": "hof-strasse-2",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1261,
+      "parents": [],
+      "role": "frau",
+      "spouse": "hof-strasse-1",
+      "origin": "Gruiten",
+      "traits": ["wortkarg", "vergisst-nichts"],
+      "tales": [
+        {
+          "topic": "gebet",
+          "text": "b"
+        },
+        {
+          "topic": "ruecken",
+          "text": "a"
+        },
+        {
+          "topic": "koeln",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-strasse-5",
+      "name": "Nella",
+      "sex": "frau",
+      "born": 1292,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-2",
+      "traits": ["sammelt-dinge"],
+      "tales": [
+        {
+          "topic": "heilige",
+          "text": "1"
+        },
+        {
+          "topic": "holzfrevel",
+          "text": "1"
+        },
+        {
+          "topic": "markt",
+          "text": "2"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-strasse-6",
+      "name": "Rudolf",
+      "sex": "mann",
+      "born": 1294,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-1",
+      "traits": ["streitlustig", "redet-im-schlaf"],
+      "tales": [
+        {
+          "topic": "erntefest",
+          "text": "1"
+        },
+        {
+          "topic": "streich",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-strasse-9",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "role": "kind",
+      "godparent": "hof-hintergasse-2",
+      "traits": ["schlaeft-gut"],
+      "tales": [
+        {
+          "topic": "hund",
+          "text": "6"
+        },
+        {
+          "topic": "trockenheit",
+          "text": "3"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "hof-strasse-g1",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1264,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Mettmann",
+      "traits": ["hoert-gut", "eifersuechtig"],
+      "tales": [
+        {
+          "topic": "zweifel",
+          "text": "2"
+        },
+        {
+          "topic": "verliebt",
+          "text": "a",
+          "other": "hof-zu-duessel-g9"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "d"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [
+    {
+      "id": "hof-strasse-3",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["hof-strasse-1", "hof-strasse-2"]
+    }
+  ],
+  "dead": [
+    {
+      "id": "hof-strasse-4",
+      "name": "Hildeburg",
+      "sex": "frau",
+      "born": 1288,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "died": 1288
+    },
+    {
+      "id": "hof-strasse-7",
+      "name": "Adelheid",
+      "sex": "frau",
+      "born": 1296,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "died": 1302
+    },
+    {
+      "id": "hof-strasse-8",
+      "name": "Mechthild",
+      "sex": "frau",
+      "born": 1299,
+      "parents": ["hof-strasse-1", "hof-strasse-2"],
+      "died": 1299
+    }
+  ]
+}

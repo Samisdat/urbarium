@@ -11,6 +11,9 @@ statements:
   churchyard:
     ground: pfarrkirche
     sources: [hartzheim-1760, binterim-mooren-1828]
+  patron:
+    ground: spaeter
+    sources: [clemen-1894-duesseldorf]
 precision:
   '1057': { resolution: ort }
   '1065': { resolution: ort }
@@ -34,6 +37,12 @@ precision:
 
 - reason: Erschlossen, keine Quelle nennt ihn selbst. Der Liber valoris führt hier eine Kirche und nennt sie nicht Kapelle. Ob sie Pfarrkirche war, sagt der Eintrag nicht ausdrücklich. Nach den Kölner Statuten von 1281 sollten Friedhöfe eingefriedet sein. Die genaue Stelle ist offen, denn die Kirche ist noch nicht eigens eingetragen.
 - link: https://archive.org/details/gri_33125010872378/page/667/mode/1up
+
+## Patron
+
+- saints: jakobus
+- reason: Clemen nennt Jakobus den Älteren 1894 als Patron (im Heft S. 118). Ob er es um 1300 schon war, sagt er nicht.
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7854396.pdf
 
 ## Nennung 1057
 

@@ -4,9 +4,10 @@ import { z } from 'zod';
 import { armsSchema } from './lord.ts';
 import { readMentions } from './mention.ts';
 import { withPrecision } from './precision.ts';
-import { id as idSchema, precisionSchema, text } from './schema.ts';
+import { precisionSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
 import { groundStatement, yearStatement } from './statement.ts';
+import { id as idSchema, text } from './words.ts';
 
 import type { Arms } from './lord.ts';
 import type { Mention } from './mention.ts';

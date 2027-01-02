@@ -1,0 +1,309 @@
+{
+  "id": "zaun-am-korn",
+  "name": "Zaun am stehenden Korn",
+  "kind": "umgebung",
+  "by": "los",
+  "reason": "Stehendes Korn wurde gegen das Vieh umzäunt. Wo der Zaun lief, folgt aus der Lage der Felder.",
+  "things": [
+    {
+      "id": "zaun-1",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364102.1, 5680615.6],
+        [364144, 5680630]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-2",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364144, 5680630],
+        [364208, 5680672]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-3",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364208, 5680672],
+        [364212, 5680776]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-4",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364212, 5680776],
+        [364159.3, 5680831.5]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-5",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364159.3, 5680831.5],
+        [364045.3, 5680842.8]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-6",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [363927.4, 5680714.9],
+        [363964, 5680568]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-7",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [363964, 5680568],
+        [364102.1, 5680615.6]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-8",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364045.3, 5680842.8],
+        [364024.4, 5680845.2]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-9",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364018.4, 5680854.5],
+        [364028.8, 5680853.3]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-10",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364028.8, 5680853.3],
+        [364129.1, 5680870.6]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-11",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364129.1, 5680870.6],
+        [364072, 5680992]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-12",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364072, 5680992],
+        [363965.1, 5681116.6]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-13",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [363965.1, 5681116.6],
+        [363925.7, 5681159.4]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-14",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364773.7, 5681041.7],
+        [364922.5, 5680907.4]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-15",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364922.5, 5680907.4],
+        [364954.4, 5680931.2]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-16",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364955.1, 5680919.2],
+        [364930.1, 5680900.6]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-17",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364930.1, 5680900.6],
+        [364953.9, 5680879.2]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-18",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364948.8, 5681084.6],
+        [364904, 5681098.4]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-19",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364904, 5681098.4],
+        [364776, 5681046]
+      ],
+      "width": 0.3
+    },
+    {
+      "id": "zaun-20",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "season": {
+        "from": "1. April",
+        "until": "8. September"
+      },
+      "height": 1.1,
+      "line": [
+        [364776, 5681046],
+        [364773.7, 5681041.7]
+      ],
+      "width": 0.3
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "kotten-ost-1",
+  "byname": "der Kalkbrenner",
+  "trade": "kalkbrenner",
+  "married": 1281,
+  "residents": [
+    {
+      "id": "kotten-ost-1-1",
+      "name": "Gottschalk",
+      "sex": "mann",
+      "born": 1253,
+      "parents": [],
+      "role": "mann",
+      "spouse": "kotten-ost-1-2",
+      "traits": ["fleissig", "neugierig"],
+      "tales": [
+        {
+          "topic": "schlechte-ehe",
+          "text": "b"
+        },
+        {
+          "topic": "freundschaft",
+          "text": "b",
+          "other": "kotten-sued-3"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-1-2",
+      "name": "Irmtrud",
+      "sex": "frau",
+      "born": 1261,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-ost-1-1",
+      "origin": "Schöller",
+      "traits": ["ungeschickt", "froehlich"],
+      "tales": [
+        {
+          "topic": "mai",
+          "text": "1"
+        },
+        {
+          "topic": "schlaf",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "eiswinter",
+        "text": "1"
+      }
+    },
+    {
+      "id": "kotten-ost-1-6",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "traits": ["jaehzornig"],
+      "tales": [
+        {
+          "topic": "weihnachten",
+          "text": "b"
+        },
+        {
+          "topic": "gebet",
+          "text": "1"
+        }
+      ],
+      "event": {
+        "id": "eiswinter",
+        "text": "2"
+      }
+    },
+    {
+      "id": "kotten-ost-1-7",
+      "name": "Arnold",
+      "sex": "mann",
+      "born": 1295,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "kotten-sued-3",
+      "traits": ["leichtsinnig"],
+      "tales": [
+        {
+          "topic": "bruch",
+          "text": "b"
+        },
+        {
+          "topic": "vogel",
+          "text": "a"
+        },
+        {
+          "topic": "erzaehlen",
+          "text": "1",
+          "other": "hof-nordwest-3"
+        },
+        {
+          "topic": "streich",
+          "text": "3"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-1-9",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1302,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "role": "kind",
+      "godparent": "hof-nordwest-g2",
+      "traits": ["lacht-viel"],
+      "tales": [
+        {
+          "topic": "lieblingstier",
+          "text": "8"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "2"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "kotten-ost-1-3",
+      "name": "Goda",
+      "sex": "frau",
+      "born": 1282,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1282
+    },
+    {
+      "id": "kotten-ost-1-4",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1286,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1286
+    },
+    {
+      "id": "kotten-ost-1-5",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1289,
+      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
+      "died": 1289
+    }
+  ]
+}

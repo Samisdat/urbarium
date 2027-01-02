@@ -49,6 +49,10 @@ Hochgerechnetes (ADR 0020) kommen dazu, sobald es gebaut ist.
 - Eine zweite Karte braucht eine Datei in `data/periods` und Zeiträume an den
   Annahmen. Die Nennungen bleiben, wie sie sind, samt Urteilen aus solarsteinn.
 
+**Seit dem 2026-12-31 zeigt die erste Karte 1303 statt 1300 (ADR 0041).** Wo hier
+1300 steht, gilt jetzt 1303, auch für Annahmen ohne `valid`. Die Datei heißt
+`data/periods/1303.md`.
+
 ## Offen
 
 Erst nötig, wenn eine zweite Karte kommt:

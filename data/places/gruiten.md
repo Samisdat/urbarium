@@ -9,6 +9,9 @@ statements:
   residents:
     ground: geschaetzt
     sources: [uraufnahme-1846]
+  patron:
+    ground: spaeter
+    sources: [clemen-1894-mettmann]
 precision:
   um 1050: { from: 1001, to: 1100, resolution: ort }
   um 1225: { from: 1218, to: 1231, resolution: ort }
@@ -30,6 +33,12 @@ precision:
 
 - households: 6 bis 12
 - reason: Zahl der Hofstellen grob nach der Uraufnahme, für 1300 geschätzt.
+
+## Patron
+
+- saints: nikolaus
+- reason: Clemen nennt Nikolaus 1894 als Patron (S. 236, im Heft S. 64). Ob er es um 1300 schon war, sagt er nicht.
+- link: https://digital.ub.uni-paderborn.de/download/pdf/7849589.pdf
 
 ## Nennung um 1050
 

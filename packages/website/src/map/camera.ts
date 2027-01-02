@@ -40,15 +40,10 @@ export function visibleBounds({ x, y, scale }: Camera, { width, height }: Size):
     };
 }
 
-/** The shared part of two areas, or undefined when they do not touch. */
-export function intersect(a: Bounds, b: Bounds): Bounds | undefined {
-    const bounds = {
-        west: Math.max(a.west, b.west),
-        east: Math.min(a.east, b.east),
-        south: Math.max(a.south, b.south),
-        north: Math.min(a.north, b.north),
-    };
-    return bounds.west < bounds.east && bounds.south < bounds.north ? bounds : undefined;
+/** The point in the middle of the screen. */
+export function middleOf(camera: Camera, size: Size): { east: number; north: number } {
+    const { west, east, south, north } = visibleBounds(camera, size);
+    return { east: (west + east) / 2, north: (south + north) / 2 };
 }
 
 /** "#364429,5680777,2.50": centre in UTM 32 and metres per pixel, so 2D and 3D can share a link (ADR 0006). */
@@ -57,14 +52,14 @@ export function toHash(camera: Camera, size: Size): string {
     return `#${Math.round((west + east) / 2)},${Math.round((south + north) / 2)},${(1 / camera.scale).toFixed(2)}`;
 }
 
-export function fromHash(hash: string, size: Size): Camera | undefined {
+export function fromHash(hash: string, size: Size, most: number = SCALE.max): Camera | undefined {
     const [east, north, metresPerPixel, ...rest] = hash.replace('#', '').split(',').map(Number);
     if (east === undefined || north === undefined || metresPerPixel === undefined || rest.length > 0) return undefined;
     if (![east, north, metresPerPixel].every(Number.isFinite) || metresPerPixel <= 0) return undefined;
     return cameraAt(
         clamp(east, SHOWN.west, SHOWN.east),
         clamp(north, SHOWN.south, SHOWN.north),
-        clamp(1 / metresPerPixel, SCALE.min, SCALE.max),
+        clamp(1 / metresPerPixel, SCALE.min, most),
         size
     );
 }

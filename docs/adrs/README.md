@@ -40,4 +40,18 @@
 | [0036](0036-kacheln-beim-build.md) | Kacheln beim Build rendern statt einchecken | Vorgeschlagen |
 | [0037](0037-beitraege.md) | Beiträge mit Vorgehen und Blog | Vorgeschlagen |
 | [0038](0038-karte-in-schritten.md) | Eine Karte in festen Schritten | Vorgeschlagen |
-| [0039](0039-bewohner.md) | Jeder Bewohner hat einen Namen und ein Leben | Vorgeschlagen |
+| [0039](0039-bewohner.md) | Jeder Bewohner hat einen Namen und ein Leben | Akzeptiert |
+| [0040](0040-vier-ansichten.md) | Vier Ansichten, und was sie erfinden dürfen | Vorgeschlagen |
+| [0041](0041-das-jahr-der-karte.md) | Die Karte zeigt das Jahr 1303 | Akzeptiert |
+| [0042](0042-patron-und-kirchweih.md) | Patron und Kirchweih einer Kirche | Vorgeschlagen |
+| [0043](0043-tag-im-jahr.md) | Der 12. August und zehn Tage im Jahr | Akzeptiert |
+| [0044](0044-neun-haushalte.md) | Neun Haushalte im Dorf Düssel, Bauern teilen sich ein Gespann | Akzeptiert |
+| [0045](0045-almanach.md) | Alles in einer Szene ist antippbar und führt in einen Almanach | Akzeptiert |
+| [0046](0046-niederwald.md) | Niederwald in zwanzig Schlägen, Wald und Wiese als Flächen in den Daten | Akzeptiert |
+| [0047](0047-koehler-und-bienen.md) | Ein Köhler im frischen Schlag, Bienen ohne eigenen Imker | Akzeptiert |
+| [0048](0048-charaktere.md) | Bewohner werden ausgewürfelt wie Spielfiguren | Akzeptiert |
+| [0049](0049-flurgaenger.md) | Ein Agent prüft und verbessert die Karte von selbst | Akzeptiert |
+| [0050](0050-wirtschaft.md) | Eine fünfte Ansicht zeigt, wer wovon lebt | Akzeptiert |
+| [0051](0051-doerfer-in-stufen.md) | Dörfer entstehen in Stufen, Wirtschaft vor Bildern | Akzeptiert |
+| [0052](0052-nachbarschaft.md) | Eine Regel verbindet die Dörfer, keine Liste | Akzeptiert |
+| [0053](0053-statistik.md) | Eine sechste Ansicht zählt, gestickt wie in Bayeux | Akzeptiert |

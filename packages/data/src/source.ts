@@ -1,8 +1,8 @@
 import matter from 'gray-matter';
 import { z } from 'zod';
 
-import { id, text } from './schema.ts';
 import { useSourceKinds } from './statement.ts';
+import { id, text } from './words.ts';
 
 import type { ReadAll } from './society.ts';
 

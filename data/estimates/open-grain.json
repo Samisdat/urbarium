@@ -1,0 +1,64 @@
+{
+  "duessel": {
+    "hof-duesselaue": {
+      "tonnes": 0.11
+    },
+    "haus-duessel": {
+      "tonnes": 0.35
+    }
+  },
+  "schoeller": {},
+  "allerbaum": {
+    "allerbaum-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
+  "burg-hardenberg": {},
+  "flandersbach": {},
+  "haenschesheide": {
+    "haenschesheide-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
+  "hetterscheidt": {
+    "hetterscheidt-fronhof-1": {
+      "pence": 94.5
+    },
+    "hetterscheidt-bauer-2": {
+      "pence": 7.5
+    }
+  },
+  "katernberg": {
+    "katernberg-bauer-1": {
+      "pence": 6.5
+    },
+    "katernberg-bauer-2": {
+      "pence": 6.5
+    }
+  },
+  "neviges": {
+    "neviges-koetter-2": {
+      "days": 13
+    }
+  },
+  "rehfuss": {
+    "rehfuss-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
+  "ruetzkausen": {
+    "ruetzkausen-bauer-1": {
+      "pence": 5.5
+    },
+    "ruetzkausen-bauer-2": {
+      "pence": 2.5
+    }
+  },
+  "schlingensiepen": {},
+  "sonnborn": {
+    "sonnborn-fronhof-1": {
+      "pence": 24
+    }
+  },
+  "wuelfrath": {}
+}

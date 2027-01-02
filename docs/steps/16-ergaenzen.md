@@ -23,6 +23,37 @@ Die Lücken sind mit plausiblen Rekonstruktionen geschlossen. Alles davor ist be
 4. Platzieren lassen. Gleiche Daten ergeben immer dieselben Stellen.
 5. Keine Personen und keine Urkunden erfinden. Bewohner kommen erst danach (ADR 0039).
 
+## Was auf dem Urblatt zu erwarten ist
+
+Gerechnet mit den Raten aus `data/model/berufe.json` für 2.600 Menschen. Die Raten sind
+eigene Annahmen, die Spanne steht dort. In der Szene von Düssel stehen davon
+Bienenstände und, hochgerechnet, je eine Mühle, Schmiede und ein Kalkofen.
+
+| Sache | Erwartet | Belegt auf dem Blatt | Passt wohin |
+| --- | --- | --- | --- |
+| Mühle | etwa 5 | keine bis 1350. Die Aprather Mühle ist erst [1504](https://www.kuladig.de/Objektansicht/Drucken/BODEON-68641-15092016-254846) genannt | am Bach, mit Teich und Grundherr |
+| Schmied | etwa 5, die meisten im Nebenerwerb | keiner | am Rand der Dörfer |
+| Bienen | Körbe an vielen Höfen, dazu etwa 1 Imker | keiner | Garten, Waldrand |
+| Köhler | etwa 2 | keiner | Niederwald am Wasser |
+| Steinbruch, Kalkofen | etwa 1 oder mehr | Kalk aus Wülfrath im Steinspeicher von Huckingen, spätes 12. Jh. ([Schritt 19](19-szene.md)) | Kalkzug bei Wülfrath |
+| Eisenschmelze | 0 bis 2 | keine | Wald mit Erz und Wasser |
+| Bergwerk | 1 | Schächte bei Rützkausen, 1012 bis 1180 (`bergwerk-silberberg`) | steht schon in den Daten |
+
+## Stand: die Szene von Düssel
+
+| Sache | Stelle | Warum dort |
+| --- | --- | --- |
+| Mühle | südlich vom Hof zu Düssel, am Graben zur Düssel | Dort stand bis 1902 eine Mühle, vom Burggraben gespeist |
+| Schmiede | am westlichen Dorfrand, an Straße und Bach | Eigene Regel: Feuer weg vom Stroh |
+| Kalkofen mit Steinbruch | im Hang, rund 500 m südöstlich vom Dorf | Dort beginnt der Kalkzug |
+
+- Die Belegkette steht in `data/projections`, die Teilszene nennt sie mit `projection`.
+- Name und Liste tragen den Zusatz „hochgerechnet“, im Plan sind die Linien kurz
+  gestrichelt.
+- Gesetzt sind sie von Hand, nur in dieser Szene. Das Skript aus ADR 0020, das sie über
+  das ganze Blatt verteilt, gibt es noch nicht.
+- Für den Kalkofen ist die Szene um 256 m nach Osten gewachsen.
+
 ## Fertig, wenn
 
 - [ ] **Regel:** Jeder ergänzte Eintrag trägt den Vermerk.
@@ -34,6 +65,8 @@ Die Lücken sind mit plausiblen Rekonstruktionen geschlossen. Alles davor ist be
 
 ## Was noch fehlt
 
-- `data/projections` gibt es noch nicht (ADR 0020)
+- Das Skript für Anzahl und Stellen auf dem ganzen Blatt, mit den Prozentzahlen (ADR 0020)
+- Zeichen für Hochgerechnetes auf der gestickten Karte
+- Ein Befund zu einer ländlichen Schmiede aus der Gegend
 - Regeln für die Fiktion (#95)
 - Verfahren für Mühlen (#49, #50)

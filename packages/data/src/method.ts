@@ -1,7 +1,7 @@
 import matter from 'gray-matter';
 import { z } from 'zod';
 
-import { id, text } from './schema.ts';
+import { id, text } from './words.ts';
 
 const methodSchema = z.strictObject({
     title: text,

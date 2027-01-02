@@ -11,9 +11,11 @@ Die Straßen, die eine Quelle nennt, sind mit ihren möglichen Verläufen einget
 
 ## Quellenliste, Fassung 1
 
+Freigegeben von Bastian am 2026-12-31.
+
 In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 
-1. Viabundus, erst nach Klärung der Lizenz (ADR 0011)
+1. Viabundus ab Fassung 2.1, CC BY 4.0 mit Namensnennung (ADR 0011). Ältere Fassungen nicht
 2. KuLaDig, Suche nach „Altstraße“ und den Namen der Straßen
 3. Nennungen in Lacomblet, Urkundenbuch
 4. Uraufnahme für den Verlauf
@@ -38,4 +40,3 @@ In dieser Reihenfolge durchgehen. Ist die Liste durch, ist die Suche zu Ende.
 ## Was noch fehlt
 
 - Krumme, Eggerath und Herzog sind nicht im Original gelesen
-- Lizenz von Viabundus

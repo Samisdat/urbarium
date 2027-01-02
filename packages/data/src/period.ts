@@ -2,11 +2,32 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import matter from 'gray-matter';
+import { z } from 'zod';
 
-import { periodSchema } from './schema.ts';
 import { splitSections } from './sections.ts';
+import { id } from './words.ts';
 
 import type { Validity } from './schema.ts';
+
+/** The values that depend on the time a map shows (ADR 0023). */
+const periodSchema = z
+    .strictObject({
+        year: z.number().int(),
+        window: z.tuple([z.number().int(), z.number().int()]),
+        lateAfter: z.number().int(),
+        landUse: z.strictObject({
+            woodShare: z.number().min(0).max(1),
+            plainWoodShare: z.number().min(0).max(1),
+            arablePerFarm: z.number().positive(),
+            sources: z.array(id).min(1),
+            /** The article that explains what of it is assumed (ADR 0031). */
+            method: id,
+        }),
+    })
+    .refine(
+        ({ year, window: [from, to], lateAfter }) => from <= year && year <= to && to <= lateAfter,
+        '„year“ muss im „window“ liegen und „lateAfter“ dahinter'
+    );
 
 /** The time a map shows, and everything that has to be read differently for another time (ADR 0023). */
 export interface Period {
@@ -28,7 +49,7 @@ export interface Period {
 }
 
 /** The first map. Everything without a time was written down for it and says nothing about others. */
-const FIRST_YEAR = 1300;
+const FIRST_YEAR = 1303;
 
 export function readPeriod(root: string, year: number = FIRST_YEAR): Period {
     const name = `periods/${year}.md`;

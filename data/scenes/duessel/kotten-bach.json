@@ -1,0 +1,138 @@
+{
+  "id": "kotten-bach",
+  "name": "Kotten am Bach",
+  "kind": "hof",
+  "by": "los",
+  "rank": "koetter",
+  "landscape": "niederberg",
+  "reason": "Stelle frei angenommen. Das Dorf hat neun Haushalte, weil sein Acker kaum mehr ernährt.",
+  "things": [
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364293, 5680693],
+        [364278.8, 5680691.2],
+        [364273.8, 5680693.5]
+      ],
+      "width": 1.2
+    },
+    {
+      "id": "zaun-1",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "line": [
+        [364275.7, 5680690.4],
+        [364271.5, 5680681.3],
+        [364256.2, 5680688.5],
+        [364264.6, 5680706.6],
+        [364279.9, 5680699.5],
+        [364277.4, 5680694]
+      ],
+      "width": 0.3,
+      "height": 1.1
+    },
+    {
+      "id": "wohnstallhaus-1",
+      "kind": "wohnstallhaus",
+      "origin": "ergaenzt",
+      "height": 1.8,
+      "at": [364265.3, 5680696.3],
+      "angle": 65,
+      "size": [10.5, 5.8],
+      "ridge": 5.6,
+      "hip": 0.6,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "hofplatz-1",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [364271, 5680694.8],
+      "angle": 65,
+      "size": [9, 5]
+    },
+    {
+      "id": "garten-1",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [364269.3, 5680687.2],
+      "angle": 65,
+      "size": [6, 5.4]
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "height": 4.5,
+      "at": [364275.2, 5680698.2],
+      "radius": 1.8,
+      "angle": 65
+    },
+    {
+      "id": "misthaufen-1",
+      "kind": "misthaufen",
+      "origin": "ergaenzt",
+      "height": 0.63,
+      "at": [364270.9, 5680701.2],
+      "radius": 0.9,
+      "angle": 65
+    },
+    {
+      "id": "holzstapel-1",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "height": 1.1,
+      "at": [364260.3, 5680690.3],
+      "angle": 155,
+      "size": [3, 1]
+    },
+    {
+      "id": "huhn-1",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364272.9, 5680694.6],
+      "radius": 0.2,
+      "angle": 128.6
+    },
+    {
+      "id": "huhn-2",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364274.1, 5680694.8],
+      "radius": 0.2,
+      "angle": 166.8
+    },
+    {
+      "id": "huhn-3",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364273.2, 5680692.5],
+      "radius": 0.2,
+      "angle": 288.7
+    },
+    {
+      "id": "huhn-4",
+      "kind": "huhn",
+      "origin": "ergaenzt",
+      "height": 0.35,
+      "at": [364272.3, 5680694.2],
+      "radius": 0.2,
+      "angle": 216.7
+    },
+    {
+      "id": "schaf-1",
+      "kind": "schaf",
+      "origin": "ergaenzt",
+      "height": 0.8,
+      "at": [364275.9, 5680695.4],
+      "angle": 293.7,
+      "size": [1, 0.36]
+    }
+  ]
+}

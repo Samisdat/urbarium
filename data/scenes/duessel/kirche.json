@@ -1,0 +1,750 @@
+{
+  "id": "kirche",
+  "name": "St. Maximin",
+  "kind": "kirche",
+  "by": "hand",
+  "place": "kirche-duessel",
+  "reason": "Die Kirche steht noch an derselben Stelle. Wie der alte Bau aussah, beschreibt Clemen 1894.",
+  "things": [
+    {
+      "id": "langhaus",
+      "kind": "langhaus",
+      "origin": "belegt",
+      "at": [364386.5, 5680756.5],
+      "angle": 45,
+      "size": [12, 13.4],
+      "height": 7.4,
+      "ridge": 10.6,
+      "hip": 0,
+      "roof": "schiefer",
+      "wall": "stein",
+      "reason": "Clemen beschreibt 1894 das alte Langhaus: innen 10,50 m lang und 11,80 m breit. Die Achse folgt dem heutigen Bau, die Höhe ist angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "turm",
+      "kind": "turm",
+      "origin": "erschlossen",
+      "at": [364380.3, 5680750.3],
+      "angle": 45,
+      "size": [5.6, 5.6],
+      "height": 15.5,
+      "ridge": 20.5,
+      "hip": 1,
+      "roof": "schiefer",
+      "wall": "stein",
+      "reason": "Turm mit fünf Geschossen nach Clemen 1894. Seine Maße sind angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "apsis-mitte",
+      "kind": "apsis",
+      "origin": "erschlossen",
+      "at": [364390.7, 5680760.7],
+      "radius": 2.9,
+      "height": 5.2,
+      "reason": "Drei Apsiden nach Clemen 1894, Maße angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "apsis-nord",
+      "kind": "apsis",
+      "origin": "erschlossen",
+      "at": [364387.1, 5680764.4],
+      "radius": 1.5,
+      "height": 3.2,
+      "reason": "Drei Apsiden nach Clemen 1894, Maße angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "apsis-sued",
+      "kind": "apsis",
+      "origin": "erschlossen",
+      "at": [364394.4, 5680757.1],
+      "radius": 1.5,
+      "height": 3.2,
+      "reason": "Drei Apsiden nach Clemen 1894, Maße angenommen.",
+      "sources": ["clemen-1894-mettmann"]
+    },
+    {
+      "id": "kirchhof",
+      "kind": "kirchhof",
+      "origin": "erschlossen",
+      "at": [364386.5, 5680757],
+      "radius": 21,
+      "reason": "Er lag um die Kirche auf einem Hügel. Größe und Form sind angenommen.",
+      "sources": ["kuladig-maximinus"]
+    },
+    {
+      "id": "mauer-rest",
+      "kind": "mauer",
+      "origin": "belegt",
+      "line": [
+        [364393.6, 5680776.7],
+        [364390.8, 5680777.5],
+        [364387.9, 5680777.9],
+        [364385.1, 5680777.9],
+        [364382.2, 5680777.5],
+        [364379.4, 5680776.7]
+      ],
+      "width": 0.6,
+      "height": 1.7,
+      "reason": "An der Nordseite steht noch ein Rest der alten Mauer. Wie alt er ist, sagt die Quelle nicht.",
+      "sources": ["kuladig-maximinus"]
+    },
+    {
+      "id": "mauer-west",
+      "kind": "mauer",
+      "origin": "erschlossen",
+      "line": [
+        [364379.4, 5680776.7],
+        [364376.7, 5680775.5],
+        [364374.1, 5680774],
+        [364371.7, 5680772.1],
+        [364369.6, 5680769.9],
+        [364367.9, 5680767.5],
+        [364366.7, 5680764.9],
+        [364365.9, 5680762.1],
+        [364365.5, 5680759.2],
+        [364365.6, 5680756.3],
+        [364366, 5680753.4],
+        [364366.9, 5680750.5],
+        [364368, 5680747.8],
+        [364369.4, 5680745.3],
+        [364371.1, 5680742.9],
+        [364373.1, 5680740.9],
+        [364375.4, 5680739.2],
+        [364377.9, 5680737.8]
+      ],
+      "width": 0.6,
+      "height": 1.7,
+      "reason": "Der Kirchhof war ursprünglich befestigt. Den Verlauf der Mauer kennt niemand.",
+      "sources": ["kuladig-maximinus"]
+    },
+    {
+      "id": "mauer-ost",
+      "kind": "mauer",
+      "origin": "erschlossen",
+      "line": [
+        [364383.5, 5680736.2],
+        [364386.5, 5680736],
+        [364389.5, 5680736.2],
+        [364392.4, 5680736.8],
+        [364395.1, 5680737.8],
+        [364397.6, 5680739.2],
+        [364399.9, 5680740.9],
+        [364401.9, 5680742.9],
+        [364403.6, 5680745.3],
+        [364405, 5680747.8],
+        [364406.1, 5680750.5],
+        [364407, 5680753.4],
+        [364407.4, 5680756.3],
+        [364407.5, 5680759.2],
+        [364407.1, 5680762.1],
+        [364406.3, 5680764.9],
+        [364405.1, 5680767.5],
+        [364403.4, 5680769.9],
+        [364401.3, 5680772.1],
+        [364398.9, 5680774],
+        [364396.3, 5680775.5],
+        [364393.6, 5680776.7]
+      ],
+      "width": 0.6,
+      "height": 1.7,
+      "reason": "Der Kirchhof war ursprünglich befestigt. Den Verlauf der Mauer kennt niemand.",
+      "sources": ["kuladig-maximinus"]
+    },
+    {
+      "id": "linde-kirchhof",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "at": [364373, 5680768],
+      "radius": 3.6,
+      "height": 12
+    },
+    {
+      "id": "esche-kirchhof",
+      "kind": "baum",
+      "origin": "ergaenzt",
+      "at": [364399, 5680768],
+      "radius": 3.4,
+      "height": 11
+    },
+    {
+      "id": "grab-1",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364400.5, 5680762.3],
+      "angle": 0.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-2",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364393.6, 5680748.2],
+      "angle": -8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-3",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364393.3, 5680771.5],
+      "angle": 0.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-4",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364380.2, 5680771.8],
+      "angle": -2.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-5",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364375.5, 5680760.3],
+      "angle": 8.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-6",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364391.3, 5680740.1],
+      "angle": -6.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-7",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364387.1, 5680772.9],
+      "angle": 6.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-8",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364370.6, 5680766],
+      "angle": 8.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-9",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364395, 5680769],
+      "angle": 4.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-10",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364403.1, 5680761.2],
+      "angle": 5.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-11",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364388, 5680741.2],
+      "angle": -5.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-12",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364369.6, 5680759.8],
+      "angle": 8.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-13",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364402.8, 5680763.5],
+      "angle": -0.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-14",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364391.4, 5680746.9],
+      "angle": 8.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-15",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364400.6, 5680759],
+      "angle": 7.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-16",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364384.1, 5680770.3],
+      "angle": -6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-17",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364375.7, 5680768.6],
+      "angle": 5.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-18",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364403.2, 5680751.9],
+      "angle": 7.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-19",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364370.1, 5680755.4],
+      "angle": -7.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-20",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364401.5, 5680746.1],
+      "angle": -2.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-21",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364399.7, 5680743.7],
+      "angle": 4.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-22",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364376.2, 5680765.3],
+      "angle": -6.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-23",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364396.7, 5680764.5],
+      "angle": 7.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-24",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364386.3, 5680769.4],
+      "angle": -4.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-25",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364372.2, 5680760.1],
+      "angle": 5.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-26",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364380.6, 5680766],
+      "angle": -6.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-27",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364395.7, 5680773],
+      "angle": 0,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-28",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364368.4, 5680753.2],
+      "angle": 7.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-29",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364394, 5680740.6],
+      "angle": -5.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-30",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364400, 5680753.2],
+      "angle": -4.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-31",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364394.3, 5680744.7],
+      "angle": 0.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-32",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364369.8, 5680762.9],
+      "angle": -3.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-33",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364401.2, 5680765.7],
+      "angle": -8.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-34",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364377.2, 5680773.3],
+      "angle": -5.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-35",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364403.4, 5680754.9],
+      "angle": -6.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-36",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364405.3, 5680757.5],
+      "angle": 7.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-37",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364398.6, 5680757.6],
+      "angle": 3.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-38",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364369, 5680750.7],
+      "angle": 7.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-39",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364398.4, 5680749.7],
+      "angle": -6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-40",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364397.8, 5680769.6],
+      "angle": 5.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-41",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364396.5, 5680753.2],
+      "angle": -6.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-42",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364390.5, 5680768.2],
+      "angle": 0.6,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-43",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364384.4, 5680767.1],
+      "angle": 2.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-44",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364381.9, 5680768.7],
+      "angle": -2.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-45",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364370.5, 5680748.5],
+      "angle": 6.7,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-46",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364395, 5680766.4],
+      "angle": 1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-47",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364384, 5680747],
+      "angle": 1.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-48",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364373.5, 5680757.5],
+      "angle": 6.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-49",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364397, 5680760.3],
+      "angle": -7.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-50",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364393.9, 5680751.2],
+      "angle": 8.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-51",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364390.4, 5680772.5],
+      "angle": 2.3,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-52",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364402.4, 5680749.1],
+      "angle": -1.9,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-53",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364381.2, 5680774.2],
+      "angle": 5.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-54",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364386.5, 5680743.5],
+      "angle": -4.2,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-55",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364373.5, 5680764.8],
+      "angle": 8.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-56",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364378.9, 5680763.4],
+      "angle": 1.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-57",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364397.3, 5680747.3],
+      "angle": -2.5,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-58",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364379.3, 5680768.6],
+      "angle": 4.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-59",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364389.8, 5680775],
+      "angle": -1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-60",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364388.8, 5680770.4],
+      "angle": -5.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-61",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364385.1, 5680774.7],
+      "angle": 4.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-62",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364392.4, 5680774.2],
+      "angle": -8.1,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-63",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364388.1, 5680738.5],
+      "angle": 5.8,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    },
+    {
+      "id": "grab-64",
+      "kind": "grab",
+      "origin": "ergaenzt",
+      "at": [364372, 5680751.8],
+      "angle": -4.4,
+      "size": [1.9, 0.8],
+      "height": 0.25
+    }
+  ]
+}

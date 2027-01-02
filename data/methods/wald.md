@@ -24,7 +24,7 @@ Ich setze 20 % der Fläche als Wald an.
 - Plausibel sind 15 bis 30 %. Um Düssel bedeckt der Wald der Uraufnahme von
   1846 etwa 16 % (`uraufnahme-1846`).
 
-Die Zahl steht in `data/periods/1300.md`. Ändert sie sich, rechnet sich die
+Die Zahl steht in `data/periods/1303.md`. Ändert sie sich, rechnet sich die
 Karte neu.
 
 ## Wo der Wald steht

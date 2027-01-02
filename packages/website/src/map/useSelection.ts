@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { layerOf } from './LayerSwitches.tsx';
@@ -12,9 +12,15 @@ import type { Line, Person, Place } from '@urbarium/data';
 /** The point halfway along a line, always on the line itself. */
 const middleOf = ({ points }: Line) => points[Math.floor(points.length / 2)];
 
+/** Whoever leafs through the fields wants to go back to where they came from, not through every strip. */
+const isStep = (from: Selection, to: Selection) =>
+    from.kind === 'field' ? to.kind !== 'field' : from.kind !== to.kind || from.id !== to.id;
+
 /** What is open, where the map goes and which layers are hidden. */
 export function useSelection(places: readonly Place[], lines: readonly Line[], people: readonly Person[]) {
     const [selected, setSelected] = useState<Selection>();
+    /** What was open before, so a card leads back. */
+    const [past, setPast] = useState<readonly Selection[]>([]);
     const [target, setTarget] = useState<MapTarget>();
     const [hidden, setHidden] = useState<ReadonlySet<LayerId>>(new Set());
     const [attestedOnly, setAttestedOnly] = useState(false);
@@ -23,13 +29,25 @@ export function useSelection(places: readonly Place[], lines: readonly Line[], p
 
     const open = (selection: Selection) => {
         if (selected === undefined) opener.current = document.activeElement;
+        else if (isStep(selected, selection)) setPast([...past, selected]);
         setSelected(selection);
+    };
+    const back = () => {
+        setSelected(past.at(-1));
+        setPast(past.slice(0, -1));
     };
     const close = () => {
         // The list is inert while the card is open, so it has to be back before it can take the focus.
         flushSync(() => setSelected(undefined));
+        setPast([]);
         if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });
     };
+
+    /** Gone without a trace, because what it was about is out of sight. */
+    const drop = useCallback(() => {
+        setSelected(undefined);
+        setPast([]);
+    }, []);
 
     /** Whoever opens a reconstruction from the list wants to see it on the map. */
     const reveal = (entry: Place | Line) => {
@@ -93,7 +111,12 @@ export function useSelection(places: readonly Place[], lines: readonly Line[], p
         shownLines,
         shownPlaces,
         open,
+        /** Moves the map and opens nothing. */
+        goTo: setTarget,
         close,
+        drop,
+        /** Undefined on the first card. */
+        back: past.length > 0 ? back : undefined,
         show,
         toggleLayer,
         toggleAttested,

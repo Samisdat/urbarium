@@ -1,0 +1,69 @@
+{
+  "id": "schmiede",
+  "name": "Schmiede",
+  "kind": "gewerbe",
+  "by": "hand",
+  "projection": "schmiede",
+  "landscape": "niederberg",
+  "reason": "Am Rand des Dorfs, an der Straße und nah am Bach, mit Abstand zu den Strohdächern. Die Stelle ist frei angenommen.",
+  "things": [
+    {
+      "id": "schmiede",
+      "kind": "schmiede",
+      "origin": "ergaenzt",
+      "at": [364309, 5680687],
+      "angle": 66,
+      "size": [7, 5],
+      "height": 2.2,
+      "ridge": 5,
+      "hip": 0,
+      "roof": "schindel",
+      "wall": "holz"
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [364293.6, 5680690.5],
+        [364299, 5680690.6],
+        [364305, 5680690.4]
+      ],
+      "width": 1.8
+    },
+    {
+      "id": "hofplatz",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [364304, 5680690],
+      "angle": 66,
+      "size": [11, 8]
+    },
+    {
+      "id": "schlackenhaufen",
+      "kind": "schlackenhaufen",
+      "origin": "ergaenzt",
+      "at": [364313.6, 5680692.6],
+      "radius": 1.1,
+      "height": 0.7
+    },
+    {
+      "id": "holzstapel",
+      "kind": "holzstapel",
+      "origin": "ergaenzt",
+      "at": [364306.6, 5680681.4],
+      "angle": 156,
+      "size": [3, 1],
+      "height": 1.1
+    },
+    {
+      "id": "karren",
+      "kind": "karren",
+      "origin": "ergaenzt",
+      "at": [364301, 5680685.4],
+      "angle": 60,
+      "size": [3, 1.7],
+      "height": 1.2
+    }
+  ]
+}

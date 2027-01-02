@@ -1,0 +1,103 @@
+{
+  "id": "pfarrhof-schoeller",
+  "name": "Pfarrhof",
+  "kind": "pfarrhof",
+  "by": "hand",
+  "reason": "Der Liber valoris nennt um 1300 einen Pfarrer und einen Vikar. Wo sie wohnten, ist unbekannt.",
+  "team": ["schoeller-strasse", "schoeller-sued"],
+  "things": [
+    {
+      "id": "pfarrhaus",
+      "kind": "pfarrhaus",
+      "origin": "ergaenzt",
+      "at": [362502, 5678934],
+      "angle": 4,
+      "size": [12, 6.4],
+      "height": 2.2,
+      "ridge": 6.4,
+      "hip": 0.5,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "garten",
+      "kind": "garten",
+      "origin": "ergaenzt",
+      "at": [362515, 5678934],
+      "angle": 4,
+      "size": [7, 8]
+    },
+    {
+      "id": "hofplatz",
+      "kind": "hofplatz",
+      "origin": "ergaenzt",
+      "at": [362501, 5678924],
+      "angle": 0,
+      "size": [13, 9]
+    },
+    {
+      "id": "scheune",
+      "kind": "scheune",
+      "origin": "ergaenzt",
+      "at": [362486.5, 5678927],
+      "angle": 92,
+      "size": [9, 6],
+      "height": 1.9,
+      "ridge": 5.4,
+      "hip": 0.6,
+      "roof": "stroh",
+      "wall": "lehm"
+    },
+    {
+      "id": "zugang",
+      "kind": "zugang",
+      "origin": "ergaenzt",
+      "line": [
+        [362502, 5678907.5],
+        [362502.5, 5678914],
+        [362501.5, 5678922],
+        [362501, 5678929]
+      ],
+      "width": 1.8
+    },
+    {
+      "id": "obstbaum-1",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [362511, 5678920],
+      "radius": 1.8,
+      "height": 4.4
+    },
+    {
+      "id": "obstbaum-2",
+      "kind": "obstbaum",
+      "origin": "ergaenzt",
+      "at": [362515.5, 5678923],
+      "radius": 1.8,
+      "height": 4.4
+    },
+    {
+      "id": "bienenstand",
+      "kind": "bienenstand",
+      "origin": "ergaenzt",
+      "at": [362490, 5678938],
+      "radius": 0.8,
+      "height": 0.9
+    },
+    {
+      "id": "zaun-1",
+      "kind": "zaun",
+      "origin": "ergaenzt",
+      "line": [
+        [362504, 5678911.5],
+        [362521, 5678912],
+        [362521.5, 5678942],
+        [362481, 5678941],
+        [362481.5, 5678912.5],
+        [362500, 5678911.5]
+      ],
+      "width": 0.3,
+      "height": 1.1
+    }
+  ]
+}

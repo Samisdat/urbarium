@@ -1,14 +1,19 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
+import { assumptionErrors } from './assumption.ts';
 import { readPosts } from './blog.ts';
-import { addFinding, contradictions, parseFinding, parseRule } from './finding.ts';
+import { readDailyLife } from './daily.ts';
+import { parseSaint } from './feast.ts';
+import { collectFindings, contradictions, parseFinding, parseRule } from './finding.ts';
+import { parseFix, sourcesOfFix } from './fix.ts';
 import { housesOf, misplacedQuarters, parseQuarter } from './house.ts';
 import { levelOf, weakerLevel } from './level.ts';
-import { unknownMethods } from './method.ts';
+import { misfitsOf } from './misfit.ts';
 import { originOfLine } from './origin.ts';
 import { holds, readPeriod } from './period.ts';
-import { parsePlace } from './place.ts';
+import { parsePlace, statementsOf } from './place.ts';
+import { parseProjection, referencesOfProjection } from './projection.ts';
 import { readReview } from './review.ts';
 import { linesOfRoads, parseRoad, sourcesOfRoad } from './road.ts';
 import { areaSchema, farmsSchema, lineSchema, terrainSchema } from './schema.ts';
@@ -17,17 +22,25 @@ import { quotesOutOfBounds, readSources } from './source.ts';
 import { disputedStatement, groundStatement } from './statement.ts';
 import { parseTrade, unknownPlaces } from './trade.ts';
 
+import type { AlmanacEntry, Village } from './almanac.ts';
 import type { BlogPost } from './blog.ts';
-import type { Findings, Rule } from './finding.ts';
+import type { Craft } from './craft.ts';
+import type { Delivery } from './delivery.ts';
+import type { Findings } from './finding.ts';
+import type { Fix } from './fix.ts';
 import type { Quarter } from './house.ts';
 import type { Person } from './kinship.ts';
 import type { Level } from './level.ts';
 import type { Lord } from './lord.ts';
+import type { Means } from './means.ts';
 import type { Method } from './method.ts';
 import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Family } from './person.ts';
 import type { Place } from './place.ts';
+import type { Profile } from './profile.ts';
+import type { Projection } from './projection.ts';
+import type { Purse } from './purse.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
 import type { ReadAll } from './society.ts';
@@ -87,8 +100,25 @@ export interface Dataset {
     /** Farmsteads as [east, north], only used to estimate the land use (ADR 0015). */
     farms: [number, number][];
     corrections: Correction[];
+    /** Corrections by hand of what a step computes (ADR 0038). */
+    fixes: Fix[];
     /** What sources say about the use of the land (ADR 0016). */
     findings: Findings;
+    /** What must have been there although no source names it (ADR 0020). */
+    projections: Projection[];
+    /** Grain owed without a source for the amount (step 20). */
+    deliveries: Delivery[];
+    /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
+    crafts: Craft[];
+    /** Villages in one page each, before they are computed and drawn (ADR 0051). */
+    profiles: Profile[];
+    /** Animals, money and days of every kind of house (step 20). */
+    means: Means[];
+    /** What families of knights get and spend in money (step 20). */
+    purses: Purse[];
+    /** What things were for, and who had a say in the villages with a scene. */
+    almanac: AlmanacEntry[];
+    villages: Village[];
     lords: Record<string, Lord>;
     sources: Record<string, Source>;
     /** Articles on how the map is made (ADR 0031). */
@@ -147,38 +177,6 @@ function parseFarms(id: string, json: string) {
     return { id, sources: properties.sources, points: geometry.coordinates };
 }
 
-/** Places that point to a lord or to other people's homes that do not exist. */
-const misfitsOf = (places: readonly Place[], lords: Record<string, Lord>): string[] =>
-    places.flatMap(({ id, residentsAt, mentions }) => {
-        const counted = places.find(place => place.id === residentsAt);
-        return [
-            ...(residentsAt !== undefined && counted?.residents === undefined
-                ? [`${id}: „${residentsAt}“ hat keine Einwohnerzahl, zu der etwas zählen kann`]
-                : []),
-            ...mentions.flatMap(({ lord }) =>
-                lord === undefined || Object.hasOwn(lords, lord) ? [] : [`${id}: Grundherr „${lord}“ gibt es nicht`]
-            ),
-        ];
-    });
-
-/** Every assumption names an article that explains it (ADR 0031). */
-const assumptionErrors = (
-    period: Period,
-    places: readonly Place[],
-    rules: readonly Rule[],
-    lines: readonly Line[],
-    methods: readonly Method[]
-) =>
-    unknownMethods(
-        [
-            { id: `periods/${period.year}`, method: period.method },
-            ...places.map(({ id, residents }) => ({ id: `places/${id}`, method: residents?.statement.method })),
-            ...rules.map(({ id, method }) => ({ id: `rules/${id}`, method })),
-            ...lines.map(({ id, course }) => ({ id: `lines/${id}`, method: course.method })),
-        ],
-        methods
-    );
-
 /** Reads every source, place, line and area below `root` and collects all problems instead of stopping at the first. */
 export function loadDataset(root: string, year?: number): Dataset {
     const period = readPeriod(root, year);
@@ -202,14 +200,17 @@ export function loadDataset(root: string, year?: number): Dataset {
         });
 
     const sources = readSources(readAll, errors);
+    const saints = readAll('saints', '.md', parseSaint);
     const places = readAll('places', '.md', (id, text) =>
-        parsePlace(id, text, verifiedIn(`places/${id}.md`), period)
+        parsePlace(id, text, verifiedIn(`places/${id}.md`), period, saints)
     ).filter(place => place !== undefined);
     const placeExists = (id: string) => existsSync(join(root, `places/${id}.md`));
     const society = readSociety({ readAll, verifiedIn, placeExists, period });
     const { lords, people, families } = society;
     errors.push(...society.errors);
-    errors.push(...misfitsOf(places, lords));
+    errors.push(...misfitsOf(places, lords, placeExists));
+    const daily = readDailyLife({ readAll, placeExists, lords, families });
+    errors.push(...daily.errors);
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));
     errors.push(...misfits);
@@ -225,21 +226,18 @@ export function loadDataset(root: string, year?: number): Dataset {
 
     const corrections = readAll('terrain', '.geojson', (id, json) => parseCorrection(id, json, period)).flat();
 
+    const fixes = readAll('fixes', '.md', parseFix);
+
+    const projections = readAll('projections', '.md', parseProjection);
+
     const farmLists = readAll('farms', '.geojson', parseFarms);
 
     const rules = readAll('rules', '.md', parseRule);
     const rawFindings = readAll('findings', '.md', (id, text) =>
         parseFinding(id, text, verifiedIn(`findings/${id}.md`))
     );
-    const findings: Findings = { usages: [], activities: [] };
-    for (const raw of rawFindings) {
-        try {
-            addFinding(findings, raw, { places, rules, period, placeExists });
-        } catch (error) {
-            errors.push(`findings/${raw.id}.md: ${error instanceof Error ? error.message : String(error)}`);
-        }
-    }
-    errors.push(...contradictions(findings.usages));
+    const { findings, errors: refused } = collectFindings(rawFindings, { places, rules, period, placeExists });
+    errors.push(...refused, ...contradictions(findings.usages));
 
     const { methods, blog } = readPosts(readAll);
     errors.push(...assumptionErrors(period, places, rules, lines, methods));
@@ -252,16 +250,15 @@ export function loadDataset(root: string, year?: number): Dataset {
         ),
         ...roads.flatMap(road => sourcesOfRoad(road).map(source => ({ id: road.id, source }))),
         ...[
-            ...places.flatMap(({ id, position, residents, churchyard }) => [
-                { id, statement: position },
-                ...(residents ? [{ id, statement: residents.statement }] : []),
-                ...(churchyard ? [{ id, statement: churchyard.statement }] : []),
-            ]),
+            ...places.flatMap(place => statementsOf(place).map(statement => ({ id: place.id, statement }))),
             ...lines.map(({ id, course }) => ({ id, statement: course })),
             ...corrections,
         ].flatMap(({ id, statement }) => statement.references.map(({ source }) => ({ id, source }))),
         ...society.references,
-        ...[...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
+        ...daily.references,
+        ...projections.flatMap(referencesOfProjection),
+        ...fixes.flatMap(fix => sourcesOfFix(fix).map(source => ({ id: `fixes/${fix.id}`, source }))),
+        ...[...saints, ...areas, ...farmLists, ...rules, ...methods, ...blog].flatMap(entry =>
             entry.sources.map(source => ({ id: entry.id, source }))
         ),
     ];
@@ -280,8 +277,11 @@ export function loadDataset(root: string, year?: number): Dataset {
         families,
         areas,
         corrections,
+        fixes,
         farms,
         findings,
+        projections,
+        ...daily.entries,
         lords,
         sources,
         methods,

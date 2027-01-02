@@ -1,7 +1,8 @@
+import { METHOD, STEP } from './brooks.ts';
 import { isNear, toLines } from './geometry.ts';
 import { dense } from './landuse.ts';
 
-import type { Line } from '@urbarium/data';
+import type { Dataset } from '@urbarium/data';
 import type { Bounds, Point } from '@urbarium/grid';
 
 /** A square grid of heights and valley floors, row by row from the north-west corner. */
@@ -26,9 +27,6 @@ const SAME_WATER = 80;
 /** Cells on each side over which the steps of the grid are smoothed, and how far a bend may move in metres. */
 const SMOOTH = 3;
 const TOLERANCE = 9;
-
-/** The article about these brooks. Lines that name it were made here. */
-const METHOD = 'baeche';
 
 /** The smallest entry first. Entries with the same key keep their order, so the result never depends on chance. */
 class Queue {
@@ -172,12 +170,18 @@ const nearestOn = (point: Point, lines: readonly (readonly Point[])[]): Point | 
         .flat()
         .toSorted((a, b) => Math.hypot(a.x - point.x, a.y - point.y) - Math.hypot(b.x - point.x, b.y - point.y))[0];
 
+type Waters = Pick<Dataset, 'lines' | 'fixes'>;
+
+/** Brooks that this calculation made, also where a person has corrected the course since. */
+export function isComputed({ id, kind, course }: Dataset['lines'][number], fixes: Dataset['fixes']): boolean {
+    return kind === 'bach' && (course.method === METHOD || fixes.some(fix => fix.step === STEP && fix.id === id));
+}
+
 /** Rivers and brooks near Düssel that do not come from this calculation, with a point every few metres. */
-export const knownWaters = (lines: readonly Line[]): Point[][] =>
+export const knownWaters = ({ lines, fixes }: Waters): Point[][] =>
     lines
         .filter(
-            ({ kind, course, points }) =>
-                (kind === 'fluss' || kind === 'bach') && isNear(points) && course.method !== METHOD
+            line => (line.kind === 'fluss' || line.kind === 'bach') && isNear(line.points) && !isComputed(line, fixes)
         )
         .map(({ points }) => dense(points));
 

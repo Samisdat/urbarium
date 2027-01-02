@@ -2,7 +2,7 @@ import matter from 'gray-matter';
 import { z } from 'zod';
 
 import { parseMethod } from './method.ts';
-import { id, text } from './schema.ts';
+import { id, text } from './words.ts';
 
 import type { Method } from './method.ts';
 import type { ReadAll } from './society.ts';

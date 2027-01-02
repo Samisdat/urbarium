@@ -14,5 +14,6 @@
       "entry": ["e2e/**/*.ts"]
     }
   },
+  "ignore": ["prototypes/**"],
   "ignoreBinaries": ["gitleaks"]
 }

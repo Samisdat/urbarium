@@ -3,14 +3,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { loadDataset } from '@urbarium/data';
-import { COVERAGE, SHOWN } from '@urbarium/grid';
 
 import { TOKENS_FILE } from './palette.ts';
 
 const local = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export const HEIGHTS_FILE = local('../input/heights.png');
-/** Made by `download hoehen`, only needed when SHOWN is larger than COVERAGE. */
+/** Made by `download hoehen`. */
 export const SQUARE_FILE = local('../input/heights-square.png');
 /** Made by `download boden`. */
 export const SOIL_FILE = local('../input/soil.png');
@@ -31,7 +30,7 @@ const INPUTS = [
     ...dataFiles,
     HEIGHTS_FILE,
     SOIL_FILE,
-    ...(SHOWN === COVERAGE ? [] : [SQUARE_FILE]),
+    SQUARE_FILE,
     TOKENS_FILE,
     ...[
         'evidence',
@@ -51,7 +50,9 @@ const INPUTS = [
         'soil-hints',
     ].map(name => local(`./${name}.ts`)),
     ...['buildings', 'land', 'stitch'].map(name => local(`./embroidery/${name}.ts`)),
-    ...['extent', 'path', 'tiles'].map(name => local(`../../grid/src/${name}.ts`)),
+    ...['extent.ts', 'finished.json', 'finished.ts', 'path.ts', 'tiles.ts'].map(name =>
+        local(`../../grid/src/${name}`)
+    ),
 ];
 
 /** Changes whenever something changes that the tiles are made of. */

@@ -1,0 +1,169 @@
+{
+  "id": "haus-duessel",
+  "byname": "von Düssel",
+  "estate": "ritter",
+  "married": 1292,
+  "residents": [
+    {
+      "id": "haus-duessel-1",
+      "name": "Rutger",
+      "sex": "mann",
+      "born": 1265,
+      "parents": ["haus-duessel-3"],
+      "role": "mann",
+      "spouse": "haus-duessel-2",
+      "traits": ["schreckhaft", "aengstlich"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "r1"
+        },
+        {
+          "topic": "zaehne",
+          "text": "r1"
+        },
+        {
+          "topic": "gute-ehe",
+          "text": "r1"
+        },
+        {
+          "topic": "lieblingstier",
+          "text": "r1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "haus-duessel-2",
+      "name": "Hildeburg",
+      "sex": "frau",
+      "born": 1275,
+      "parents": [],
+      "role": "frau",
+      "spouse": "haus-duessel-1",
+      "origin": "Eller",
+      "traits": ["schreckhaft", "bescheiden"],
+      "tales": [
+        {
+          "topic": "honig",
+          "text": "r1"
+        },
+        {
+          "topic": "koennen",
+          "text": "r1"
+        },
+        {
+          "topic": "buchstaben",
+          "text": "r1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "haus-duessel-3",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1246,
+      "parents": [],
+      "role": "alt",
+      "traits": ["traege", "ehrlich"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "d1"
+        },
+        {
+          "topic": "koeln",
+          "text": "r1"
+        }
+      ],
+      "event": {
+        "id": "graf-adolf",
+        "text": "r1"
+      }
+    },
+    {
+      "id": "haus-duessel-5",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1297,
+      "parents": ["haus-duessel-1", "haus-duessel-2"],
+      "role": "kind",
+      "traits": ["summt-staendig"],
+      "tales": [
+        {
+          "topic": "spielzeug",
+          "text": "r3"
+        },
+        {
+          "topic": "dunkelheit",
+          "text": "d1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "haus-duessel-7",
+      "name": "Hilla",
+      "sex": "frau",
+      "born": 1303,
+      "parents": ["haus-duessel-1", "haus-duessel-2"],
+      "role": "kind",
+      "traits": ["schaut-mit-grossen-augen"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "r1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "haus-duessel-g1",
+      "name": "Heinrich",
+      "sex": "mann",
+      "born": 1278,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Gruiten",
+      "traits": ["misstrauisch", "friert-leicht", "zielt-gut"],
+      "tales": [
+        {
+          "topic": "pilger-nah",
+          "text": "1"
+        },
+        {
+          "topic": "schulden",
+          "text": "b"
+        },
+        {
+          "topic": "viehverlust",
+          "text": "b"
+        }
+      ],
+      "event": {
+        "id": "worringen",
+        "text": "5"
+      }
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "haus-duessel-4",
+      "name": "Gobelin",
+      "sex": "mann",
+      "born": 1293,
+      "parents": ["haus-duessel-1", "haus-duessel-2"],
+      "died": 1293
+    },
+    {
+      "id": "haus-duessel-6",
+      "name": "Goda",
+      "sex": "frau",
+      "born": 1301,
+      "parents": ["haus-duessel-1", "haus-duessel-2"],
+      "died": 1301
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "schoeller-strasse",
+  "byname": "von der Straße",
+  "married": 1290,
+  "residents": [
+    {
+      "id": "schoeller-strasse-1",
+      "name": "Heidenreich",
+      "sex": "mann",
+      "born": 1262,
+      "parents": ["schoeller-strasse-3"],
+      "role": "mann",
+      "spouse": "schoeller-strasse-2",
+      "traits": ["geizig", "eigensinnig"],
+      "tales": [
+        {
+          "topic": "gute-ehe",
+          "text": "1"
+        },
+        {
+          "topic": "erbe",
+          "text": "a"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-strasse-2",
+      "name": "Mechthild",
+      "sex": "frau",
+      "born": 1270,
+      "parents": [],
+      "role": "frau",
+      "spouse": "schoeller-strasse-1",
+      "sibling": "schoeller-kehre-1",
+      "traits": ["auffallend-gross", "kann-mit-tieren", "spinnt-gut"],
+      "tales": [
+        {
+          "topic": "heilige",
+          "text": "v"
+        },
+        {
+          "topic": "fieber",
+          "text": "2"
+        },
+        {
+          "topic": "antoniusfeuer",
+          "text": "a"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-strasse-3",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1234,
+      "parents": [],
+      "role": "alt",
+      "traits": ["spoettisch", "aberglaeubisch"],
+      "tales": [
+        {
+          "topic": "zeichen",
+          "text": "a"
+        },
+        {
+          "topic": "bruch",
+          "text": "1"
+        },
+        {
+          "topic": "narbe",
+          "text": "a"
+        },
+        {
+          "topic": "schulden",
+          "text": "2",
+          "other": "schoeller-sued-2"
+        }
+      ],
+      "event": {
+        "id": "stadt-duesseldorf",
+        "text": "2"
+      }
+    },
+    {
+      "id": "schoeller-strasse-6",
+      "name": "Philipp",
+      "sex": "mann",
+      "born": 1296,
+      "parents": ["schoeller-strasse-1", "schoeller-strasse-2"],
+      "role": "kind",
+      "godparent": "schoeller-hang-1",
+      "traits": ["kann-mit-tieren"],
+      "tales": [
+        {
+          "topic": "hund",
+          "text": "b"
+        },
+        {
+          "topic": "wolf",
+          "text": "a"
+        },
+        {
+          "topic": "streich",
+          "text": "a"
+        },
+        {
+          "topic": "fremde",
+          "text": "1"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-strasse-7",
+      "name": "Nella",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["schoeller-strasse-1", "schoeller-strasse-2"],
+      "role": "kind",
+      "godparent": "schoeller-hang-2",
+      "traits": ["waehlerisch-beim-essen"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "5"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "schoeller-strasse-g1",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1279,
+      "parents": [],
+      "role": "knecht",
+      "origin": "Düssel",
+      "traits": ["eifersuechtig", "ehrgeizig"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "b"
+        },
+        {
+          "topic": "honig",
+          "text": "b"
+        },
+        {
+          "topic": "hochzeit",
+          "text": "c"
+        },
+        {
+          "topic": "geister",
+          "text": "b"
+        },
+        {
+          "topic": "verliebt",
+          "text": "1",
+          "other": "burg-schoeller-g7"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [],
+  "dead": [
+    {
+      "id": "schoeller-strasse-4",
+      "name": "Adolf",
+      "sex": "mann",
+      "born": 1291,
+      "parents": ["schoeller-strasse-1", "schoeller-strasse-2"],
+      "died": 1291
+    },
+    {
+      "id": "schoeller-strasse-5",
+      "name": "Gertrud",
+      "sex": "frau",
+      "born": 1293,
+      "parents": ["schoeller-strasse-1", "schoeller-strasse-2"],
+      "died": 1299
+    },
+    {
+      "id": "schoeller-strasse-8",
+      "name": "Robert",
+      "sex": "mann",
+      "born": 1302,
+      "parents": ["schoeller-strasse-1", "schoeller-strasse-2"],
+      "died": 1302
+    }
+  ]
+}

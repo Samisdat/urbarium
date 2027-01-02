@@ -1,0 +1,140 @@
+{
+  "id": "kotten-ost-2",
+  "byname": "der Hirte",
+  "trade": "hirte",
+  "married": 1283,
+  "residents": [
+    {
+      "id": "kotten-ost-2-1",
+      "name": "Wilhelm",
+      "sex": "mann",
+      "born": 1258,
+      "parents": ["kotten-ost-2-3"],
+      "role": "mann",
+      "spouse": "kotten-ost-2-2",
+      "traits": ["schnarcht", "jaehzornig"],
+      "tales": [
+        {
+          "topic": "fasten",
+          "text": "b"
+        },
+        {
+          "topic": "schlaegerei",
+          "text": "a",
+          "other": "hof-nordwest-g1"
+        }
+      ],
+      "event": {
+        "id": "heiliges-jahr",
+        "text": "1"
+      }
+    },
+    {
+      "id": "kotten-ost-2-2",
+      "name": "Berta",
+      "sex": "frau",
+      "born": 1263,
+      "parents": [],
+      "role": "frau",
+      "spouse": "kotten-ost-2-1",
+      "origin": "Schöller",
+      "traits": ["vorsichtig", "rechnet-gut"],
+      "tales": [
+        {
+          "topic": "bier",
+          "text": "a"
+        },
+        {
+          "topic": "augen",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-2-3",
+      "name": "Heinrich",
+      "sex": "mann",
+      "born": 1232,
+      "parents": [],
+      "role": "alt",
+      "traits": ["wortkarg", "ungeduldig"],
+      "tales": [
+        {
+          "topic": "augen",
+          "text": "d"
+        },
+        {
+          "topic": "nachbarhilfe",
+          "text": "b"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-2-8",
+      "name": "Mettel",
+      "sex": "frau",
+      "born": 1300,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "kind",
+      "godparent": "hof-duesselaue-2",
+      "traits": ["eigensinnig"],
+      "tales": [
+        {
+          "topic": "lieblingsessen",
+          "text": "4"
+        }
+      ],
+      "event": null
+    },
+    {
+      "id": "kotten-ost-2-9",
+      "name": "Georg",
+      "sex": "mann",
+      "born": 1303,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "role": "kind",
+      "godparent": "hof-zu-duessel-g3",
+      "traits": ["lacht-viel"],
+      "tales": [
+        {
+          "topic": "schlaf",
+          "text": "c"
+        },
+        {
+          "topic": "geschwister",
+          "text": "3"
+        }
+      ],
+      "event": null
+    }
+  ],
+  "away": [
+    {
+      "id": "kotten-ost-2-4",
+      "name": "Dietrich",
+      "sex": "mann",
+      "born": 1284,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"]
+    }
+  ],
+  "dead": [
+    {
+      "id": "kotten-ost-2-5",
+      "name": "Christina",
+      "sex": "frau",
+      "born": 1288,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "died": 1288
+    },
+    {
+      "id": "kotten-ost-2-6",
+      "name": "Gripswalt",
+      "sex": "mann",
+      "born": 1292,
+      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
+      "died": 1302
+    }
+  ]
+}
