@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -47,10 +47,11 @@ describe('jobs', () => {
         expect(mapJob(BLOCK, 'karte').url).toContain('&BBOX=364000,5680000,366000,5682000&WIDTH=2000&HEIGHT=2000');
     });
 
-    it('take the innermost layer', () => {
-        const nested = '<Layer><Name>gruppe</Name><Layer queryable="1"><Name>karte</Name></Layer></Layer>';
-        expect(mapLayer(nested)).toBe('karte');
-        expect(() => mapLayer('<xml/>')).toThrow('keine Ebene');
+    it('take the map and not the outlines of its sheets, which come first', () => {
+        const service =
+            '<Layer><Name>gruppe</Name><Layer><Name>blattschnitt</Name></Layer><Layer><Name>nw_uraufnahme_rw</Name></Layer></Layer>';
+        expect(mapLayer(service)).toBe('nw_uraufnahme_rw');
+        expect(() => mapLayer('<Layer><Name>blattschnitt</Name></Layer>')).toThrow('sondern: blattschnitt');
     });
 });
 
@@ -84,6 +85,16 @@ describe('fetchJob', () => {
         await fetchJob(job, folder, net);
         await fetchJob(job, folder, net);
         expect(net.fetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses a white map and fetches it again if one is there already', async () => {
+        const map = mapJob(BLOCK, 'karte');
+        const jpeg = (bytes: number) => new Uint8Array(bytes).fill(1).map((byte, at) => [0xff, 0xd8, 0xff][at] ?? byte);
+        await expect(fetchJob(map, folder, netOf(answer(jpeg(23_721))))).rejects.toThrow('leer');
+        mkdirSync(join(folder, 'uraufnahme'), { recursive: true });
+        writeFileSync(join(folder, map.file), jpeg(23_721));
+        await fetchJob(map, folder, netOf(answer(jpeg(2_000_000))));
+        expect(readFileSync(join(folder, map.file))).toHaveLength(2_000_000);
     });
 
     it('shows what the service says instead of an image', async () => {
