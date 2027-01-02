@@ -53,7 +53,8 @@ Kommt eine Aussage dazu, ersetzt sie Regel, Wurf und Annahme an dieser Stelle.
 
 - **Geprüft werden Felder, keine Sätze:** Grundherr, Abgaben, Dienste, Art, Recht, Rang, Verwandtschaft und Zahl der
   Häuser. Steht etwas nur im Text, findet es der Flurgänger (ADR 0049) oder niemand.
-- **Nur was 1303 gilt, bindet.** Eine Abgabe von 1150 ist ein Hinweis. Wer davon abweicht, schreibt einen Grund dazu.
+- **Nur was 1303 gilt, bindet.** Was dafür zählt, steht in [Schritt 20](../steps/20-pruefung.md#welcher-beleg-zählt): eine
+  Nennung von 1250 bis 1350. Eine Abgabe von 1150 ist ein Hinweis. Wer davon abweicht, schreibt einen Grund dazu.
 - **Schweigen ist kein Widerspruch.** Wo keine Quelle etwas sagt, darf ergänzt werden.
 - **Widersprechen sich Quellen,** wählt Schicht 2 eine aus und nennt auch die andere.
 - Eine ungeprüfte Nennung bindet genauso. Ist sie falsch gelesen, wird sie erst berichtigt.
@@ -136,3 +137,91 @@ auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
 ## Offen
 
 - Was mit festgehaltenen Feldern geschieht, wenn ein neuer Hof Land in ihrer Nähe braucht
+
+## Nachtrag: Güter, Tätigkeiten und Ströme
+
+Datum: 2027-01-02 · Status: Vorgeschlagen
+
+### Anlass
+
+Korn und Arbeit sind gut abgedeckt, Geld zur Hälfte, Vieh, Holz und Kalk kaum. Wer ein Schwein verkauft, bekommt Geld von
+niemandem. Annahmen wie 0,25 t Korn je Mensch stehen im Code, und jede Art von Strom hat dort eine eigene Funktion. Eine neue
+Ware braucht deshalb neuen Code.
+
+### Entscheidung
+
+| Was | Ordner | Schicht |
+| --- | --- | --- |
+| Güter mit Einheit | `goods` | 2 |
+| Tätigkeiten: was hineingeht, was herauskommt, wie viele Tage | `activities` | 2 |
+| Bedarf von Mensch und Tier | `needs` | 2 |
+| Ströme und Bestände | keiner, sie werden berechnet | 3 |
+
+**Eine Liste der Güter** gilt für Quellen und Modell. Geld und Arbeitstage gehören dazu. Nennt eine Quelle eine neue
+Ware, kommt eine Datei dazu. Alte Maße rechnet Schicht 2 um: Dass jemand 30 Scheffel schuldet, ist eine Aussage. Wie
+viele Kilogramm das sind, ist eine Annahme.
+
+**Eine Tätigkeit ist ein Rezept.** Alle Mengen gelten für einen Durchgang. Hier ein Beispiel mit erfundenen Zahlen:
+
+```yaml
+name: Köhlern
+per: Meiler
+in: [{ good: holz, amount: 8, unit: t }]
+out: [{ good: holzkohle, amount: 1.5, unit: t }]
+days: 20
+months: [5, 6, 7, 8, 9]
+needs: [niederwald]
+basis: annahme
+reason: Warum diese Mengen.
+```
+
+**Ein Strom hat immer dieselbe Form:** von, an, Gut, Menge, Anlass und Herkunft. Er hat einen von vier Anlässen:
+
+| Anlass | Beispiel | Kommt aus |
+| --- | --- | --- |
+| Tätigkeit | Holz wird Holzkohle | `activities` |
+| Pflicht | Zins, Zehnt, Dienst | Abgaben in Schicht 1, sonst `deliveries` |
+| Tausch | Lohn, Verkauf, Mahllohn | einer Regel, mit Gegenleistung |
+| Verbrauch | Essen, Futter, Brennholz, Schwund | `needs` |
+
+- **Ein Tausch besteht aus zwei Strömen.** Wer verkauft, bekommt etwas dafür.
+- **Jeder Strom hat zwei Enden.** Ist eines unbekannt, heißt es „außen“ und ist als offen zu sehen.
+- **Verbrauch und Schwund enden im Haus,** sie verschwinden nicht aus der Rechnung.
+
+### Eine Prüfung für alles
+
+> Anfangsbestand + Zugang = Abgang + Endbestand, je Haus, Gut und Jahr
+
+1. Kein Bestand wird kleiner als null. Damit fällt Wachs ohne Imker auf, ohne eigene Regel.
+2. In einem normalen Jahr ist der Endbestand etwa so groß wie der Anfangsbestand. Niemand hungert, niemand häuft an.
+3. Die Summe aller Arbeitstage eines Hauses passt in sein Jahr, auch in den Monaten der Ernte.
+4. Was nach außen geht oder von dort kommt, steht je Gut im Bericht. Viel „außen“ heißt: Hier fehlt etwas im Modell.
+
+Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
+
+### Alternativen
+
+- **Ströme als Dateien speichern.** Man könnte sie lesen und von Hand ändern, aber jeder neue Hof machte sie falsch.
+- **Nur Korn und Geld rechnen, den Rest beschreiben.** Weniger Arbeit, aber Holz begrenzt Herd, Schmiede und Kalkofen.
+- **Alle Güter auf einmal.** Dann wüsste niemand, welche der vielen neuen Annahmen einen Fehler verursacht.
+
+### Konsequenzen
+
+- `means` und `crafts` gehen in `activities` und `needs` auf, die Zahlen aus `economy.ts` und das Vieh je Rang ziehen in die
+  Daten um. `deliveries` und `purses` bleiben.
+- Sammelposten wie „Haus, Garten, Spinnen“ werden ersetzt, nicht ergänzt. Sonst zählen Tage doppelt.
+- Nach dem Umzug von Korn und Arbeit müssen dieselben Zahlen herauskommen wie heute. Erst danach kommt Neues dazu.
+- Jede neue Ware bringt Annahmen ohne Quelle mit. Die Karte muss das zeigen.
+
+### Reihenfolge
+
+1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert
+2. Holz: Herd, Schmiede, Kalkofen und Niederwald
+3. Vieh mit Fleisch, Milch, Wolle und Heu
+4. Kalk, Honig, Wachs, Garten und Obst
+
+### Offen
+
+- Wie groß der Unterschied zwischen Anfangs- und Endbestand sein darf. Heute gelten 40 % des Jahresbedarfs für Korn
+- Ob nach Monaten gerechnet wird oder nach Jahren. Vorschlag: Arbeit nach Monaten, alles andere nach Jahren
+- Wo „außen“ liegt: eine Stadt, ein Markt oder nur ein Rest. Vorschlag: zuerst nur ein Rest je Gut
