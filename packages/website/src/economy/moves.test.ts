@@ -14,9 +14,9 @@ import type { Good } from './book.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
-const { places, villages, profiles } = records;
+const { places, villages, settlements } = records;
 const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
-const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+const { drawn, outlines } = regionOf({ scenes, villages, settlements, places, records });
 const books = [...drawn, ...outlines].flatMap(({ ledger }) => ledger.books);
 const GOODS: readonly Good[] = ['korn', 'vieh', 'geld', 'arbeit'];
 

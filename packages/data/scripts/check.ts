@@ -1,8 +1,8 @@
 import { resolve } from 'node:path';
 
-import { loadDataset, previewOf } from '../src/index.ts';
+import { assumptionsOf, loadDataset, previewOf } from '../src/index.ts';
 
-const { places, lines, roads, trade, quarters, people, families, areas, findings, profiles, errors } = loadDataset(
+const { places, lines, roads, trade, quarters, people, families, areas, findings, settlements, errors } = loadDataset(
     resolve(import.meta.dirname, '../../../data')
 );
 
@@ -20,14 +20,23 @@ const withoutPatron = places
     .map(({ id }) => id);
 const assumed = places.filter(({ residents }) => residents?.statement.references.length === 0).map(({ id }) => id);
 const tonnes = (value: number) => value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-const planned = profiles.map(profile => {
-    const { households, left, lacking } = previewOf(profile);
-    return `${profile.name}: ${households} ${households === 1 ? 'Haushalt' : 'Haushalte'}, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
+// With a scene, the fields that are drawn count and not the rank.
+const planned = settlements
+    .filter(({ stage }) => stage < 4)
+    .map(settlement => {
+        const { left, lacking } = previewOf(settlement);
+        const households = settlement.houses.length;
+        return `${settlement.name}: ${households} ${households === 1 ? 'Haushalt' : 'Haushalte'}, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
+    });
+const open = settlements.flatMap(settlement => {
+    const { all, accepted } = assumptionsOf(settlement);
+    return all === accepted ? [] : [`${settlement.name} ${all - accepted} von ${all}`];
 });
 process.stdout.write(
     `${places.length} Orte, ${roads.length} Straßen, ${trade.length} Handelsbelege, ${houses.length} Häuser, ${people.length} Personen, ${families.length} Familien, ${lines.length} Linien, ${areas.length} Flächen und ${findings.usages.length + findings.activities.length} Befunde geprüft, alles in Ordnung\n` +
         `${checks.filter(Boolean).length} von ${checks.length} Lagen und Nennungen in solarsteinn geprüft\n` +
         `Ohne Quelle, nur angenommen: Einwohner von ${assumed.join(', ')}\n` +
         `Kirchen ohne Patron: ${withoutPatron.join(', ')}\n` +
-        `Steckbriefe vor Abgaben und Lohn: ${planned.join('; ')}\n`
+        `Siedlungen vor Abgaben und Lohn: ${planned.join('; ')}\n` +
+        `Annahmen in Siedlungen ohne Zustimmung: ${open.join(', ')}\n`
 );

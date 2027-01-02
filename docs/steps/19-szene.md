@@ -29,7 +29,8 @@ Schrägsicht kennzeichnen nichts ([ADR 0040](../adrs/0040-vier-ansichten.md)).
 
 | Datei | Inhalt |
 | --- | --- |
-| `data/scenes/duessel.json` | Name, Mitte, Rand, Tag und die Stellen der Höfe |
+| `data/settlements/duessel.md` | die Häuser mit Rang, Gewerk, Gespann und Stelle |
+| `data/scenes/duessel.json` | Name, Mitte, Rand, Tag, Felder und Herden |
 | `data/scenes/duessel/*.json` | je Teil eine Datei mit allen Dingen, ihrer Herkunft und dem Grund |
 
 - **Von Hand** (`by: hand`): Kirche, Hof zu Düssel, das Haus der Herren von Düssel darauf,

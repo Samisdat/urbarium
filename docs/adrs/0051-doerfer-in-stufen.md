@@ -12,7 +12,7 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 
 | Stufe | Ergebnis | Kosten |
 | --- | --- | --- |
-| 1 Steckbrief | `data/profiles`, eine Seite je Dorf | eine Fragerunde |
+| 1 Steckbrief | `data/settlements`, eine Datei je Siedlung, bis zum 2.1.2027 `data/profiles` ([ADR 0054](0054-drei-schichten.md)) | eine Fragerunde |
 | 2 Wirtschaft | Kassen, Hofblätter und Rechnungsbuch ohne Szene | Sekunden |
 | 3 Nachbarschaft | Lohn, Mühle, Abgaben und Wege zwischen Dörfern | Sekunden |
 | 4 Plan | Höfe, Wege und Felder nach Regeln | ein Blick von Bastian |
@@ -38,7 +38,7 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Im Kirchdorf und am Fronhof hütet ein Hirte für alle,** und der Pfarrer pflügt mit den Bauern.
 - **Gehört das Land mehreren Herren,** nennt der Steckbrief den Herrn je Haus. Die bekannten stehen in einem Kasten, die
   unbekannten im nächsten.
-- **In einer Burg lebt eine Ritterfamilie** mit drei Pferden wie in Schöller, `family` nennt sie.
+- **In einer Burg lebt eine Ritterfamilie** mit drei Pferden wie in Schöller, `knights` nennt sie.
 - **Ein Fronhof sammelt für seinen Herrn:** Zehnt, Zins und Dienste aus Dorf und Umland gehen an den Hof. Er behält
   seinen Teil vom Zehnt, der Zins geht ganz weiter. Das steht im Steckbrief unter `estate`.
 

@@ -1,88 +1,64 @@
 import type { Hamlet, Outline, Records } from './ledger.ts';
-import type { Profile } from '@urbarium/data';
+import type { Settlement } from '@urbarium/data';
 import type { Part } from '@urbarium/scene';
-
-/** Every house of a profile with the id it has in the economy. */
-const housesOf = ({ id, households }: Profile) =>
-    households.flatMap(({ house, houses = [], reason, sources }) =>
-        houses.map(({ name, rent, lord }, index) => ({
-            id: `${id}-${house}-${index + 1}`,
-            house,
-            name,
-            rent,
-            lord,
-            reason,
-            sources,
-        }))
-    );
 
 const isSmall = (house: string) => house === 'bauer' || house === 'pfarrhof';
 const KINDS = { weiler: 'Weiler', kirchdorf: 'Kirchdorf', fronhof: 'Dorf', burg: 'Kotten bei' } as const;
-
-/** A family of knights with its horses lives in a castle, as in Schöller. */
-const knightsOf = ({ family }: Profile, castle: string | undefined): Hamlet['homes'] =>
-    family === undefined || castle === undefined
-        ? []
-        : [{ id: castle, estate: { kind: 'ritter', family, wifeFrom: 'offen' } }];
 
 /**
  * The houses without a place on the map. In a hamlet the farms lie apart, so everybody keeps his animals at home.
  * Small farmers and the priest plough together, one horse each, as in Düssel (ADR 0044).
  */
-function hamletOf(profile: Profile): Hamlet {
-    const houses = housesOf(profile);
-    const manor = houses.find(({ house }) => house === 'fronhof');
-    const small = houses.filter(({ house }) => isSmall(house)).map(({ id }) => id);
+function hamletOf(settlement: Settlement): Hamlet {
+    const { houses } = settlement;
+    const manor = houses.find(({ rank }) => rank.value === 'fronhof');
+    const small = houses.filter(({ rank }) => isSmall(rank.value)).map(({ id }) => id);
     return {
-        name: profile.name,
+        name: settlement.name,
         furlongs: [],
-        hasCommonHerd: profile.kind !== 'weiler',
-        manor: manor && { id: manor.id, lord: profile.lords.map(({ share }) => share).join(', ') },
-        ...(profile.estate && { barn: profile.estate.tithe }),
+        hasCommonHerd: settlement.kind !== 'weiler',
+        manor: manor && { id: manor.id, lord: settlement.lords.map(({ share }) => share).join(', ') },
+        ...(settlement.estate && { barn: settlement.estate.tithe }),
         homes: [
-            ...knightsOf(profile, manor?.id),
-            ...houses
-                .filter(({ house }) => house === 'koetter')
-                .flatMap(({ id }, index) => {
-                    const trade = profile.crafts[index]?.trade;
-                    return trade === undefined ? [] : [{ id, trade }];
-                }),
+            ...houses.flatMap(({ id, knights }): Hamlet['homes'] =>
+                knights === undefined ? [] : [{ id, estate: { kind: 'ritter', ...knights } }]
+            ),
+            ...houses.flatMap(({ id, craft }) => (craft === undefined ? [] : [{ id, trade: craft.value }])),
         ],
-        parts: houses.map(({ id, house, name, reason }): Part => ({
+        parts: houses.map(({ id, name, rank: { value: house, reason } }): Part => ({
             id,
             name,
             reason,
             by: 'hand',
             things: [],
-            kind: house === 'pfarrhof' ? 'pfarrhof' : 'hof',
-            ...(house !== 'pfarrhof' && { rank: house }),
+            ...(house === 'pfarrhof' || house === 'rittersitz' ? { kind: house } : { kind: 'hof', rank: house }),
             ...(isSmall(house) && small.length > 1 && { team: small.filter(other => other !== id) }),
         })),
     };
 }
 
-/** What a village that has only a profile brings into the economy (ADR 0051, stage 2). */
-export function sketchOf(profile: Profile, lords: Records['lords']): { scene: Hamlet; outline: Outline } {
-    const houses = housesOf(profile);
+/** What a village that has only its houses brings into the economy (ADR 0051, stage 2). */
+export function sketchOf(settlement: Settlement, lords: Records['lords']): { scene: Hamlet; outline: Outline } {
+    const { houses } = settlement;
     const nameOf = (lord: string) => lords[lord]?.name ?? lord;
-    const [first] = profile.lords;
-    /** One lord owns everything, unless the profile says it house by house. */
-    const lordOf = ({ lord }: { lord: string | undefined }) =>
-        lord ?? (houses.some(house => house.lord !== undefined) ? undefined : first?.lord);
+    const [first] = settlement.lords;
+    /** One lord owns everything, unless the file says it house by house. */
+    const lordOf = ({ lord }: Settlement['houses'][number]) =>
+        lord?.value ?? (houses.some(house => house.lord !== undefined) ? undefined : first?.lord);
     return {
-        scene: hamletOf(profile),
+        scene: hamletOf(settlement),
         outline: {
-            kind: houses.length === 1 ? 'Einzelhof' : KINDS[profile.kind],
+            kind: houses.length === 1 ? 'Einzelhof' : KINDS[settlement.kind],
             landlords: Object.fromEntries(
                 houses.flatMap(house => {
                     const lord = lordOf(house);
                     return lord === undefined ? [] : [[house.id, nameOf(lord)]];
                 })
             ),
-            ...(profile.estate && first && { estate: { ...profile.estate, lord: nameOf(first.lord) } }),
-            rents: Object.fromEntries(houses.flatMap(({ id, rent }) => (rent === undefined ? [] : [[id, rent]]))),
+            ...(settlement.estate && first && { estate: { ...settlement.estate, lord: nameOf(first.lord) } }),
+            rents: Object.fromEntries(houses.flatMap(({ id, rent }) => (rent === undefined ? [] : [[id, rent.value]]))),
             reasons: Object.fromEntries(
-                houses.map(({ id, reason, sources }) => [id, { title: 'Haus', reason, sources }])
+                houses.map(({ id, rank: { reason, sources } }) => [id, { title: 'Haus', reason, sources }])
             ),
         },
     };

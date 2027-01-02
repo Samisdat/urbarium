@@ -39,6 +39,25 @@ Bienenstände und, hochgerechnet, je eine Mühle, Schmiede und ein Kalkofen.
 | Eisenschmelze | 0 bis 2 | keine | Wald mit Erz und Wasser |
 | Bergwerk | 1 | Schächte bei Rützkausen, 1012 bis 1180 (`bergwerk-silberberg`) | steht schon in den Daten |
 
+## Stand: Höfe in der Südwestecke
+
+| Rang | Schon da | Hochgerechnet | Zusammen |
+| --- | --- | --- | --- |
+| Großer Bauer | 1 | 5 | 6 |
+| Bauer | 8 | 14 | 22 |
+| Kötter | 5 | 19 | 24 |
+
+Dazu kommen Pfarrhof, Hof zu Düssel und das Haus der Herren von Düssel. Die Ecke misst 12,6 km².
+
+- `pnpm --filter @urbarium/tiles farmsteads` zeichnet den Vorschlag nach `packages/tiles/download/hoefe.png`. Mit
+  `schreiben` dahinter kommen die Höfe in `data/settlements`. Was dort steht, bleibt, ein zweiter Lauf ergänzt nur Fehlendes.
+- **Reihenfolge:** große Bauern auf den besten Boden und 1 km auseinander, dann Bauern, zuletzt Kötter dort, wo einem Hof
+  Hände fehlen: zwei an einem großen Hof, einer an einem Bauernhof.
+- **Nur Hofstellen von 1846,** mindestens 25 m neben Wegen und Bächen. Vierzehn Stellen bleiben leer.
+- **Acker:** rund 444 ha in der Ecke sind vergeben, im Schnitt höchstens 260 m vom Hof. Das sind noch keine Felder.
+- **Siedlungen** sind höchstens 600 m breit. Ihre Namen folgen der Lage und sind von uns.
+- **Woher die Zahl kommt** und was sie stützt, steht in `data/projections/einzelhof.md`.
+
 ## Stand: die Szene von Düssel
 
 | Sache | Stelle | Warum dort |
@@ -65,7 +84,7 @@ Bienenstände und, hochgerechnet, je eine Mühle, Schmiede und ein Kalkofen.
 
 ## Was noch fehlt
 
-- Das Skript für Anzahl und Stellen auf dem ganzen Blatt, mit den Prozentzahlen (ADR 0020)
+- Die Höfe auf dem Rest des Blatts, dafür fehlen Hofstellen (#87). Die Prozentzahlen aus ADR 0020 fehlen noch überall
 - Zeichen für Hochgerechnetes auf der gestickten Karte
 - Ein Befund zu einer ländlichen Schmiede aus der Gegend
 - Regeln für die Fiktion (#95)
