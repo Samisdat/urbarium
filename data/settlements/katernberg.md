@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Zwei Häuser zahlen um 1150 gleich viel, je 31 und einen halben Pfennig. Der zweite Name fehlt in der Liste. Der Hofname ist von uns."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent: { value: 31.5, basis: aussage, mention: katernberg#um 1150, payer: Adalbert }
   - id: katernberg-haus-2
     name: Zweites Haus

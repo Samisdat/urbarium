@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Drei bis fünf Hofstellen, grob nach der Karte von 1846 und für 1303 geschätzt."
       sources: [uraufnahme-1846]
+      accepted: "2027-01-02"
   - id: schlingensiepen-hof-2
     name: Zweiter Hof
     rank: *bauer
@@ -24,6 +25,7 @@ houses:
       basis: annahme
       reason: "Angenommen, die vierte Stelle."
       sources: []
+      accepted: "2027-01-02"
 lords: []
 ties: []
 open:

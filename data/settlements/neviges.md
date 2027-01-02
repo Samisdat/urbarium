@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Der Liber valoris nennt um 1300 eine Kapelle mit 5 Mark im Jahr. Dass ein Geistlicher dort wohnte, ist angenommen."
       sources: [binterim-mooren-1828]
+      accepted: "2027-01-02"
   - id: neviges-grosser-hof
     name: Großer Hof
     rank:
@@ -18,6 +19,7 @@ houses:
       basis: annahme
       reason: "Angenommen wie in Düssel."
       sources: []
+      accepted: "2027-01-02"
   - id: neviges-hof-1
     name: Erster Hof
     rank: &bauer
@@ -25,6 +27,7 @@ houses:
       basis: annahme
       reason: "Angenommen. Zahl und Lage der Höfe sind nicht belegt."
       sources: []
+      accepted: "2027-01-02"
   - id: neviges-hof-2
     name: Zweiter Hof
     rank: *bauer
@@ -41,11 +44,13 @@ houses:
       basis: annahme
       reason: "Angenommen. Mehr könnten die Höfe im Modell nicht mit ernähren."
       sources: []
+      accepted: "2027-01-02"
     craft:
       value: schmied
       basis: annahme
       reason: "Angenommen. Eine Kapelle und die Burg Hardenberg zogen Leute an."
       sources: []
+      accepted: "2027-01-02"
   - id: neviges-kotten-2
     name: Zweiter Kotten
     rank: *koetter
@@ -54,6 +59,7 @@ houses:
       basis: annahme
       reason: "Angenommen wie in Düssel und Schöller."
       sources: []
+      accepted: "2027-01-02"
   - id: neviges-kotten-3
     name: Dritter Kotten
     rank: *koetter

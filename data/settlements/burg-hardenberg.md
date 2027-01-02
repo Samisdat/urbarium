@@ -12,6 +12,7 @@ houses:
       basis: annahme
       reason: "Die Herren von Hardenberg erscheinen 1145, die Burg selbst wird erst 1354 genannt. Gerechnet ist sie wie Burg Schöller mit eigenem Hof."
       sources: [clemen-1894-mettmann, kuladig-hardenberg]
+      accepted: "2027-01-02"
   - id: burg-hardenberg-kotten-1
     name: Erster Kotten
     rank: &koetter
@@ -19,6 +20,7 @@ houses:
       basis: annahme
       reason: "Angenommen. Leute, die auf dem Hof der Burg arbeiten."
       sources: []
+      accepted: "2027-01-02"
   - id: burg-hardenberg-kotten-2
     name: Zweiter Kotten
     rank: *koetter

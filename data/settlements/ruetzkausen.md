@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Adalbert zahlt um 1150 am meisten, zusammen 37 und einen halben Pfennig und ein Lamm. Dass sein Hof um 1303 noch der größte ist, ist angenommen. Der Hof heißt hier nach ihm, der Name ist von uns."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent: { value: 37.5, basis: aussage, mention: ruetzkausen#um 1150, payer: Adalbert }
   - id: ruetzkausen-sigebodo
     name: Sigebodos Hof
@@ -19,6 +20,7 @@ houses:
       basis: annahme
       reason: "Die übrigen fünf Zahler von etwa 1150. Alle müssen mit Pferden und Wagen dienen, es sind also Bauern und keine Kötter. Die Höfe heißen hier nach ihnen, die Namen sind von uns. Der Zins ist die Summe aller Pfennige von damals."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent: { value: 30.5, basis: aussage, mention: ruetzkausen#um 1150, payer: Sigebodo }
   - id: ruetzkausen-walbert
     name: Walberts Hof
@@ -43,6 +45,7 @@ houses:
       basis: annahme
       reason: "Angenommen. In 150 Jahren kamen wohl kleine Stellen dazu. 1832 heißt ein Wohnplatz „Im obersten Leimkotten“."
       sources: [wikipedia-ruetzkausen]
+      accepted: "2027-01-02"
   - id: ruetzkausen-kotten-2
     name: Zweiter Kotten
     rank: *koetter

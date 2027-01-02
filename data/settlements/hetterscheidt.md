@@ -11,11 +11,13 @@ houses:
       basis: annahme
       reason: "Der Hof gehört um 1150 der Abtei Werden. Zehn Leute zahlen an ihn."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent:
       value: 94.5
       basis: annahme
       reason: "Der Hof schuldet der Abtei um 1150 30 Schilling im Jahr. Diesen Teil bringen die Zahler nicht auf, er zahlt ihn hier selbst."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
   - id: hetterscheidt-gottfried
     name: Gottfrieds Hufe
     rank: &bauer
@@ -23,6 +25,7 @@ houses:
       basis: annahme
       reason: "Der Zehnt fällt von vier Hufen in Hetterscheidt an. Zwei Zahler wohnen mit Namen dort, Gottfried und Rembold."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent: { value: 8.5, basis: aussage, mention: hetterscheidt#um 1150, payer: Gottfried in Hetterscheidt }
   - id: hetterscheidt-rembold
     name: Rembolds Hufe
@@ -41,11 +44,13 @@ houses:
       basis: annahme
       reason: "Angenommen. Kleinere Stellen nennt die Liste nicht."
       sources: []
+      accepted: "2027-01-02"
     craft:
       value: schmied
       basis: annahme
       reason: "Angenommen wie in Düssel."
       sources: []
+      accepted: "2027-01-02"
   - id: hetterscheidt-kotten-2
     name: Zweiter Kotten
     rank: *koetter
@@ -54,6 +59,7 @@ houses:
       basis: annahme
       reason: "Angenommen wie in Düssel und Schöller."
       sources: []
+      accepted: "2027-01-02"
   - id: hetterscheidt-kotten-3
     name: Dritter Kotten
     rank: *koetter
@@ -78,12 +84,14 @@ estate:
     basis: annahme
     reason: "Acht Zahler außerhalb und ein Stück Land, um 1150. Hühner, Malz und Schweine sind nicht gerechnet. Der Hof schuldet der Abtei 30 Schilling im Jahr. Was die Zinsen dafür nicht bringen, 94,5 Pfennige, zahlt er hier selbst."
     sources: [lacomblet-1857-werden]
+    accepted: "2027-01-02"
   service:
     days: 12
     around: 0
     basis: annahme
     reason: "Die Zahler geben Geld statt Frondienst, müssen aber jederzeit mit Pferden und Wagen fahren. Tage nennt die Liste nicht, zwölf im Jahr sind angenommen. Fuhren von außerhalb sind nicht gerechnet."
     sources: [lacomblet-1857-werden]
+    accepted: "2027-01-02"
 ties:
   - name: "Abgaben an die Abtei"
     reason: "30 Scheffel Roggen, 30 Scheffel Gerste, Hafermalz, sechs Mastschweine und 30 Schilling im Jahr, um 1150."

@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Der Hof ist um 1200 und um 1225 einer der zwölf Höfe des Stifts Gerresheim. Der Meier zahlt der Äbtissin zwei Schilling im Jahr."
       sources: [harless-1868-heberegister]
+      accepted: "2027-01-02"
     rent:
       value: 24
       basis: annahme
@@ -23,6 +24,7 @@ houses:
       basis: annahme
       reason: "Der Liber valoris nennt um 1300 wohl den Pfarrer, mit 3 Mark im Jahr. Das Haus ist erschlossen."
       sources: [binterim-mooren-1828]
+      accepted: "2027-01-02"
   - id: sonnborn-hufe-1
     name: Erste Hufe
     rank: &bauer
@@ -30,6 +32,7 @@ houses:
       basis: annahme
       reason: "Sieben Hufen dienen dem Hof um 1225. Angenommen ist, dass vier davon im Dorf lagen und drei verstreut wie Krutscheid und Lüntenbeck."
       sources: [harless-1868-heberegister]
+      accepted: "2027-01-02"
   - id: sonnborn-hufe-2
     name: Zweite Hufe
     rank: *bauer
@@ -46,11 +49,13 @@ houses:
       basis: annahme
       reason: "Angenommen wie in Düssel."
       sources: []
+      accepted: "2027-01-02"
     craft:
       value: schmied
       basis: annahme
       reason: "Angenommen wie in Düssel."
       sources: []
+      accepted: "2027-01-02"
   - id: sonnborn-kotten-2
     name: Zweiter Kotten
     rank: *koetter
@@ -59,6 +64,7 @@ houses:
       basis: annahme
       reason: "Angenommen. Das Dorf liegt an der Wupper, und der Hof schuldet um 1225 Malz. Eine Mühle ist nicht belegt."
       sources: [harless-1868-heberegister]
+      accepted: "2027-01-02"
   - id: sonnborn-kotten-3
     name: Dritter Kotten
     rank: *koetter
@@ -67,6 +73,7 @@ houses:
       basis: annahme
       reason: "Angenommen wie in Düssel und Schöller."
       sources: []
+      accepted: "2027-01-02"
   - id: sonnborn-kotten-4
     name: Vierter Kotten
     rank: *koetter

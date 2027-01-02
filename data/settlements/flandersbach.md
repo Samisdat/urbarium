@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Sechs Zahler um 1150. Alle dienen mit Pferden und Wagen, es sind also Bauern. Die Höfe heißen hier nach ihnen, die Namen sind von uns. Der Zins ist die Summe aller Pfennige, Heribert gibt dazu vier Scheffel Gerste."
       sources: [lacomblet-1857-werden]
+      accepted: "2027-01-02"
     rent: { value: 20.5, basis: aussage, mention: flandersbach#um 1150, payer: Hermann }
   - id: flandersbach-volkmar
     name: Volkmars Hof
@@ -39,6 +40,7 @@ houses:
       basis: annahme
       reason: "Angenommen. In 150 Jahren kamen wohl kleine Stellen dazu."
       sources: []
+      accepted: "2027-01-02"
   - id: flandersbach-kotten-2
     name: Zweiter Kotten
     rank: *koetter

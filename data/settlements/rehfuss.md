@@ -11,6 +11,7 @@ houses:
       basis: annahme
       reason: "Ein einzelner Hof. Genannt ist er erst im 14. Jahrhundert, der Platz gilt als mittelalterlich."
       sources: [kuladig-rehfuss]
+      accepted: "2027-01-02"
 lords:
   - lord: von-aprath
     share: "der Hof"
