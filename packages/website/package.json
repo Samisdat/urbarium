@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fontsource/almendra": "^5.0.0",
-    "@fontsource/uncial-antiqua": "^5.0.0",
+    "@fontsource/uncial-antiqua": "^6.0.0",
     "@linaria/core": "^8.5.2",
     "@linaria/react": "^8.5.2",
     "@urbarium/color-scheme": "workspace:*",
