@@ -48,6 +48,7 @@ houses:
       basis: annahme
       reason: "Vom eigenen Feld allein kann ein Kötter nicht leben. Dass gerade dieser die Tiere des Dorfs hütet, ist angenommen."
       sources: []
+      accepted: "2027-01-02"
     byname: der Hirte
     site:
       at: [362442, 5678792]

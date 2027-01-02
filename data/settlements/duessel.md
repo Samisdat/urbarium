@@ -45,6 +45,7 @@ houses:
       basis: annahme
       reason: "Vom eigenen Feld allein kann ein Kötter nicht leben. Dass gerade dieser den Kalk brennt, ist angenommen."
       sources: []
+      accepted: "2027-01-02"
     byname: der Kalkbrenner
     site:
       at: [364424.5, 5680826]
@@ -59,6 +60,7 @@ houses:
       basis: annahme
       reason: "Vom eigenen Feld allein kann ein Kötter nicht leben. Dass gerade dieser die Tiere des Dorfs hütet, ist angenommen."
       sources: []
+      accepted: "2027-01-02"
     byname: der Hirte
     site:
       at: [364421, 5680844]
@@ -82,6 +84,7 @@ houses:
       basis: annahme
       reason: "Der Kotten liegt der Schmiede am nächsten. Vom eigenen Feld allein kann ein Kötter nicht leben."
       sources: []
+      accepted: "2027-01-02"
     byname: der Schmied
     site:
       at: [364268, 5680694]
@@ -95,6 +98,7 @@ houses:
       basis: annahme
       reason: "Der Kotten liegt der Mühle am nächsten. Vom eigenen Feld allein kann ein Kötter nicht leben."
       sources: []
+      accepted: "2027-01-02"
     byname: der Müller
     site:
       at: [364433, 5680680]
@@ -136,6 +140,7 @@ houses:
       basis: annahme
       reason: "Die Herren von Düssel sind 1298 zum ersten Mal genannt, und Haus Düssel war ihr Stammsitz. Dass sie schon 1303 hier wohnten, ist angenommen."
       sources: [clemen-1894-mettmann, kuladig-haus-duessel]
+      accepted: "2027-01-02"
     knights: { family: von-duessel, wifeFrom: Eller }
     byname: von Düssel
     work:
