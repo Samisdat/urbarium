@@ -16,8 +16,8 @@ export {
     WORKDAYS,
 } from './economy.ts';
 export { loadDataset } from './load.ts';
-export { previewOf } from './profile.ts';
-export type { Estate, Profile } from './profile.ts';
+export { assumptionsOf, parseSettlement, previewOf } from './settlement.ts';
+export type { Estate, Settlement } from './settlement.ts';
 export { spentOf } from './purse.ts';
 export type { AlmanacEntry, Village } from './almanac.ts';
 export type { Craft } from './craft.ts';

@@ -13,6 +13,7 @@
     "people": "tsx scripts/people.ts"
   },
   "dependencies": {
+    "@urbarium/data": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

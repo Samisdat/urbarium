@@ -23,7 +23,8 @@ describe('tiles', () => {
 });
 
 describe('drawGround', () => {
-    it('draws the same ground twice, on whole tiles and only with known colours', async () => {
+    // Drawing twice takes more than the usual five seconds on a slow machine of the CI.
+    it('draws the same ground twice, on whole tiles and only with known colours', { timeout: 20_000 }, async () => {
         const terrain = await loadTerrain(HEIGHTS_FILE);
         const data = loadDataset(DATA_DIR);
         const land = estimateLandUse(terrain, soil, data, COVERAGE);

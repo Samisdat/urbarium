@@ -19,60 +19,60 @@
     }
   },
   "allerbaum": {
-    "allerbaum-bauer-1": {
+    "allerbaum-hof": {
       "tonnes": 0.11
     }
   },
   "burg-hardenberg": {},
   "flandersbach": {},
   "haenschesheide": {
-    "haenschesheide-bauer-1": {
+    "haenschesheide-hof": {
       "tonnes": 0.11
     }
   },
   "hetterscheidt": {
-    "hetterscheidt-fronhof-1": {
+    "hetterscheidt-hof": {
       "pence": 94.5
     },
-    "hetterscheidt-bauer-2": {
+    "hetterscheidt-rembold": {
       "pence": 7.5
     }
   },
   "katernberg": {
-    "katernberg-bauer-1": {
+    "katernberg-adalbert": {
       "pence": 6.5
     },
-    "katernberg-bauer-2": {
+    "katernberg-haus-2": {
       "pence": 6.5
     }
   },
   "neviges": {
-    "neviges-pfarrhof-1": {
+    "neviges-pfarrhof": {
       "days": 8
     },
-    "neviges-koetter-2": {
+    "neviges-kotten-2": {
       "days": 19
     },
-    "neviges-koetter-3": {
+    "neviges-kotten-3": {
       "days": 39
     }
   },
   "rehfuss": {
-    "rehfuss-bauer-1": {
+    "rehfuss-hof": {
       "tonnes": 0.11
     }
   },
   "ruetzkausen": {
-    "ruetzkausen-bauer-1": {
+    "ruetzkausen-sigebodo": {
       "pence": 5.5
     },
-    "ruetzkausen-bauer-2": {
+    "ruetzkausen-walbert": {
       "pence": 2.5
     }
   },
   "schlingensiepen": {},
   "sonnborn": {
-    "sonnborn-fronhof-1": {
+    "sonnborn-fronhof": {
       "pence": 24
     }
   },
