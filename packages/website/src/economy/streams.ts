@@ -1,8 +1,8 @@
 import { WAGE } from '@urbarium/data';
 
-import { barnOf, labourOf, sharesOf, total } from '../scene/labour.ts';
+import { barnOf, labourOf, leaseOf, sharesOf, total } from '../scene/labour.ts';
 import { forHarvests, grainNamed, sumOf, SURPLUS, TITHE_ON } from './book.ts';
-import { duesOf } from './dues.ts';
+import { duesOf, unknownLord } from './dues.ts';
 
 import type { Book, Harvest, Link, NodeId, Stream, Till } from './book.ts';
 import type { Hamlet, Outline, Records } from './ledger.ts';
@@ -94,7 +94,7 @@ function deliveries({ scene, records, books }: World): Stream[] {
 }
 
 /** Grain for the smith, the miller and the others. Without one in the village it goes elsewhere. */
-function crafts({ scene, records, books, links }: World): Stream[] {
+function crafts({ scene, records, books, links, landlords }: World): Stream[] {
     return records.crafts.flatMap(craft => {
         const share = sharesOf(scene, [craft]);
         const holder = books.find(({ id }) => id === scene.homes.find(({ trade }) => trade === craft.trade)?.id);
@@ -117,6 +117,7 @@ function crafts({ scene, records, books, links }: World): Stream[] {
         if (holder === undefined) return 'outside' in craft.pay ? [] : paid;
         const owner = books.find(({ id }) => id === scene.manor?.id);
         const rent = share.find(({ id }) => id === owner?.id)?.earned[0]?.tonnes ?? 0;
+        const lease = share.flatMap(({ paid: given }) => given.filter(pay => pay.craft === leaseOf(craft)));
         return [
             ...paid,
             {
@@ -139,7 +140,16 @@ function crafts({ scene, records, books, links }: World): Stream[] {
                   ]
                 : []),
             ...(owner === undefined
-                ? []
+                ? [
+                      {
+                          from: holder.till,
+                          to: unknownLord(landlords),
+                          good: 'korn' as const,
+                          what: leaseOf(craft),
+                          amount: always(total(lease)),
+                          isOpen: true,
+                      },
+                  ]
                 : [
                       {
                           from: holder.till,

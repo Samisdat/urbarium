@@ -40,3 +40,15 @@ falsch, sobald der nächste Hof dazukommt.
 - Der Weg kostet noch keine Arbeitstage
 - Ob eine Mühle so viel schafft, ist nicht geprüft
 - Hirte und Lohn über Dorfgrenzen, Märkte und Städte
+
+## Nachtrag vom 2.1.2027: Eine Mühle in Neviges
+
+- **Neviges bekommt eine Mühle, als Annahme.** Am Schloss Hardenberg mahlte bis mindestens 1502 ein Müller für den
+  Herrn. Das steht in einem Auszug aus der Westdeutschen Zeitung, die Urkunde dahinter kenne ich nicht. Für 1303 ist
+  die Mühle nicht belegt.
+- **Warum trotzdem:** Die Mühle in Düssel mahlte sonst für zehn Orte. Dem Müller fehlten dafür 163 Tage, und er
+  behielt 1,6 t Korn. Jetzt mahlt sie für sieben, und beiden Müllern fehlen nur noch je 14 Tage.
+- **Jedes Dorf erreicht jetzt eine Mühle.** Flandersbach und Hetterscheidt lagen vorher zu weit weg, nach Neviges
+  brauchen sie knapp zwei Stunden.
+- **Ohne Herrenhof geht die Pacht an einen offenen Grundherrn.** Vorher verschwand sie aus der Rechnung, was nicht
+  auffiel, weil jede Mühle einen Herrenhof neben sich hatte.
