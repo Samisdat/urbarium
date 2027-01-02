@@ -63,7 +63,7 @@ interface Line {
 }
 
 const GAPS: readonly Stamp[] = ['fehlt', 'Sammelzahl'];
-const MISSING = ['Köhlern', 'Mälzen und Brauen', 'Weben und Nähen'];
+const MISSING = ['Köhlern'];
 
 function linesOf(tally: Tally): { title: string; lines: readonly Line[] }[] {
     const { people, houses, souls, work } = tally;
@@ -92,11 +92,21 @@ function linesOf(tally: Tally): { title: string; lines: readonly Line[] }[] {
         {
             title: 'Arbeit',
             lines: [
-                ...work.map(({ name, amount, isMixed }): Line => ({
-                    name,
-                    value: `${count(days(amount))} Tage`,
-                    stamp: isMixed === true ? 'Sammelzahl' : 'angenommen',
-                })),
+                ...work.flatMap(({ name, amount, isMixed, parts }): Line[] =>
+                    parts.length > 0
+                        ? parts.map(part => ({
+                              name: part.name,
+                              value: `${count(days(part.amount))} Tage`,
+                              stamp: part.isComputed ? 'gerechnet' : 'angenommen',
+                          }))
+                        : [
+                              {
+                                  name,
+                                  value: `${count(days(amount))} Tage`,
+                                  stamp: isMixed === true ? 'Sammelzahl' : 'angenommen',
+                              },
+                          ]
+                ),
                 ...MISSING.map((name): Line => ({ name, value: '–', stamp: 'fehlt' })),
             ],
         },

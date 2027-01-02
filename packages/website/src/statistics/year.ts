@@ -45,6 +45,7 @@ export const TASKS: readonly Task[] = [
             [9, 10],
         ],
     },
+    { name: 'Jäten', work: 'jaeten', spans: [[5, 6]] },
     { name: 'Heuen', work: 'heuen', spans: [[6, 7]] },
     { name: 'Ernten', work: 'ernten', spans: [[7, 9]] },
     { name: 'Dreschen', work: 'dreschen', spans: [[10, 3]] },

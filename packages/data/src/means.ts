@@ -8,6 +8,8 @@ import type { ReadAll } from './society.ts';
 
 const amount = z.number().positive();
 const list = z.array(z.strictObject({ name: text, amount }));
+/** Days for one kind of work, and what they consist of as far as it is known. */
+const labour = z.array(z.strictObject({ name: text, amount, parts: list.min(1).optional() }));
 const account = z.strictObject({ in: list, out: list, why: linkSchema });
 
 /** Working days in a year, without Sundays and feasts. */
@@ -27,7 +29,7 @@ const meansSchema = z.strictObject({
         /** Grown people who can work the whole year, children count in part. */
         hands: amount,
         /** Days a year, without crafts and wages. */
-        days: list.min(1),
+        days: labour.min(1),
         /** Days that have to be hired, because the land is more than the house can work. */
         hired: amount.optional(),
         why: linkSchema,
@@ -47,6 +49,8 @@ function parseMeans(id: string, markdown: string): Means {
     const { name, herd, money, rent, work } = means;
     if (sum(herd.out) > sum(herd.in)) throw new Error(`${name}: mehr Tiere gehen, als dazukommen`);
     if (money !== undefined && sum(money.out) > sum(money.in)) throw new Error(`${name}: gibt mehr Geld aus als ein`);
+    const wrong = work.days.find(({ amount: whole, parts }) => parts !== undefined && sum(parts) !== whole);
+    if (wrong !== undefined) throw new Error(`${name}: die Teile von „${wrong.name}“ ergeben nicht die Summe`);
     if (sum(work.days) > work.hands * WORKDAYS + (work.hired ?? 0))
         throw new Error(`${name}: arbeitet mehr Tage, als es gibt`);
     if (work.hired !== undefined && sum(work.days) < work.hands * WORKDAYS)

@@ -1,0 +1,70 @@
+# Wie viel Arbeit macht ein Hof?
+
+Gerechnet am 2.1.2027. Bisher standen „Acker“ und „Haus, Garten, Spinnen“ als je eine angenommene Zahl in
+`data/means`. Hier steht, woraus sie bestehen. Ein Arbeitstag hat zehn Stunden, ein Jahr 250 Arbeitstage ohne
+Sonntage und Feiertage. Beides ist angenommen.
+
+## Acker: 20 Tage je Hektar
+
+Dreifelderwirtschaft, zwei Drittel sind besät. Ein Acre sind 0,4 ha.
+
+| Arbeit | Tage je ha | Bauer, 10 ha | Grundlage |
+| --- | --- | --- | --- |
+| Pflügen | 7,5 | 75 | Walter of Henley: 7/8 Acre am Tag, drei Furchen für Wintergetreide. Für Sommergetreide eine, dazu zwei Leute am Pflug, angenommen |
+| Ernten und Binden | 4 | 40 | Anonymous Husbandry: fünf Leute schaffen zwei Acre am Tag |
+| Dreschen | 3,1 | 31 | Clark 2007: 5,1 Bushel Weizen am Tag in England 1209 bis 1349. Ein Bushel Roggen mit 25 kg angenommen |
+| Säen und Eggen | 1 | 10 | angenommen |
+| Jäten | 1,5 | 15 | angenommen |
+| Mist fahren | 1,4 | 14 | angenommen |
+| Einfahren | 1,5 | 15 | angenommen |
+| **Zusammen** | **20** | **200** | |
+
+**Gegenprobe:** 20 Tage je Hektar sind rund 8 je Acre. Karakacili fand auf acht Gütern in Huntingdonshire 8 bis 14,
+Allen rechnet für 1300 mit 12 (beide bei Allen 2005). Das Modell liegt also am unteren Rand, aber im Rahmen. Die
+angenommenen Posten habe ich so gewählt, dass die alte Summe bleibt.
+
+## Haus, Garten und Kleidung: 350 Tage
+
+Ein Hof mit sechs Menschen, davon drei Kinder.
+
+| Arbeit | Tage | Grundlage |
+| --- | --- | --- |
+| Kochen und Backen | 37 | Walkden 1725 bis 1730: eine Stunde am Tag kochen, dreieinhalb in der Woche backen |
+| Putzen und Waschen | 64 | Walkden: eine halbe Stunde am Tag und zehn in der Woche |
+| Wasser holen | 53 | Devereaux: zweieinhalb Stunden je Mensch und Woche |
+| Kinder | 25 | Walkden: eine Stunde am Tag, ohne Stillen |
+| Mälzen und Brauen | 12 | angenommen |
+| Garten | 20 | angenommen |
+| Spinnen | 107 | Devereaux: 90 Stunden je Quadratyard, dazu 3,5 fürs Kämmen. Gespinst nur zur Hälfte gezählt |
+| Weben | 27 | Devereaux: 12 Stunden je Quadratyard |
+| Nähen | 5 | Devereaux: 2 Stunden je Quadratyard |
+| **Zusammen** | **350** | bisher 330 |
+
+- **Stoff:** 18,75 m² im Jahr für sechs Menschen. Das ist das Nötigste, gute Kleidung braucht doppelt so viel.
+- **Was jeden Tag anfällt, zählt nur an Arbeitstagen.** An 115 Sonn- und Feiertagen kommt es dazu.
+- **Spinnen zählt zur Hälfte,** weil es beim Hüten, Kochen und Aufpassen ging. Die Hälfte ist angenommen.
+- **Ohne diesen Abzug** und mit den höheren Werten von Devereaux wären es rund 840 Tage. So viele Hände hat kein Hof.
+- **Spindel und Gewichtswebstuhl** sind vorausgesetzt. Mit Spinnrad und Trittwebstuhl ging es zwei- bis dreimal so
+  schnell. Was es um 1303 im Bergischen gab, ist offen.
+
+## Die anderen
+
+| Haushalt | Haus und Garten | Kleidung | Was das heißt |
+| --- | --- | --- | --- |
+| Bauer, großer Bauer | 211 | 139 | das Nötigste |
+| Kötter | 188 | 62 | **deckt weniger als die Hälfte des Nötigsten** |
+| Hof des Grundherrn, 15 Menschen | 456 | 494 | etwa das Anderthalbfache des Nötigsten |
+| Pfarrhof | 186 | 4 | kauft Stoff, angenommen |
+| Ritter | 217 | 83 | geschätzt |
+
+**Die Kötter sind die offene Stelle.** Sie brauchen ihre Zeit für Lohnarbeit, im Modell oft 250 Tage im Jahr. Für das
+Spinnen bleibt dann zu wenig. Mögliche Gründe: kleinere Familien als die sechs Menschen im Modell, gebrauchte
+Kleidung als Teil des Lohns oder mehr Hände, als das Modell zählt. Entschieden ist nichts.
+
+## Wie sicher ist das?
+
+- **Der Acker ist gut gestützt,** aber mit englischen Zahlen, zum Teil Sollwerten für Gutsverwalter.
+- **Der Haushalt ist schwach gestützt:** eine einzelne Familie aus Lancashire im 18. Jahrhundert und ein Modell aus
+  einem Blog. Für 1300 habe ich keine Stundenangaben gefunden.
+- **Gelesen** sind fast alle Quellen nur als maschinelle Zusammenfassung oder Auszug aus der Suche.
+- **Vieh, Holz und Heu** sind noch nicht geteilt.

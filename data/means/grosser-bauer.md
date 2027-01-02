@@ -12,7 +12,13 @@ money:
 rent: Zins
 work:
   hands: 4.5
-  days: [{ name: "Haus, Garten, Spinnen", amount: 330 }, { name: "Vieh", amount: 380 }, { name: "Acker", amount: 400 }, { name: "Holz und Heu", amount: 90 }, { name: "Dienste und Fuhren", amount: 20 }]
-  hired: 100
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 4,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, angenommen. Was die eigenen Hände nicht schaffen, machen Tagelöhner.", sources: [] }
+  days:
+    - { name: Haus und Garten, amount: 211, parts: [{ name: "Kochen und Backen", amount: 37 }, { name: "Mälzen und Brauen", amount: 12 }, { name: "Putzen und Waschen", amount: 64 }, { name: "Wasser holen", amount: 53 }, { name: "Kinder", amount: 25 }, { name: "Garten", amount: 20 }] }
+    - { name: Kleidung, amount: 139, parts: [{ name: "Spinnen", amount: 107 }, { name: "Weben", amount: 27 }, { name: "Nähen", amount: 5 }] }
+    - { name: Vieh, amount: 380 }
+    - { name: Acker, amount: 400, parts: [{ name: "Pflügen", amount: 150 }, { name: "Säen und Eggen", amount: 20 }, { name: "Jäten", amount: 30 }, { name: "Mist fahren", amount: 28 }, { name: "Ernten", amount: 80 }, { name: "Einfahren", amount: 30 }, { name: "Dreschen", amount: 62 }] }
+    - { name: Holz und Heu, amount: 90 }
+    - { name: Dienste und Fuhren, amount: 20 }
+  hired: 120
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 4,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, gerechnet aus englischen Angaben für Pflügen, Ernten und Dreschen. Was die eigenen Hände nicht schaffen, machen Tagelöhner. Spinnen zählt zur Hälfte, weil es neben anderer Arbeit ging. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
 ---

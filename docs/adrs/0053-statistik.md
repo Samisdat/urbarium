@@ -59,8 +59,9 @@ angenommen, und so steht es in jeder Zeile. Er gilt für alle Orte gleich.
 
 ## Offen
 
-- Haus, Garten und Spinnen in einzelne Arbeiten teilen, ebenso Acker, Holz und Heu
-- Mengen für Holz und Kalk, Köhlern, Mälzen, Weben und Nähen
+- Holz und Heu in einzelne Arbeiten teilen, ebenso Vieh. Acker, Haus und Kleidung sind seit dem 2.1.2027 geteilt
+  ([Rechnung](../arbeitszeit.md))
+- Mengen für Holz und Kalk, Tage für das Köhlern
 - Quellen für den Kalender
 - Wie viele Tage in welchem Monat anfallen
 - Blatt und Ordnung stehen noch nicht in der Adresse
