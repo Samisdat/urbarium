@@ -1,10 +1,12 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 import { loadDataset } from '@urbarium/data';
 import { COVERAGE } from '@urbarium/grid';
 import { loadSettlement } from '@urbarium/scene/load';
 import sharp from 'sharp';
 
+import { clearOf, hamletsOf, landmarksOf, settlementText, wordFor } from '../src/farmsteads/hamlet.ts';
+import { nameFor, slug } from '../src/farmsteads/name.ts';
 import { placeFarms } from '../src/farmsteads/place.ts';
 import { drawPlan } from '../src/farmsteads/plan.ts';
 import { DATA_DIR, HEIGHTS_FILE, SOIL_FILE } from '../src/fingerprint.ts';
@@ -18,11 +20,11 @@ import type { Bounds, Point } from '@urbarium/grid';
 
 /** The corner of the first sheet with fine heights, woods and places of 1846. */
 const AREA: Bounds = { west: 360_000, east: 365_000, south: 5_680_000, north: 5_682_520 };
-/** Households that are missing in this corner, agreed with Bastian on 2027-01-02. */
-const NEEDS = [
-    { rank: 'grosser-bauer', count: 5, hectares: 20 },
-    { rank: 'bauer', count: 14, hectares: 10 },
-    { rank: 'koetter', count: 19, hectares: 2 },
+/** Households of each rank in this corner, agreed with Bastian on 2027-01-02. What exists already counts. */
+const WANTED = [
+    { rank: 'grosser-bauer', count: 6, hectares: 20 },
+    { rank: 'bauer', count: 22, hectares: 10 },
+    { rank: 'koetter', count: 24, hectares: 2 },
 ] as const;
 const HECTARES = { koetter: 2, bauer: 10, 'grosser-bauer': 20, fronhof: 45, pfarrhof: 10, rittersitz: 0 } as const;
 /** Steeper ground is not ploughed. */
@@ -30,6 +32,9 @@ const STEEPEST = 0.15;
 /** A hamlet takes the places of 1846 that lie this close to its point on the map. */
 const HAMLET = 500;
 const OUT = new URL('../download/', import.meta.url).pathname;
+
+/** What is written stays, so a second run only adds what is still missing (ADR 0038). */
+const isWriting = process.argv[2] === 'schreiben';
 
 const isHere = ({ x, y }: Point) => x >= AREA.west && x < AREA.east && y > AREA.south && y <= AREA.north;
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -62,11 +67,16 @@ let sites: Point[] = data.farms.map(([x, y]) => ({ x, y })).filter(isHere);
 const duessel = loadSettlement(DATA_DIR, 'duessel');
 const fields = duessel.zones.map(({ corners }) => corners.map(([x, y]) => ({ x, y })));
 const settled: Settled[] = [];
+const ranks: string[] = [];
 for (const { id, place, houses } of data.settlements) {
     const spot = data.places.find(known => known.id === place);
-    if (spot === undefined || !isHere({ x: spot.east, y: spot.north })) continue;
-    const at = { x: spot.east, y: spot.north };
-    if (id === 'duessel') {
+    const at = spot && { x: spot.east, y: spot.north };
+    const here = houses.filter(house => {
+        const own = house.at === undefined ? at : { x: house.at[0], y: house.at[1] };
+        return own !== undefined && isHere(own);
+    });
+    ranks.push(...here.map(({ rank }) => rank.value));
+    if (id === 'duessel' && at) {
         const alone = duessel.farms.find(farm => farm.alone);
         const own = houses.filter(house => house.id !== alone?.id);
         settled.push({
@@ -79,29 +89,36 @@ for (const { id, place, houses } of data.settlements) {
         sites = sites.filter(site => distance(site, at) > 300);
         continue;
     }
-    for (const { id: house, rank } of houses) {
-        const [nearest] = sites
-            .filter(site => distance(site, at) < HAMLET)
-            .toSorted((a, b) => distance(a, at) - distance(b, at));
-        settled.push({ id: house, ...(nearest ?? at), hectares: HECTARES[rank.value] });
+    for (const { id: house, rank, at: own } of here) {
+        const spotOfHouse = own === undefined ? at : { x: own[0], y: own[1] };
+        if (spotOfHouse === undefined) continue;
+        const [nearest] =
+            own === undefined
+                ? sites
+                      .filter(site => distance(site, spotOfHouse) < HAMLET)
+                      .toSorted((a, b) => distance(a, spotOfHouse) - distance(b, spotOfHouse))
+                : [];
+        settled.push({ id: house, ...(nearest ?? spotOfHouse), hectares: HECTARES[rank.value] });
         sites = sites.filter(site => site !== nearest);
     }
 }
 
-const result = placeFarms(sites, plots, settled, NEEDS);
-for (const { rank, count } of NEEDS) {
-    const placed = result.farms.filter(farm => farm.rank === rank);
-    const ways = placed.map(({ way }) => way);
+const needs = WANTED.map(({ rank, count, hectares }) => ({
+    rank,
+    hectares,
+    count: Math.max(0, count - ranks.filter(known => known === rank).length),
+}));
+const result = placeFarms(sites, plots, settled, needs);
+const size = land.cell ** 2 / 10_000;
+const areaOf = (owner: number) => result.owners.filter(other => other === owner).length * size;
+for (const { rank, count } of needs) {
+    const ways = result.farms.filter(farm => farm.rank === rank).map(({ way }) => Math.round(way));
     process.stdout.write(
-        `${rank}: ${placed.length} von ${count}, im Mittel ${Math.round(ways.reduce((a, b) => a + b, 0) / ways.length)} m zum Acker, höchstens ${Math.round(Math.max(...ways))} m\n`
+        `${rank}: ${ways.length} von ${count} gesetzt, höchstens ${Math.max(0, ...ways)} m zum Acker\n`
     );
 }
-const ploughed = result.owners.filter(owner => owner !== undefined).length * (land.cell ** 2 / 10_000);
-process.stdout.write(
-    `${Math.round(ploughed)} ha Acker, ${result.empty.length} Stellen von 1846 bleiben leer, ${settled.length} Einträge gab es schon\n`
-);
 for (const [owner, { id, hectares }] of settled.entries()) {
-    const has = result.owners.filter(other => other === owner).length * (land.cell ** 2 / 10_000);
+    const has = areaOf(owner);
     if (has < hectares * 0.9) process.stdout.write(`${id}: nur ${Math.round(has)} von ${hectares} ha\n`);
 }
 
@@ -115,5 +132,18 @@ const svg = drawPlan({
     result,
     lines: data.lines,
 });
-writeFileSync(`${OUT}hoefe.json`, `${JSON.stringify(result.farms, undefined, 2)}\n`);
 await sharp(Buffer.from(svg)).png().toFile(`${OUT}hoefe.png`);
+
+const ways = data.lines.map(({ points }) => points.map(([x, y]) => ({ x, y })));
+const taken = new Set(data.settlements.map(({ name }) => name));
+for (const hamlet of hamletsOf(result.farms)) {
+    const farms = hamlet.map(farm => ({ ...farm, ...clearOf(farm, ways) }));
+    const name = nameFor(wordFor(farms), landmarksOf(farms, data), taken);
+    taken.add(name);
+    const file = `${DATA_DIR}/settlements/${slug(name)}.md`;
+    if (existsSync(file)) throw new Error(`${file} gibt es schon`);
+    if (isWriting) writeFileSync(file, settlementText(name, farms));
+    process.stdout.write(`${name}: ${farms.map(({ rank }) => rank).join(', ')}\n`);
+}
+if (!isWriting)
+    process.stdout.write('Nichts geschrieben, nur gezeichnet. Mit „schreiben“ kommen sie in data/settlements.\n');

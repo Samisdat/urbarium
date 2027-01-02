@@ -1,22 +1,22 @@
 {
   "korn": {
-    "schlecht": -21.6,
-    "mittel": -36.8,
-    "gut": -54.7
+    "schlecht": -30,
+    "mittel": -47.9,
+    "gut": -68.6
   },
   "vieh": {
-    "schlecht": -318,
-    "mittel": -318,
-    "gut": -318
+    "schlecht": -409,
+    "mittel": -409,
+    "gut": -409
   },
   "geld": {
-    "schlecht": 80,
-    "mittel": 80,
-    "gut": 80
+    "schlecht": 106,
+    "mittel": 106,
+    "gut": 106
   },
   "arbeit": {
-    "schlecht": -987,
-    "mittel": -987,
-    "gut": -987
+    "schlecht": -1369,
+    "mittel": -1369,
+    "gut": -1369
   }
 }

@@ -19,7 +19,7 @@ export interface Settled extends Point {
     owns?: (plot: Plot) => boolean;
 }
 
-interface Farmstead extends Point {
+export interface Farmstead extends Point {
     rank: Rank;
     hectares: number;
     /** Metres to the middle of its plots, on average. */
@@ -44,10 +44,16 @@ interface Result {
 const REACH = 900;
 /** The fields of a farm lie close around it, on average no further away than this. */
 const CLOSE = 300;
-/** A large farm had no second one next door. */
-const APART: Record<Rank, number> = { 'grosser-bauer': 700, bauer: 180, koetter: 60 };
+/** A kilometre keeps large farms apart, as Bastian decided on 2027-01-02. */
+const APART: Record<Rank, number> = { 'grosser-bauer': 1000, bauer: 180, koetter: 60 };
 /** A site this close to a house that exists is the same place, drawn a little differently. */
 const SAME = 130;
+
+/** Cottagers that a farm needs for the harvest, about twenty days on a large one (step 20). A village has its own. */
+function handsFor(hectares: number): number {
+    if (hectares < 5 || hectares > 50) return 0;
+    return hectares > 15 ? 2 : 1;
+}
 
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -72,7 +78,7 @@ function claim(at: Point, hectares: number, plots: readonly Plot[], isFree: (ind
 
 /**
  * Puts households on places of 1846: the large farms first, where good land lies close around them, then the others.
- * Cottagers come last and live next to a farm that gives them work. The same input gives the same farms.
+ * Cottagers come last, each close to a farm that still needs hands. The same input gives the same farms.
  */
 export function placeFarms(
     sites: readonly Point[],
@@ -99,10 +105,18 @@ export function placeFarms(
 
     let open = sites.filter(site => toPoints(site, settled) > SAME);
     const farms: Farmstead[] = [];
+    /** Farms that look for hands, one entry for each. */
+    const jobs: Point[] = [];
+    const nearestJob = (site: Point) => jobs.toSorted((a, b) => distance(a, site) - distance(b, site))[0];
     const settle = (site: Point, rank: Rank, hectares: number) => {
         const { taken, sum, way } = claim(site, hectares, plots, isFree);
         give(taken, settled.length + farms.length);
-        farms.push({ x: site.x, y: site.y, rank, hectares: sum, way });
+        const farm = { x: site.x, y: site.y, rank, hectares: sum, way };
+        farms.push(farm);
+        if (rank === 'koetter') {
+            const job = nearestJob(site);
+            if (job !== undefined) jobs.splice(jobs.indexOf(job), 1);
+        } else jobs.push(...Array.from({ length: handsFor(hectares) }, () => farm));
         open = open.filter(other => other !== site);
     };
     for (const { rank, count, hectares } of needs) {
@@ -115,13 +129,7 @@ export function placeFarms(
                 .filter(({ land }) => land.sum >= hectares * 0.9 && land.way <= CLOSE)
                 .map(({ site, land }) => ({
                     site,
-                    score:
-                        rank === 'koetter'
-                            ? toPoints(
-                                  site,
-                                  houses.filter(house => house.hectares > 5)
-                              )
-                            : land.cost,
+                    score: rank === 'koetter' && jobs.length > 0 ? toPoints(site, jobs) : land.cost,
                 }))
                 .toSorted((a, b) => a.score - b.score || a.site.x - b.site.x || a.site.y - b.site.y);
             const [best] = choices;

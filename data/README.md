@@ -478,6 +478,7 @@ ergänzt sie ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)).
 
 - `stage`: 1 ist nur diese Datei, 2 zeigt die Siedlung in den Ansichten Wirtschaft und Statistik, 4 im Plan, 5 hat
   Bewohner und 6 Bilder
+- `place`: der Ort auf der Karte. Er fehlt bei hochgerechneten Höfen, dann nennt jedes Haus seine Stelle in `at`
 - `houses`: jedes Haus einzeln, mit Name und fester Kennung. Sie beginnt mit der Siedlung, ändert sich nie und wird
   nie neu vergeben, denn aus ihr werden die Bewohner gewürfelt
     - `rank`: Art des Haushalts, immer eine Annahme
@@ -500,6 +501,7 @@ Rang, Zins, Herr, Gewerk und `estate` nennen ihre Herkunft in `basis`:
 | --- | --- |
 | `aussage` | `mention`, Ort und Jahr der Nennung wie `ruetzkausen#um 1150`. Beim Zins auch `payer`, der Zahler aus den Abgaben des Orts. Beträge und Herren müssen mit der Nennung übereinstimmen |
 | `annahme` | `reason` und `sources`, dazu `accepted`, sobald Bastian zugestimmt hat |
+| `regel` | `rule`, die Datei in `projections`, nach der ein Skript das Haus gesetzt hat. Bisher nur beim Rang |
 
 Was dort gebaut ist, wo die Felder liegen und wo das Vieh weidet, steht in `scenes`. Name, Rang und Begründung eines
 Hofs stehen auch in seiner Zeichnung. Ein Test schlägt an, wenn sich nur eine der beiden Stellen ändert.

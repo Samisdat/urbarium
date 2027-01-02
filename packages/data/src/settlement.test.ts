@@ -30,6 +30,7 @@ const read = (markdown: string) =>
     readSettlements({
         readAll: (_, __, parse) => [parse('dorf', markdown)],
         placeExists: place => place === 'dorf',
+        projectionExists: rule => rule === 'einzelhof',
         places,
         period,
         families: [{ id: 'von-dorf' }],
@@ -68,6 +69,21 @@ describe('readSettlements', () => {
         expect(() => read(write({ second: 'dorf-hof' }))).toThrow('gibt es zweimal');
     });
 
+    it('takes farms that a rule worked out, if the rule exists and they say where they stand', () => {
+        const farm = (rule: string, at = '\n    at: [360000, 5680000]') =>
+            write()
+                .replace('place: dorf\n', '')
+                .replace('name: Hof', `name: Hof${at}`)
+                .replace('name: Kotten', `name: Kotten${at}`)
+                .replace(
+                    "basis: annahme, reason: Darum., sources: [buch], accepted: '2027-01-02'",
+                    `basis: regel, rule: ${rule}, reason: Darum., sources: []`
+                );
+        expect(read(farm('einzelhof')).errors).toEqual([]);
+        expect(read(farm('wunsch')).errors).toEqual(['settlements/dorf: dorf-hof, Regel „wunsch“ gibt es nicht']);
+        expect(() => read(farm('einzelhof', ''))).toThrow('braucht jedes Haus „at“');
+    });
+
     it('gives a craft only to a cottager', () => {
         expect(() => read(write({ rank: 'bauer' }))).toThrow('ein Gewerk hat nur ein Kötter');
     });
@@ -98,6 +114,7 @@ describe('readSettlements', () => {
         const { errors } = readSettlements({
             readAll: (_, __, parse) => known.map(markdown => parse('dorf', markdown)),
             placeExists: () => true,
+            projectionExists: () => true,
             places,
             period,
             families: [],
@@ -131,11 +148,14 @@ describe('previewOf', () => {
         );
     });
 
-    /** Tonnes that a village lacks as a whole. An entry here is an open question to Bastian, not a solution. */
+    /**
+     * Tonnes that a named village lacks as a whole. An entry here is an open question to Bastian, not a solution. Single
+     * cottages live on work for their neighbours, which the ledger checks.
+     */
     it('feeds everybody in a middling year, but for the gaps that are known', () => {
         const { settlements } = loadDataset(resolve(import.meta.dirname, '../../../data'));
         const gaps = settlements
-            .filter(({ stage }) => stage < 4)
+            .filter(({ stage, place }) => stage < 4 && place !== undefined)
             .flatMap(settlement => {
                 const { left, lacking } = previewOf(settlement);
                 return left >= lacking ? [] : [[settlement.id, Math.round((lacking - left) * 10) / 10]];

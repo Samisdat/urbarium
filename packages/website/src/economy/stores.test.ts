@@ -5,6 +5,7 @@ import { ANIMALS } from '@urbarium/data/economy';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
+import { minutesBetween, TO_WORK } from './neighbours.ts';
 import { loadOf, peakIn, PEAKS } from './peaks.ts';
 import { regionOf } from './region.ts';
 import { storesIn, storesOf } from './stores.ts';
@@ -66,10 +67,19 @@ describe('loadOf', () => {
     });
 
     /** In a middling year all of it has to get done (Bastian, 2027-01-02). */
-    it.each(all)('leaves $id enough hands for the hay and the harvest, with the cottagers of the village', village => {
+    it('leaves everybody enough hands for the hay and the harvest, with cottagers up to an hour away', () => {
         for (const peak of [hay, harvest]) {
-            const { lacking, spare } = peakIn(village.ledger.books, peak);
-            expect(lacking, peak.name).toBeLessThanOrEqual(spare);
+            const state = all.map(({ at, ledger }) => ({ at, name: ledger.village, ...peakIn(ledger.books, peak) }));
+            const pairs = state
+                .flatMap(from => state.map(to => ({ from, to, minutes: minutesBetween(from.at, to.at) })))
+                .filter(({ minutes }) => minutes <= TO_WORK)
+                .toSorted((a, b) => a.minutes - b.minutes);
+            for (const { from, to } of pairs) {
+                const days = Math.min(from.spare, to.lacking);
+                from.spare -= days;
+                to.lacking -= days;
+            }
+            for (const { name, lacking } of state) expect(lacking, `${name}, ${peak.name}`).toBeCloseTo(0);
         }
     });
 });

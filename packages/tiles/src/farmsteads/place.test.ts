@@ -40,6 +40,20 @@ describe('placeFarms', () => {
         expect(farms).not.toContainEqual(expect.objectContaining({ x: 500, y: 500 }));
     });
 
+    it('sends the second cottager where hands are still missing, not to the same farm', () => {
+        const small = { rank: 'bauer', count: 2, hectares: 10 } as const;
+        const near = [
+            { x: 250, y: 250 },
+            { x: 250, y: 750 },
+            { x: 350, y: 350 },
+            { x: 400, y: 300 },
+            { x: 350, y: 850 },
+        ];
+        const { farms } = placeFarms(near, plots, [], [small, { ...cottage, count: 2 }]);
+        const cottages = farms.filter(({ rank }) => rank === 'koetter');
+        expect(cottages.filter(({ y }) => y > 500)).toHaveLength(1);
+    });
+
     it('places fewer farms when the land does not feed more', () => {
         const { farms } = placeFarms(sites, plots.slice(0, 25), [], [{ ...large, count: 3 }]);
         expect(farms.length).toBeLessThan(3);

@@ -14,6 +14,8 @@ import type { ReadAll } from './society.ts';
 /** What we assume for 1303, with the day Bastian agreed to it, if he did (ADR 0054). */
 const assumed = { basis: z.literal('annahme'), ...linkSchema.shape, accepted: z.iso.date().optional() };
 const assumption = z.strictObject(assumed);
+/** What a script worked out, with the file in data/projections that says how (ADR 0020). */
+const projected = { basis: z.literal('regel'), rule: id, ...linkSchema.shape };
 /** What a source says: the place and its mention, as in "ruetzkausen#um 1150". */
 const proven = {
     basis: z.literal('aussage'),
@@ -36,14 +38,18 @@ const siteSchema = z.strictObject({
     access: z.array(point).min(2),
 });
 
+const rankSchema = z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof', 'rittersitz']);
 const houseSchema = z.strictObject({
     /** Never changes, because the people of the house are drawn from it. Begins with the settlement, but for OLD_IDS. */
     id,
     name: text,
     /** No source knows our ranks, so this is never a statement. */
-    rank: assumption.extend({
-        value: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof', 'rittersitz']),
-    }),
+    rank: z.discriminatedUnion('basis', [
+        z.strictObject({ ...assumed, value: rankSchema }),
+        z.strictObject({ ...projected, value: rankSchema }),
+    ]),
+    /** East and north in metres, if the settlement has no place on the map. About 50 m exact. */
+    at: point.optional(),
     /** In pence. */
     rent: z
         .discriminatedUnion('basis', [
@@ -90,7 +96,8 @@ export type Estate = z.infer<typeof estateSchema>;
 
 const settlementSchema = z.strictObject({
     name: text,
-    place: id,
+    /** Missing for farms that no source names. Then each house says where it stands. */
+    place: id.optional(),
     kind: z.enum(['weiler', 'kirchdorf', 'fronhof', 'burg']),
     /** How far it is: 1 is this file, 2 has an economy, 4 a plan, 5 people and 6 pictures (ADR 0051). */
     stage: z.number().int().min(1).max(6),
@@ -163,7 +170,10 @@ export function assumptionsOf(settlement: Settlement) {
 /** Their people were drawn before ids began with the settlement (ADR 0054). */
 const OLD_IDS = new Set(['duessel', 'schoeller']);
 
-function checkHouses({ id, houses }: Settlement): void {
+function checkHouses({ id, place, houses }: Settlement): void {
+    if (place === undefined && houses.some(({ at }) => at === undefined)) {
+        throw new Error('ohne „place“ braucht jedes Haus „at“');
+    }
     const seen = new Set<string>();
     for (const { id: house, rank, craft, site, team = [] } of houses) {
         if (!OLD_IDS.has(id) && !house.startsWith(`${id}-`)) throw new Error(`„${house}“ muss mit „${id}-“ beginnen`);
@@ -230,13 +240,14 @@ function misquotes(settlement: Settlement, places: readonly KnownPlace[]): strin
 interface Known {
     readAll: ReadAll;
     placeExists: (id: string) => boolean;
+    projectionExists: (id: string) => boolean;
     places: readonly KnownPlace[];
     lords: Record<string, unknown>;
     families: readonly { id: string }[];
     period: Period;
 }
 
-export function readSettlements({ readAll, placeExists, places, lords, families, period }: Known) {
+export function readSettlements({ readAll, placeExists, projectionExists, places, lords, families, period }: Known) {
     // The houses are assumed for 1303, so they say nothing about another year (ADR 0041).
     const settlements = holds(undefined, period) ? readAll('settlements', '.md', parseSettlement) : [];
     const ids = settlements.flatMap(({ houses }) => houses.map(({ id: house }) => house));
@@ -252,7 +263,12 @@ export function readSettlements({ readAll, placeExists, places, lords, families,
                     ? []
                     : [`settlements/${settlement.id}: Familie „${knights.family}“ gibt es nicht`]),
             ]),
-            ...(placeExists(settlement.place)
+            ...settlement.houses.flatMap(({ id: house, rank }) =>
+                rank.basis === 'annahme' || projectionExists(rank.rule)
+                    ? []
+                    : [`settlements/${settlement.id}: ${house}, Regel „${rank.rule}“ gibt es nicht`]
+            ),
+            ...(settlement.place === undefined || placeExists(settlement.place)
                 ? []
                 : [`settlements/${settlement.id}: Ort „${settlement.place}“ gibt es nicht`]),
             ...[
