@@ -10,9 +10,9 @@ import { regionOf } from './region.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
-const { places, villages, profiles } = records;
+const { places, villages, settlements } = records;
 const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
-const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+const { drawn, outlines } = regionOf({ scenes, villages, settlements, places, records });
 const ledgers = [...drawn, ...outlines];
 
 describe.each(drawn)('the ledger of $id', ({ scene, ledger }) => {
@@ -113,10 +113,11 @@ describe('villages without a scene', () => {
         );
     });
 
-    it('takes only villages that have come so far', () => {
-        expect(outlines).toHaveLength(profiles.filter(({ stage }) => stage === 2).length);
-        const none = profiles.map(profile => ({ ...profile, stage: 1 as const }));
-        expect(regionOf({ scenes, villages, profiles: none, places, records }).outlines).toEqual([]);
+    it('takes only villages that have come so far, and none with a scene twice', () => {
+        const ids = [...drawn, ...outlines].map(({ id }) => id);
+        expect(ids.toSorted()).toEqual(settlements.map(({ id }) => id).toSorted());
+        const none = settlements.map(settlement => ({ ...settlement, stage: 1 as const }));
+        expect(regionOf({ scenes, villages, settlements: none, places, records }).outlines).toEqual([]);
     });
 
     it('keeps the lord of three farms in Wülfrath apart from those nobody knows', () => {

@@ -130,7 +130,7 @@ auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
 ### Reihenfolge
 
 1. Gate für Schicht 1. Es braucht keinen Umbau und schützt sofort.
-2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller.
+2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller. **Erledigt am 2.1.2027**
 3. Prüfung auf Widersprüche, zuerst Grundherr und Abgaben.
 4. Die Skripte für Felder und Wald lassen stehen, was schon gezeichnet ist.
 
@@ -233,3 +233,19 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 - **Überschuss:** höchstens 40 % des Jahresbedarfs, wie bisher, und nur für Korn.
 - **Zeitraum:** Arbeit wird zusätzlich für Heu- und Kornernte gerechnet, alles andere nach Jahren.
 - **„Außen“** ist zuerst nur ein Rest je Gut. Märkte und Städte kommen später.
+
+## Nachtrag: Wie die Siedlungen umgezogen sind
+
+Datum: 2027-01-02 · Status: Vorgeschlagen
+
+- **Der Rang ist immer eine Annahme.** Keine Quelle kennt unsere fünf Arten von Haushalten, sie gibt nur Hinweise.
+- **`accepted` darf fehlen.** Übernommen ist nur, was nachweislich entschieden war. `check:data` zählt den Rest.
+- **Bei Zins und Herr schlägt der Build schon an,** wenn sie nicht zur genannten Nennung passen. Das ist der Anfang von Gate 3.
+  Ob eine andere Nennung widerspricht, prüft noch niemand.
+- **`regel` gibt es für hochgerechnete Höfe.** Sie verweist auf eine Datei in `data/projections` (ADR 0020).
+- **`wurf` gibt es für den Platz eines Hauses,** im Feld `placed`. `lot` nennt das Los, aus dem gewürfelt wurde. Ohne
+  `placed` steht ein hochgerechneter Hof auf einer Hofstelle von 1846.
+- **`ties` und `open` haben keine `basis`.** Mit ihnen wird nicht gerechnet.
+- **Düssel und Schöller:** Häuser mit Rang, Gewerk, Gespann und Stelle stehen in `settlements`. Gelände, Felder, Herden und
+  alles Gebaute bleiben in `scenes`. Hat eine Siedlung eine Szene, rechnet die Wirtschaft mit den gezeichneten Feldern.
+- **Name, Rang und Begründung stehen doppelt,** in der Siedlung und in der Zeichnung des Hofs. Ein Test hält beide gleich.

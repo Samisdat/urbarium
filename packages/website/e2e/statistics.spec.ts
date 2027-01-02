@@ -62,7 +62,7 @@ test('villages without people of their own show the gap, and all of them stand t
     await place.selectOption('Wülfrath');
     await expect(page.getByText('sind noch nicht ausgewürfelt')).toBeVisible();
     expect(await violations(page)).toEqual([]);
-    await place.selectOption('Alle 14 Orte');
+    await place.selectOption('alle');
     await expect(page.getByText(/gibt es erst für 114 von \d+/)).toBeVisible();
     await page.getByRole('radio', { name: /^Nikolaus von Schöller, / }).check({ force: true });
     await page.getByRole('button', { name: 'Mehr erfahren' }).click();

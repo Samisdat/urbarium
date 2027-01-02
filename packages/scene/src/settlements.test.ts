@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { parseSettlement } from '@urbarium/data';
 import { describe, expect, it } from 'vitest';
 
+import { houseRankOf } from './household.ts';
 import { loadHouseholds, loadParts, loadSettlement, settlementIds } from './load.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../data');
@@ -14,10 +17,18 @@ describe('all villages together', () => {
         expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
     });
 
-    it.each(villages)('name only farms that %s has', id => {
-        const { homes, manor } = loadSettlement(DATA, id);
-        const parts = new Set(loadParts(DATA, id).map(part => part.id));
-        const named = [...homes.map(home => home.id), ...(manor === undefined ? [] : [manor.id])];
-        expect(named.filter(home => !parts.has(home))).toEqual([]);
+    /** The drawing keeps a copy of both, so this notices when only one of them changes. */
+    it.each(villages)('draw every house of %s as its settlement describes it', id => {
+        const { manor } = loadSettlement(DATA, id);
+        const { houses } = parseSettlement(id, readFileSync(resolve(DATA, `settlements/${id}.md`), 'utf8'));
+        const drawn = loadParts(DATA, id)
+            .filter(part => houseRankOf(part) !== undefined)
+            .map(part => [part.id, [part.name, houseRankOf(part), part.reason, part.team]]);
+        const described = houses.map(({ id: house, name, rank, team }) => [
+            house,
+            [name, rank.value, rank.reason, team],
+        ]);
+        expect(Object.fromEntries(drawn)).toEqual(Object.fromEntries(described));
+        if (manor !== undefined) expect(houses.map(house => house.id)).toContain(manor.id);
     });
 });

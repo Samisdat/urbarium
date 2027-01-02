@@ -1,16 +1,10 @@
 {
   "duessel": {
-    "hof-duesselaue": {
-      "tonnes": 0.11
-    },
     "haus-duessel": {
       "tonnes": 0.35
     },
     "kotten-bach": {
-      "days": 4
-    },
-    "kotten-sued": {
-      "days": 27
+      "days": 3
     }
   },
   "schoeller": {
@@ -18,63 +12,80 @@
       "days": 4
     }
   },
-  "allerbaum": {
-    "allerbaum-bauer-1": {
-      "tonnes": 0.11
-    }
-  },
+  "allerbaum": {},
   "burg-hardenberg": {},
   "flandersbach": {},
-  "haenschesheide": {
-    "haenschesheide-bauer-1": {
-      "tonnes": 0.11
-    }
-  },
+  "haenschesheide": {},
   "hetterscheidt": {
-    "hetterscheidt-fronhof-1": {
+    "hetterscheidt-hof": {
       "pence": 94.5
     },
-    "hetterscheidt-bauer-2": {
+    "hetterscheidt-rembold": {
       "pence": 7.5
     }
   },
+  "hof-westlich-von-allerbaum": {},
+  "hof-westlich-von-schlingensiepen": {},
+  "hoefe-an-der-duessel": {},
+  "hoefe-noerdlich-von-allerbaum": {},
+  "hoefe-nordoestlich-von-haenschesheide": {},
+  "hoefe-nordoestlich-von-mettmann": {},
+  "hoefe-nordwestlich-von-allerbaum": {},
+  "hoefe-nordwestlich-von-hahnenfurth": {},
+  "hoefe-nordwestlich-von-schoellersheide": {},
+  "hoefe-suedlich-von-wuelfrath": {},
+  "hoefe-suedwestlich-von-haenschesheide": {},
+  "hoefe-suedwestlich-von-wuelfrath": {},
+  "hoefe-westlich-von-haenschesheide": {},
   "katernberg": {
-    "katernberg-bauer-1": {
+    "katernberg-adalbert": {
       "pence": 6.5
     },
-    "katernberg-bauer-2": {
+    "katernberg-haus-2": {
       "pence": 6.5
     }
   },
+  "kotten-am-mettmanner-bach": {},
+  "kotten-an-der-landstrasse": {},
+  "kotten-noerdlich-von-schoellersheide": {},
+  "kotten-nordwestlich-von-haenschesheide": {},
+  "kotten-nordwestlich-von-schoeller": {},
+  "kotten-oestlich-von-haenschesheide": {},
+  "kotten-oestlich-von-metzkausen": {},
+  "kotten-suedwestlich-von-schlingensiepen": {},
   "neviges": {
-    "neviges-pfarrhof-1": {
+    "neviges-pfarrhof": {
       "days": 8
     },
-    "neviges-koetter-2": {
+    "neviges-kotten-2": {
       "days": 19
     },
-    "neviges-koetter-3": {
+    "neviges-kotten-3": {
       "days": 39
     }
   },
   "rehfuss": {
-    "rehfuss-bauer-1": {
+    "rehfuss-hof": {
       "tonnes": 0.11
     }
   },
   "ruetzkausen": {
-    "ruetzkausen-bauer-1": {
+    "ruetzkausen-sigebodo": {
       "pence": 5.5
     },
-    "ruetzkausen-bauer-2": {
+    "ruetzkausen-walbert": {
       "pence": 2.5
     }
   },
   "schlingensiepen": {},
   "sonnborn": {
-    "sonnborn-fronhof-1": {
+    "sonnborn-fronhof": {
       "pence": 24
     }
   },
-  "wuelfrath": {}
+  "wuelfrath": {
+    "wuelfrath-kotten-1": {
+      "days": 15
+    }
+  }
 }

@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
-import { id, point, TRADES } from './basics.ts';
+import { id, point } from './basics.ts';
 import { zoneSchema } from './furlong.ts';
 
+import type { Position } from './basics.ts';
 import type { Characters } from './character.ts';
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
-import type { Household } from './people.ts';
+import type { Household, Trade } from './people.ts';
 
 export type { Position } from './basics.ts';
 
@@ -154,25 +155,20 @@ export const partSchema = z.strictObject({
 export type Part = z.infer<typeof partSchema>;
 
 /** Where the script puts a farm. */
-const siteSchema = z.strictObject({
-    id,
-    name: z.string().min(1),
-    at: point,
-    angle: z.number(),
-    rank: z.enum(RANKS),
-    /** Mirrored, so neighbours do not look the same. */
-    mirror: z.boolean().default(false),
-    /** Neighbours share one fence, which then belongs to the surroundings. */
-    fenced: z.boolean().default(true),
-    /** Works its own land and has no strips in the fields of the village. */
-    alone: z.boolean().default(false),
-    /** Farms that plough with it, one horse each, because none of them can feed two (ADR 0044). */
-    team: z.array(id).min(1).optional(),
-    /** From the yard to the next way. */
-    access: z.array(point).min(2),
-    reason: z.string().min(1),
-});
-export type Site = z.infer<typeof siteSchema>;
+/** A farm that the script draws, from data/settlements. */
+export interface Site {
+    id: string;
+    name: string;
+    at: Position;
+    angle: number;
+    rank: Rank;
+    mirror: boolean;
+    fenced: boolean;
+    alone: boolean;
+    team?: string[] | undefined;
+    access: Position[];
+    reason: string;
+}
 
 /** Where the animals of the whole village graze together. How many there are follows from the farms. */
 const herdSchema = z.strictObject({
@@ -189,21 +185,18 @@ const herdSchema = z.strictObject({
 });
 export type Herd = z.infer<typeof herdSchema>;
 
-const sentence = z.string().min(1).optional();
-const workSchema = z.strictObject({ mann: sentence, frau: sentence, knecht: sentence });
-/** What the people of a farm do and how they are called. */
-const homeSchema = z.strictObject({
-    id,
-    /** Who runs a workshop: the nearest cottages, because cottagers cannot live on their fields alone. Assumed. */
-    trade: z.enum(TRADES).optional(),
-    /** Names after farm or work like in the lists of Gerresheim. */
-    byname: z.string().min(1).optional(),
-    /** A family of knights lives there, and the wife comes from the seat of another one. The attested family is in data/families. */
-    estate: z.strictObject({ kind: z.literal('ritter'), family: id, wifeFrom: z.string().min(1) }).optional(),
+/** What the people of a farm do and how they are called, from data/settlements. */
+interface Home {
+    id: string;
+    trade?: Trade | undefined;
+    byname?: string | undefined;
+    /** A family of knights lives there, and the wife comes from the seat of another one. */
+    estate?: { kind: 'ritter'; family: string; wifeFrom: string } | undefined;
     /** In words, where the usual ones do not fit. */
-    work: workSchema.optional(),
-});
+    work?: { mann?: string | undefined; frau?: string | undefined; knecht?: string | undefined } | undefined;
+}
 
+/** What the scene of a village adds to its file in data/settlements. */
 export const settlementSchema = z.strictObject({
     id,
     name: z.string().min(1),
@@ -213,11 +206,9 @@ export const settlementSchema = z.strictObject({
     landscape: z.string(),
     bounds: z.strictObject({ west: z.number(), east: z.number(), south: z.number(), north: z.number() }),
     centre: point,
-    farms: z.array(siteSchema),
     herds: z.array(herdSchema).default([]),
     /** Where the shared fields lie. */
     zones: z.array(zoneSchema).default([]),
-    homes: z.array(homeSchema).default([]),
     /** Parishes around that are attested around 1300. Servants and wives come from there. */
     neighbours: z.array(z.string().min(1)).min(1),
     /** Continues the sentence about the number of farms, if one of them lies for itself. */
@@ -227,7 +218,7 @@ export const settlementSchema = z.strictObject({
     /** Who had the tithe, if a source says so. */
     tithe: z.strictObject({ text: z.string().min(1), source: id, page: z.string().min(1) }).optional(),
 });
-export type Settlement = z.infer<typeof settlementSchema>;
+export type Settlement = z.infer<typeof settlementSchema> & { farms: Site[]; homes: Home[] };
 
 export interface Scene extends Omit<Settlement, 'farms' | 'herds' | 'zones'> {
     parts: Part[];

@@ -39,6 +39,60 @@ Bienenstände und, hochgerechnet, je eine Mühle, Schmiede und ein Kalkofen.
 | Eisenschmelze | 0 bis 2 | keine | Wald mit Erz und Wasser |
 | Bergwerk | 1 | Schächte bei Rützkausen, 1012 bis 1180 (`bergwerk-silberberg`) | steht schon in den Daten |
 
+## Stand: Höfe in der Südwestecke
+
+| Rang | Schon da | Hochgerechnet | Zusammen |
+| --- | --- | --- | --- |
+| Großer Bauer | 1 | 5 | 6 |
+| Bauer | 8 | 14 | 22 |
+| Kötter | 5 | 19 | 24 |
+
+Dazu kommen Pfarrhof, Hof zu Düssel und das Haus der Herren von Düssel. Die Ecke misst 12,6 km².
+
+- `pnpm --filter @urbarium/tiles farmsteads` zeichnet den Vorschlag nach `packages/tiles/download/hoefe.png`. Mit
+  `schreiben` dahinter kommen die Höfe in `data/settlements`. Was dort steht, bleibt, ein zweiter Lauf ergänzt nur Fehlendes.
+- **Reihenfolge:** große Bauern auf den besten Boden und 1 km auseinander, dann Bauern, zuletzt Kötter dort, wo einem Hof
+  Hände fehlen: zwei an einem großen Hof, einer an einem Bauernhof.
+- **Hofstellen von 1846** für 31 der 38 Höfe, mindestens 25 m neben Wegen und Bächen. Die übrigen sieben stehen unter
+  [Aufgegebene Höfe](#stand-aufgegebene-höfe).
+- **Acker:** rund 444 ha in der Ecke sind vergeben, im Schnitt höchstens 260 m vom Hof. Das sind noch keine Felder.
+- **Siedlungen** sind höchstens 600 m breit. Ihre Namen folgen der Lage und sind von uns.
+- **Woher die Zahl kommt** und was sie stützt, steht in `data/projections/einzelhof.md`.
+
+### Stand: Aufgegebene Höfe
+
+Nur Hofstellen von 1846 zu nehmen hieße, dass in 540 Jahren kein Hof verschwand. Deshalb stehen 7 der 38 Höfe auf
+Plätzen, die 1846 leer waren: ein großer Bauer, drei Bauern, drei Kötter. Bastian hat den Anteil am 2. Januar 2027
+angenommen, für Niederberg fehlt eine Zahl.
+
+- **Die Plätze sind gewürfelt,** mit `pnpm --filter @urbarium/tiles abandoned`. In `data/settlements` steht das unter
+  `placed`. Nähe zum Bach und Mulden erhöhen nur die Chance.
+- **Das Gelände erklärt die Hofstellen kaum.** An einer Hälfte der 110 Stellen gelernt und an der anderen geprüft, lag der
+  Trefferwert bei 0,60. Zufall wäre 0,50.
+- **Bedingungen:** mindestens 130 m von jeder Hofstelle von 1846, nicht auf Streifen eines Dorfs, höchstens 13 % steil,
+  35 m neben Wegen und Bächen. Ein Kotten liegt höchstens 600 m von einem Hof.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Lette im Münsterland: sechs aufgegebene Höfe an einem Esch. Hof Sievert wanderte in über tausend Jahren nur um einige Dutzend Meter | [LWL, Hofwüstungen im Münsterland](https://www.westfalen-regional.de/de/hofwuestungen_msl/) | Auszug |
+| Metzkausen: 1672 etwa 55 Höfe, 1801 fast genauso viele | [metzkausen.de, Historisches](https://metzkausen.de/?page_id=145) | Auszug |
+| Aufgegebene Höfe nach 1350: 5 bis 10 % in Finnland, über 40 % in Norwegen | [The historical archaeology of the medieval crisis in Scandinavia](https://www.academia.edu/35076963/The_historical_archaeology_of_the_medieval_crisis_in_Scandinavia) | nur Suchtreffer |
+
+### Entwurf: Wege, Hofplätze und Felder
+
+`pnpm --filter @urbarium/tiles layout` zeichnet `plan-ecke.png` und zwei Ausschnitte nach `packages/tiles/download`. In den
+Daten steht davon noch nichts.
+
+- **Wege:** 44 Höfe bekommen zusammen 13,7 km. Der leichteste Weg zählt: Steigung, nasser Boden, Acker und Furten kosten
+  mehr. Wer später kommt, mündet in den Weg des Nachbarn, aber nie in dessen Hof.
+- **Hofplätze** kommen aus den Vorlagen der Szene, das Tor zeigt zum Weg.
+- **Felder:** Zwischen Nachbarn liegt eine gerade Grenze, weiter weg vom Haus, wer mehr Land braucht. Das Land dazwischen
+  wird entlang der längsten Kante geteilt, also an Wegen, Bächen, Wald und Grenzen, bis ein Kamp 1,1 bis 3 ha groß ist.
+  Reihum nimmt jeder Hof den nächsten freien. Im Schnitt 20 ha für große Bauern, 10 ha für Bauern und 2,5 ha für Kötter.
+  Streifen nach den zehn Regeln aus [Schritt 18](18-landnutzung.md).
+- **Ersetzt wird** der Acker außerhalb der Dörfer, der bisher keinem Hof gehört. Die Streifen der Dörfer bleiben.
+- **Mühle:** Der Kotten am Mettmanner Bach ist eine, angenommen und von Bastian am 2. Januar 2027 bestätigt.
+
 ## Stand: die Szene von Düssel
 
 | Sache | Stelle | Warum dort |
@@ -65,7 +119,7 @@ Bienenstände und, hochgerechnet, je eine Mühle, Schmiede und ein Kalkofen.
 
 ## Was noch fehlt
 
-- Das Skript für Anzahl und Stellen auf dem ganzen Blatt, mit den Prozentzahlen (ADR 0020)
+- Die Höfe auf dem Rest des Blatts, dafür fehlen Hofstellen (#87). Die Prozentzahlen aus ADR 0020 fehlen noch überall
 - Zeichen für Hochgerechnetes auf der gestickten Karte
 - Ein Befund zu einer ländlichen Schmiede aus der Gegend
 - Regeln für die Fiktion (#95)

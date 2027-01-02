@@ -3,21 +3,21 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 98
+        "spare": 97
       },
       "ernte": {
         "lacking": 25,
-        "spare": 133
+        "spare": 130
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 13,
-        "spare": 62
+        "spare": 61
       },
       "ernte": {
         "lacking": 134,
-        "spare": 73
+        "spare": 70
       }
     }
   },
@@ -153,6 +153,292 @@
       }
     }
   },
+  "hof-westlich-von-allerbaum": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "hof-westlich-von-schlingensiepen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-an-der-duessel": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 38
+      }
+    }
+  },
+  "hoefe-noerdlich-von-allerbaum": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 6,
+        "spare": 76
+      }
+    }
+  },
+  "hoefe-nordoestlich-von-haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 47,
+        "spare": 76
+      }
+    }
+  },
+  "hoefe-nordoestlich-von-mettmann": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 76
+      }
+    }
+  },
+  "hoefe-nordwestlich-von-allerbaum": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 47,
+        "spare": 38
+      }
+    }
+  },
+  "hoefe-nordwestlich-von-hahnenfurth": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 50,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-nordwestlich-von-schoellersheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 6,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-suedlich-von-wuelfrath": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 50,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-suedwestlich-von-haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 3,
+        "spare": 76
+      }
+    }
+  },
+  "hoefe-suedwestlich-von-wuelfrath": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 20,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 10,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 50,
+        "spare": 0
+      }
+    }
+  },
+  "hoefe-westlich-von-haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 0
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 0
+      },
+      "ernte": {
+        "lacking": 6,
+        "spare": 0
+      }
+    }
+  },
   "katernberg": {
     "long": {
       "heuernte": {
@@ -172,6 +458,182 @@
       "ernte": {
         "lacking": 6,
         "spare": 0
+      }
+    }
+  },
+  "kotten-am-mettmanner-bach": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 22
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 28
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 13
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 13
+      }
+    }
+  },
+  "kotten-an-der-landstrasse": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-noerdlich-von-schoellersheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-nordwestlich-von-haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 73
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 106
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 55
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 76
+      }
+    }
+  },
+  "kotten-nordwestlich-von-schoeller": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-oestlich-von-haenschesheide": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-oestlich-von-metzkausen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
+      }
+    }
+  },
+  "kotten-suedwestlich-von-schlingensiepen": {
+    "long": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 36
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 53
+      }
+    },
+    "usual": {
+      "heuernte": {
+        "lacking": 0,
+        "spare": 27
+      },
+      "ernte": {
+        "lacking": 0,
+        "spare": 38
       }
     }
   },
@@ -289,21 +751,21 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 124
+        "spare": 108
       },
       "ernte": {
         "lacking": 25,
-        "spare": 176
+        "spare": 150
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 13,
-        "spare": 88
+        "spare": 72
       },
       "ernte": {
-        "lacking": 90,
-        "spare": 116
+        "lacking": 96,
+        "spare": 95
       }
     }
   }

@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { parseSettlement } from '@urbarium/data';
+
 import { eventsSchema, topicsSchema, traitsSchema } from './character.ts';
 import { furlongSchema } from './furlong.ts';
 import { groundSchema } from './ground.ts';
@@ -11,7 +13,9 @@ import type { Characters } from './character.ts';
 import type { Furlong } from './furlong.ts';
 import type { Ground } from './ground.ts';
 import type { Household } from './people.ts';
-import type { Part, Scene, Settlement } from './thing.ts';
+import type { Part, Rank, Scene, Settlement } from './thing.ts';
+
+export { drawFarm } from './farm.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -21,8 +25,27 @@ export const settlementIds = (root: string): string[] =>
         .map(file => file.slice(0, -5))
         .toSorted();
 
-export const loadSettlement = (root: string, id: string): Settlement =>
-    settlementSchema.parse(read(join(root, `scenes/${id}.json`)));
+const isFarm = (rank: string): rank is Rank => rank !== 'pfarrhof' && rank !== 'rittersitz';
+
+/** The houses come from data/settlements, the ground they stand on from data/scenes (ADR 0054). */
+export function loadSettlement(root: string, id: string): Settlement {
+    const { houses } = parseSettlement(id, readFileSync(join(root, `settlements/${id}.md`), 'utf8'));
+    return {
+        ...settlementSchema.parse(read(join(root, `scenes/${id}.json`))),
+        farms: houses.flatMap(({ id: farm, name, rank: { value: rank, reason }, team, site }) =>
+            site === undefined || !isFarm(rank)
+                ? []
+                : [{ id: farm, name, rank, reason, ...(team && { team }), ...site }]
+        ),
+        homes: houses.map(({ id: home, craft, byname, knights, work }) => ({
+            id: home,
+            ...(craft && { trade: craft.value }),
+            ...(byname && { byname }),
+            ...(knights && { estate: { kind: 'ritter', ...knights } }),
+            ...(work && { work }),
+        })),
+    };
+}
 
 export function loadParts(root: string, id: string): Part[] {
     const folder = join(root, 'scenes', id);

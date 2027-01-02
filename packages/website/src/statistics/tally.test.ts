@@ -13,9 +13,9 @@ import { isDueIn, monthsOf, TASKS } from './year.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
-const { places, villages, profiles } = records;
+const { places, villages, settlements } = records;
 const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
-const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+const { drawn, outlines } = regionOf({ scenes, villages, settlements, places, records });
 const counted = scenes.map(scene => {
     const ledger = drawn.find(({ id }) => id === scene.id)?.ledger;
     if (ledger === undefined) throw new Error(`${scene.name} has no economy`);
