@@ -3,21 +3,21 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 81
+        "spare": 97
       },
       "ernte": {
-        "lacking": 31,
-        "spare": 110
+        "lacking": 25,
+        "spare": 131
       }
     },
     "usual": {
       "heuernte": {
-        "lacking": 21,
-        "spare": 53
+        "lacking": 13,
+        "spare": 61
       },
       "ernte": {
-        "lacking": 156,
-        "spare": 65
+        "lacking": 134,
+        "spare": 71
       }
     }
   },
@@ -157,21 +157,21 @@
     "long": {
       "heuernte": {
         "lacking": 0,
-        "spare": 36
+        "spare": 21
       },
       "ernte": {
         "lacking": 0,
-        "spare": 53
+        "spare": 27
       }
     },
     "usual": {
       "heuernte": {
         "lacking": 0,
-        "spare": 27
+        "spare": 12
       },
       "ernte": {
         "lacking": 3,
-        "spare": 38
+        "spare": 12
       }
     }
   },
