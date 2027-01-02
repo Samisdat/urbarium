@@ -2,6 +2,9 @@
 
 Datum: 2026-12-29 · Status: Vorgeschlagen
 
+Teilweise abgelöst durch [ADR 0055](0055-fiktion-ohne-vorbehalt.md): Die Herkunft steht nicht mehr an der Oberfläche,
+sondern hinter der Kelle.
+
 ## Kontext
 
 Urbarium verhält sich zur historischen Karte wie ein historischer Roman zu einer
