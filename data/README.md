@@ -451,7 +451,7 @@ Was die Quelle sagt.
 In `profiles` steht je Dorf eine Seite, bevor etwas gerechnet oder gezeichnet wird
 ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)):
 
-- `stage`: 1 ist nur diese Seite, 2 zeigt das Dorf in der Ansicht Wirtschaft
+- `stage`: 1 ist nur diese Seite, 2 zeigt das Dorf in den Ansichten Wirtschaft und Statistik
 - `households`: Häuser nach Rang, mit Zahl und Begründung. Ab Stufe 2 in `houses` jedes mit Namen, dazu `rent` in Pfennigen, wenn eine Quelle den Zins nennt, und `lord`, wenn nicht alle denselben Herrn haben
 - `lords`: wem das Land gehört, soweit bekannt
 - `estate`: nur beim Fronhof, was er aus Dorf und Umland bekommt: Zehnt, Zins und Dienste

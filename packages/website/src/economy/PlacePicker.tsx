@@ -38,8 +38,17 @@ const Options = ({ places }: { places: readonly Pick<Site, 'id' | 'name'>[] }) =
         </option>
     ));
 
+interface PlacePickerProps {
+    sites: readonly Site[];
+    onTurn: (id: string) => void;
+    /** One more choice above the villages: all of them together. */
+    whole?: { name: string; isOn: boolean; onPick: () => void };
+}
+
+const WHOLE = 'alle';
+
 /** All villages in one list, first those somebody can also see. */
-export function PlacePicker({ sites, onTurn }: { sites: readonly Site[]; onTurn: (id: string) => void }) {
+export function PlacePicker({ sites, onTurn, whole }: PlacePickerProps) {
     const id = useId();
     const { ledger, outlines } = useEconomy();
     const computed = outlines.map(outline => ({ id: outline.id, name: outline.ledger.village }));
@@ -48,9 +57,14 @@ export function PlacePicker({ sites, onTurn }: { sites: readonly Site[]; onTurn:
             <label htmlFor={id}>Ort</label>
             <select
                 id={id}
-                onChange={({ target }) => onTurn(target.value)}
-                value={[...sites, ...computed].find(({ name }) => name === ledger.village)?.id}
+                onChange={({ target }) => (target.value === WHOLE ? whole?.onPick() : onTurn(target.value))}
+                value={
+                    whole?.isOn === true
+                        ? WHOLE
+                        : [...sites, ...computed].find(({ name }) => name === ledger.village)?.id
+                }
             >
+                {whole && <option value={WHOLE}>{whole.name}</option>}
                 <optgroup label="Mit Luftbild und Plan">
                     <Options places={sites} />
                 </optgroup>

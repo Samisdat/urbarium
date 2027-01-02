@@ -12,6 +12,7 @@ import { moneyOf } from '../../scene/money.ts';
 import { fullName } from '../../scene/residents.ts';
 import { noteOf } from '../../scene/story.ts';
 import { suppliesOf } from '../../scene/supply.ts';
+import { censusOf } from '../../statistics/census.ts';
 
 import type { LandShares } from '../../map/LandUseNote.tsx';
 import type { Witness } from '../../scene/ScenePanel.tsx';
@@ -93,6 +94,7 @@ export default function MapPage() {
                 moneyOf(scene, purses, names),
             ]),
             ledger: settled.ledger,
+            census: censusOf(scene, settled.ledger.books),
         };
     });
     if (first === undefined) throw new Error('no village has a scene');

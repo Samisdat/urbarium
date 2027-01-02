@@ -1,15 +1,25 @@
 import type { Bounds } from '@urbarium/grid';
 import type { Position } from '@urbarium/scene';
 
-/** The five views (ADR 0040 and 0050). The name is part of the address. */
+/** The six views (ADR 0040, 0050 and 0053). The name is part of the address. */
 export const VIEWS = [
     { id: 'karte', name: 'Karte' },
     { id: 'luftbild', name: 'Luftbild' },
     { id: 'schraeg', name: 'Schräg' },
     { id: 'plan', name: 'Plan' },
     { id: 'wirtschaft', name: 'Wirtschaft' },
+    { id: 'statistik', name: 'Statistik' },
 ] as const;
 export type ViewId = (typeof VIEWS)[number]['id'];
+
+/** Views with a drawn village. The others stand on a sheet of their own. */
+export type SceneView = Exclude<ViewId, 'karte' | 'wirtschaft' | 'statistik'>;
+export const isSceneView = (view: ViewId): view is SceneView =>
+    view === 'luftbild' || view === 'schraeg' || view === 'plan';
+/** Views that can be moved like a map. */
+export type MapViewId = Exclude<ViewId, 'schraeg' | 'wirtschaft' | 'statistik'>;
+export const isMapView = (view: ViewId): view is MapViewId =>
+    view === 'karte' || view === 'luftbild' || view === 'plan';
 
 const PARAMETER = 'ansicht';
 

@@ -20,6 +20,7 @@ import type { Ledger } from '../economy/book.ts';
 import type { Outlined } from '../economy/region.ts';
 import type { Witness } from '../scene/ScenePanel.tsx';
 import type { Site } from '../scene/views.ts';
+import type { Census } from '../statistics/census.ts';
 import type { Directory, Spot } from './directory.ts';
 import type { FoundResident } from './Entries.tsx';
 import type { Selection } from './InfoCard.tsx';
@@ -45,6 +46,8 @@ export interface VillageSite extends Site {
     /** What every farm grows, gets and gives, in words. */
     supplies: Record<string, readonly string[]>;
     ledger: Ledger;
+    /** Who lives here and what stands here, to be counted. */
+    census: Census;
 }
 export interface MapAppProps {
     /** The villages with a finished scene. */

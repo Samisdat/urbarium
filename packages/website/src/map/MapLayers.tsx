@@ -9,14 +9,14 @@ import { PlaceLayer } from './PlaceLayer.tsx';
 import { RiderLayer } from './RiderLayer.tsx';
 import { TileLayer } from './TileLayer.tsx';
 
-import type { Sites, ViewId } from '../scene/views.ts';
+import type { Sites, MapViewId } from '../scene/views.ts';
 import type { Camera, Size } from './camera.ts';
 import type { Selection } from './InfoCard.tsx';
 import type { Line, Place } from '@urbarium/data';
 import type { Scene } from '@urbarium/scene';
 
 export interface MapContent {
-    view: Exclude<ViewId, 'schraeg' | 'wirtschaft'>;
+    view: MapViewId;
     sites: Sites;
     /** Undefined until it is loaded, and on the map, which does not need it. */
     scene: Scene | undefined;

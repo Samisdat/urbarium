@@ -1,5 +1,7 @@
 import { EconomyPanel } from '../economy/EconomyPanel.tsx';
 import { ScenePanel } from '../scene/ScenePanel.tsx';
+import { isSceneView } from '../scene/views.ts';
+import { StatisticsPanel } from '../statistics/StatisticsPanel.tsx';
 import { AttestedSwitch } from './AttestedSwitch.tsx';
 import { Entries } from './Entries.tsx';
 import { LayerSwitches } from './LayerSwitches.tsx';
@@ -30,7 +32,13 @@ export function Contents(props: ContentsProps) {
             <h1>urbarium</h1>
             <p>Wie es 1303 gewesen sein könnte, mit Belegen von 1250 bis 1350.</p>
             {view === 'wirtschaft' && <EconomyPanel />}
-            {view !== 'karte' && view !== 'wirtschaft' && (
+            {view === 'statistik' && (
+                <StatisticsPanel
+                    almanac={props.almanac}
+                    onSelect={map.open}
+                />
+            )}
+            {isSceneView(view) && (
                 <ScenePanel
                     hasFailed={hasFailed}
                     onGo={map.goTo}

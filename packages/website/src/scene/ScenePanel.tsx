@@ -8,7 +8,7 @@ import { Residents } from './Residents.tsx';
 
 import type { Selection } from '../map/InfoCard.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
-import type { ViewId } from './views.ts';
+import type { SceneView } from './views.ts';
 import type { AlmanacEntry, Source } from '@urbarium/data';
 import type { Origin, Part, Scene } from '@urbarium/scene';
 
@@ -23,7 +23,7 @@ export interface Witness {
     link: string;
 }
 
-const TEXT: Record<Exclude<ViewId, 'karte' | 'wirtschaft'>, { title: string; text: string }> = {
+const TEXT: Record<SceneView, { title: string; text: string }> = {
     luftbild: {
         title: 'Luftbild',
         text: 'So kann es von oben ausgesehen haben: gerechnet, kein Foto. Häuser, Zäune, Felder und Bäume sind erfunden, wo keine Quelle etwas sagt. Was belegt ist, zeigt der Plan.',
@@ -62,7 +62,7 @@ const readable = (id: string) =>
         .replaceAll('sued', 'süd');
 
 interface ScenePanelProps {
-    view: Exclude<ViewId, 'karte' | 'wirtschaft'>;
+    view: SceneView;
     scene: Scene | undefined;
     hasFailed: boolean;
     witnesses: readonly Witness[];

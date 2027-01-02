@@ -3,11 +3,14 @@ import { lazy, Suspense } from 'react';
 
 import { EconomyView } from '../economy/EconomyView.tsx';
 import { MapView } from '../map/MapView.tsx';
+import { StatisticsView } from '../statistics/StatisticsView.tsx';
+import { isMapView } from './views.ts';
 import { ViewSwitch } from './ViewSwitch.tsx';
 
 import type { Selection } from '../map/InfoCard.tsx';
+import type { VillageSite } from '../map/MapApp.tsx';
 import type { MapTarget } from '../map/MapView.tsx';
-import type { Sites, ViewId } from './views.ts';
+import type { ViewId } from './views.ts';
 import type { Line, Place } from '@urbarium/data';
 import type { Scene } from '@urbarium/scene';
 
@@ -33,7 +36,7 @@ const Waiting = styled.output`
 interface StageProps {
     view: ViewId;
     onChangeView: (view: ViewId) => void;
-    sites: Sites;
+    sites: readonly [VillageSite, ...VillageSite[]];
     onSite: (id: string) => void;
     scene: Scene | undefined;
     places: readonly Place[];
@@ -49,13 +52,22 @@ interface StageProps {
     onClose: () => void;
 }
 
-/** One place, five views of it (ADR 0040 and 0050). */
+/** One place, six views of it (ADR 0040, 0050 and 0053). */
 export function Stage({ view, onChangeView, isListOpen, onToggleList, onTurn, onClose, ...map }: StageProps) {
     const waiting = <Waiting>Die Schrägsicht wird geladen.</Waiting>;
     return (
         <Frame>
             {view === 'wirtschaft' && (
                 <EconomyView
+                    onSelect={map.onSelect}
+                    onClose={onClose}
+                    onTurn={onTurn}
+                    selected={map.selected}
+                    sites={map.sites}
+                />
+            )}
+            {view === 'statistik' && (
+                <StatisticsView
                     onSelect={map.onSelect}
                     onClose={onClose}
                     onTurn={onTurn}
@@ -77,7 +89,7 @@ export function Stage({ view, onChangeView, isListOpen, onToggleList, onTurn, on
                     )}
                 </Suspense>
             )}
-            {view !== 'schraeg' && view !== 'wirtschaft' && (
+            {isMapView(view) && (
                 <MapView
                     {...map}
                     key={view}
