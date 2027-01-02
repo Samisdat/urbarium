@@ -1,0 +1,117 @@
+import { resolve } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { loadDataset } from './load.ts';
+import { assumptionsOf, previewOf, readSettlements } from './settlement.ts';
+
+const { places, period } = loadDataset(resolve(import.meta.dirname, '../../../data'));
+const RENT = '{ value: 37.5, basis: aussage, mention: ruetzkausen#um 1150, payer: Adalbert }';
+const write = ({ lord = 'abtei-werden', rent = RENT, second = 'dorf-kotten', rank = 'koetter' } = {}) => `---
+name: Dorf
+place: dorf
+kind: weiler
+stage: 1
+houses:
+  - id: dorf-hof
+    name: Hof
+    rank: { value: bauer, basis: annahme, reason: Darum., sources: [buch], accepted: '2027-01-02' }
+    rent: ${rent}
+  - id: ${second}
+    name: Kotten
+    rank: { value: ${rank}, basis: annahme, reason: Deshalb., sources: [] }
+    craft: { value: schmied, basis: annahme, reason: Jemand schmiedet., sources: [] }
+lords: [{ lord: ${lord}, share: alles, basis: aussage, mention: ruetzkausen#um 1150 }]
+ties: []
+open: []
+---
+`;
+const read = (markdown: string) =>
+    readSettlements({
+        readAll: (_, __, parse) => [parse('dorf', markdown)],
+        placeExists: place => place === 'dorf',
+        places,
+        period,
+        lords: { 'abtei-werden': {}, 'stift-gerresheim': {} },
+    });
+
+describe('readSettlements', () => {
+    it('collects the sources and counts what Bastian has not agreed to', () => {
+        const { settlements, ...rest } = read(write());
+        expect(rest).toEqual({ errors: [], references: [{ id: 'settlements/dorf', source: 'buch' }] });
+        expect(settlements.map(assumptionsOf)).toEqual([{ all: 3, accepted: 1 }]);
+    });
+
+    it('refuses a statement that the mention does not make', () => {
+        expect(read(write({ rent: RENT.replace('37.5', '38') })).errors).toEqual([
+            'settlements/dorf: dorf-hof, rent: „Adalbert“ zahlt nach „ruetzkausen#um 1150“ 37.5 Pfennige, hier stehen 38',
+        ]);
+        expect(read(write({ rent: RENT.replace('um 1150', '1151') })).errors).toEqual([
+            'settlements/dorf: dorf-hof, rent: Nennung „ruetzkausen#1151“ gibt es nicht',
+        ]);
+        expect(read(write({ lord: 'stift-gerresheim' })).errors).toEqual([
+            'settlements/dorf: Grundherr „stift-gerresheim“: „ruetzkausen#um 1150“ nennt „abtei-werden“ als Herrn',
+        ]);
+        expect(read(write({ lord: 'niemand' })).errors).toContain(
+            'settlements/dorf: Grundherrn „niemand“ gibt es nicht'
+        );
+    });
+
+    it('refuses a value without a basis', () => {
+        expect(() => read(write({ rent: '{ value: 3 }' }))).toThrow();
+        expect(() => read(write({ rent: '{ value: 3, basis: annahme, sources: [] }' }))).toThrow();
+    });
+
+    it('wants ids that begin with the settlement and exist once', () => {
+        expect(() => read(write({ second: 'kotten' }))).toThrow('muss mit „dorf-“ beginnen');
+        expect(() => read(write({ second: 'dorf-hof' }))).toThrow('gibt es zweimal');
+    });
+
+    it('gives a craft only to a cottager', () => {
+        expect(() => read(write({ rank: 'bauer' }))).toThrow('ein Gewerk hat nur ein Kötter');
+    });
+
+    it('wants to know what a manor gets, once it has an economy', () => {
+        const manor = write().replace('kind: weiler', 'kind: fronhof').replace('stage: 1', 'stage: 2');
+        expect(() => read(manor)).toThrow('ein Fronhof braucht');
+    });
+
+    it('wants a family of knights for a castle, and only there', () => {
+        expect(() => read(write().replace('kind: weiler', 'kind: burg'))).toThrow('gehört zu einer Burg');
+    });
+});
+
+describe('previewOf', () => {
+    const houses = (value: 'bauer' | 'koetter' | 'fronhof', count: number) =>
+        Array.from({ length: count }, () => ({
+            rank: { value, basis: 'annahme' as const, reason: 'Darum.', sources: [] },
+        }));
+
+    it('keeps what is left apart from what is lacking', () => {
+        const { left, lacking } = previewOf({ houses: [...houses('fronhof', 1), ...houses('koetter', 2)] });
+        expect(left).toBeGreaterThan(1);
+        expect(lacking).toBeCloseTo(2 * previewOf({ houses: houses('koetter', 1) }).lacking);
+    });
+
+    it('counts nearly one tonne for every cottage, with what spoils', () => {
+        expect(previewOf({ houses: houses('koetter', 4) }).lacking).toBeCloseTo(4 * (1.25 / 0.9 - 0.52));
+    });
+
+    it('reads all settlements that come next', () => {
+        const { settlements, errors } = loadDataset(resolve(import.meta.dirname, '../../../data'));
+        expect(errors).toEqual([]);
+        expect(settlements.map(({ id }) => id)).toEqual(
+            expect.arrayContaining(['ruetzkausen', 'sonnborn', 'wuelfrath'])
+        );
+    });
+
+    /** Tonnes that a village lacks as a whole. An entry here is an open question to Bastian, not a solution. */
+    it('feeds everybody in a middling year, but for the gaps that are known', () => {
+        const { settlements } = loadDataset(resolve(import.meta.dirname, '../../../data'));
+        const gaps = settlements.flatMap(settlement => {
+            const { left, lacking } = previewOf(settlement);
+            return left >= lacking ? [] : [[settlement.id, Math.round((lacking - left) * 10) / 10]];
+        });
+        expect(Object.fromEntries(gaps)).toEqual({});
+    });
+});

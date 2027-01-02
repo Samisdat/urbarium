@@ -471,21 +471,35 @@ Im Konto `herd` nennt jeder Posten mit `animal` die Tierart, und jede Art muss f
 
 Nach einer Änderung rechnet sich die ganze Wirtschaft neu. Korn steht hier in Kilogramm, die Konten zeigen Tonnen.
 
-## Einen Steckbrief anlegen
+## Eine Siedlung anlegen
 
-In `profiles` steht je Dorf eine Seite, bevor etwas gerechnet oder gezeichnet wird
-([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)):
+In `settlements` steht je Siedlung eine Datei ([ADR 0054](../docs/adrs/0054-drei-schichten.md)). Jede Stufe
+ergänzt sie ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)). Düssel und Schöller stehen noch in `scenes`.
 
-- `stage`: 1 ist nur diese Seite, 2 zeigt das Dorf in den Ansichten Wirtschaft und Statistik
-- `households`: Häuser nach Rang, mit Zahl und Begründung. Ab Stufe 2 in `houses` jedes mit Namen, dazu `rent` in Pfennigen, wenn eine Quelle den Zins nennt, und `lord`, wenn nicht alle denselben Herrn haben
+- `stage`: 1 ist nur diese Datei, 2 zeigt die Siedlung in den Ansichten Wirtschaft und Statistik
+- `houses`: jedes Haus einzeln, mit Name und fester Kennung. Sie beginnt mit der Siedlung, ändert sich nie und wird
+  nie neu vergeben, denn aus ihr werden die Bewohner gewürfelt
+    - `rank`: Art des Haushalts, immer eine Annahme
+    - `rent`: Zins in Pfennigen, wenn eine Quelle ihn nennt
+    - `lord`: nur wenn nicht alle denselben Herrn haben
+    - `craft`: ein Gewerk, nur bei Köttern
 - `lords`: wem das Land gehört, soweit bekannt
 - `estate`: nur beim Fronhof, was er aus Dorf und Umland bekommt: Zehnt, Zins und Dienste
 - `family`: nur bei einer Burg, die Ritterfamilie aus `families`
-- `crafts`: Gewerke, höchstens so viele wie Kötter
 - `ties`: was jedes Jahr hinein- oder hinausgeht, noch ohne Rechnung
 - `open`: was offen ist, immer mit einem Vorschlag. `accepted` ist der Tag, an dem Bastian ihm zugestimmt hat
 
-`pnpm --filter @urbarium/data check` nennt dazu, wie viel Korn übrig ist und wie viel fehlt.
+Rang, Zins, Herr, Gewerk und `estate` nennen ihre Herkunft in `basis`:
+
+| `basis` | Dazu gehört |
+| --- | --- |
+| `aussage` | `mention`, Ort und Jahr der Nennung wie `ruetzkausen#um 1150`. Beim Zins auch `payer`, der Zahler aus den Abgaben des Orts. Beträge und Herren müssen mit der Nennung übereinstimmen |
+| `annahme` | `reason` und `sources`, dazu `accepted`, sobald Bastian zugestimmt hat |
+
+Teilen sich mehrere Häuser eine Begründung, steht sie einmal da: `rank: &bauer` beim ersten, `rank: *bauer` bei den
+übrigen.
+
+`pnpm check:data` nennt, wie viel Korn übrig ist, wie viel fehlt und wie viele Annahmen noch ohne Zustimmung sind.
 
 ## Prüfen in solarsteinn
 

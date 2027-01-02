@@ -56,7 +56,7 @@ export default function MapPage() {
         means,
         almanac,
         villages,
-        profiles,
+        settlements,
         errors,
     } = loadDataset(DATA);
     if (errors.length > 0) throw new Error(errors.join('\n'));
@@ -77,7 +77,7 @@ export default function MapPage() {
         ...Object.entries(lords).map(([lord, { name: title }]) => [lord, title] as const),
     ]);
     const records = { deliveries, crafts, means, purses, lords };
-    const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+    const { drawn, outlines } = regionOf({ scenes, villages, settlements, places, records });
     const [first, ...others] = scenes.map(scene => {
         const { id, name, centre, bounds, parts } = scene;
         const village = villages.find(candidate => candidate.id === id);

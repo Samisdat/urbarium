@@ -13,7 +13,7 @@ export interface World {
     records: Records;
     village: Village | undefined;
     books: readonly Book[];
-    /** Names by house, as far as a profile knows them. */
+    /** Names by house, as far as a settlement knows them. */
     landlords: Outline['landlords'];
     /** Only where a manor gathers everything for its lord. */
     estate: Outline['estate'];

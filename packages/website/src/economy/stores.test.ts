@@ -11,12 +11,12 @@ import { storesIn, storesOf } from './stores.ts';
 
 const DATA = resolve(import.meta.dirname, '../../../../data');
 const records = loadDataset(DATA);
-const { places, villages, profiles } = records;
+const { places, villages, settlements } = records;
 const scenes = settlementIds(DATA).map(id => loadScene(DATA, id));
-const { drawn, outlines } = regionOf({ scenes, villages, profiles, places, records });
+const { drawn, outlines } = regionOf({ scenes, villages, settlements, places, records });
 const all = [...drawn, ...outlines];
 const books = all.flatMap(({ ledger }) => ledger.books);
-const farmer = books.find(({ id }) => id === 'ruetzkausen-bauer-1');
+const farmer = books.find(({ id }) => id === 'ruetzkausen-sigebodo');
 if (farmer === undefined) throw new Error('no farmer');
 const text = (record: unknown) => `${JSON.stringify(record, undefined, 2)}\n`;
 
