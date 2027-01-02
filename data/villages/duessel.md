@@ -1,7 +1,7 @@
 ---
 name: Düssel
 place: duessel
-people: 69
+people: 75
 powers:
   - role: Grundherr des größten Hofs
     name: Stift St. Gereon in Köln

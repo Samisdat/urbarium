@@ -10,5 +10,5 @@ sections:
   - title: "Das Wort"
     text: "Es ist erst ab dem 14. Jahrhundert belegt."
     sources: []
-related: [grundherr, garten]
+related: [grundherr, garten, gesinde]
 ---

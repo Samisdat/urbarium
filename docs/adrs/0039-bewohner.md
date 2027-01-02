@@ -96,6 +96,25 @@ In Düssel hat Arnold vom Großen Hof 1303 das Amt des Honnen. Bastian hat das a
 - **Der Inhaber ist erfunden** und wird auch so genannt. Ein belegter Mensch bekommt weiterhin kein Amt dazu.
 - **Der Meier kann es nicht sein.** Er vertritt das Stift, der Honne die Bauern.
 
+### Mehr Männer als Frauen (Nachtrag vom 2.1.2027)
+
+In Düssel leben 42 Männer und Jungen und 33 Frauen und Mädchen. Bastian wollte das begründet haben und hat
+diese Regeln am 2.1.2027 angenommen.
+
+- **Auf zwei Knechte kommt eine Magd.** Rund um Basel waren 1497 zwei Drittel des Gesindes Männer
+  (`hls-gesinde`). Der Überschuss in Düssel kommt zu zwei Dritteln daher, der Rest aus dem Pfarrhof und aus Zufall.
+- **Ein Überschuss auf dem Land ist belegt, aber später und anderswo:** Im Umland von Zürich kamen 1467 auf 100 Männer
+  82 Frauen, in der Stadt 127 (`hls-haushalt`). In Düssel sind es 79.
+- **Die Ursache ist umstritten** (`kowaleski-2014`). Am besten gestützt ist der Weg junger Frauen in die Stadt. Dazu
+  kommt, dass arme Frauen in Steuerlisten fehlen. Der echte Überschuss war vielleicht kleiner.
+- **Jede zweite Tochter, die auszieht, geht in eine Stadt,** von den Söhnen jeder vierte. In Warboys in England gingen im
+  frühen 15. Jahrhundert fast die Hälfte der abgewanderten Frauen in Städte (`servile-migration-england`). Der
+  Wert für Söhne ist angenommen. In Düssel und Schöller ist noch keine Tochter alt genug und ausgezogen.
+- **Gesinde ist meist jung:** drei von vier sind 15 bis 26, die anderen bis 44. Ledige bis Anfang zwanzig sind für
+  England belegt (`historytoday-girls`), lebenslanger Dienst kommt auch vor (`hls-gesinde`). Die Anteile sind angenommen.
+- **Neu gewürfelt ist nur fremdes Gesinde über 26.** Namen und Herkunft blieben, Alter und Geschichten sind neu. Familien,
+  Kinder und Geistliche sind unverändert, bis auf eine Patin und eine Erzählung, die zum Alter nicht mehr passten.
+
 ### Alltag: Freude und Not
 
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen

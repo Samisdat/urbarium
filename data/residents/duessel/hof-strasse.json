@@ -60,7 +60,7 @@
       "born": 1292,
       "parents": ["hof-strasse-1", "hof-strasse-2"],
       "role": "kind",
-      "godparent": "hof-zu-duessel-g8",
+      "godparent": "kotten-sued-2",
       "traits": ["sammelt-dinge"],
       "tales": [
         {
@@ -124,24 +124,28 @@
       "id": "hof-strasse-g1",
       "name": "Arnold",
       "sex": "mann",
-      "born": 1261,
+      "born": 1264,
       "parents": [],
       "role": "knecht",
       "origin": "Mettmann",
       "traits": ["hoert-gut", "eifersuechtig"],
       "tales": [
         {
-          "topic": "geluebde",
-          "text": "b"
+          "topic": "zweifel",
+          "text": "2"
         },
         {
-          "topic": "ruecken",
-          "text": "b"
-        },
-        {
-          "topic": "diebstahl",
+          "topic": "verliebt",
           "text": "a",
-          "other": "kotten-ost-2-2"
+          "other": "hof-zu-duessel-g9"
+        },
+        {
+          "topic": "bestohlen",
+          "text": "a"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "d"
         }
       ],
       "event": null

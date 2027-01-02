@@ -48,6 +48,28 @@ function Speaker({ world: { scene, village, sources, attestedOnly, onOpen } }: {
     );
 }
 
+/** Somebody who counts will ask why, so the card says it first (ADR 0039). */
+function MenAndWomen({ world: { scene, onOpen } }: { world: CardWorld }) {
+    const all = scene.households.flatMap(({ residents }) => residents);
+    const men = all.filter(({ sex }) => sex === 'mann').length;
+    return (
+        <>
+            <p>
+                {men} sind Männer und Jungen, {all.length - men} Frauen und Mädchen. Die Höfe brauchten vor allem
+                Knechte, und viele junge Frauen gingen wohl in die Stadt.
+            </p>
+            <p>
+                <LinkButton
+                    onClick={() => onOpen({ kind: 'entry', id: 'gesinde' })}
+                    type="button"
+                >
+                    Mehr über Knechte und Mägde
+                </LinkButton>
+            </p>
+        </>
+    );
+}
+
 /** The village as a whole: who lived here, who had a say, and what it consists of. */
 export function VillageCard({ world }: { world: CardWorld }) {
     const { scene, village, sources, supplies, onOpen, onGo, onClose } = world;
@@ -67,6 +89,7 @@ export function VillageCard({ world }: { world: CardWorld }) {
                 {scene.outlying !== undefined && `, ${scene.outlying}`}. Belegt ist diese Zahl nicht.
             </p>
             {!world.attestedOnly && <p>Tippe auf einen Hof, dann siehst du, wer dort wohnt. Alle sind erfunden.</p>}
+            {!world.attestedOnly && <MenAndWomen world={world} />}
             {(supplies[scene.id] ?? []).map(line => (
                 <p key={line}>{line}</p>
             ))}

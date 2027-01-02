@@ -117,19 +117,24 @@
       "id": "pfarrhof-schoeller-g2",
       "name": "Heilwig",
       "sex": "frau",
-      "born": 1271,
+      "born": 1281,
       "parents": [],
       "role": "magd",
       "origin": "Mettmann",
-      "traits": ["schnarcht", "vorsichtig"],
+      "traits": ["vorsichtig", "zaehlt-alles"],
       "tales": [
         {
-          "topic": "dienst",
-          "text": "2"
+          "topic": "verliebt",
+          "text": "2",
+          "other": "burg-schoeller-g6"
         },
         {
-          "topic": "lieblingstier",
-          "text": "a"
+          "topic": "tanz",
+          "text": "b"
+        },
+        {
+          "topic": "feuer",
+          "text": "b"
         }
       ],
       "event": null

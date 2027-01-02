@@ -171,7 +171,7 @@
       "id": "burg-schoeller-g3",
       "name": "Jakob",
       "sex": "mann",
-      "born": 1260,
+      "born": 1259,
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
@@ -187,7 +187,7 @@
         },
         {
           "topic": "musik",
-          "text": "b"
+          "text": "a"
         },
         {
           "topic": "feuer",
@@ -195,36 +195,31 @@
         }
       ],
       "event": {
-        "id": "kroenung-1298",
-        "text": "1"
+        "id": "akkon",
+        "text": "2"
       }
     },
     {
       "id": "burg-schoeller-g4",
       "name": "Dietrich",
       "sex": "mann",
-      "born": 1260,
+      "born": 1277,
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
       "traits": ["mutig", "friedfertig"],
       "tales": [
         {
-          "topic": "pilger-nah",
+          "topic": "martini",
           "text": "b"
         },
         {
-          "topic": "bauch",
-          "text": "a"
+          "topic": "zaehne",
+          "text": "c"
         },
         {
-          "topic": "gerede",
-          "text": "2",
-          "other": "pfarrhof-schoeller-g2"
-        },
-        {
-          "topic": "pferd",
-          "text": "2"
+          "topic": "wilderei",
+          "text": "1"
         }
       ],
       "event": null
@@ -233,7 +228,7 @@
       "id": "burg-schoeller-g5",
       "name": "Wilhelm",
       "sex": "mann",
-      "born": 1268,
+      "born": 1280,
       "parents": [],
       "role": "knecht",
       "origin": "Mettmann",
@@ -245,15 +240,19 @@
         },
         {
           "topic": "pilger-nah",
-          "text": "1"
+          "text": "b"
         },
         {
           "topic": "zeichen",
           "text": "2"
         },
         {
-          "topic": "ruecken",
-          "text": "a"
+          "topic": "augen",
+          "text": "b"
+        },
+        {
+          "topic": "zugezogen",
+          "text": "v"
         }
       ],
       "event": null
@@ -262,7 +261,7 @@
       "id": "burg-schoeller-g6",
       "name": "Arnold",
       "sex": "mann",
-      "born": 1268,
+      "born": 1280,
       "parents": [],
       "role": "knecht",
       "origin": "Mettmann",
@@ -270,15 +269,16 @@
       "tales": [
         {
           "topic": "mai",
-          "text": "1"
+          "text": "a"
         },
         {
           "topic": "gerede",
-          "text": "b"
+          "text": "2",
+          "other": "schoeller-strasse-3"
         },
         {
           "topic": "vogel",
-          "text": "b"
+          "text": "a"
         }
       ],
       "event": null

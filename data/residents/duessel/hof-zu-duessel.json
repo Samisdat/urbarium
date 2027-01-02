@@ -154,7 +154,7 @@
       "id": "hof-zu-duessel-g2",
       "name": "Jakob",
       "sex": "mann",
-      "born": 1268,
+      "born": 1282,
       "parents": [],
       "role": "knecht",
       "origin": "Wülfrath",
@@ -170,15 +170,15 @@
         }
       ],
       "event": {
-        "id": "worringen",
-        "text": "2"
+        "id": "falscher-kaiser",
+        "text": "3"
       }
     },
     {
       "id": "hof-zu-duessel-g3",
       "name": "Rutger",
       "sex": "mann",
-      "born": 1261,
+      "born": 1277,
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
@@ -190,7 +190,7 @@
         },
         {
           "topic": "lohn",
-          "text": "b"
+          "text": "1"
         },
         {
           "topic": "besitz",
@@ -201,8 +201,9 @@
           "text": "a"
         },
         {
-          "topic": "zugezogen",
-          "text": "b"
+          "topic": "tanz",
+          "text": "1",
+          "other": "kotten-ost-2-2"
         }
       ],
       "event": null
@@ -232,18 +233,23 @@
       "id": "hof-zu-duessel-g5",
       "name": "Herbord",
       "sex": "mann",
-      "born": 1260,
+      "born": 1277,
       "parents": [],
       "role": "knecht",
       "origin": "Gruiten",
-      "traits": ["hoert-gut", "wetterkundig"],
+      "traits": ["hoert-gut", "waehlerisch-beim-essen"],
       "tales": [
         {
-          "topic": "koennen",
-          "text": "c"
+          "topic": "verliebt",
+          "text": "1",
+          "other": "hof-nordwest-g2"
         },
         {
-          "topic": "musik",
+          "topic": "buchstaben",
+          "text": "1"
+        },
+        {
+          "topic": "feuer",
           "text": "a"
         }
       ],
@@ -281,27 +287,23 @@
       "id": "hof-zu-duessel-g7",
       "name": "Mettel",
       "sex": "frau",
-      "born": 1270,
+      "born": 1280,
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
-      "traits": ["sammelt-dinge", "frueh-ergraut"],
+      "traits": ["sammelt-dinge", "leichtsinnig"],
       "tales": [
         {
-          "topic": "abneigung",
-          "text": "b"
+          "topic": "wilderei",
+          "text": "1"
         },
         {
-          "topic": "heimweh",
-          "text": "b"
+          "topic": "unfall",
+          "text": "2"
         },
         {
-          "topic": "gerede",
-          "text": "a"
-        },
-        {
-          "topic": "zugezogen",
-          "text": "d"
+          "topic": "wuerfeln",
+          "text": "1"
         }
       ],
       "event": null
@@ -310,23 +312,32 @@
       "id": "hof-zu-duessel-g8",
       "name": "Christina",
       "sex": "frau",
-      "born": 1262,
+      "born": 1285,
       "parents": [],
       "role": "magd",
       "origin": "Schöller",
       "traits": ["ungeduldig", "aengstlich"],
       "tales": [
         {
-          "topic": "honig",
+          "topic": "dienst",
+          "text": "3"
+        },
+        {
+          "topic": "vorbild",
+          "text": "1",
+          "other": "haus-duessel-g1"
+        },
+        {
+          "topic": "koennen",
           "text": "b"
         },
         {
-          "topic": "johannis",
-          "text": "b"
+          "topic": "musik",
+          "text": "1"
         }
       ],
       "event": {
-        "id": "nasser-sommer",
+        "id": "koenig-vor-koeln",
         "text": "1"
       }
     },
@@ -334,24 +345,19 @@
       "id": "hof-zu-duessel-g9",
       "name": "Berta",
       "sex": "frau",
-      "born": 1263,
+      "born": 1265,
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
       "traits": ["vergisst-nichts", "eigensinnig", "ortskundig"],
       "tales": [
         {
-          "topic": "freundschaft",
-          "text": "a",
-          "other": "pfarrhof-g2"
-        },
-        {
-          "topic": "feuer",
-          "text": "a"
-        },
-        {
-          "topic": "zugezogen",
+          "topic": "koennen",
           "text": "c"
+        },
+        {
+          "topic": "lohn",
+          "text": "b"
         }
       ],
       "event": null

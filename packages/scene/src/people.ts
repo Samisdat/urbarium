@@ -13,6 +13,8 @@ const lifeSchema = z.strictObject({
     born: z.number().int(),
     /** Ids of father and mother, if they are known here. */
     parents: z.array(id).default([]),
+    /** Serves in a town and does not come back to another farm. Only for children who left. */
+    inTown: z.literal(true).optional(),
 });
 /** Somebody who grew up here and left, maybe to another farm of the village, where the same id lives now. */
 export type Life = z.infer<typeof lifeSchema>;

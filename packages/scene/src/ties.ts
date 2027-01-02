@@ -4,6 +4,17 @@ import { lotOf } from './lot.ts';
 import type { DraftHousehold } from './household.ts';
 import type { Household, Life, Names } from './people.ts';
 
+/** Three of four servants are unmarried and young, the others stay in service for life (ADR 0039). Shares and ages are assumed. */
+const [YOUNG, GROWN] = [
+    { share: 0.75, from: 15, years: 12 },
+    { share: 0.25, from: 27, years: 18 },
+];
+function servantAge(chance: number): number {
+    const { from, years, share, rest } =
+        chance < YOUNG.share ? { ...YOUNG, rest: chance } : { ...GROWN, rest: chance - YOUNG.share };
+    return from + Math.floor((rest / share) * years);
+}
+
 /** Share of wives from the village itself. Assumed. */
 const FROM_HERE = 0.6;
 
@@ -32,7 +43,7 @@ function hire(house: DraftHousehold, others: readonly Known[], { names, year, ne
     for (const [index, sex] of house.open.entries()) {
         const leaving = others
             .flatMap(({ away, estate }) => (estate === undefined ? away : []))
-            .filter(child => child.sex === sex && !taken.has(child.id) && year - child.born <= 26);
+            .filter(child => child.sex === sex && !child.inTown && !taken.has(child.id) && year - child.born <= 26);
         const role = sex === 'mann' ? 'knecht' : 'magd';
         const found = highest(`${house.id} servant ${index}`, leaving);
         if (found !== undefined) {
@@ -41,7 +52,7 @@ function hire(house: DraftHousehold, others: readonly Known[], { names, year, ne
             continue;
         }
         const lot = lotOf(`${house.id} stranger ${index}`);
-        const born = year - 15 - Math.floor(lot() * 30);
+        const born = year - servantAge(lot());
         const used = new Set(house.residents.map(({ name }) => name));
         const name = drawName(lot, names, sex, born, used);
         const origin = oneOf(neighbours, lot);

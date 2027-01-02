@@ -27,6 +27,9 @@ describe.each(settlementIds(DATA))('people of %s (ADR 0039)', village => {
             expect(house?.residents.length, id).toBe(rank && PEOPLE[rank]);
         }
         expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
+        // The card of the village says the same number.
+        const card = readFileSync(`${DATA}/villages/${village}.md`, 'utf8');
+        expect(card).toContain(`\npeople: ${all.length}\n`);
     });
 
     it('never bear a first name that a source ties to the village', () => {
@@ -70,6 +73,24 @@ describe.each(settlementIds(DATA))('people of %s (ADR 0039)', village => {
                 counts.set(`${topic} ${text}`, (counts.get(`${topic} ${text}`) ?? 0) + 1);
         }
         expect(Math.max(...counts.values())).toBe(1);
+    });
+
+    it('tell of others who are old enough for the story', () => {
+        for (const { id, tales } of all) {
+            for (const { topic, text, other } of tales) {
+                const whom = characters.topics
+                    .find(candidate => candidate.id === topic)
+                    ?.texts.find(candidate => candidate.id === text)?.other;
+                if (other === undefined || whom === undefined) continue;
+                const age = year - (person(other)?.born ?? Number.NaN);
+                expect(age >= whom.ages[0] && age <= whom.ages[1], `${id}: ${topic}`).toBe(true);
+            }
+        }
+    });
+
+    it('serve while they are young, most of them', () => {
+        const ages = all.filter(({ role }) => role === 'knecht' || role === 'magd').map(({ born }) => year - born);
+        expect(ages.filter(age => age <= 26).length / ages.length).toBeGreaterThan(0.6);
     });
 
     it('met history only if they were old enough, or know it from others', () => {

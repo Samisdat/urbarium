@@ -92,19 +92,24 @@
       "id": "pfarrhof-g1",
       "name": "Anton",
       "sex": "mann",
-      "born": 1273,
+      "born": 1277,
       "parents": [],
       "role": "knecht",
       "origin": "Schöller",
       "traits": ["geizig", "geduldig"],
       "tales": [
         {
-          "topic": "hochzeit",
-          "text": "c"
+          "topic": "heimweh",
+          "text": "b"
         },
         {
-          "topic": "wolf",
-          "text": "b"
+          "topic": "wettstreit",
+          "text": "1",
+          "other": "hof-zu-duessel-g3"
+        },
+        {
+          "topic": "traum",
+          "text": "c"
         }
       ],
       "event": null
@@ -113,27 +118,23 @@
       "id": "pfarrhof-g2",
       "name": "Heilwig",
       "sex": "frau",
-      "born": 1264,
+      "born": 1286,
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
       "traits": ["schwindelt-manchmal", "traeumt-mit-offenen-augen"],
       "tales": [
         {
-          "topic": "erntefest",
-          "text": "b"
+          "topic": "traum",
+          "text": "2"
         },
         {
           "topic": "besitz",
-          "text": "e"
-        },
-        {
-          "topic": "fremde",
-          "text": "b"
+          "text": "d"
         }
       ],
       "event": {
-        "id": "falscher-kaiser",
+        "id": "worringen",
         "text": "2"
       }
     }

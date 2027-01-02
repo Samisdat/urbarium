@@ -69,7 +69,7 @@
         {
           "topic": "altes-schweigen",
           "text": "a",
-          "other": "hof-zu-duessel-g5"
+          "other": "kotten-ost-2-3"
         },
         {
           "topic": "lieblingstier",
@@ -139,27 +139,27 @@
       "id": "hof-nordwest-g2",
       "name": "Mettel",
       "sex": "frau",
-      "born": 1264,
+      "born": 1281,
       "parents": [],
       "role": "magd",
       "origin": "Gruiten",
       "traits": ["handelt-gern", "muerrisch", "mutig"],
       "tales": [
         {
-          "topic": "bauch",
+          "topic": "markt",
           "text": "a"
         },
         {
-          "topic": "gerede",
+          "topic": "vogel",
           "text": "b"
         },
         {
-          "topic": "markt",
-          "text": "a"
+          "topic": "zugezogen",
+          "text": "c"
         }
       ],
       "event": {
-        "id": "koenig-vor-koeln",
+        "id": "nasser-sommer",
         "text": "1"
       }
     }

@@ -38,6 +38,8 @@ const EARLY_DEATH = 0.4;
 /** Share of these who die before their first birthday, and before their sixth. */
 const [INFANT, SMALL] = [0.5, 0.85];
 const LAST_BIRTH = 42;
+/** Share of grown children who leave for a town. Nearly half of the daughters who left Warboys around 1400 did, sons are assumed. */
+const TO_TOWN: Record<Life['sex'], number> = { mann: 0.25, frau: 0.5 };
 
 type Lot = () => number;
 const between = (lot: Lot, from: number, to: number) => from + Math.floor(lot() * (to - from + 1));
@@ -137,8 +139,11 @@ function drawFamily(lot: Lot, { id, rank }: Home & { rank: keyof typeof LEAVING 
             continue;
         }
         child.name = nameFor(sex, born);
-        if (year - born >= LEAVING[rank]) away.push(child);
-        else residents.push({ ...child, role: 'kind' });
+        if (year - born >= LEAVING[rank]) {
+            // A lot of its own, so the rest of the family stays the same.
+            const isInTown = lotOf(`${child.id} town`)() < TO_TOWN[sex];
+            away.push({ ...child, ...(isInTown && { inTown: true }) });
+        } else residents.push({ ...child, role: 'kind' });
     }
     return { residents, away, dead, married };
 }
