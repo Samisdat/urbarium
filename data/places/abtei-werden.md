@@ -9,6 +9,7 @@ statements:
     ground: abgeleitet
     sources: [stuewer-1980]
 precision:
+  um 840: { from: 837, to: 842, resolution: anlage }
   '1198': { resolution: anlage }
   '1288': { resolution: anlage }
 ---
@@ -28,6 +29,16 @@ precision:
 - households: 7 bis 10
 - householdSize: 1 bis 1
 - reason: Gezählt sind Mönche, ein Haushalt je Mönch. Urkunden nennen 1263 nur 7 und 1348 nur 8 Mitglieder des Konvents, um 1209 sicher 9 (Stüwer, S. 123 f.). Gesinde ist nicht mitgezählt.
+
+## Nennung um 840
+
+- source: brand-2012-werden
+- page: S. 151 bis 153
+- link: https://prop.ub.uni-heidelberg.de/journals/air/article/download/112480/108150
+
+Zwischen 837 und 842 entstehen die meisten Holzbauten in einem Teich der Abtei, 10 mal 20 m groß. Eine Mauer aus Bruchstein staut einen Bach, wohl den Klemensborn. Flechtzäune dienen als Fischwehre, am Ablauf lief vermutlich eine Mühle mit liegendem Rad.
+
+Der Teich lag unter Bauten des Hochmittelalters. An seinem Rand stand ein kleiner Steinkeller, dessen Füllung ins 13. Jahrhundert gehört. Um 1300 gab es ihn also wohl nicht mehr.
 
 ## Nennung 1198
 
