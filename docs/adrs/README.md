@@ -55,3 +55,4 @@
 | [0051](0051-doerfer-in-stufen.md) | Dörfer entstehen in Stufen, Wirtschaft vor Bildern | Akzeptiert |
 | [0052](0052-nachbarschaft.md) | Eine Regel verbindet die Dörfer, keine Liste | Akzeptiert |
 | [0053](0053-statistik.md) | Eine sechste Ansicht zählt, gestickt wie in Bayeux | Vorgeschlagen |
+| [0054](0054-drei-schichten.md) | Drei Schichten, und die Quellen stehen außen | Vorgeschlagen |
