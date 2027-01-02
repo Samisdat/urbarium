@@ -1,6 +1,6 @@
 # ADR 0053: Eine sechste Ansicht zählt, gestickt wie in Bayeux
 
-Datum: 2027-01-02 · Status: Vorgeschlagen
+Datum: 2027-01-02 · Status: Akzeptiert
 
 ## Kontext
 
