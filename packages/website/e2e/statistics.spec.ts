@@ -16,12 +16,12 @@ test('everybody lines up, and a figure leads to its card, without detectable WCA
     await openViews(page);
     await page.getByRole('radio', { name: 'Statistik', exact: true }).check({ force: true });
     await expect(page).toHaveURL(/ansicht=statistik/);
-    await expect(page.getByText('75 Menschen in 11 Haushalten')).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Alle Menschen' }).getByRole('radio')).toHaveCount(75);
+    await expect(page.getByText('71 Menschen in 11 Haushalten')).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Alle Menschen' }).getByRole('radio')).toHaveCount(71);
     expect(await violations(page)).toEqual([]);
     for (const order of ['Alter', 'Beruf', 'Geschlecht']) {
         await page.getByRole('button', { name: order, exact: true }).click();
-        await expect(page.getByRole('group', { name: 'Alle Menschen' }).getByRole('radio')).toHaveCount(75);
+        await expect(page.getByRole('group', { name: 'Alle Menschen' }).getByRole('radio')).toHaveCount(71);
     }
     await page.getByRole('radio', { name: /^Heidenreich der Schmied, \d+ Jahre alt, Schmied$/ }).check({ force: true });
     await page.getByRole('button', { name: 'Mehr erfahren' }).click();
@@ -33,8 +33,8 @@ test('everybody lines up, and a figure leads to its card, without detectable WCA
 test('every sheet opens without detectable WCAG A or AA violations', async ({ page }) => {
     await page.goto(`/karte?ansicht=statistik${VILLAGE}`);
     for (const [sheet, words] of [
-        ['Vorrat', 'große Tiere auf 75 Menschen'],
-        ['Arbeit', 'Arbeitstage im Jahr für 75 Menschen'],
+        ['Vorrat', 'große Tiere auf 71 Menschen'],
+        ['Arbeit', 'Arbeitstage im Jahr für 71 Menschen'],
         ['Jahr', 'Dazu wie in jedem Monat'],
         ['Zählbuch', 'fehlen oder sind noch nicht geteilt'],
     ] as const) {
@@ -63,7 +63,7 @@ test('villages without people of their own show the gap, and all of them stand t
     await expect(page.getByText('sind noch nicht ausgewürfelt')).toBeVisible();
     expect(await violations(page)).toEqual([]);
     await place.selectOption('Alle 14 Orte');
-    await expect(page.getByText(/gibt es erst für 120 von \d+/)).toBeVisible();
+    await expect(page.getByText(/gibt es erst für 114 von \d+/)).toBeVisible();
     await page.getByRole('radio', { name: /^Nikolaus von Schöller, / }).check({ force: true });
     await page.getByRole('button', { name: 'Mehr erfahren' }).click();
     await expect(page.getByRole('dialog').getByRole('heading', { name: 'Nikolaus von Schöller' })).toBeVisible();

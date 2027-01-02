@@ -52,14 +52,16 @@ Ein Hof mit sechs Menschen, davon drei Kinder.
 | Haushalt | Haus und Garten | Kleidung | Was das heißt |
 | --- | --- | --- | --- |
 | Bauer, großer Bauer | 211 | 139 | das Nötigste |
-| Kötter | 188 | 62 | **deckt weniger als die Hälfte des Nötigsten** |
+| Kötter, 5 Menschen | 165 | 117 | das Nötigste |
 | Hof des Grundherrn, 15 Menschen | 456 | 494 | etwa das Anderthalbfache des Nötigsten |
 | Pfarrhof | 186 | 4 | kauft Stoff, angenommen |
 | Ritter | 217 | 83 | geschätzt |
 
-**Die Kötter sind die offene Stelle.** Sie brauchen ihre Zeit für Lohnarbeit, im Modell oft 250 Tage im Jahr. Für das
-Spinnen bleibt dann zu wenig. Mögliche Gründe: kleinere Familien als die sechs Menschen im Modell, gebrauchte
-Kleidung als Teil des Lohns oder mehr Hände, als das Modell zählt. Entschieden ist nichts.
+**Die Kötter** hatten zuerst sechs Menschen und nur 62 Tage für Kleidung, weniger als die Hälfte des Nötigsten. Bastian
+hat am 2.1.2027 entschieden, sie auf fünf zu verkleinern ([ADR 0039](adrs/0039-bewohner.md)). Sie brauchen jetzt weniger
+Korn und rund 60 Tage weniger Lohnarbeit, und das reicht für den Stoff. Ihre Werte sind aus denen des Bauern auf fünf
+Menschen heruntergerechnet. Wer noch Tage frei hat, hilft
+gegen Korn aus, wo Hände fehlen ([ADR 0052](adrs/0052-nachbarschaft.md)). Nur dem Hirten in Neviges fehlen noch 13 Tage.
 
 ## Wie sicher ist das?
 

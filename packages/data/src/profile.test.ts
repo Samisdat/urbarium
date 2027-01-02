@@ -74,8 +74,8 @@ describe('previewOf', () => {
         expect(lacking).toBeCloseTo(2 * previewOf({ households: [house('koetter', 1)] }).lacking);
     });
 
-    it('counts more than one tonne for every cottage, with what spoils', () => {
-        expect(previewOf({ households: [house('koetter', 4)] }).lacking).toBeCloseTo(4 * (1.5 / 0.9 - 0.52));
+    it('counts nearly one tonne for every cottage, with what spoils', () => {
+        expect(previewOf({ households: [house('koetter', 4)] }).lacking).toBeCloseTo(4 * (1.25 / 0.9 - 0.52));
     });
 
     it('reads all villages that come next', () => {

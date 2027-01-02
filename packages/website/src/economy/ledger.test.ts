@@ -4,7 +4,7 @@ import { loadDataset, PILE } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
-import { labourOf } from '../scene/labour.ts';
+import { helpAt, labourOf } from '../scene/labour.ts';
 import { coverOf, freeDays, HARVESTS, restOf, sumOf, TITHE_ON } from './book.ts';
 import { regionOf } from './region.ts';
 
@@ -23,8 +23,13 @@ describe.each(drawn)('the ledger of $id', ({ scene, ledger }) => {
                 const left = houses.find(house => house.id === book.id)?.left ?? NaN;
                 const paid = wages.find(wage => wage.id === book.id) ?? { tonnes: 0, abroad: 0 };
                 const got = cottages.find(cottage => cottage.id === book.id) ?? { here: 0, abroad: 0 };
+                const help = helpAt(scene, grains, book.id);
                 expect(restOf(book.grain[harvest]), `${book.id} ${harvest}`).toBeCloseTo(
-                    left - paid.tonnes - paid.abroad + (got.here + got.abroad) * 0.005,
+                    left -
+                        paid.tonnes -
+                        paid.abroad +
+                        (got.here + got.abroad) * 0.005 +
+                        (help.earned.here + help.earned.abroad - help.paid.here - help.paid.abroad),
                     2
                 );
             }
@@ -139,11 +144,21 @@ it('lets a mill without a manor pay its lease to a lord nobody knows, and every 
     const neviges = ledgers.find(({ id }) => id === 'neviges')?.ledger;
     const lease = neviges?.streams.find(({ what }) => what === 'Pacht aus dem Mahllohn');
     expect(lease).toMatchObject({ from: 'dorf', to: 'grundherr', isOpen: true });
-    expect(lease?.amount.mittel).toBeCloseTo(1.8, 1);
+    expect(lease?.amount.mittel).toBeCloseTo(1.7, 1);
     for (const { ledger } of ledgers) {
         const hasMill = ledger.books.some(({ craft }) => craft === 'Mühle');
         const goesOut = ledger.links.some(({ isOut, what }) => isOut && what === 'Mahllohn');
         expect(hasMill || goesOut, ledger.village).toBe(true);
+    }
+});
+
+it('leaves nobody without hands who could pay for them, while cottagers of the village have days to spare', () => {
+    for (const { ledger } of ledgers) {
+        const idle = ledger.books.filter(book => book.isCottage && freeDays(book, 'mittel') >= 1);
+        const short = ledger.books.filter(
+            book => book.till !== 'ritter' && freeDays(book, 'mittel') <= -1 && restOf(book.grain.mittel) >= 0.005
+        );
+        expect(idle.length === 0 || short.length === 0, ledger.village).toBe(true);
     }
 });
 

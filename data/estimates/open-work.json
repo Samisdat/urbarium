@@ -1,6 +1,6 @@
 {
   "duessel": {
-    "needed": 601,
+    "needed": 374,
     "open": 0,
     "cottages": {
       "kotten-bach": 0,
@@ -10,7 +10,7 @@
     }
   },
   "schoeller": {
-    "needed": 405,
+    "needed": 287,
     "open": 0,
     "cottages": {
       "schoeller-hang": 0,

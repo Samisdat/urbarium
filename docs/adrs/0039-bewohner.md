@@ -115,6 +115,19 @@ diese Regeln am 2.1.2027 angenommen.
 - **Neu gewürfelt ist nur fremdes Gesinde über 26.** Namen und Herkunft blieben, Alter und Geschichten sind neu. Familien,
   Kinder und Geistliche sind unverändert, bis auf eine Patin und eine Erzählung, die zum Alter nicht mehr passten.
 
+### Kleinere Familien bei den Köttern (Nachtrag vom 2.1.2027)
+
+Bastian hat am 2.1.2027 entschieden, dass eine Kötterfamilie fünf Menschen hat statt sechs.
+
+- **Der Grund ist die Arbeitszeit.** Mit sechs Menschen brauchten sie bis zu 250 Tage Lohnarbeit, und für Kleidung blieb
+  weniger als die Hälfte des Nötigsten ([Rechnung](../arbeitszeit.md)). Belegt ist die kleinere Familie nicht.
+- **Sechs erfundene Jungen sind gestrichen,** je einer pro Kotten: Adolf (1), Wilhelm (4), Pilgrim (7) und Dietrich (10) in
+  Düssel, Adolf (8) und Rutger (1) in Schöller. Sie gelten nicht als gestorben, es gab sie nie.
+- **Auf keinen verwies jemand** als Pate, Geschwister oder in einer Erzählung. Das Alter ist verteilt, damit nicht alle
+  Kleinkinder fehlen. Jungen sind es, weil es in Düssel mehr Männer als Frauen gab.
+- **Seitdem** leben in Düssel 71 Menschen, 38 Männer und Jungen und 33 Frauen und Mädchen. Auf 100 Männer kommen 87
+  Frauen statt 79. In Schöller leben 43. Die Zahlen im Abschnitt davor sind der Stand vorher.
+
 ### Alltag: Freude und Not
 
 Das Bild vom dunklen Mittelalter bringt jeder schon mit. Die Biografien sollen
@@ -191,7 +204,7 @@ Seit dem 31.12.2026 haben alle 69 Menschen in der Szene von Düssel Namen und Bi
 
 | Regel | Wert | Grundlage |
 | --- | --- | --- |
-| Haushalt | 6 Menschen, auf dem Hof zu Düssel 15 | Startwert aus Schritt 18, Annahme |
+| Haushalt | 6 Menschen, Kötter 5, auf dem Hof zu Düssel 15 | Startwert aus Schritt 18, Annahme |
 | Heirat | Männer mit 23 bis 29, Frauen mit 17 bis 23 | Annahme. Für die Zeit vor 1348 gelten verlässliche Zahlen als kaum möglich (Campop, Cambridge) |
 | Geburten | alle 2 bis 4 Jahre, bis die Mutter 42 ist | Annahme |
 | Tod vor dem 14. Geburtstag | 40 % | Annahme zwischen den genannten 29 bis 38 % aus Gräbern und den oft behaupteten 50 % |

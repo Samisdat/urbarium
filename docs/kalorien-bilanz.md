@@ -63,6 +63,7 @@ Wie sich Milch, Eier und Gemüse auf die Monate verteilen, ist geschätzt.
 | Kötter, 6 Menschen | 2 ha | 36 % | Mitte Dezember |
 | Kötter, 4 bis 5 Menschen | 2 ha | 49 % | Ende Januar |
 
+Seit dem 2.1.2027 rechnet das Modell mit fünf Menschen je Kötterfamilie ([ADR 0039](adrs/0039-bewohner.md)).
 Der Kötter isst also gut die Hälfte des Jahres von dem, was er verdient.
 
 ## Stimmen die Annahmen?

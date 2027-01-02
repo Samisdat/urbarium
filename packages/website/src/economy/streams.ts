@@ -1,6 +1,6 @@
 import { PENCE, WAGE } from '@urbarium/data';
 
-import { barnOf, labourOf, leaseOf, sharesOf, total } from '../scene/labour.ts';
+import { barnOf, helpAt, labourOf, leaseOf, sharesOf, total } from '../scene/labour.ts';
 import { forHarvests, grainNamed, sumOf, SURPLUS, TITHE_ON } from './book.ts';
 import { duesOf, unknownLord } from './dues.ts';
 
@@ -176,12 +176,17 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
 /** Days go one way, grain comes back. First in the village, then with neighbours. The rest is still looked for. */
 function labour({ scene, records, books }: World): Stream[] {
     const at = forHarvests(grains => labourOf(scene, records.deliveries, records.crafts, grains));
-    const paidBy = (till: Till, where: 'tonnes' | 'abroad') =>
-        perHarvest(harvest =>
-            at[harvest].wages
-                .filter(({ id }) => inTill(books, till).some(book => book.id === id))
-                .reduce((sum, wage) => sum + wage[where], 0)
-        );
+    const helped = (side: 'paid' | 'earned', where: 'here' | 'abroad', grains: number, of: readonly Book[]) =>
+        of.reduce((sum, { id }) => sum + helpAt(scene, grains, id)[side][where], 0);
+    const paidBy = (till: Till, where: 'here' | 'abroad') =>
+        perHarvest((harvest, grains) => {
+            const own = inTill(books, till);
+            const wages = at[harvest].wages.filter(({ id }) => own.some(book => book.id === id));
+            return (
+                wages.reduce((sum, { tonnes, abroad }) => sum + (where === 'here' ? tonnes : abroad), 0) +
+                helped('paid', where, grains, own)
+            );
+        });
     const both = (from: NodeId, to: NodeId, tonnes: Record<Harvest, number>, what: string): Stream[] => [
         { from, to, good: 'korn', what: 'Tagelohn', cause: 'tausch', amount: tonnes },
         {
@@ -193,9 +198,13 @@ function labour({ scene, records, books }: World): Stream[] {
             amount: perHarvest(harvest => tonnes[harvest] / WAGE),
         },
     ];
-    const away = perHarvest(harvest => at[harvest].cottages.reduce((sum, { abroad }) => sum + abroad, 0) * WAGE);
+    const away = perHarvest(
+        (harvest, grains) =>
+            at[harvest].cottages.reduce((sum, { abroad }) => sum + abroad, 0) * WAGE +
+            helped('earned', 'abroad', grains, books)
+    );
     return [
-        ...(['hof', 'ritter'] as const).flatMap(till => both(till, 'dorf', paidBy(till, 'tonnes'), 'Tagelöhner')),
+        ...(['hof', 'ritter'] as const).flatMap(till => both(till, 'dorf', paidBy(till, 'here'), 'Tagelöhner')),
         ...TILLS.flatMap(till => both(till, 'aussen', paidBy(till, 'abroad'), 'Tagelöhner der Nachbarn')),
         ...both('aussen', 'dorf', away, 'Tagelöhner bei Nachbarn'),
         {

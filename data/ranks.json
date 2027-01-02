@@ -2,11 +2,12 @@
   "koetter": {
     "name": "Kötter",
     "people": {
-      "count": 6,
+      "count": 5,
       "why": {
         "basis": "annahme",
-        "reason": "Sechs Menschen je Haushalt, angenommen.",
-        "sources": []
+        "reason": "Fünf Menschen, von Bastian entschieden. Dass Kötter kleinere Familien hatten, ist plausibel, aber nicht belegt (ADR 0039, Nachtrag).",
+        "sources": [],
+        "accepted": "2027-01-02"
       }
     },
     "land": {

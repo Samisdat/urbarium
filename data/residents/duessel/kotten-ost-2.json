@@ -72,35 +72,6 @@
       "event": null
     },
     {
-      "id": "kotten-ost-2-7",
-      "name": "Pilgrim",
-      "sex": "mann",
-      "born": 1296,
-      "parents": ["kotten-ost-2-1", "kotten-ost-2-2"],
-      "role": "kind",
-      "godparent": "hof-strasse-g1",
-      "traits": ["naschhaft"],
-      "tales": [
-        {
-          "topic": "beeren",
-          "text": "2"
-        },
-        {
-          "topic": "fasten",
-          "text": "c"
-        },
-        {
-          "topic": "vogel",
-          "text": "5"
-        },
-        {
-          "topic": "dunkelheit",
-          "text": "3"
-        }
-      ],
-      "event": null
-    },
-    {
       "id": "kotten-ost-2-8",
       "name": "Mettel",
       "sex": "frau",

@@ -106,30 +106,6 @@
       "event": null
     },
     {
-      "id": "kotten-ost-1-8",
-      "name": "Wilhelm",
-      "sex": "mann",
-      "born": 1299,
-      "parents": ["kotten-ost-1-1", "kotten-ost-1-2"],
-      "role": "kind",
-      "godparent": "kotten-ost-2-1",
-      "traits": ["eigensinnig"],
-      "tales": [
-        {
-          "topic": "geschwister",
-          "text": "2"
-        },
-        {
-          "topic": "hund",
-          "text": "7"
-        }
-      ],
-      "event": {
-        "id": "eiswinter",
-        "text": "3"
-      }
-    },
-    {
       "id": "kotten-ost-1-9",
       "name": "Hilla",
       "sex": "frau",

@@ -134,7 +134,8 @@ function Neighbours() {
             <h2>Nachbarn</h2>
             <p>
                 Gerechnet, nicht überliefert: Jeder geht zur nächsten Mühle und zum nächsten Schmied. Kötter suchen
-                Arbeit bis eine Stunde weit. Es fehlen noch viele Höfe dazwischen, das Ergebnis ist vorläufig.
+                Arbeit bis eine Stunde weit und helfen dort aus, wo Hände fehlen. Es fehlen noch viele Höfe dazwischen,
+                das Ergebnis ist vorläufig.
             </p>
             <Links>
                 {shown.map(({ village, isOut, good, what, amount, minutes }) => (

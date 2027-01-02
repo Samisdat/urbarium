@@ -117,23 +117,6 @@
         }
       ],
       "event": null
-    },
-    {
-      "id": "kotten-bach-6",
-      "name": "Adolf",
-      "sex": "mann",
-      "born": 1302,
-      "parents": ["kotten-bach-1", "kotten-bach-2"],
-      "role": "kind",
-      "godparent": "hof-zu-duessel-1",
-      "traits": ["rothaarig"],
-      "tales": [
-        {
-          "topic": "lieblingsessen",
-          "text": "3"
-        }
-      ],
-      "event": null
     }
   ],
   "away": [],

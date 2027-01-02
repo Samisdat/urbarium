@@ -58,7 +58,7 @@ describe('connect', () => {
         ];
         const [poor, rich, far] = connect(all, { ...records, crafts: [] });
         expect(poor?.links).toMatchObject([{ village: 'Reich', isOut: true, what: 'Tagelöhner' }]);
-        expect(poor?.scene.abroad?.[4]?.earned).toBeCloseTo(1.5 / 0.9 - 0.52);
+        expect(poor?.scene.abroad?.[4]?.earned).toBeCloseTo(1.25 / 0.9 - 0.52);
         expect(rich?.scene.abroad?.[4]?.paid).toBe(poor?.scene.abroad?.[4]?.earned);
         expect(far?.links).toEqual([]);
     });

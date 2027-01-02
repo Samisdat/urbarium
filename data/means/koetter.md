@@ -13,11 +13,11 @@ rent: Zins
 work:
   hands: 2.5
   days:
-    - { name: Haus und Garten, amount: 188, parts: [{ activity: kochen, amount: 37 }, { activity: brauen, amount: 6 }, { activity: putzen, amount: 52 }, { activity: wasser, amount: 53 }, { activity: kinder, amount: 25 }, { activity: garten, amount: 15 }] }
-    - { name: Kleidung, amount: 62, parts: [{ activity: spinnen, amount: 48 }, { activity: weben, amount: 12 }, { activity: naehen, amount: 2 }] }
+    - { name: Haus und Garten, amount: 165, parts: [{ activity: kochen, amount: 33 }, { activity: brauen, amount: 5 }, { activity: putzen, amount: 46 }, { activity: wasser, amount: 44 }, { activity: kinder, amount: 22 }, { activity: garten, amount: 15 }] }
+    - { name: Kleidung, amount: 117, parts: [{ activity: spinnen, amount: 90 }, { activity: weben, amount: 23 }, { activity: naehen, amount: 4 }] }
     - { name: Vieh, amount: 50 }
     - { name: Acker, amount: 42, parts: [{ activity: pfluegen, amount: 16 }, { activity: saeen, amount: 2 }, { activity: jaeten, amount: 3 }, { activity: mist, amount: 3 }, { activity: ernten, amount: 8 }, { activity: einfahren, amount: 3 }, { activity: dreschen, amount: 7 }] }
     - { name: Holz, amount: 27 }
     - { name: Dienste, amount: 6, cause: pflicht }
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 2,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Für Kleidung bleibt weniger als die Hälfte von dem, was eine Familie mindestens braucht. Woher der Rest kam, ist offen. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 2,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Gerechnet für fünf Menschen. Spinnen zählt zur Hälfte, weil es neben anderer Arbeit ging. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
 ---

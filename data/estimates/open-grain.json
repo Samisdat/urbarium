@@ -3,24 +3,11 @@
     "hof-duesselaue": {
       "tonnes": 0.11
     },
-    "kotten-bach": {
-      "days": 25
-    },
-    "kotten-ost-2": {
-      "days": 2
-    },
-    "kotten-sued": {
-      "days": 14
-    },
     "haus-duessel": {
       "tonnes": 0.35
     }
   },
-  "schoeller": {
-    "schoeller-hang": {
-      "days": 25
-    }
-  },
+  "schoeller": {},
   "allerbaum": {
     "allerbaum-bauer-1": {
       "tonnes": 0.11
@@ -39,12 +26,6 @@
     },
     "hetterscheidt-bauer-2": {
       "pence": 7.5
-    },
-    "hetterscheidt-koetter-1": {
-      "days": 11
-    },
-    "hetterscheidt-koetter-2": {
-      "days": 14
     }
   },
   "katernberg": {
@@ -56,14 +37,8 @@
     }
   },
   "neviges": {
-    "neviges-koetter-1": {
-      "days": 12
-    },
     "neviges-koetter-2": {
-      "days": 40
-    },
-    "neviges-koetter-3": {
-      "days": 14
+      "days": 13
     }
   },
   "rehfuss": {
@@ -83,26 +58,7 @@
   "sonnborn": {
     "sonnborn-fronhof-1": {
       "pence": 24
-    },
-    "sonnborn-pfarrhof-1": {
-      "days": 3
-    },
-    "sonnborn-koetter-1": {
-      "days": 9
-    },
-    "sonnborn-koetter-3": {
-      "days": 1
     }
   },
-  "wuelfrath": {
-    "lohnarbeit": {
-      "days": 1
-    },
-    "wuelfrath-koetter-1": {
-      "days": 14
-    },
-    "wuelfrath-koetter-3": {
-      "days": 17
-    }
-  }
+  "wuelfrath": {}
 }
