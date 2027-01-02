@@ -2,6 +2,9 @@
 
 Datum: 2026-12-24 · Status: Akzeptiert
 
+Teilweise abgelöst durch [ADR 0055](0055-fiktion-ohne-vorbehalt.md): Die Herkunft steht nicht mehr an der Oberfläche,
+sondern hinter einem Symbol.
+
 ## Kontext
 
 Ziel ist ein Google Maps für 1300. Wo immer möglich, ist die Karte historisch

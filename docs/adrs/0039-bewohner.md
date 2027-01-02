@@ -2,6 +2,9 @@
 
 Datum: 2026-12-28 · Status: Akzeptiert
 
+Teilweise abgelöst durch [ADR 0055](0055-fiktion-ohne-vorbehalt.md): Die Herkunft steht nicht mehr an der Oberfläche,
+sondern hinter einem Symbol.
+
 ## Kontext
 
 Um 1300 lebten im großen Quadrat geschätzt mehrere hunderttausend Menschen. Beim

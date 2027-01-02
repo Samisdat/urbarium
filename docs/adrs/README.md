@@ -56,3 +56,4 @@
 | [0052](0052-nachbarschaft.md) | Eine Regel verbindet die Dörfer, keine Liste | Akzeptiert |
 | [0053](0053-statistik.md) | Eine sechste Ansicht zählt, gestickt wie in Bayeux | Akzeptiert |
 | [0054](0054-drei-schichten.md) | Drei Schichten, und die Quellen stehen außen | Akzeptiert |
+| [0055](0055-fiktion-ohne-vorbehalt.md) | Die Oberfläche erzählt, ein Symbol legt offen | Akzeptiert |
