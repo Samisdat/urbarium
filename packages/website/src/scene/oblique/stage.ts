@@ -6,7 +6,7 @@ import {
     HemisphereLight,
     InstancedMesh,
     Mesh,
-    PCFSoftShadowMap,
+    PCFShadowMap,
     PerspectiveCamera,
     Scene as World,
     Vector3,
@@ -91,7 +91,7 @@ function makeWorld(objects: readonly Object3D[]): World {
 function makeRenderer(canvas: HTMLCanvasElement): WebGLRenderer {
     const renderer = new WebGLRenderer({ canvas, antialias: true });
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFSoftShadowMap;
+    renderer.shadowMap.type = PCFShadowMap;
     // Nothing moves here except the viewer, so the shadows are drawn once.
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
