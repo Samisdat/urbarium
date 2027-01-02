@@ -130,7 +130,7 @@ auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
 ### Reihenfolge
 
 1. Gate für Schicht 1. Es braucht keinen Umbau und schützt sofort.
-2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller. Die zwölf sind umgezogen.
+2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller. **Erledigt am 2.1.2027**
 3. Prüfung auf Widersprüche, zuerst Grundherr und Abgaben.
 4. Die Skripte für Felder und Wald lassen stehen, was schon gezeichnet ist.
 
@@ -234,7 +234,7 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 - **Zeitraum:** Arbeit wird zusätzlich für Heu- und Kornernte gerechnet, alles andere nach Jahren.
 - **„Außen“** ist zuerst nur ein Rest je Gut. Märkte und Städte kommen später.
 
-## Nachtrag: Wie die Steckbriefe umgezogen sind
+## Nachtrag: Wie die Siedlungen umgezogen sind
 
 Datum: 2027-01-02 · Status: Vorgeschlagen
 
@@ -244,3 +244,6 @@ Datum: 2027-01-02 · Status: Vorgeschlagen
   Ob eine andere Nennung widerspricht, prüft noch niemand.
 - **`regel` und `wurf` kommen** mit dem Skript, das die Einzelhöfe anlegt. Bisher braucht sie keine Siedlung.
 - **`ties` und `open` haben keine `basis`.** Mit ihnen wird nicht gerechnet.
+- **Düssel und Schöller:** Häuser mit Rang, Gewerk, Gespann und Stelle stehen in `settlements`. Gelände, Felder, Herden und
+  alles Gebaute bleiben in `scenes`. Hat eine Siedlung eine Szene, rechnet die Wirtschaft mit den gezeichneten Feldern.
+- **Name, Rang und Begründung stehen doppelt,** in der Siedlung und in der Zeichnung des Hofs. Ein Test hält beide gleich.

@@ -21,12 +21,29 @@ const proven = {
     reason: text.optional(),
 };
 
+const point = z.tuple([z.number(), z.number()]);
+const siteSchema = z.strictObject({
+    /** East and north in metres. */
+    at: point,
+    angle: z.number(),
+    /** Mirrored, so neighbours do not look the same. */
+    mirror: z.boolean().default(false),
+    /** Neighbours share one fence, which then belongs to the surroundings. */
+    fenced: z.boolean().default(true),
+    /** Works its own land and has no strips in the fields of the village. */
+    alone: z.boolean().default(false),
+    /** From the yard to the next way. */
+    access: z.array(point).min(2),
+});
+
 const houseSchema = z.strictObject({
-    /** Begins with the settlement and never changes, because the people of the house are drawn from it. */
+    /** Never changes, because the people of the house are drawn from it. Begins with the settlement, but for OLD_IDS. */
     id,
     name: text,
     /** No source knows our ranks, so this is never a statement. */
-    rank: assumption.extend({ value: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof']) }),
+    rank: assumption.extend({
+        value: z.enum(['koetter', 'bauer', 'grosser-bauer', 'fronhof', 'pfarrhof', 'rittersitz']),
+    }),
     /** In pence. */
     rent: z
         .discriminatedUnion('basis', [
@@ -44,6 +61,16 @@ const houseSchema = z.strictObject({
         .optional(),
     /** What somebody in the house does besides farming. */
     craft: assumption.extend({ value: z.enum(['schmied', 'mueller', 'kalkbrenner', 'hirte']) }).optional(),
+    /** Knights live there, a file in data/families. The wife comes from the seat of another family. */
+    knights: z.strictObject({ family: id, wifeFrom: text }).optional(),
+    /** Named after farm or work, like in the lists of Gerresheim. */
+    byname: text.optional(),
+    /** What the people do, where the usual words do not fit. */
+    work: z.strictObject({ mann: text.optional(), frau: text.optional(), knecht: text.optional() }).optional(),
+    /** Houses that plough with it, one horse each, because none of them can feed two (ADR 0044). */
+    team: z.array(id).min(1).optional(),
+    /** Where a script draws the farm, from stage 4 on. What is built by hand has none. */
+    site: siteSchema.optional(),
 });
 const estateSchema = z.strictObject({
     /** Who lives around and owes the manor something, in words. */
@@ -65,10 +92,8 @@ const settlementSchema = z.strictObject({
     name: text,
     place: id,
     kind: z.enum(['weiler', 'kirchdorf', 'fronhof', 'burg']),
-    /** The family of knights that lives in a castle, a file in data/families. */
-    family: id.optional(),
-    /** How far the village is: 1 is this page, 2 has an economy (ADR 0051). */
-    stage: z.union([z.literal(1), z.literal(2)]),
+    /** How far it is: 1 is this file, 2 has an economy, 4 a plan, 5 people and 6 pictures (ADR 0051). */
+    stage: z.number().int().min(1).max(6),
     houses: z.array(houseSchema).min(1),
     /** Who owns the land, as far as anybody knows. */
     lords: z.array(
@@ -91,6 +116,8 @@ type House = Settlement['houses'][number];
 
 /** Tonnes of grain that a house has left or lacks in a middling year, before dues and wages. */
 function restOf({ rank: { value } }: Pick<House, 'rank'>): number {
+    // Knights live on money and on what their fief delivers (step 20).
+    if (value === 'rittersitz') return 0;
     const rank = value === 'pfarrhof' ? 'bauer' : value;
     // Small farmers share a team, so each keeps one horse (ADR 0044).
     return grainOf(FARMS[rank].hectares) - needOf(rank, rank === 'bauer' ? 1 : undefined);
@@ -133,24 +160,36 @@ export function assumptionsOf(settlement: Settlement) {
     };
 }
 
-function parseSettlement(id: string, markdown: string): Settlement {
-    const { data, content } = matter(markdown);
-    if (content.trim() !== '') throw new Error('alles steht im Kopf der Datei, darunter kommt kein Text');
-    const settlement = { id, ...settlementSchema.parse(data) };
-    if (settlement.stage === 2 && settlement.kind === 'fronhof' && settlement.estate === undefined) {
-        throw new Error('ein Fronhof braucht ab Stufe 2 „estate“');
-    }
-    if ((settlement.kind === 'burg') !== (settlement.family !== undefined)) {
-        throw new Error('„family“ gehört zu einer Burg');
-    }
+/** Their people were drawn before ids began with the settlement (ADR 0054). */
+const OLD_IDS = new Set(['duessel', 'schoeller']);
+
+function checkHouses({ id, houses }: Settlement): void {
     const seen = new Set<string>();
-    for (const { id: house, rank, craft } of settlement.houses) {
-        if (!house.startsWith(`${id}-`)) throw new Error(`„${house}“ muss mit „${id}-“ beginnen`);
+    for (const { id: house, rank, craft, site, team = [] } of houses) {
+        if (!OLD_IDS.has(id) && !house.startsWith(`${id}-`)) throw new Error(`„${house}“ muss mit „${id}-“ beginnen`);
         if (seen.has(house)) throw new Error(`„${house}“ gibt es zweimal`);
         seen.add(house);
         if (craft !== undefined && rank.value !== 'koetter')
             throw new Error(`„${house}“: ein Gewerk hat nur ein Kötter`);
+        if (site !== undefined && (rank.value === 'pfarrhof' || rank.value === 'rittersitz')) {
+            throw new Error(`„${house}“: ${rank.value} wird von Hand gebaut und hat keine „site“`);
+        }
+        const stranger = team.find(other => other === house || !houses.some(known => known.id === other));
+        if (stranger !== undefined) throw new Error(`„${house}“: „${stranger}“ kann nicht mitpflügen`);
     }
+}
+
+export function parseSettlement(id: string, markdown: string): Settlement {
+    const { data, content } = matter(markdown);
+    if (content.trim() !== '') throw new Error('alles steht im Kopf der Datei, darunter kommt kein Text');
+    const settlement = { id, ...settlementSchema.parse(data) };
+    if (settlement.stage >= 2 && settlement.kind === 'fronhof' && settlement.estate === undefined) {
+        throw new Error('ein Fronhof braucht ab Stufe 2 „estate“');
+    }
+    if (settlement.kind === 'burg' && settlement.houses.every(({ knights }) => knights === undefined)) {
+        throw new Error('in einer Burg wohnen Ritter, „knights“ fehlt');
+    }
+    checkHouses(settlement);
     return settlement;
 }
 
@@ -193,15 +232,26 @@ interface Known {
     placeExists: (id: string) => boolean;
     places: readonly KnownPlace[];
     lords: Record<string, unknown>;
+    families: readonly { id: string }[];
     period: Period;
 }
 
-export function readSettlements({ readAll, placeExists, places, lords, period }: Known) {
+export function readSettlements({ readAll, placeExists, places, lords, families, period }: Known) {
     // The houses are assumed for 1303, so they say nothing about another year (ADR 0041).
     const settlements = holds(undefined, period) ? readAll('settlements', '.md', parseSettlement) : [];
+    const ids = settlements.flatMap(({ houses }) => houses.map(({ id: house }) => house));
+    const twice = new Set(ids.filter((house, index) => ids.indexOf(house) !== index));
     return {
         settlements,
         errors: settlements.flatMap(settlement => [
+            ...settlement.houses.flatMap(({ id: house, knights }) => [
+                ...(twice.has(house)
+                    ? [`settlements/${settlement.id}: „${house}“ gibt es auch in einer anderen Siedlung`]
+                    : []),
+                ...(knights === undefined || families.some(({ id: family }) => family === knights.family)
+                    ? []
+                    : [`settlements/${settlement.id}: Familie „${knights.family}“ gibt es nicht`]),
+            ]),
             ...(placeExists(settlement.place)
                 ? []
                 : [`settlements/${settlement.id}: Ort „${settlement.place}“ gibt es nicht`]),

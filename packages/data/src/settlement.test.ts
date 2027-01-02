@@ -32,6 +32,7 @@ const read = (markdown: string) =>
         placeExists: place => place === 'dorf',
         places,
         period,
+        families: [{ id: 'von-dorf' }],
         lords: { 'abtei-werden': {}, 'stift-gerresheim': {} },
     });
 
@@ -76,8 +77,33 @@ describe('readSettlements', () => {
         expect(() => read(manor)).toThrow('ein Fronhof braucht');
     });
 
-    it('wants a family of knights for a castle, and only there', () => {
-        expect(() => read(write().replace('kind: weiler', 'kind: burg'))).toThrow('gehört zu einer Burg');
+    it('wants a family of knights for a castle, and one that exists', () => {
+        const castle = write().replace('kind: weiler', 'kind: burg');
+        expect(() => read(castle)).toThrow('„knights“ fehlt');
+        const of = (family: string) =>
+            read(castle.replace('name: Hof', `name: Hof\n    knights: { family: ${family}, wifeFrom: offen }`)).errors;
+        expect(of('von-dorf')).toEqual([]);
+        expect(of('von-stadt')).toEqual(['settlements/dorf: Familie „von-stadt“ gibt es nicht']);
+    });
+
+    it('lets only houses of the settlement plough together', () => {
+        const team = (other: string) => write().replace('name: Kotten', `name: Kotten\n    team: [${other}]`);
+        expect(read(team('dorf-hof')).errors).toEqual([]);
+        expect(() => read(team('dorf-kotten'))).toThrow('kann nicht mitpflügen');
+        expect(() => read(team('anderswo'))).toThrow('kann nicht mitpflügen');
+    });
+
+    it('refuses an id that another settlement has', () => {
+        const known = [write(), write()];
+        const { errors } = readSettlements({
+            readAll: (_, __, parse) => known.map(markdown => parse('dorf', markdown)),
+            placeExists: () => true,
+            places,
+            period,
+            families: [],
+            lords: { 'abtei-werden': {} },
+        });
+        expect(errors).toContain('settlements/dorf: „dorf-hof“ gibt es auch in einer anderen Siedlung');
     });
 });
 
@@ -108,10 +134,12 @@ describe('previewOf', () => {
     /** Tonnes that a village lacks as a whole. An entry here is an open question to Bastian, not a solution. */
     it('feeds everybody in a middling year, but for the gaps that are known', () => {
         const { settlements } = loadDataset(resolve(import.meta.dirname, '../../../data'));
-        const gaps = settlements.flatMap(settlement => {
-            const { left, lacking } = previewOf(settlement);
-            return left >= lacking ? [] : [[settlement.id, Math.round((lacking - left) * 10) / 10]];
-        });
+        const gaps = settlements
+            .filter(({ stage }) => stage < 4)
+            .flatMap(settlement => {
+                const { left, lacking } = previewOf(settlement);
+                return left >= lacking ? [] : [[settlement.id, Math.round((lacking - left) * 10) / 10]];
+            });
         expect(Object.fromEntries(gaps)).toEqual({});
     });
 });

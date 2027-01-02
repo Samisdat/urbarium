@@ -5,12 +5,6 @@ import type { Part } from '@urbarium/scene';
 const isSmall = (house: string) => house === 'bauer' || house === 'pfarrhof';
 const KINDS = { weiler: 'Weiler', kirchdorf: 'Kirchdorf', fronhof: 'Dorf', burg: 'Kotten bei' } as const;
 
-/** A family of knights with its horses lives in a castle, as in Schöller. */
-const knightsOf = ({ family }: Settlement, castle: string | undefined): Hamlet['homes'] =>
-    family === undefined || castle === undefined
-        ? []
-        : [{ id: castle, estate: { kind: 'ritter', family, wifeFrom: 'offen' } }];
-
 /**
  * The houses without a place on the map. In a hamlet the farms lie apart, so everybody keeps his animals at home.
  * Small farmers and the priest plough together, one horse each, as in Düssel (ADR 0044).
@@ -26,7 +20,9 @@ function hamletOf(settlement: Settlement): Hamlet {
         manor: manor && { id: manor.id, lord: settlement.lords.map(({ share }) => share).join(', ') },
         ...(settlement.estate && { barn: settlement.estate.tithe }),
         homes: [
-            ...knightsOf(settlement, manor?.id),
+            ...houses.flatMap(({ id, knights }): Hamlet['homes'] =>
+                knights === undefined ? [] : [{ id, estate: { kind: 'ritter', ...knights } }]
+            ),
             ...houses.flatMap(({ id, craft }) => (craft === undefined ? [] : [{ id, trade: craft.value }])),
         ],
         parts: houses.map(({ id, name, rank: { value: house, reason } }): Part => ({
@@ -35,8 +31,7 @@ function hamletOf(settlement: Settlement): Hamlet {
             reason,
             by: 'hand',
             things: [],
-            kind: house === 'pfarrhof' ? 'pfarrhof' : 'hof',
-            ...(house !== 'pfarrhof' && { rank: house }),
+            ...(house === 'pfarrhof' || house === 'rittersitz' ? { kind: house } : { kind: 'hof', rank: house }),
             ...(isSmall(house) && small.length > 1 && { team: small.filter(other => other !== id) }),
         })),
     };

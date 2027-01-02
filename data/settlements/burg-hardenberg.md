@@ -2,11 +2,11 @@
 name: Burg Hardenberg
 place: burg-hardenberg
 kind: burg
-family: von-hardenberg
 stage: 2
 houses:
   - id: burg-hardenberg-burg
     name: Burg Hardenberg
+    knights: { family: von-hardenberg, wifeFrom: offen }
     rank:
       value: fronhof
       basis: annahme

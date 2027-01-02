@@ -113,16 +113,11 @@ describe('villages without a scene', () => {
         );
     });
 
-    it('takes only villages that have come so far', () => {
-        expect(outlines).toHaveLength(settlements.filter(({ stage }) => stage === 2).length);
+    it('takes only villages that have come so far, and none with a scene twice', () => {
+        const ids = [...drawn, ...outlines].map(({ id }) => id);
+        expect(ids.toSorted()).toEqual(settlements.map(({ id }) => id).toSorted());
         const none = settlements.map(settlement => ({ ...settlement, stage: 1 as const }));
         expect(regionOf({ scenes, villages, settlements: none, places, records }).outlines).toEqual([]);
-    });
-
-    it('refuses a village that also has a scene, because it would count twice', () => {
-        const [first] = settlements;
-        const double = first === undefined ? [] : [{ ...first, id: 'duessel' }];
-        expect(() => regionOf({ scenes, villages, settlements: double, places, records })).toThrow('schon in scenes');
     });
 
     it('keeps the lord of three farms in Wülfrath apart from those nobody knows', () => {

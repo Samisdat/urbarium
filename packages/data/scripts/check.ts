@@ -20,11 +20,14 @@ const withoutPatron = places
     .map(({ id }) => id);
 const assumed = places.filter(({ residents }) => residents?.statement.references.length === 0).map(({ id }) => id);
 const tonnes = (value: number) => value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-const planned = settlements.map(settlement => {
-    const { left, lacking } = previewOf(settlement);
-    const households = settlement.houses.length;
-    return `${settlement.name}: ${households} ${households === 1 ? 'Haushalt' : 'Haushalte'}, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
-});
+// With a scene, the fields that are drawn count and not the rank.
+const planned = settlements
+    .filter(({ stage }) => stage < 4)
+    .map(settlement => {
+        const { left, lacking } = previewOf(settlement);
+        const households = settlement.houses.length;
+        return `${settlement.name}: ${households} ${households === 1 ? 'Haushalt' : 'Haushalte'}, ${tonnes(left)} t Korn übrig, ${tonnes(lacking)} t fehlen`;
+    });
 const open = settlements.flatMap(settlement => {
     const { all, accepted } = assumptionsOf(settlement);
     return all === accepted ? [] : [`${settlement.name} ${all - accepted} von ${all}`];

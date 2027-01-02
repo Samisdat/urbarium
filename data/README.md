@@ -474,18 +474,23 @@ Nach einer Änderung rechnet sich die ganze Wirtschaft neu. Korn steht hier in K
 ## Eine Siedlung anlegen
 
 In `settlements` steht je Siedlung eine Datei ([ADR 0054](../docs/adrs/0054-drei-schichten.md)). Jede Stufe
-ergänzt sie ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)). Düssel und Schöller stehen noch in `scenes`.
+ergänzt sie ([ADR 0051](../docs/adrs/0051-doerfer-in-stufen.md)).
 
-- `stage`: 1 ist nur diese Datei, 2 zeigt die Siedlung in den Ansichten Wirtschaft und Statistik
+- `stage`: 1 ist nur diese Datei, 2 zeigt die Siedlung in den Ansichten Wirtschaft und Statistik, 4 im Plan, 5 hat
+  Bewohner und 6 Bilder
 - `houses`: jedes Haus einzeln, mit Name und fester Kennung. Sie beginnt mit der Siedlung, ändert sich nie und wird
   nie neu vergeben, denn aus ihr werden die Bewohner gewürfelt
     - `rank`: Art des Haushalts, immer eine Annahme
     - `rent`: Zins in Pfennigen, wenn eine Quelle ihn nennt
     - `lord`: nur wenn nicht alle denselben Herrn haben
     - `craft`: ein Gewerk, nur bei Köttern
+    - `knights`: eine Ritterfamilie aus `families`, die dort wohnt, und woher die Frau kommt
+    - `byname` und `work`: Beiname und Arbeit der Bewohner, wo die üblichen Sätze nicht passen
+    - `team`: Häuser, die gemeinsam pflügen
+    - `site`: ab Stufe 4 Stelle, Winkel und Zugang, nach denen `pnpm --filter @urbarium/scene draw` den Hof zeichnet.
+      Warum er dort steht, sagt `rank`. Von Hand gebaute Höfe haben keine
 - `lords`: wem das Land gehört, soweit bekannt
 - `estate`: nur beim Fronhof, was er aus Dorf und Umland bekommt: Zehnt, Zins und Dienste
-- `family`: nur bei einer Burg, die Ritterfamilie aus `families`
 - `ties`: was jedes Jahr hinein- oder hinausgeht, noch ohne Rechnung
 - `open`: was offen ist, immer mit einem Vorschlag. `accepted` ist der Tag, an dem Bastian ihm zugestimmt hat
 
@@ -495,6 +500,9 @@ Rang, Zins, Herr, Gewerk und `estate` nennen ihre Herkunft in `basis`:
 | --- | --- |
 | `aussage` | `mention`, Ort und Jahr der Nennung wie `ruetzkausen#um 1150`. Beim Zins auch `payer`, der Zahler aus den Abgaben des Orts. Beträge und Herren müssen mit der Nennung übereinstimmen |
 | `annahme` | `reason` und `sources`, dazu `accepted`, sobald Bastian zugestimmt hat |
+
+Was dort gebaut ist, wo die Felder liegen und wo das Vieh weidet, steht in `scenes`. Name, Rang und Begründung eines
+Hofs stehen auch in seiner Zeichnung. Ein Test schlägt an, wenn sich nur eine der beiden Stellen ändert.
 
 Teilen sich mehrere Häuser eine Begründung, steht sie einmal da: `rank: &bauer` beim ersten, `rank: *bauer` bei den
 übrigen.

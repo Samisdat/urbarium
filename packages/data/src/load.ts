@@ -110,7 +110,7 @@ export interface Dataset {
     deliveries: Delivery[];
     /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
     crafts: Craft[];
-    /** The houses of every settlement, for now only of those without a scene (ADR 0054). */
+    /** The houses of every settlement (ADR 0054). */
     settlements: Settlement[];
     /** Animals, money and days of every kind of house (step 20). */
     means: Means[];

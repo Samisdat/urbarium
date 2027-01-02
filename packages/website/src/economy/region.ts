@@ -24,11 +24,9 @@ interface Known {
 
 /** The economy of all villages at once, because each one depends on its neighbours (ADR 0052). */
 export function regionOf({ scenes, villages, settlements, places, records }: Known) {
-    // With both, a village would count twice until its houses move out of the scene (ADR 0054).
-    const twice = settlements.find(({ id }) => scenes.some(scene => scene.id === id));
-    if (twice !== undefined) throw new Error(`settlements/${twice.id}: das Dorf steht schon in scenes`);
     const sketches = settlements
-        .filter(({ stage }) => stage === 2)
+        // Where a scene exists, its drawn fields count.
+        .filter(({ id, stage }) => stage >= 2 && !scenes.some(scene => scene.id === id))
         .map(settlement => {
             const place = places.find(({ id }) => id === settlement.place);
             if (place === undefined) throw new Error(`settlements/${settlement.id}: der Ort hat keine Lage`);
