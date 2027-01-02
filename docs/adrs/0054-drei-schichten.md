@@ -1,6 +1,6 @@
 # ADR 0054: Drei Schichten, und die Quellen stehen außen
 
-Datum: 2027-01-02 · Status: Vorgeschlagen
+Datum: 2027-01-02 · Status: Akzeptiert
 
 ## Kontext
 
@@ -87,16 +87,28 @@ houses:
 | Schicht | Ordner |
 | --- | --- |
 | 1 | `sources`, `trade`, `houses`, dazu die Nennungen mit Abgaben und Diensten in `places`, `findings`, `people`, `families` und `roads` |
-| 2 | `settlements`, `residents`, `scenes`, `projections`, `rules`, `means`, `crafts`, `deliveries`, `purses`, `model`, `characters`, `fixes` |
-| 3 | `estimates`, `furlongs`, `grounds`, berechnete Bäche, Kacheln, Bilder, Wirtschaft und Statistik |
+| 2 | `settlements`, `residents`, `scenes`, `projections`, `rules`, `means`, `crafts`, `deliveries`, `purses`, `model`, `characters`, `fixes`, `furlongs`, `grounds`, dazu nachgezeichnete Linien |
+| 3 | `estimates`, berechnete Bäche, Kacheln, Bilder, Wirtschaft und Statistik |
 | keine | `blog`, `methods`, `almanac`: Texte über die Karte |
 
-**In diesen fünf Ordnern entscheidet der Abschnitt.** „Nennung“ ist Schicht 1, „Lage“ und „Einwohner“ sind Schicht 2. Die Dateien bleiben, wo sie sind: solarsteinn hängt seine Urteile an Pfad und Text, und ein
-Umzug machte alle geprüften Abschnitte wieder ungeprüft.
+**In diesen fünf Ordnern entscheidet der Abschnitt.** „Nennung“ ist Schicht 1, „Lage“ und „Einwohner“ sind Schicht 2.
+Die Dateien bleiben, wo sie sind: solarsteinn hängt seine Urteile an Pfad und Text, und ein Umzug machte alle geprüften Abschnitte wieder ungeprüft.
+
+**Felder, Wald und Wiesen werden festgehalten wie ein Wurf.** Ein Skript zeichnet sie einmal, danach gehören sie zu
+Schicht 2, auch der Zaun am Korn in `scenes`. So erkennen Besucher die Karte wieder (ADR 0038). Neu gerechnet wird nur
+auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
+
+**Vier Grenzfälle:**
+
+- **Nachgezeichnete Linien** wie der Rhein sind Annahmen. Die Karte der Forschung ist die Quelle, der Strich ist von uns.
+- **Die Lage** ist Schicht 2, wird aber weiter in solarsteinn geprüft wie eine Nennung.
+- **Abgaben und Dienste** stehen im Kopf der Datei und gehören trotzdem zu Schicht 1.
+- **Bewohner** nennen ihre Herkunft einmal je Datei, nicht bei jedem einzeln.
 
 ### Gates
 
-1. Ein PR, der eine bestehende Nennung ändert oder löscht, wird rot, außer bei einem Lesefehler mit Grund.
+1. Ein PR, der eine bestehende Nennung, Abgabe oder einen Dienst ändert oder löscht, wird rot, außer bei einem
+   Lesefehler mit Grund. Den gibt Bastian mit dem Label `lesefehler` frei, kein Agent setzt es selbst.
 2. Eine Angabe in `settlements` ohne `basis` oder mit totem Verweis bricht den Build ab.
 3. Ein Widerspruch zu einem Feld aus Schicht 1 bricht den Build ab.
 4. Was in Schicht 3 eingecheckt ist, muss beim Nachrechnen gleich herauskommen.
@@ -119,12 +131,8 @@ Umzug machte alle geprüften Abschnitte wieder ungeprüft.
 1. Gate für Schicht 1. Es braucht keinen Umbau und schützt sofort.
 2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller.
 3. Prüfung auf Widersprüche, zuerst Grundherr und Abgaben.
+4. Die Skripte für Felder und Wald lassen stehen, was schon gezeichnet ist.
 
 ## Offen
 
-- **Linien:** Der Rhein ist nach Karten der Forschung nachgezeichnet. Ist das Aussage oder Annahme? Vorschlag: Annahme
-- **Lage:** Sie ist Schicht 2, wird aber in solarsteinn geprüft wie eine Nennung. Vorschlag: so lassen
-- **Felder und Wald:** Sie gelten hier als berechnet. Sollen Besucher sie wiedererkennen, müssten sie wie ein Wurf
-  festgehalten werden (ADR 0038). Der Zaun am Korn in `scenes` kommt aus demselben Skript
-- **Abgaben:** Sie stehen im Kopf der Datei, nicht in der Nennung. Das Gate muss beide Stellen vergleichen
-- **Bewohner:** Ob `basis: wurf` bei jedem einzeln steht oder einmal je Datei. Vorschlag: einmal
+- Was mit festgehaltenen Feldern geschieht, wenn ein neuer Hof Land in ihrer Nähe braucht
