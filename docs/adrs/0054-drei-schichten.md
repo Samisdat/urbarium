@@ -140,7 +140,7 @@ auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
 
 ## Nachtrag: Güter, Tätigkeiten und Ströme
 
-Datum: 2027-01-02 · Status: Vorgeschlagen
+Datum: 2027-01-02 · Status: Akzeptiert
 
 ### Anlass
 
@@ -220,8 +220,8 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 3. Vieh mit Fleisch, Milch, Wolle und Heu
 4. Kalk, Honig, Wachs, Garten und Obst
 
-### Offen
+### Grenzen für den Anfang
 
-- Wie groß der Unterschied zwischen Anfangs- und Endbestand sein darf. Heute gelten 40 % des Jahresbedarfs für Korn
-- Ob nach Monaten gerechnet wird oder nach Jahren. Vorschlag: Arbeit nach Monaten, alles andere nach Jahren
-- Wo „außen“ liegt: eine Stadt, ein Markt oder nur ein Rest. Vorschlag: zuerst nur ein Rest je Gut
+- **Überschuss:** höchstens 40 % des Jahresbedarfs, wie bisher, und nur für Korn.
+- **Zeitraum:** Arbeit wird nach Monaten gerechnet, alles andere nach Jahren.
+- **„Außen“** ist zuerst nur ein Rest je Gut. Märkte und Städte kommen später.
