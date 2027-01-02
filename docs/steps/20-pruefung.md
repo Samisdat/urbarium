@@ -360,8 +360,16 @@ darüber galt für fünf Orte.
 **Nachtrag vom 2.1.2027:** Mit der zweiten Mühle in Neviges ([ADR 0052](../adrs/0052-nachbarschaft.md)) und fünf statt
 sechs Menschen je Kötterfamilie ([ADR 0039](../adrs/0039-bewohner.md)) bleiben in Düssel 4,2 t, in Sonnborn 2,9, in
 Neviges 2,8, in Hetterscheidt 2,7, in Schöller 1,6, in Rützkausen 1,5 und in Wülfrath 1,2 t. Die vier Kötter in Düssel
-brauchen noch rund 375 Tage Lohnarbeit statt 600. Dafür fehlen jetzt dem großen Hof an der Westgasse 49 Tage, weil er
-weniger Tagelöhner bekommt. Im Modell stellt ein Hof nur so viele ein, wie die Kötter Lohn brauchen.
+brauchen noch rund 375 Tage Lohnarbeit statt 600.
+
+**Ist das übrige Korn zu viel?** Mit den Helfern (ADR 0052) bleiben in Düssel 3,8 t und auf allen 14 Orten zusammen
+17,8 t. Das klingt nach viel, ist aber der Vorrat für ein schlechtes Jahr:
+
+- Die Höfe der Grundherren und die großen Bauern behalten höchstens gut ein Viertel ihres Jahresbedarfs, ein Bauer
+  höchstens ein Sechstel.
+- Nach einer schlechten Ernte ist es weg. Dann fehlen dem Hof zu Düssel 1,7 t, einem großen Bauern 0,4 t.
+- Ausreißer sind die beiden Müller in Düssel und Neviges. Sie behalten je 0,65 t, fast die Hälfte ihres Jahresbedarfs,
+  und auch nach einer schlechten Ernte noch 0,5 t.
 
 ## Probe von Hand: Gewerke und Tagelohn
 

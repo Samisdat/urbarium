@@ -17,6 +17,14 @@ export interface World extends Pick<Scene, 'parts' | 'furlongs' | 'homes' | 'man
     orders?: readonly { trade: Craft['trade']; tonnes: number }[];
     /** Tonnes of wages that go to cottagers of neighbours and that come from there, by the grains of one seed. */
     abroad?: Readonly<Record<number, { paid: number; earned: number }>>;
+    /** Tonnes for cottagers with days to spare, where hands are missing, by the grains of one seed and by house. */
+    help?: Readonly<Record<number, Readonly<Record<string, Help>>>>;
+}
+
+/** What a house pays for more hands or gets for its own, in the village and with neighbours. */
+export interface Help {
+    paid: { here: number; abroad: number };
+    earned: { here: number; abroad: number };
 }
 
 interface Pay {
@@ -94,6 +102,9 @@ export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
         }),
     }));
 }
+
+const NO_HELP: Help = { paid: { here: 0, abroad: 0 }, earned: { here: 0, abroad: 0 } };
+export const helpAt = ({ help }: World, grains: number, id: string): Help => help?.[grains]?.[id] ?? NO_HELP;
 
 /** Days a year that somebody has to spend on his craft, more if more people come. */
 export function craftDaysOf(world: World, craft: Craft): number {
@@ -180,6 +191,8 @@ export function worksOf(
     const { cottages, needed, open } = labourOf(world, deliveries, crafts);
     const lines = sharesOf(world, crafts).map(({ id, paid, earned }): [string, string[]] => {
         const work = cottages.find(cottage => cottage.id === id);
+        const help = helpAt(world, MIDDLING, id);
+        const [hires, helps] = [help.paid, help.earned].map(({ here, abroad }) => days((here + abroad) / WAGE));
         return [
             id,
             [
@@ -201,6 +214,8 @@ export function worksOf(
                               : [`Bei Nachbarn arbeitet er rund ${days(work.abroad)} Tage. Angenommen.`]),
                           ...(work.open < 5 ? [] : [`Arbeitgeber offen für rund ${days(work.open)} Tage.`]),
                       ]),
+                ...(helps ? [`Hilft dazu rund ${helps} Tage für Korn, wo Hände fehlen. Gerechnet.`] : []),
+                ...(hires ? [`Bezahlt rund ${hires} Tage Hilfe, weil eigene Hände fehlen. Gerechnet.`] : []),
             ],
         ];
     });

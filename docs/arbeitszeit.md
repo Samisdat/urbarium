@@ -60,7 +60,8 @@ Ein Hof mit sechs Menschen, davon drei Kinder.
 **Die Kötter** hatten zuerst sechs Menschen und nur 62 Tage für Kleidung, weniger als die Hälfte des Nötigsten. Bastian
 hat am 2.1.2027 entschieden, sie auf fünf zu verkleinern ([ADR 0039](adrs/0039-bewohner.md)). Sie brauchen jetzt weniger
 Korn und rund 60 Tage weniger Lohnarbeit, und das reicht für den Stoff. Ihre Werte sind aus denen des Bauern auf fünf
-Menschen heruntergerechnet. Bei wenigen mit Handwerk fehlen noch 13 bis 34 Tage.
+Menschen heruntergerechnet. Wer noch Tage frei hat, hilft
+gegen Korn aus, wo Hände fehlen ([ADR 0052](adrs/0052-nachbarschaft.md)). Nur dem Hirten in Neviges fehlen noch 13 Tage.
 
 ## Wie sicher ist das?
 

@@ -1,3 +1,4 @@
+import { helpersOf } from './helpers.ts';
 import { ledgerOf } from './ledger.ts';
 import { connect } from './neighbours.ts';
 import { sketchOf } from './outline.ts';
@@ -36,10 +37,22 @@ export function regionOf({ scenes, villages, profiles, places, records }: Known)
         records
     );
     const found = <T extends { id: string }>(list: readonly T[], id: string) => list.find(entry => entry.id === id);
-    const all = settled.map(({ id, scene, links }) => {
+    const withLedger = (village: (typeof settled)[number]) => {
+        const { id, scene, links } = village;
         const outline = found(sketches, id)?.outline;
-        const village = found(villages, id);
-        return { id, scene, ledger: ledgerOf(scene, records, { village, links, ...(outline && { outline }) }) };
+        const about = { village: found(villages, id), links, ...(outline && { outline }) };
+        return { ...village, ledger: ledgerOf(scene, records, about) };
+    };
+    // Only the finished books say who still lacks hands, so they are written twice.
+    const first = settled.map(withLedger);
+    const helpers = helpersOf(first);
+    const all = settled.map(village => {
+        const { help, links } = found(helpers, village.id) ?? {};
+        return withLedger({
+            ...village,
+            scene: { ...village.scene, ...(help && { help }) },
+            links: [...village.links, ...(links ?? [])],
+        });
     });
     const byName = (a: Outlined, b: Outlined) => a.ledger.village.localeCompare(b.ledger.village, 'de');
     return {

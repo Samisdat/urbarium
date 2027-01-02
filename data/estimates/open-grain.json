@@ -1,22 +1,10 @@
 {
   "duessel": {
-    "hof-nordwest": {
-      "days": 49
-    },
     "hof-duesselaue": {
       "tonnes": 0.11
     },
-    "pfarrhof": {
-      "days": 11
-    },
     "haus-duessel": {
       "tonnes": 0.35
-    },
-    "kotten-bach": {
-      "days": 29
-    },
-    "kotten-sued": {
-      "days": 34
     }
   },
   "schoeller": {},
@@ -49,17 +37,8 @@
     }
   },
   "neviges": {
-    "neviges-grosser-bauer-1": {
-      "days": 22
-    },
-    "neviges-pfarrhof-1": {
-      "days": 5
-    },
     "neviges-koetter-2": {
       "days": 13
-    },
-    "neviges-koetter-3": {
-      "days": 33
     }
   },
   "rehfuss": {
@@ -79,9 +58,6 @@
   "sonnborn": {
     "sonnborn-fronhof-1": {
       "pence": 24
-    },
-    "sonnborn-pfarrhof-1": {
-      "days": 10
     }
   },
   "wuelfrath": {}

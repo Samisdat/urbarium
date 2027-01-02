@@ -20,7 +20,7 @@ const DETOUR = 1.25;
 const METRES_A_MINUTE = 4000 / 60;
 /** Minutes one way: with a sack to the mill or with a horse to the smith, and every morning to work. */
 const TO_CRAFT = 120;
-const TO_WORK = 60;
+export const TO_WORK = 60;
 
 export const minutesBetween = ([x, y]: Position, [east, north]: Position) =>
     (Math.hypot(x - east, y - north) * DETOUR) / METRES_A_MINUTE;

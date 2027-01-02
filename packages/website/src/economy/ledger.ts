@@ -2,7 +2,7 @@ import { harvestIn, PERSON, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
 import { LIVESTOCK } from '@urbarium/scene';
 
 import { nameOf } from '../scene/labels.ts';
-import { barnOf, craftDaysOf, horsesOf, labourOf, peopleOf, rankOf, sharesOf, total } from '../scene/labour.ts';
+import { barnOf, craftDaysOf, helpAt, horsesOf, labourOf, peopleOf, rankOf, sharesOf, total } from '../scene/labour.ts';
 import { balancesOf } from '../scene/supply.ts';
 import { forHarvests, grainNamed, RESERVE, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
 import { throughManor } from './estate.ts';
@@ -70,10 +70,11 @@ function grainsOf(scene: Hamlet, { deliveries, crafts }: Records, grains: number
     const sharesAt = (id: string) => shares.find(share => share.id === id) ?? { paid: [], earned: [] };
     const wageAt = (id: string) => {
         const { tonnes, abroad } = wages.find(wage => wage.id === id) ?? { tonnes: 0, abroad: 0 };
-        return tonnes + abroad;
+        const { paid } = helpAt(scene, grains, id);
+        return tonnes + abroad + paid.here + paid.abroad;
     };
     const earnedAt = (id: string, where: 'here' | 'abroad') =>
-        (cottages.find(cottage => cottage.id === id)?.[where] ?? 0) * WAGE;
+        (cottages.find(cottage => cottage.id === id)?.[where] ?? 0) * WAGE + helpAt(scene, grains, id).earned[where];
     const barn = barnOf(scene, deliveries, grains);
     const flows = new Map(
         balancesOf(scene, deliveries, grains).map(({ id, place, family, hectares, needed }) => {

@@ -52,3 +52,15 @@ falsch, sobald der nächste Hof dazukommt.
   brauchen sie knapp zwei Stunden.
 - **Ohne Herrenhof geht die Pacht an einen offenen Grundherrn.** Vorher verschwand sie aus der Rechnung, was nicht
   auffiel, weil jede Mühle einen Herrenhof neben sich hatte.
+
+## Nachtrag vom 2.1.2027: Wer Hände braucht, stellt ein
+
+Bisher stellte ein Hof nur so viele Tagelöhner ein, wie die Kötter zum Sattwerden brauchten. Dem großen Hof in Düssel
+fehlten deshalb 49 Tage, während Kötter noch Tage frei hatten.
+
+- **Eine zweite Runde nach dem Tagelohn:** Fehlen einem Haus Hände und hat es Korn übrig, nimmt es Kötter mit freien
+  Tagen. Erst aus dem eigenen Dorf, dann bis zu einer Stunde weit. Der Lohn ist derselbe, 5 kg Korn am Tag.
+- **Auch ein Müller oder Schmied darf einstellen,** wenn er Korn übrig hat. Ritter nicht, sie leben von Silber.
+- **Niemand bezahlt mit Korn, das er selbst braucht.** Nach einer schlechten Ernte hilft deshalb fast niemand aus.
+- **Die Kötter geben dafür alle freien Tage her.** Das ist angenommen und eher zu viel.
+- **Ergebnis im mittleren Jahr:** Nur dem Hirten in Neviges fehlen noch 13 Tage. Er hat kein Korn, um Hilfe zu bezahlen.
