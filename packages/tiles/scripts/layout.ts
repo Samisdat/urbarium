@@ -4,27 +4,17 @@ import { isLine } from '@urbarium/scene';
 import { loadFurlongs, loadParts } from '@urbarium/scene/load';
 import sharp from 'sharp';
 
+import { closesOf, share } from '../src/farmsteads/closes.ts';
 import { AREA, loadCorner } from '../src/farmsteads/corner.ts';
 import { drawLayout } from '../src/farmsteads/drawing.ts';
-import {
-    bands,
-    blockFor,
-    fieldsOf,
-    hectaresOf,
-    isBeside,
-    joined,
-    reachOf,
-    settle,
-    yardOf,
-} from '../src/farmsteads/layout.ts';
+import { bands, groundOf, hectaresOf, isBeside, joined, reachOf, settle, yardOf } from '../src/farmsteads/layout.ts';
 import { connect } from '../src/farmsteads/paths.ts';
 import { placeFarms } from '../src/farmsteads/place.ts';
 import { DATA_DIR } from '../src/fingerprint.ts';
-import { inside } from '../src/geometry.ts';
+import { divide } from '../src/furlongs/split.ts';
 import { sampler } from '../src/landuse.ts';
 
 import type { Home } from '../src/farmsteads/layout.ts';
-import type { Bundle } from '../src/furlongs/split.ts';
 import type { Point } from '@urbarium/grid';
 import type { Position, Thing } from '@urbarium/scene';
 
@@ -111,44 +101,35 @@ const taken = [
     ...homes.map(yardOf),
     ...old.map(({ corners }) => corners),
 ];
-/** What the corners and verges eat up has to be claimed on top, step by step. */
-const MORE = [1, 1.15, 1.3, 1.5, 1.75, 2] as const;
-const holders: (string | undefined)[] = owners.map(owner => {
-    const resident = owner === undefined ? undefined : residents[owner];
-    // Villages keep what they have, the single farms choose anew.
-    return resident !== undefined && !homes.some(({ id }) => id === resident.id) ? resident.id : undefined;
+/** Hectares of one close. Big farms hedge in bigger ones. */
+const CLOSE: Record<Home['rank'], number> = { koetter: 1.1, bauer: 2.1, 'grosser-bauer': 3 };
+const claims = homes.map(({ id, rank, at: { x, y } }) => ({
+    x,
+    y,
+    hectares: residents.find(resident => resident.id === id)?.hectares ?? 0,
+    close: CLOSE[rank],
+}));
+const ground = groundOf({ plots, cell: land.cell });
+const closes = closesOf(ground.land, [...taken, ...ground.holes], claims, ring => slope(ring).angle);
+const bundlesOf = new Map(closes.map(close => [close, divide(close.ring, slope)] as const));
+const shares = share(closes, claims, close => hectaresOf(bundlesOf.get(close) ?? []));
+const walks = shares.map((own, index) => {
+    const { x = 0, y = 0 } = claims[index] ?? {};
+    return Math.max(
+        0,
+        ...own.map(({ ring }) => Math.min(...ring.map(corner => Math.hypot(corner[0] - x, corner[1] - y))))
+    );
 });
-const isUsable = plots.map(
-    plot =>
-        !old.some(({ corners }) => inside(plot, toPoints(corners))) &&
-        !isBeside(plot, brooks, MEADOW + 10) &&
-        !isBeside(
-            plot,
-            homes.map(home => [home.at]),
-            26
-        )
+process.stdout.write(
+    `Vom Haus zum Rand des fernsten Felds: im Mittel ${Math.round(walks.reduce((a, b) => a + b, 0) / walks.length)} m, höchstens ${Math.round(Math.max(...walks))} m (${homes[walks.indexOf(Math.max(...walks))]?.name})\n`
 );
-const fields = homes.map(home => {
-    const wanted = residents.find(({ id }) => id === home.id)?.hectares ?? 0;
-    let best = { bundles: [] as Bundle[], block: [] as number[] };
-    for (const more of MORE) {
-        const block = blockFor(
-            home.at,
-            wanted * more,
-            plots,
-            index => isUsable[index] === true && holders[index] === undefined
-        );
-        const own = block.flatMap(index => plots[index] ?? []);
-        const bundles = fieldsOf({ plots: own, cell: land.cell }, taken, slope);
-        if (hectaresOf(bundles) > hectaresOf(best.bundles)) best = { bundles, block };
-        if (hectaresOf(best.bundles) >= wanted * 0.95) break;
-    }
-    for (const index of best.block) holders[index] = home.id;
-    return { home, bundles: best.bundles };
-});
+const fields = homes.map((home, index) => ({
+    home,
+    closes: (shares[index] ?? []).map(close => bundlesOf.get(close) ?? []),
+}));
 
 for (const rank of ['grosser-bauer', 'bauer', 'koetter'] as const) {
-    const all = fields.filter(({ home }) => home.rank === rank).map(({ bundles }) => hectaresOf(bundles));
+    const all = fields.filter(({ home }) => home.rank === rank).map(({ closes: own }) => hectaresOf(own.flat()));
     const mean = all.reduce((sum, hectares) => sum + hectares, 0) / all.length;
     process.stdout.write(
         `${rank}: ${all.length} Höfe, im Mittel ${mean.toFixed(1)} ha Streifen, mindestens ${Math.min(...all).toFixed(1)}\n`

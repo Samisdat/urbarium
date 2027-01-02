@@ -24,7 +24,8 @@ interface Layout {
     ways: readonly (readonly Point[])[];
     /** Fields that the map has already. */
     old: readonly Bundle[];
-    fields: readonly { home: Home; bundles: readonly Bundle[] }[];
+    /** One crop stands on a close, whatever the number of bundles in it. */
+    fields: readonly { home: Home; closes: readonly (readonly Bundle[])[] }[];
     things: readonly Thing[];
 }
 
@@ -92,13 +93,15 @@ export function drawLayout({ area, scale, cells, cell, brooks, roads, ways, old,
                 return `<rect x="${left}" y="${top}" width="${size}" height="${size}" fill="${USES[use ?? '']}"/>`;
             }),
         ...old.map(bundle => shape(bundle.corners, 'fill="#d9d3c4" stroke="#8a8271" stroke-width="1"') + balks(bundle)),
-        ...fields.flatMap(({ bundles }) =>
-            bundles.map(
-                (bundle, index) =>
-                    shape(
-                        bundle.corners,
-                        `fill="${CROPS[index % 3]}" stroke="#7d6a3a" stroke-width="${isNear ? 2 : 1}"`
-                    ) + balks(bundle)
+        ...fields.flatMap(({ closes }) =>
+            closes.flatMap((bundles, index) =>
+                bundles.map(
+                    bundle =>
+                        shape(
+                            bundle.corners,
+                            `fill="${CROPS[index % 3]}" stroke="#7d6a3a" stroke-width="${isNear ? 2 : 1}"`
+                        ) + balks(bundle)
+                )
             )
         ),
         ...brooks.map(brook => line(brook, `stroke="#5f93b8" stroke-width="${Math.max(2.5, 2 * scale)}"`)),

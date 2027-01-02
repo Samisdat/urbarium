@@ -3,14 +3,12 @@ import { drawFarm } from '@urbarium/scene/load';
 import { blur2 } from 'd3-array';
 import { contours } from 'd3-contour';
 
-import { bandsOf, without } from '../furlongs/ground.ts';
+import { bandsOf } from '../furlongs/ground.ts';
 import { calm } from '../furlongs/outline.ts';
-import { divide } from '../furlongs/split.ts';
 import { toLines } from '../geometry.ts';
 
 import type { Bundle } from '../furlongs/split.ts';
 import type { Path } from './paths.ts';
-import type { Plot } from './place.ts';
 import type { Point } from '@urbarium/grid';
 import type { Part, Position, Rank, Thing } from '@urbarium/scene';
 
@@ -115,14 +113,13 @@ export function joined(way: readonly Point[], lines: readonly (readonly Point[])
 }
 
 interface Cells {
-    /** Middle of every plot that belongs to one farm. */
+    /** Middle of every plot that could be ploughed. */
     plots: readonly Point[];
     cell: number;
 }
 
-/** The land of one farm as pieces with straight edges. */
-function groundOf({ plots, cell }: Cells): Ring[] {
-    if (plots.length === 0) return [];
+/** Land as pieces with straight edges, and the woods and steep slopes that lie inside of them. */
+export function groundOf({ plots, cell }: Cells): { land: Ring[]; holes: Ring[] } {
     const [xs, ys] = [plots.map(({ x }) => x), plots.map(({ y }) => y)];
     const [west, north] = [Math.min(...xs) - 2.5 * cell, Math.max(...ys) + 2.5 * cell];
     const columns = Math.round((Math.max(...xs) - west) / cell + 2.5);
@@ -131,60 +128,19 @@ function groundOf({ plots, cell }: Cells): Ring[] {
     for (const { x, y } of plots) mask[Math.floor((north - y) / cell) * columns + Math.floor((x - west) / cell)] = 1;
     blur2({ data: mask, width: columns, height: rows }, 0.5);
     const [outline] = contours().size([columns, rows]).thresholds([0.5])(mask);
-    return (outline?.coordinates ?? []).flatMap(([outer]) => {
-        const ring = (outer ?? []).map(([x = 0, y = 0]): Position => [west + x * cell, north - y * cell]);
-        const corners = calm(ring, 20);
+    const straight = (line: readonly (readonly number[])[]): Ring[] => {
+        const corners = calm(
+            line.map(([x = 0, y = 0]): Position => [west + x * cell, north - y * cell]),
+            20
+        );
         return corners.length < 3 ? [] : [corners];
-    });
+    };
+    const pieces = outline?.coordinates ?? [];
+    return {
+        land: pieces.flatMap(([outer]) => straight(outer ?? [])),
+        holes: pieces.flatMap(([, ...inner]) => inner.flatMap(straight)),
+    };
 }
-
-/** Metres from the house to the middle of its land, at most. */
-const REACH = 600;
-
-/**
- * One compact block of free plots close to the house. Scattered bits would cost hedges and turning, so a round block a
- * little further away is better than a ragged one next door.
- */
-export function blockFor(
-    home: Point,
-    hectares: number,
-    plots: readonly Plot[],
-    isFree: (index: number) => boolean
-): number[] {
-    const count = Math.round(hectares / (plots[0]?.hectares ?? 1));
-    const ideal = Math.sqrt((hectares * 10_000) / Math.PI);
-    const free = plots.flatMap((plot, index) =>
-        isFree(index) && Math.hypot(plot.x - home.x, plot.y - home.y) < REACH + 2 * ideal ? [{ plot, index }] : []
-    );
-    let best = { score: Infinity, block: [] as number[] };
-    for (const { plot: middle } of free) {
-        const away = Math.hypot(middle.x - home.x, middle.y - home.y);
-        if (away > REACH || away >= best.score) continue;
-        const near = free
-            .map(({ plot, index }) => ({ index, plot, far: Math.hypot(plot.x - middle.x, plot.y - middle.y) }))
-            .toSorted((a, b) => a.far - b.far || a.index - b.index)
-            .slice(0, count);
-        if (near.length < count) continue;
-        const ragged = Math.max(0, (near.at(-1)?.far ?? 0) - ideal);
-        const poor = near.reduce((sum, { plot }) => sum + plot.effort, 0) / count;
-        const score = away + 3 * ragged + 150 * poor;
-        if (score < best.score) best = { score, block: near.map(({ index }) => index) };
-    }
-    return best.block;
-}
-
-/** Bundles of strips on the land of one farm, around everything that is in the way. */
-export const fieldsOf = (cells: Cells, taken: readonly Ring[], slope: Parameters<typeof divide>[1]): Bundle[] =>
-    groundOf(cells).flatMap(ring => {
-        const xs = ring.map(([x]) => x);
-        const ys = ring.map(([, y]) => y);
-        const isClose = (other: Ring) =>
-            other.some(([x]) => x > Math.min(...xs) - 50) &&
-            other.some(([x]) => x < Math.max(...xs) + 50) &&
-            other.some(([, y]) => y > Math.min(...ys) - 50) &&
-            other.some(([, y]) => y < Math.max(...ys) + 50);
-        return without(ring, taken.filter(isClose)).flatMap(piece => divide(piece, slope));
-    });
 
 export const hectaresOf = (bundles: readonly Bundle[]) =>
     bundles.reduce((sum, { corners }) => sum + areaOf(corners), 0) / 10_000;

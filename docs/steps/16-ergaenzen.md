@@ -66,8 +66,10 @@ Daten steht davon noch nichts.
 - **Wege:** 44 Höfe bekommen zusammen 12,5 km. Der leichteste Weg zählt: Steigung, nasser Boden, Acker und Furten kosten
   mehr. Wer später kommt, mündet in den Weg des Nachbarn, aber nie in dessen Hof.
 - **Hofplätze** kommen aus den Vorlagen der Szene, das Tor zeigt zum Weg.
-- **Felder:** ein zusammenhängender Block je Hof, höchstens 600 m vom Haus bis zur Mitte, im Schnitt 21 ha für große Bauern,
-  10 ha für Bauern und 2 ha für Kötter. Streifen nach den zehn Regeln aus [Schritt 18](18-landnutzung.md).
+- **Felder:** Zwischen Nachbarn liegt eine gerade Grenze, weiter weg vom Haus, wer mehr Land braucht. Das Land dazwischen
+  wird entlang der längsten Kante geteilt, also an Wegen, Bächen, Wald und Grenzen, bis ein Kamp 1,1 bis 3 ha groß ist.
+  Reihum nimmt jeder Hof den nächsten freien. Im Schnitt 20 ha für große Bauern, 10 ha für Bauern und 2 ha für Kötter.
+  Streifen nach den zehn Regeln aus [Schritt 18](18-landnutzung.md).
 - **Ersetzt wird** der Acker außerhalb der Dörfer, der bisher keinem Hof gehört. Die Streifen der Dörfer bleiben.
 - **Mühle:** Der Kotten am Mettmanner Bach ist eine, angenommen und von Bastian am 2. Januar 2027 bestätigt.
 
