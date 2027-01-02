@@ -1,9 +1,10 @@
 {
   "fleisch": {
-    "made": 8709
+    "made": 8110
   },
   "kaese": {
-    "made": 5970
+    "made": 5970,
+    "sold": 2319
   },
   "butter": {
     "made": 786

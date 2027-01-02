@@ -59,7 +59,15 @@
   },
   "kaese": {
     "name": "Käse",
-    "unit": "kg"
+    "unit": "kg",
+    "price": {
+      "amount": 0.25,
+      "why": {
+        "basis": "annahme",
+        "reason": "Pfennige je Kilogramm. In England kosteten 80 Pfund im späten 13. Jahrhundert 40 Pence. Ein Schwein kostete dort 1338 24 bis 36 Pence, bei uns sechs Pfennige. So umgerechnet sind es 0,18 bis 0,28. Mit dem Preis für Schafe käme mindestens das Doppelte heraus. Aus dem Rheinland habe ich keinen Preis gefunden.",
+        "sources": ["dyer-1989"]
+      }
+    }
   },
   "schaf": {
     "name": "Schaf",

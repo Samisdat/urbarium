@@ -1,6 +1,7 @@
 import activities from '../../../data/activities.json' with { type: 'json' };
 import animals from '../../../data/animals.json' with { type: 'json' };
 import customs from '../../../data/customs.json' with { type: 'json' };
+import goods from '../../../data/goods.json' with { type: 'json' };
 import needs from '../../../data/needs.json' with { type: 'json' };
 import ranks from '../../../data/ranks.json' with { type: 'json' };
 
@@ -96,6 +97,8 @@ export type ActivityId = keyof typeof activities;
 /** What every kind of animal gives and eats in kilograms, and its price in pence. */
 export const ANIMALS = animals;
 export type AnimalId = keyof typeof animals;
+/** Pence for a kilogram of cheese. */
+export const CHEESE = goods.kaese.price.amount;
 /** Tonnes of firewood a year for every kind of house (step 18). */
 export const FIREWOOD = {
     koetter: ranks.koetter.wood.tonnes,

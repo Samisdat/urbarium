@@ -2,11 +2,11 @@
 name: Großer Bauer
 house: grosser-bauer
 herd:
-  in: [{ name: "Lämmer", animal: schaf, amount: 6, cause: taetigkeit }, { name: "Kälber", animal: rind, amount: 2, cause: taetigkeit }, { name: "Ferkel", animal: schwein, amount: 6, cause: taetigkeit }]
-  out: [{ name: "Rinder geschlachtet", animal: rind, amount: 2, cause: verbrauch }, { name: "Schweine geschlachtet", animal: schwein, amount: 2, cause: verbrauch }, { name: "Schafe verkauft", animal: schaf, amount: 5, cause: tausch }, { name: "Schweine verkauft", animal: schwein, amount: 4, cause: tausch }, { name: "Schaf als Zins", animal: schaf, amount: 1, cause: pflicht }]
-  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt.", sources: [] }
+  in: [{ name: "Lämmer", animal: schaf, amount: 6, cause: taetigkeit }, { name: "Kälber", animal: rind, amount: 2, cause: taetigkeit }, { name: "Ferkel", animal: schwein, amount: 3.2, cause: taetigkeit }]
+  out: [{ name: "Rinder geschlachtet", animal: rind, amount: 2, cause: verbrauch }, { name: "Schweine geschlachtet", animal: schwein, amount: 2, cause: verbrauch }, { name: "Schafe verkauft", animal: schaf, amount: 5, cause: tausch }, { name: "Schweine verkauft", animal: schwein, amount: 1.2, cause: tausch }, { name: "Schaf als Zins", animal: schaf, amount: 1, cause: pflicht }]
+  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt. Schweine brauchen zweieinhalb Jahre, im Schnitt gehen deshalb nur zwei von fünf im Jahr.", sources: [] }
 money:
-  in: [{ name: "Schafe und Schweine", amount: 64, cause: tausch, sells: vieh }, { name: "Wolle und Butter", amount: 18, cause: tausch }]
+  in: [{ name: "Schafe und Schweine", amount: 47.2, cause: tausch, sells: vieh }, { name: "Wolle und Butter", amount: 18, cause: tausch }]
   out: [{ name: "Zins", amount: 40, cause: pflicht }, { name: "Salz, Eisen, Gesinde", amount: 20, cause: tausch }]
   why: { reason: "Angenommen. Ein Schaf bringt 8 Pfennige und ein Schwein 6, so stehen sie um 1150 in den Listen von Werden. Zins nach Rützkausen um 1150, dort 20 bis 38 Pfennige je Hof. Für Düssel um 1303 ist beides nicht belegt.", sources: [lacomblet-1857-werden] }
 rent: Zins

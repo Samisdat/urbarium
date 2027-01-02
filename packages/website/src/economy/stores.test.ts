@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 
 import { loadDataset } from '@urbarium/data';
+import { ANIMALS } from '@urbarium/data/economy';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
@@ -28,6 +29,23 @@ describe('storesOf', () => {
         expect(of('flachs')?.used).toBeCloseTo(4.32);
         expect(of('heu')?.hectares).toBeCloseTo((1100 + 3 * 900 + 5 * 150) / 1500);
         expect(of('holz')?.hectares).toBeCloseTo(3);
+    });
+
+    it('sells no more cheese than the cows give', () => {
+        expect(of('kaese')).toMatchObject({ made: expect.closeTo(76.38), sold: expect.closeTo(33.6) });
+        for (const book of books) {
+            const { made = 0, sold = 0 } = storesOf(book).find(({ id }) => id === 'kaese') ?? {};
+            expect(sold, book.id).toBeLessThanOrEqual(made);
+        }
+    });
+
+    it('lets pigs grow up before they go', () => {
+        for (const { id, animals, herd } of books) {
+            const gone = herd.out
+                .filter(({ animal }) => animal === 'schwein')
+                .reduce((sum, { amount }) => sum + amount, 0);
+            expect(gone, id).toBeLessThanOrEqual(animals.schwein / ANIMALS.schwein.years + 1e-6);
+        }
     });
 
     it('gives the smith wood for a kiln', () => {
@@ -60,11 +78,12 @@ describe('loadOf', () => {
 it('keeps on record what the villages make and need beside the four accounts', async () => {
     const round = (value: number) => Math.round(value);
     const record = Object.fromEntries(
-        storesIn(books).map(({ id, made, used, hectares }) => [
+        storesIn(books).map(({ id, made, used, sold, hectares }) => [
             id,
             {
                 ...(made !== undefined && { made: round(made) }),
                 ...(used !== undefined && { used: round(used) }),
+                ...(sold !== undefined && { sold: round(sold) }),
                 ...(hectares !== undefined && { hectares: round(hectares) }),
             },
         ])

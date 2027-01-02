@@ -15,7 +15,12 @@ const why = linkSchema.extend({ basis: z.enum(['regel', 'annahme']), accepted: z
 
 const goodsSchema = z.record(
     id,
-    z.strictObject({ name: text, unit: z.enum(['kg', 'Stück', 'Pfennig', 'Tag']), kind: id.optional() })
+    z.strictObject({
+        name: text,
+        unit: z.enum(['kg', 'Stück', 'Pfennig', 'Tag']),
+        kind: id.optional(),
+        price: z.strictObject({ amount, why }).optional(),
+    })
 );
 type Goods = z.infer<typeof goodsSchema>;
 
@@ -96,6 +101,8 @@ const animalsSchema = (goods: Goods) =>
             name: text,
             meat: amount.optional(),
             price: amount.optional(),
+            /** Until it is grown. No more than one in so many can go each year, if the herd is to last. */
+            years: amount.optional(),
             /** The share of the animals that is milked. */
             milking: share.optional(),
             gives: goodsOf(goods).optional(),

@@ -2,9 +2,9 @@
 name: Kötter
 house: koetter
 herd:
-  in: [{ name: "Ferkel", animal: schwein, amount: 1, cause: taetigkeit }, { name: "Küken", animal: huhn, amount: 6, cause: taetigkeit }]
-  out: [{ name: "Schwein geschlachtet", animal: schwein, amount: 1, cause: verbrauch }, { name: "Hühner gegessen", animal: huhn, amount: 5, cause: verbrauch }, { name: "Huhn als Zins", animal: huhn, amount: 1, cause: pflicht }]
-  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt.", sources: [] }
+  in: [{ name: "Ferkel", animal: schwein, amount: 0.4, cause: taetigkeit }, { name: "Küken", animal: huhn, amount: 6, cause: taetigkeit }]
+  out: [{ name: "Schwein geschlachtet", animal: schwein, amount: 0.4, cause: verbrauch }, { name: "Hühner gegessen", animal: huhn, amount: 5, cause: verbrauch }, { name: "Huhn als Zins", animal: huhn, amount: 1, cause: pflicht }]
+  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt. Schweine brauchen zweieinhalb Jahre, im Schnitt gehen deshalb nur zwei von fünf im Jahr.", sources: [] }
 money:
   in: [{ name: "Eier und Hühner", amount: 4, cause: tausch }, { name: "Lohn in Pfennigen", amount: 4, cause: tausch }]
   out: [{ name: "Zins", amount: 6, cause: pflicht }, { name: "Salz", amount: 2, cause: tausch }]

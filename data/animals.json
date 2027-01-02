@@ -20,9 +20,10 @@
     "name": "Schwein",
     "meat": 37,
     "price": 6,
+    "years": 2.5,
     "why": {
       "basis": "annahme",
-      "reason": "35 bis 40 kg Schlachtgewicht. Sechs Pfennige um 1150 in den Listen von Werden. Im Winter frisst es Reste und was der Wald hergibt.",
+      "reason": "35 bis 40 kg Schlachtgewicht, ausgewachsen nach zwei bis drei Jahren. Sechs Pfennige um 1150 in den Listen von Werden. Im Winter frisst es Reste und was der Wald hergibt.",
       "sources": ["zuechtungskunde-schwein", "lacomblet-1857-werden"]
     }
   },

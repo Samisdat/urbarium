@@ -25,6 +25,8 @@ export interface Entry {
     cause?: Cause | undefined;
     /** Only in the account of the herd. */
     animal?: AnimalId | undefined;
+    /** Only in the account of the money, for goods that the house makes itself. */
+    sells?: 'vieh' | 'kaese' | undefined;
     /** What it consists of, as far as that is known. */
     parts?: readonly (Entry & { activity: ActivityId })[] | undefined;
 }

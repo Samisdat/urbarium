@@ -399,15 +399,16 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 
 | Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
 | --- | --- | --- | --- |
-| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 409 |
-| Bauer | 6 | 29 und 29 Pfennige | 875, davon 852 |
-| Großer Bauer | 14 | 82 und 60 Pfennige | 1125, davon 1258 |
-| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3170 |
-| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 910 |
+| Kötter | 0,4 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 409 |
+| Bauer | 4,6 | 29 und 29 Pfennige | 875, davon 852 |
+| Großer Bauer | 11,2 | 65 und 60 Pfennige | 1125, davon 1258 |
+| Hof des Grundherrn | 37 | 170 und 170 Pfennige | 3125, davon 3170 |
+| Pfarrhof | 4,6 | 84 und 84 Pfennige | 875, davon 910 |
 | Ritter | keine | siehe unten | 750, davon 714 |
 
 - **Alles hier ist angenommen.** Gestützt sind nur zwei Preise und die Höhe des Zinses, beide um 1150 und
   aus den Listen von Werden: ein Schaf für acht, ein Schwein für sechs Pfennige.
+  Der Preis für Käse ist aus England übertragen, [siehe unten](#weniger-schweine-mehr-käse).
 - **Mehr Tage als Hände** haben großer Bauer, Pfarrhof und der Hof des Grundherrn. Den Rest machen Tagelöhner.
 - **Geprüft wird, dass es aufgeht:** Kein Haushalt gibt mehr Tiere, Geld oder Tage weg, als er hat.
 - **Wer den Zins bekam, ist offen.** Für das Dorf Düssel ist kein Grundherr belegt.
@@ -420,8 +421,8 @@ Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die 
 
 | Gut | Ergebnis | Urteil |
 | --- | --- | --- |
-| Fleisch | 8,7 t, rund 17 kg je Mensch im Jahr | reicht |
-| Käse und Butter | 6,0 und 0,8 t | eher zu hoch, die Husbandry nennt Sollwerte |
+| Fleisch | 8,1 t, rund 16 kg je Mensch im Jahr | reicht |
+| Käse und Butter | 6,0 und 0,8 t, davon 2,3 t Käse verkauft | eher zu hoch, die Husbandry nennt Sollwerte |
 | Wolle | 417 kg geschoren, 377 kg gebraucht | geht auf, wenn die Hälfte der Kleidung aus Leinen ist |
 | Flachs | 377 kg von 1,3 ha, rund 150 m² je Haushalt | passt in den Garten |
 | Heu | 417 t von 278 ha Wiese, 3,3 ha je Haushalt | knapp: Auf dem Blatt sind 15 % Wiese angenommen, das sind 3,5 ha je Haushalt |
@@ -430,7 +431,7 @@ Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die 
 - **Zwei Fehler sind behoben.** Der große Bauer verkaufte neun Tiere und bekam Geld für sechs. Der Fronhof verkaufte 28 und
   bekam Geld für 18. Jetzt geht jede Tierart für sich auf, und der Erlös muss zum Preis passen.
 - **Was der Fronhof nicht isst und nicht verkauft,** geht an seinen Herrn: 13 Schafe und vier Schweine im Jahr. Angenommen.
-- **Dem großen Bauern bleiben 22 Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
+- **Dem großen Bauern bleiben fünf Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
 - **Flachs ist für unsere Höfe um 1303 nicht belegt, sondern angenommen.** Davor und danach ist er in der weiteren Gegend
   genannt, siehe unten. Der Anteil von Leinen, der Ertrag und die Arbeit sind ebenfalls angenommen. Nur aus Wolle hätten die
   Schafe 55 % der Kleidung gedeckt.
@@ -477,11 +478,11 @@ maschinelle Zusammenfassung), in Großvieh je 100 Acres gesätes Land und mit Sl
 | Besteuerte Haushalte in Suffolk, 1283 | 0,9 | 3,4 | 11,5 | **1,2** |
 | Besteuerte Haushalte in sechs anderen Grafschaften, um 1290 bis 1330 | – | 1 bis 2 | etwa 5 | – |
 
-**Falsch ist, wie schnell die Schweine nachwachsen.** Ausgewachsen waren sie erst nach zwei bis drei Jahren
+**Falsch war, wie schnell die Schweine nachwachsen.** Ausgewachsen waren sie erst nach zwei bis drei Jahren
 ([Almanach](../../data/almanac/schweine.md)). Bei gleichbleibendem Bestand können also im Jahr nur etwa zwei von fünf
-geschlachtet oder verkauft werden. Das Modell rechnet mit drei von vier:
+geschlachtet oder verkauft werden. Das Modell rechnete mit drei von vier:
 
-| Schweine im Jahr | Bestand | heute | möglich |
+| Schweine im Jahr | Bestand | vorher | jetzt |
 | --- | --- | --- | --- |
 | Kötter | 1 | 1 | 0,4 |
 | Bauer, Pfarrer | 4 | 3 | 1,6 |
@@ -489,10 +490,33 @@ geschlachtet oder verkauft werden. Das Modell rechnet mit drei von vier:
 | Fronhof | 20 | 15 | 8 |
 
 - **Damit kämen die Städter auf rund 34 kg.** Das passt besser zusammen.
-- **Die Folge ist Geld:** Einem Bauern fehlen dann rund acht Pfennige im Jahr für den Zins. Er müsste mehr Käse verkaufen, er
-  macht rund 76 kg im Jahr.
-- **Noch nicht geändert,** das entscheidet Bastian. Im Bergischen gab es mehr Wald für die Mast als in Suffolk, vier Schweine
-  je Hof sind deshalb möglich, aber nicht belegt.
+- **Offen bleibt der Bestand:** Im Bergischen gab es mehr Wald für die Mast als in Suffolk, vier Schweine je Hof sind deshalb
+  möglich, aber nicht belegt.
+
+### Weniger Schweine, mehr Käse
+
+Mit weniger Schweinen fehlt Geld, dem Bauern 8,4 Pfennige im Jahr für den Zins. Bastian hat am 2.1.2027 entschieden, dass
+mehr Käse verkauft wird.
+
+| Haushalt | fehlte | Käse dafür | von |
+| --- | --- | --- | --- |
+| Bauer | 8,4 Pfennige | 34 kg | 76 kg |
+| Pfarrhof | 3,4 Pfennige | 14 kg | 76 kg |
+| Fronhof | 42 Pfennige | 168 kg | 306 kg |
+| Großer Bauer | nichts, sein Überschuss schrumpft | – | 127 kg |
+
+- **Der Preis ist angenommen, ein Viertelpfennig je Kilogramm.** In England kosteten 80 Pfund Käse im späten 13. Jahrhundert
+  40 Pence, ein Schwein 1338 zwischen 24 und 36 Pence ([Preisliste nach Dyer](https://medieval.ucdavis.edu/120D/Money.html)).
+  Bei uns kostet ein Schwein sechs Pfennige, umgerechnet sind das 0,18 bis 0,28 Pfennige je Kilogramm Käse.
+- **Über den Preis für Schafe gerechnet** wären es 0,5 bis 1,0 Pfennige. Dann müsste der Bauer nur 9 bis 16 kg verkaufen.
+- **Am unteren Ende wird es eng:** Mit 0,18 Pfennigen wären es 46 kg. Gäbe eine Kuh nur halb so viel Käse wie in der
+  Husbandry, bliebe einem Bauern schon bei unserem Preis fast nichts zum Essen.
+- **Nicht getrennt** sind die neun Pfennige für „Butter, Käse, Eier“, die der Bauer schon vorher hatte. Darin steckt noch mehr
+  Käse.
+- **Der Kötter verkauft nichts,** ihm fehlt Fleisch: Er schlachtet nur noch etwa alle zweieinhalb Jahre ein Schwein.
+- **Geprüft wird beides:** Kein Haus verkauft mehr Käse, als seine Kühe geben, und keins gibt mehr Schweine weg, als
+  nachwachsen.
+- **Noch zu suchen:** ein Preis für Käse aus dem Rheinland.
 
 ## Probe: Ist die Arbeit in den Spitzen zu schaffen?
 

@@ -34,8 +34,8 @@ const moneyList = z.array(
         name: text,
         amount,
         cause: causeSchema,
-        /** The price of the animals that the house sells. It has to fit to them. */
-        sells: z.literal('vieh').optional(),
+        /** The price of what the house sells. That of animals has to fit to them, that of cheese says how much it is. */
+        sells: z.enum(['vieh', 'kaese']).optional(),
     })
 );
 
@@ -74,6 +74,8 @@ const meansSchema = z.strictObject({
 export type Means = z.infer<typeof meansSchema> & { id: string };
 
 const sum = (entries: readonly { amount: number }[]) => entries.reduce((total, entry) => total + entry.amount, 0);
+/** Herds and prices have fractions, and those do not add up to the last digit. */
+const isMore = (one: number, other: number) => one - other > 1e-6;
 
 /** Every kind of animal by itself, and the pence for those that are sold. */
 function herdErrors({ herd, money }: Pick<Means, 'herd' | 'money'>): string[] {
@@ -85,12 +87,14 @@ function herdErrors({ herd, money }: Pick<Means, 'herd' | 'money'>): string[] {
         if (!('price' in entry)) throw new Error(`${entry.name}: ohne Preis kann ihn niemand verkaufen`);
         return total + heads * entry.price;
     }, 0);
-    const paid = sum(money?.in.filter(({ sells }) => sells !== undefined) ?? []);
+    const paid = sum(money?.in.filter(({ sells }) => sells === 'vieh') ?? []);
     return [
         ...kinds
-            .filter(kind => of('out', kind) > of('in', kind))
+            .filter(kind => isMore(of('out', kind), of('in', kind)))
             .map(kind => `mehr Tiere gehen, als dazukommen: ${animals[kind].name}`),
-        ...(worth === paid ? [] : [`verkauft Tiere für ${worth} Pfennige, bekommt aber ${paid}`]),
+        ...(!isMore(worth, paid) && !isMore(paid, worth)
+            ? []
+            : [`verkauft Tiere für ${worth} Pfennige, bekommt aber ${paid}`]),
     ];
 }
 
@@ -102,7 +106,8 @@ function parseMeans(id: string, markdown: string): Means {
     const { name, herd, money, rent, work } = means;
     const [wrongHerd] = herdErrors({ herd, money });
     if (wrongHerd !== undefined) throw new Error(`${name}: ${wrongHerd}`);
-    if (money !== undefined && sum(money.out) > sum(money.in)) throw new Error(`${name}: gibt mehr Geld aus als ein`);
+    if (money !== undefined && isMore(sum(money.out), sum(money.in)))
+        throw new Error(`${name}: gibt mehr Geld aus als ein`);
     const wrong = work.days.find(({ amount: whole, parts }) => parts !== undefined && sum(parts) !== whole);
     if (wrong !== undefined) throw new Error(`${name}: die Teile von „${wrong.name}“ ergeben nicht die Summe`);
     if (sum(work.days) > work.hands * WORKDAYS + (work.hired ?? 0))

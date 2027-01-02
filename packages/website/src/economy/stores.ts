@@ -1,4 +1,4 @@
-import { ACTIVITIES, ANIMALS, FIREWOOD } from '@urbarium/data/economy';
+import { ACTIVITIES, ANIMALS, CHEESE, FIREWOOD } from '@urbarium/data/economy';
 
 import { sumOf } from './book.ts';
 
@@ -12,6 +12,8 @@ export interface Store {
     made?: number;
     /** What it needs, or nothing if nobody has counted it yet. */
     used?: number;
+    /** What of it goes to others for money. */
+    sold?: number;
     /** Hectares of meadow, coppice or garden behind it. */
     hectares?: number;
 }
@@ -23,6 +25,9 @@ const charcoalOf = ({ craft }: Book) => (craft === 'Schmiede' ? ACTIVITIES.koehl
 
 const daysAt = ({ work }: Book, wanted: string) =>
     sumOf(work.days.flatMap(({ parts = [] }) => parts).filter(({ activity }) => activity === wanted));
+
+/** The accounts name the pence, the price says how many kilograms that is. */
+const cheeseSold = ({ money }: Book) => sumOf(money.in.filter(({ sells }) => sells === 'kaese')) / CHEESE;
 
 /** Meat, milk, wool, hay and wood of one house. */
 export function storesOf(book: Book): Store[] {
@@ -47,7 +52,7 @@ export function storesOf(book: Book): Store[] {
     const flax = weaving * ACTIVITIES.weben.recipe.in.flachs;
     return [
         { id: 'fleisch', name: 'Fleisch', made: meat },
-        { id: 'kaese', name: 'Käse', made: cows * ANIMALS.rind.gives.kaese },
+        { id: 'kaese', name: 'Käse', made: cows * ANIMALS.rind.gives.kaese, sold: cheeseSold(book) },
         { id: 'butter', name: 'Butter', made: cows * ANIMALS.rind.gives.butter },
         {
             id: 'wolle',
@@ -64,7 +69,7 @@ export function storesOf(book: Book): Store[] {
 /** The stores of many houses together. */
 export function storesIn(books: readonly Book[]): Store[] {
     const all = books.flatMap(storesOf);
-    const total = (of: readonly Store[], key: 'made' | 'used' | 'hectares') => {
+    const total = (of: readonly Store[], key: 'made' | 'used' | 'sold' | 'hectares') => {
         const known = of.flatMap(store => store[key] ?? []);
         return known.length === 0 ? {} : { [key]: known.reduce((sum, value) => sum + value, 0) };
     };
@@ -74,6 +79,7 @@ export function storesIn(books: readonly Book[]): Store[] {
             ...{ id, name: same[0]?.name ?? id },
             ...total(same, 'made'),
             ...total(same, 'used'),
+            ...total(same, 'sold'),
             ...total(same, 'hectares'),
         };
     });

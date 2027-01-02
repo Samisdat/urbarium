@@ -247,6 +247,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             />
             {herd.in.length > 0 && (
                 <AccountOf
+                    digits={1}
                     flow={herd}
                     good="vieh"
                     unit="Tiere"
@@ -254,7 +255,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             )}
             {money.in.length > 0 && (
                 <AccountOf
-                    digits={isSilver ? 1 : 0}
+                    digits={1}
                     flow={isSilver ? inMarks(money) : money}
                     good="geld"
                     unit={isSilver ? 'Mark' : 'Pfennige'}

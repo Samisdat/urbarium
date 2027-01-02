@@ -31,7 +31,7 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
 | `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
-| `goods.json` | Alle Güter mit Einheit, für Quellen und Modell ([ADR 0054](../docs/adrs/0054-drei-schichten.md)) |
+| `goods.json` | Alle Güter mit Einheit, Käse auch mit Preis, für Quellen und Modell ([ADR 0054](../docs/adrs/0054-drei-schichten.md)) |
 | `needs.json` | Was Mensch und Tier im Jahr verbrauchen und was verdirbt |
 | `activities.json` | Ackerbau mit Saat und Ertrag, dazu alle Arbeiten mit Tagen und Monaten |
 | `animals.json` | Fleisch, Milch, Wolle, Preis und Heu je Tierart |
@@ -465,7 +465,7 @@ Die Annahmen stehen in `needs.json`, `activities.json`, `ranks.json` und `custom
 
 In `means` sagt `cause` zu jedem Posten, warum etwas kommt oder geht: taetigkeit, pflicht, tausch oder verbrauch. Bei Arbeitstagen ist `taetigkeit` der Normalfall und darf fehlen. Teile einer Arbeit nennen mit `activity` ihre Kennung aus `activities.json`.
 
-Im Konto `herd` nennt jeder Posten mit `animal` die Tierart, und jede Art muss für sich aufgehen. `sells: vieh` markiert den Erlös, er muss zu den Preisen in `animals.json` passen.
+Im Konto `herd` nennt jeder Posten mit `animal` die Tierart, und jede Art muss für sich aufgehen. `sells: vieh` markiert den Erlös, er muss zu den Preisen in `animals.json` passen. `sells: kaese` markiert verkauften Käse, der Preis in `goods.json` sagt, wie viel das ist.
 
 `estimates/stores.json` zeigt Fleisch, Milch, Wolle, Flachs, Heu und Holz aller Orte, `estimates/peaks.json`, ob die Hände in Heu- und Kornernte reichen. `estimates/outside.json` zeigt je Gut, was alle Orte zusammen von außen brauchen oder nach außen geben (mit Minus). Nicht von Hand ändern.
 

@@ -2,13 +2,13 @@
 name: Hof des Grundherrn
 house: fronhof
 herd:
-  in: [{ name: "Lämmer", animal: schaf, amount: 24, cause: taetigkeit }, { name: "Kälber", animal: rind, amount: 5, cause: taetigkeit }, { name: "Ferkel", animal: schwein, amount: 15, cause: taetigkeit }]
-  out: [{ name: "Rinder geschlachtet", animal: rind, amount: 5, cause: verbrauch }, { name: "Schweine geschlachtet", animal: schwein, amount: 4, cause: verbrauch }, { name: "Schafe verkauft", animal: schaf, amount: 11, cause: tausch }, { name: "Schweine verkauft", animal: schwein, amount: 7, cause: tausch }, { name: "Schafe für den Grundherrn", animal: schaf, amount: 13, cause: pflicht }, { name: "Schweine für den Grundherrn", animal: schwein, amount: 4, cause: pflicht }]
-  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt. Was der Hof nicht isst und nicht verkauft, geht an seinen Herrn, so von Bastian am 2.1.2027 angenommen.", sources: [] }
+  in: [{ name: "Lämmer", animal: schaf, amount: 24, cause: taetigkeit }, { name: "Kälber", animal: rind, amount: 5, cause: taetigkeit }, { name: "Ferkel", animal: schwein, amount: 8, cause: taetigkeit }]
+  out: [{ name: "Rinder geschlachtet", animal: rind, amount: 5, cause: verbrauch }, { name: "Schweine geschlachtet", animal: schwein, amount: 4, cause: verbrauch }, { name: "Schafe verkauft", animal: schaf, amount: 11, cause: tausch }, { name: "Schafe für den Grundherrn", animal: schaf, amount: 13, cause: pflicht }, { name: "Schweine für den Grundherrn", animal: schwein, amount: 4, cause: pflicht }]
+  why: { reason: "Angenommen nach der Zahl der Tiere je Rang (Schritt 18). Der Bestand bleibt von Jahr zu Jahr gleich, deshalb geht von jeder Art so viel weg, wie dazukommt. Schweine brauchen zweieinhalb Jahre, im Schnitt gehen deshalb nur zwei von fünf im Jahr. Was der Hof nicht isst und nicht verkauft, geht an seinen Herrn, so von Bastian am 2.1.2027 angenommen.", sources: [] }
 money:
-  in: [{ name: "Schafe und Schweine", amount: 130, cause: tausch, sells: vieh }, { name: "Wolle und Butter", amount: 40, cause: tausch }]
+  in: [{ name: "Schafe", amount: 88, cause: tausch, sells: vieh }, { name: "Käse", amount: 42, cause: tausch, sells: kaese }, { name: "Wolle und Butter", amount: 40, cause: tausch }]
   out: [{ name: "Lohn für zehn Knechte und Mägde", amount: 130, cause: tausch }, { name: "Eisen, Salz, Reparaturen", amount: 40, cause: tausch }]
-  why: { reason: "Angenommen. Ein Schaf bringt 8 Pfennige und ein Schwein 6, so stehen sie um 1150 in den Listen von Werden. Zins nach Rützkausen um 1150, dort 20 bis 38 Pfennige je Hof. Für Düssel um 1303 ist beides nicht belegt.", sources: [lacomblet-1857-werden] }
+  why: { reason: "Angenommen. Ein Schaf bringt 8 Pfennige und ein Schwein 6, so stehen sie um 1150 in den Listen von Werden. Zins nach Rützkausen um 1150, dort 20 bis 38 Pfennige je Hof. Für Düssel um 1303 ist beides nicht belegt. Der Käse deckt, was mit weniger Schweinen fehlt, so von Bastian am 2.1.2027 entschieden. Sein Preis ist aus England übertragen (goods.json).", sources: [lacomblet-1857-werden, dyer-1989] }
 work:
   hands: 12.5
   days:

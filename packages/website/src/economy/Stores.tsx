@@ -15,11 +15,11 @@ const area = (hectares: number) =>
 
 const LAND: Partial<Record<Store['id'], string>> = { heu: 'Wiese', holz: 'Niederwald', flachs: 'Garten' };
 
-function wordsOf({ id, made, used, hectares }: Store, people: number): string {
+function wordsOf({ id, made, used, sold = 0, hectares }: Store, people: number): string {
     if (id === 'fleisch' && made !== undefined) return `${weight(made)}, ${count(made / people)} kg je Mensch`;
     if (hectares !== undefined) return `${weight(used ?? 0)} gebraucht, von ${area(hectares)} ${LAND[id] ?? ''}`;
     if (made === undefined) return `${weight(used ?? 0)} gebraucht`;
-    if (used === undefined) return weight(made);
+    if (used === undefined) return sold > 0 ? `${weight(made)}, davon ${weight(sold)} verkauft` : weight(made);
     const missing = used - made;
     return `${weight(made)} geschoren, ${weight(used)} gebraucht${missing > 0.05 ? `, es fehlen ${weight(missing)}` : ''}`;
 }
