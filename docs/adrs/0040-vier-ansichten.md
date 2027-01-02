@@ -3,7 +3,7 @@
 Datum: 2026-12-29 · Status: Vorgeschlagen
 
 Teilweise abgelöst durch [ADR 0055](0055-fiktion-ohne-vorbehalt.md): Die Herkunft steht nicht mehr an der Oberfläche,
-sondern hinter einem Symbol.
+sondern hinter der Kelle.
 
 ## Kontext
 

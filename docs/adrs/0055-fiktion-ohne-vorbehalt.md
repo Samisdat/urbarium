@@ -1,4 +1,4 @@
-# ADR 0055: Die Oberfläche erzählt, ein Symbol legt offen
+# ADR 0055: Die Oberfläche erzählt, die Kelle legt frei
 
 Datum: 2027-01-02 · Status: Akzeptiert
 
@@ -16,8 +16,12 @@ Bastians Vorgabe vom 2.1.2027:
 
 1. **Was die Karte zeigt, ist so gewesen.** An der Oberfläche steht kein „könnte“, „hätte“, „angenommen“ oder
    „erfunden“.
-2. **Ein Symbol führt in die Tiefe.** Dort stehen Belege, Quellen, Wahrscheinlichkeit und was erfunden ist.
+2. **Ein Symbol führt in die Tiefe: die Kelle der Archäologen.** Man kratzt an der Oberfläche und dringt zur
+   historischen Wahrheit vor. Dort stehen Belege, Quellen, Wahrscheinlichkeit und was erfunden ist.
 3. **In Karte, Luftbild und Schrägsicht sitzt es immer links oben** und schaltet auf den Plan um.
+4. **Die Kelle gilt für alles,** auch auf Karteikarten von Menschen, Orten und Dingen. Dort öffnet sie die Belege.
+5. **Am Anfang wird sie einmal groß eingeführt** und kratzt dabei die Oberfläche weg. Ob auf der Startseite oder als
+   Overlay über der Karte, ist noch offen.
 
 ### Was sich dadurch an anderen ADRs ändert
 
@@ -33,6 +37,9 @@ Angabe. Die Oberfläche nennt keine Quelle und kein „belegt“, wo es keins gi
 ## Alternativen
 
 - **Jede Angabe kennzeichnen,** wie bisher. Ehrlich, aber niemand kann in die Welt eintauchen.
+- **Halbes Haus und halbe Person,** links gestickt, rechts gestrichelt ergänzt. Das Symbol zeigt dann, was man öffnet,
+  und jede Art von Eintrag bräuchte ihr eigenes. Die Kelle zeigt, was man tut.
+- **Gelüpfte Ecke.** Gut für ein ganzes Bild, weniger für den Text zu einem Menschen.
 - **Gar nicht kennzeichnen.** Dann sähe Erfundenes aus wie Geschichte, und niemand könnte es prüfen.
 
 ## Konsequenzen
@@ -44,12 +51,12 @@ Angabe. Die Oberfläche nennt keine Quelle und kein „belegt“, wo es keins gi
 
 ## Offen
 
-- Welches Symbol es wird. Zwanzig Entwürfe liegen vor.
+- Ob die Kelle „Freilegen“ und „Zudecken“ heißt. So lautet der Vorschlag.
 - **Orte ohne Plan.** Einen Plan gibt es nur für Düssel und Schöller. Was das Symbol sonst auf der Karte tut, ist nicht
   entschieden.
-- Ob dasselbe Symbol auch auf jeder Karteikarte sitzt und dort die Belege öffnet
 - Wie es in Wirtschaft und Statistik aussieht. Dort steht heute „Das ist ein Modell, keine Überlieferung“
 - Ob der Plan aus dem Umschalter verschwindet
 - Was mit dem Schalter „Nur Belegtes zeigen“ und den gestrichelten Rändern der Karte geschieht
-- Ob es einmal am Eingang gesagt wird, so wie „Roman“ auf dem Umschlag steht. Geteilte Links und Bilder führen daran
-  vorbei
+- Startseite oder Overlay für die Einführung. Geteilte Links führen an der Startseite vorbei, an einem Overlay beim
+  ersten Besuch nicht
+- Ob die Einführung sagt, dass vieles erfunden ist, so wie „Roman“ auf dem Umschlag steht
