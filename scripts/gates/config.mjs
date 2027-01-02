@@ -16,5 +16,7 @@ export const PROTECTED = [
 ];
 
 export const APPROVAL_LABEL = 'gate-freigabe';
+/** Bastian allows a correction of what a source says, because somebody misread it (ADR 0054). */
+export const MISREADING_LABEL = 'lesefehler';
 
 export const isProtected = file => PROTECTED.some(pattern => pattern.test(file));
