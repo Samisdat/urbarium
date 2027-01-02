@@ -59,7 +59,8 @@ test('the edge of a farm holds everything that stands on it', () => {
 });
 
 test('the card of the village counts the same people as the farms', () => {
-    const farms = scene.parts.filter(({ kind, id }) => kind === 'hof' && id !== 'hof-duesselaue');
+    // With the farm east of the Düssel, because the card counts its people among men and women too.
+    const farms = scene.parts.filter(({ kind }) => kind === 'hof');
     const priest = FARMS.bauer.people;
     const knights = scene.parts.filter(({ host }) => host !== undefined).length * PEOPLE.rittersitz;
     const people = farms.reduce<number>((sum, { rank }) => sum + FARMS[rank ?? 'bauer'].people, priest + knights);
