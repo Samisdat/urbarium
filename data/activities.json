@@ -1,0 +1,23 @@
+{
+  "ackerbau": {
+    "name": "Korn anbauen",
+    "per": "Hektar, der in diesem Jahr Korn trägt",
+    "in": {
+      "korn": 150
+    },
+    "grains": {
+      "schlecht": 3,
+      "mittel": 4,
+      "gut": 5
+    },
+    "fields": {
+      "sown": 2,
+      "of": 3
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "Gesät werden etwa 1,5 Doppelzentner je Hektar, nach dem Nachrichtenblatt der Denkmalpflege. Ein Korn bringt 3, 4 oder 5, nach dem Mittelalter-Lexikon. Beides ist nur im Auszug gelesen (Schritt 20). Ein Drittel des Ackers liegt brach.",
+      "sources": []
+    }
+  }
+}

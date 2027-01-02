@@ -1,8 +1,10 @@
+import { GRAINS, WAGE } from '@urbarium/data/economy';
+
 /** How many grains one seed brings. */
 export const HARVESTS = [
-    { id: 'schlecht', name: 'schlecht', grains: 3 },
-    { id: 'mittel', name: 'mittel', grains: 4 },
-    { id: 'gut', name: 'gut', grains: 5 },
+    { id: 'schlecht', name: 'schlecht', grains: GRAINS.schlecht },
+    { id: 'mittel', name: 'mittel', grains: GRAINS.mittel },
+    { id: 'gut', name: 'gut', grains: GRAINS.gut },
 ] as const;
 export type Harvest = (typeof HARVESTS)[number]['id'];
 
@@ -134,8 +136,6 @@ export interface Ledger {
 
 export const sumOf = (entries: readonly Entry[]) => entries.reduce((total, { amount }) => total + amount, 0);
 export const restOf = (flow: Flow) => sumOf(flow.in) - sumOf(flow.out);
-/** Tonnes of grain for a day of work, the same as in the model of the data. */
-export const WAGE = 0.005;
 /** Days that somebody of this house works for others. */
 export const paidDays = ({ grain }: Book, harvest: Harvest) => grainOfKind(grain[harvest], 'lohn') / WAGE;
 /** Days that are left, with the help of those who are paid and without the work for others. */
@@ -163,8 +163,6 @@ export function coverOf({ grain }: Book, harvest: Harvest) {
 export const TITHE_ON = 'Zehnt für das Stift';
 /** What a manor does not need in a good or middling year belongs to its lord. */
 export const SURPLUS = 'Überschuss für den Grundherrn';
-/** The share of a year's need that a manor keeps in store for a worse one. */
-export const RESERVE = 0.25;
 export const grainNamed = ({ out }: Flow<GrainEntry>, wanted: string) => out.filter(({ name }) => name === wanted);
 /** Comes last, because nobody pays wages from grain he needs himself. */
 export const WAGES = 'Lohn für Kötter';

@@ -1,6 +1,7 @@
 import matter from 'gray-matter';
 import { z } from 'zod';
 
+import { WORKDAYS } from './economy.ts';
 import { linkSchema } from './projection.ts';
 import { text } from './words.ts';
 
@@ -9,9 +10,6 @@ import type { ReadAll } from './society.ts';
 const amount = z.number().positive();
 const list = z.array(z.strictObject({ name: text, amount }));
 const account = z.strictObject({ in: list, out: list, why: linkSchema });
-
-/** Working days in a year, without Sundays and feasts. */
-export const WORKDAYS = 250;
 
 const meansSchema = z.strictObject({
     /** What this kind of house is called on its card. */

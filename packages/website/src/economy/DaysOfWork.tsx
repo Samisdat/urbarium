@@ -1,8 +1,9 @@
 import { styled } from '@linaria/react';
+import { WAGE } from '@urbarium/data/economy';
 import { useId, useState } from 'react';
 
 import { count, days } from './amounts.ts';
-import { coverOf, freeDays, paidDays, sumOf, WAGE } from './book.ts';
+import { coverOf, freeDays, paidDays, sumOf } from './book.ts';
 import { COLOURS } from './Icon.tsx';
 import { useEconomy } from './useEconomy.ts';
 

@@ -31,6 +31,11 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `periods` | Welches Jahr eine Karte zeigt und was dafür gilt (ADR 0023) |
 | `methods` | Artikel, die mein Vorgehen und meine Annahmen erklären (ADR 0031) |
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
+| `goods.json` | Alle Güter mit Einheit, für Quellen und Modell ([ADR 0054](../docs/adrs/0054-drei-schichten.md)) |
+| `needs.json` | Was Mensch und Tier im Jahr verbrauchen und was verdirbt |
+| `activities.json` | Was eine Tätigkeit braucht und bringt, bisher nur der Ackerbau |
+| `ranks.json` | Menschen, Acker und Vieh je Rang |
+| `customs.json` | Zehnt, Tagelohn, Arbeitstage, Vorrat und Münze |
 | `model` | Annahmen für Einwohner und Berufe im großen Quadrat ([Erklärung](../docs/modell-einwohner-und-berufe.md)) |
 | `estimates` | Ergebnis des Modells, nicht von Hand ändern |
 
@@ -155,7 +160,7 @@ services:
 ```
 
 - **Ohne weitere Angabe** zahlt der Hof selbst, jedes Jahr, an den Grundherrn der Nennung.
-- `good`: geld, zehnt oder eine Ware. Die Liste steht in `packages/data/src/obligation.ts` und wächst, sobald eine Quelle eine neue nennt.
+- `good`: geld, zehnt oder eine Ware. Die Liste steht in `goods.json` und wächst, sobald eine Quelle eine neue nennt.
 - `amount` und `unit`: Tiere, Eier und Schüsseln zählen ohne Einheit. `brau` ist Malz für einen Brauvorgang, `pfennigwert` so viel, wie ein Pfennig kauft. Geld steht in `schilling` oder `pfennig`, ein halber Pfennig ist 0.5. Fehlt die Menge in der Quelle, fehlt sie auch hier.
 - `from`: wer zahlt. Mehrere Namen heißt, dass jeder dasselbe schuldet.
 - `to`: ein Grundherr aus `lords` oder ein Ort aus `places`.
@@ -445,6 +450,17 @@ Was die Quelle sagt.
 - `householdSize` (Personen je Haushalt) ist freiwillig, sonst gelten 5 bis 7.
 - Für einen neuen Grundherrn kommt eine Datei in `lords` dazu. Ist er eine Adelsfamilie, verweist `family` auf ihre Datei.
 - `um 1290` steht für einen Zeitraum, den die Quelle nur grob nennt.
+
+## Eine Zahl des Modells ändern
+
+Die Annahmen stehen in `needs.json`, `activities.json`, `ranks.json` und `customs.json`. Zu jeder Zahl gehört ein `why`:
+
+- `basis`: regel oder annahme
+- `reason`: warum gerade dieser Wert
+- `sources`: Kennungen aus `sources`, leer bei eigener Annahme
+- `accepted`: der Tag, an dem Bastian zugestimmt hat. Nur eintragen, wenn er es getan hat
+
+Nach einer Änderung rechnet sich die ganze Wirtschaft neu. Korn steht hier in Kilogramm, die Konten zeigen Tonnen.
 
 ## Einen Steckbrief anlegen
 

@@ -1,4 +1,4 @@
-import { WAGE } from '@urbarium/data';
+import { PENCE, WAGE } from '@urbarium/data';
 
 import { barnOf, labourOf, sharesOf, total } from '../scene/labour.ts';
 import { forHarvests, grainNamed, sumOf, SURPLUS, TITHE_ON } from './book.ts';
@@ -197,7 +197,7 @@ function pay({ scene, records, books }: World): Stream[] {
                       to: 'ritter' as const,
                       good: 'geld' as const,
                       what: purse.income.name,
-                      amount: always(purse.income.marks * 144),
+                      amount: always(purse.income.marks * PENCE),
                   },
                   ...(service === undefined
                       ? []

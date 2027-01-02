@@ -1,10 +1,10 @@
-import { harvestIn, PERSON, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
+import { harvestIn, PENCE, PERSON, RESERVE, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
 import { LIVESTOCK } from '@urbarium/scene';
 
 import { nameOf } from '../scene/labels.ts';
 import { barnOf, craftDaysOf, horsesOf, labourOf, peopleOf, rankOf, sharesOf, total } from '../scene/labour.ts';
 import { balancesOf } from '../scene/supply.ts';
-import { forHarvests, grainNamed, RESERVE, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
+import { forHarvests, grainNamed, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
 import { throughManor } from './estate.ts';
 import { nodesOf } from './nodes.ts';
 import { streamsOf } from './streams.ts';
@@ -36,9 +36,6 @@ export interface About {
     outline?: Outline;
     links?: readonly Link[];
 }
-
-/** Pence in a mark of Cologne. */
-const PENCE = 144;
 
 const TRADES = { schmied: 'Schmiede', mueller: 'Mühle', kalkbrenner: 'Kalkofen', hirte: 'Hüten' } as const;
 

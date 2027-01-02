@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 
-import { loadDataset } from '@urbarium/data';
+import { loadDataset, PILE } from '@urbarium/data';
 import { loadScene, settlementIds } from '@urbarium/scene/load';
 import { describe, expect, it } from 'vitest';
 
@@ -66,7 +66,7 @@ describe.each(ledgers)('the ledger of $id, with or without a scene', ({ ledger }
     it('leaves no farm with a large surplus in a middling year, but for the miller', () => {
         for (const book of ledger.books.filter(({ craft }) => craft !== 'Mühle')) {
             const { need } = coverOf(book, 'mittel');
-            expect(restOf(book.grain.mittel) / need, book.id).toBeLessThan(0.4);
+            expect(restOf(book.grain.mittel) / need, book.id).toBeLessThan(PILE);
         }
     });
 

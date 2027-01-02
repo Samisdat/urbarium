@@ -150,12 +150,16 @@ Ware braucht deshalb neuen Code.
 
 ### Entscheidung
 
-| Was | Ordner | Schicht |
+| Was | Datei | Schicht |
 | --- | --- | --- |
-| Güter mit Einheit | `goods` | 2 |
-| Tätigkeiten: was hineingeht, was herauskommt, wie viele Tage | `activities` | 2 |
-| Bedarf von Mensch und Tier | `needs` | 2 |
+| Güter mit Einheit | `goods.json` | 2 |
+| Tätigkeiten: was hineingeht, was herauskommt, wie viele Tage | `activities.json` | 2 |
+| Bedarf von Mensch und Tier | `needs.json` | 2 |
 | Ströme und Bestände | keiner, sie werden berechnet | 3 |
+
+**Güter, Tätigkeiten und Bedarf sind je eine JSON-Datei** in `data`, kein Ordner: Auch der Browser rechnet mit den Zahlen und kann keine
+Ordner lesen. Dazu kommen `ranks.json` mit Menschen, Acker und Vieh je Rang und `customs.json` mit Zehnt, Tagelohn,
+Arbeitstagen und Münze. Jede Zahl nennt `basis`, Grund und Quellen.
 
 **Eine Liste der Güter** gilt für Quellen und Modell. Geld und Arbeitstage gehören dazu. Nennt eine Quelle eine neue
 Ware, kommt eine Datei dazu. Alte Maße rechnet Schicht 2 um: Dass jemand 30 Scheffel schuldet, ist eine Aussage. Wie
@@ -215,7 +219,8 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 
 ### Reihenfolge
 
-1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert
+1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert: zuerst die Annahmen aus dem Code, dann `means`
+   und `crafts`, dann die Ströme in einer Form
 2. Holz: Herd, Schmiede, Kalkofen und Niederwald
 3. Vieh mit Fleisch, Milch, Wolle und Heu
 4. Kalk, Honig, Wachs, Garten und Obst

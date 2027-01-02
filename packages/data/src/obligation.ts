@@ -1,36 +1,14 @@
 import { z } from 'zod';
 
+import goods from '../../../data/goods.json' with { type: 'json' };
 import { id, mentionTitle, text } from './words.ts';
 
 import type { Mention } from './mention.ts';
 
-/** What people paid in. "korn" is grain of a kind that the source leaves open. */
-const goodSchema = z.enum([
-    'geld',
-    'roggen',
-    'gerste',
-    'hafer',
-    'korn',
-    'gerstenmalz',
-    'hafermalz',
-    'malz',
-    'gruetze',
-    'huhn',
-    'ei',
-    'kuh',
-    'kaese',
-    'schaf',
-    'lamm',
-    'schwein',
-    'mastschwein',
-    'eber',
-    'fisch',
-    'lachs',
-    'honig',
-    'flachs',
-    'schuessel',
-    'zehnt',
-]);
+/** What people paid in, a good from data/goods.json. Work is a service and no due. */
+const goodSchema = z
+    .string()
+    .refine(good => good === 'zehnt' || (good !== 'arbeit' && Object.hasOwn(goods, good)), 'steht nicht in goods.json');
 
 /**
  * Animals and dishes are counted and need none. "brau" is the malt for brewing once, "pfennigwert" is as much as a

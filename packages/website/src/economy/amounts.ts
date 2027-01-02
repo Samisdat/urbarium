@@ -1,6 +1,6 @@
-import type { Good } from './book.ts';
+import { PENCE } from '@urbarium/data/economy';
 
-export const PENCE = 144;
+import type { Good } from './book.ts';
 
 /** Nothing is ever minus zero. */
 const clean = (value: number, digits: number) => {

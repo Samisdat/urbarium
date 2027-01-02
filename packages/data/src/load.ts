@@ -209,7 +209,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const { lords, people, families } = society;
     errors.push(...society.errors);
     errors.push(...misfitsOf(places, lords, placeExists));
-    const daily = readDailyLife({ readAll, placeExists, lords, families });
+    const daily = readDailyLife({ root, readAll, placeExists, lords, families });
     errors.push(...daily.errors);
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));

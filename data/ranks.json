@@ -1,0 +1,171 @@
+{
+  "koetter": {
+    "name": "Kötter",
+    "people": {
+      "count": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Sechs Menschen je Haushalt, angenommen.",
+        "sources": []
+      }
+    },
+    "land": {
+      "hectares": 2,
+      "why": {
+        "basis": "annahme",
+        "reason": "Im Mittel. Schritt 18 nennt 0 bis 4 ha: Etwa die Hälfte hat nur einen Garten.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    },
+    "stock": {
+      "count": {
+        "pferd": 0,
+        "rind": 0.5,
+        "schwein": 1,
+        "schaf": 0
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18. Jeder zweite Kötter hat eine Kuh, das ist die Mitte von 0 bis 1.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    }
+  },
+  "bauer": {
+    "name": "Bauer",
+    "people": {
+      "count": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Sechs Menschen je Haushalt, angenommen.",
+        "sources": []
+      }
+    },
+    "land": {
+      "hectares": 10,
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    },
+    "stock": {
+      "count": {
+        "pferd": 2,
+        "rind": 3,
+        "schwein": 4,
+        "schaf": 5
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18, bei den Kühen die Mitte von 2 bis 4. Wer mit Nachbarn pflügt, hält nur ein Pferd (ADR 0044).",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    }
+  },
+  "grosser-bauer": {
+    "name": "Großer Bauer",
+    "people": {
+      "count": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Sechs Menschen je Haushalt, angenommen.",
+        "sources": []
+      }
+    },
+    "land": {
+      "hectares": 20,
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    },
+    "stock": {
+      "count": {
+        "pferd": 4,
+        "rind": 5,
+        "schwein": 8,
+        "schaf": 15
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18, bei den Kühen die Mitte von 4 bis 6.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    }
+  },
+  "fronhof": {
+    "name": "Hof des Grundherrn",
+    "people": {
+      "count": 15,
+      "why": {
+        "basis": "annahme",
+        "reason": "Fünfzehn Menschen, zehn davon Knechte und Mägde. Angenommen.",
+        "sources": []
+      }
+    },
+    "land": {
+      "hectares": 45,
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    },
+    "stock": {
+      "count": {
+        "pferd": 6,
+        "rind": 12,
+        "schwein": 20,
+        "schaf": 60
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Wert je Rang aus Schritt 18.",
+        "sources": [],
+        "accepted": "2026-12-29"
+      }
+    }
+  },
+  "pfarrhof": {
+    "name": "Pfarrhof",
+    "people": {
+      "count": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Sechs Menschen, angenommen. Land und Vieh wie ein Bauer.",
+        "sources": []
+      }
+    }
+  },
+  "rittersitz": {
+    "name": "Ritter",
+    "people": {
+      "count": 6,
+      "why": {
+        "basis": "annahme",
+        "reason": "Sechs Menschen mit dem Pferdeknecht, angenommen.",
+        "sources": []
+      }
+    },
+    "stock": {
+      "count": {
+        "streitross": 1,
+        "pferd": 2
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Streitross, Reitpferd und Packpferd. Die Zahl ist angenommen.",
+        "sources": []
+      }
+    }
+  }
+}

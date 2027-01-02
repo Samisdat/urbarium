@@ -1,9 +1,10 @@
 import { styled } from '@linaria/react';
+import { PENCE } from '@urbarium/data/economy';
 
 import { InfoCard } from '../map/InfoCard.tsx';
 import { LinkButton, SourceList } from '../scene/cardParts.tsx';
 import { fullName, isHead } from '../scene/residents.ts';
-import { count, PENCE, signed } from './amounts.ts';
+import { count, signed } from './amounts.ts';
 import { freeDays, paidDays, restOf } from './book.ts';
 import { DaysOfWork } from './DaysOfWork.tsx';
 import { COLOURS, GOODS, Icon } from './Icon.tsx';

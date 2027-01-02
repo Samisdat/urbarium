@@ -1,3 +1,4 @@
+import ranks from '../../../data/ranks.json' with { type: 'json' };
 import { lotOf } from './lot.ts';
 
 import type { Dead, Household, Life, Names, Resident, Role, Trade } from './people.ts';
@@ -8,12 +9,12 @@ export type HouseRank = Rank | 'pfarrhof' | 'rittersitz';
 
 /** People of a household. The same numbers feed the balance of grain (step 20). */
 export const PEOPLE: Record<HouseRank, number> = {
-    koetter: 6,
-    bauer: 6,
-    'grosser-bauer': 6,
-    fronhof: 15,
-    pfarrhof: 6,
-    rittersitz: 6,
+    koetter: ranks.koetter.people.count,
+    bauer: ranks.bauer.people.count,
+    'grosser-bauer': ranks['grosser-bauer'].people.count,
+    fronhof: ranks.fronhof.people.count,
+    pfarrhof: ranks.pfarrhof.people.count,
+    rittersitz: ranks.rittersitz.people.count,
 };
 /** Servants from other houses, men first. */
 const SERVANTS: Record<HouseRank, readonly [men: number, women: number]> = {
