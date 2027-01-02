@@ -1,15 +1,21 @@
 ---
 name: Burg Hardenberg
 place: burg-hardenberg
-kind: fronhof
-stage: 1
+kind: burg
+family: von-hardenberg
+stage: 2
 households:
   - house: fronhof
     count: 1
+    houses:
+      - { name: Burg Hardenberg }
     reason: "Die Herren von Hardenberg erscheinen 1145, die Burg selbst wird erst 1354 genannt. Gerechnet ist sie wie Burg Schöller mit eigenem Hof."
     sources: [clemen-1894-mettmann, kuladig-hardenberg]
   - house: koetter
     count: 2
+    houses:
+      - { name: Erster Kotten }
+      - { name: Zweiter Kotten }
     reason: "Angenommen. Leute, die auf dem Hof der Burg arbeiten."
     sources: []
 lords: []
@@ -21,6 +27,7 @@ ties:
 open:
   - question: "Stand die Burg 1303 schon?"
     proposal: "Ja, als Annahme. Die Familie heißt seit 1145 so, genannt wird die Burg 1354."
+    accepted: "2027-01-02"
   - question: "Wie viele Pferde und Ritter hat sie?"
-    proposal: "Wie Burg Schöller: drei Pferde für einen Ritter. Der Hafer dafür ist in der ersten Rechnung noch nicht drin."
+    proposal: "Wie Burg Schöller: drei Pferde für einen Ritter. Der Hafer dafür steckt in der Rechnung."
 ---

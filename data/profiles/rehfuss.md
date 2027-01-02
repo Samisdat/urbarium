@@ -2,7 +2,7 @@
 name: Rehfuß
 place: rehfuss
 kind: weiler
-stage: 1
+stage: 2
 households:
   - house: bauer
     count: 1
@@ -18,6 +18,9 @@ lords:
 crafts: []
 ties: []
 open:
+  - question: "Gab es den Hof 1303 schon?"
+    proposal: "Ja, als Annahme. Der Platz gilt als mittelalterlich."
+    accepted: "2027-01-02"
   - question: "Gehörte er 1303 schon zu Aprath?"
     proposal: "Ja, als Annahme."
 ---

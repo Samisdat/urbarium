@@ -2,22 +2,35 @@
 name: Neviges
 place: neviges
 kind: kirchdorf
-stage: 1
+stage: 2
 households:
   - house: pfarrhof
     count: 1
+    houses:
+      - { name: Haus des Geistlichen }
     reason: "Der Liber valoris nennt um 1300 eine Kapelle mit 5 Mark im Jahr. Dass ein Geistlicher dort wohnte, ist angenommen."
     sources: [binterim-mooren-1828]
   - house: grosser-bauer
     count: 1
+    houses:
+      - { name: Großer Hof }
     reason: "Angenommen wie in Düssel."
     sources: []
   - house: bauer
     count: 4
+    houses:
+      - { name: Erster Hof }
+      - { name: Zweiter Hof }
+      - { name: Dritter Hof }
+      - { name: Vierter Hof }
     reason: "Angenommen. Zahl und Lage der Höfe sind nicht belegt."
     sources: []
   - house: koetter
     count: 3
+    houses:
+      - { name: Erster Kotten }
+      - { name: Zweiter Kotten }
+      - { name: Dritter Kotten }
     reason: "Angenommen. Mehr könnten die Höfe im Modell nicht mit ernähren."
     sources: []
 lords: []

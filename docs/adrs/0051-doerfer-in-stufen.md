@@ -23,7 +23,8 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Zurück kostet nur die Stufen darunter.** Geht die Wirtschaft nicht auf, ändert sich der Steckbrief.
 - **Ein Dorf darf auf jeder Stufe stehen bleiben.** Die meisten Orte im großen Quadrat brauchen kein Luftbild.
 - **Der Acker folgt dem Rang** (ADR 0044, Nachtrag). Ab Stufe 4 bekommt er einen Platz auf der Karte.
-- **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst steht die Lücke im Test, bis Bastian entscheidet.
+- **Im mittleren Jahr muss jedes Dorf alle ernähren,** sonst steht die Lücke im Test, bis Bastian entscheidet. Große Überschüsse
+  soll dann auch niemand ansammeln. Ein Fronhof behält ein Viertel seines Jahresbedarfs, der Rest geht an seinen Herrn.
 - **Im Steckbrief steht zu jeder offenen Frage ein Vorschlag,** damit Bastian nur abweichen muss.
 
 ### Stufe 2: Wirtschaft ohne Szene
@@ -37,6 +38,7 @@ nur Sekunden. Bastian will die billigen Entscheidungen zuerst und danach immer k
 - **Im Kirchdorf und am Fronhof hütet ein Hirte für alle,** und der Pfarrer pflügt mit den Bauern.
 - **Gehört das Land mehreren Herren,** nennt der Steckbrief den Herrn je Haus. Die bekannten stehen in einem Kasten, die
   unbekannten im nächsten.
+- **In einer Burg lebt eine Ritterfamilie** mit drei Pferden wie in Schöller, `family` nennt sie.
 - **Ein Fronhof sammelt für seinen Herrn:** Zehnt, Zins und Dienste aus Dorf und Umland gehen an den Hof. Er behält
   seinen Teil vom Zehnt, der Zins geht ganz weiter. Das steht im Steckbrief unter `estate`.
 

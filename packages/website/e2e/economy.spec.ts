@@ -38,7 +38,7 @@ test('the account book follows the harvest and the village', async ({ page }) =>
     expect(await violations(page)).toEqual([]);
     await page.getByRole('button', { name: 'schlecht' }).click();
     expect(await sum.textContent()).not.toBe(middling);
-    await page.getByRole('button', { name: 'Schöller', exact: true }).click();
+    await page.getByLabel('Ort', { exact: true }).selectOption('Schöller');
     await expect(page.getByRole('row').getByRole('button', { name: 'Burg Schöller' })).toBeVisible();
     await expect(page).toHaveURL(/#362455,5678900,/);
 });
@@ -49,13 +49,13 @@ test('a village without a scene has an economy, without detectable WCAG A or AA 
         ['Wülfrath', 'Andere Grundherren'],
         ['Sonnborn', 'Fronhof Sonnborn'],
     ] as const) {
-        await page.getByRole('button', { name: village, exact: true }).click();
+        await page.getByLabel('Ort', { exact: true }).selectOption(village);
         await expect(page.getByText(node, { exact: true }).first()).toBeVisible();
         expect(await violations(page)).toEqual([]);
     }
-    await page.getByRole('button', { name: 'Rützkausen', exact: true }).click();
+    await page.getByLabel('Ort', { exact: true }).selectOption('Rützkausen');
     await expect(page.getByText('ist bisher nur gerechnet')).toBeVisible();
-    await expect(page.getByText(/^Mahllohn nach Düssel/)).toBeVisible();
+    await expect(page.getByText(/^Mahllohn nach /)).toBeVisible();
     expect(await violations(page)).toEqual([]);
     await page.getByRole('button', { name: 'Weiler Rützkausen' }).press('Enter');
     await page.getByRole('button', { name: /^Adalberts Hof.*%$/ }).press('Enter');
@@ -63,7 +63,7 @@ test('a village without a scene has an economy, without detectable WCAG A or AA 
     await expect(card.getByRole('heading', { name: 'Adalberts Hof' })).toBeFocused();
     await expect(card.getByRole('button', { name: 'Zum Haus und den Menschen' })).toHaveCount(0);
     expect(await violations(page)).toEqual([]);
-    await page.getByRole('button', { name: 'Schöller', exact: true }).click();
+    await page.getByLabel('Ort', { exact: true }).selectOption('Schöller');
     await expect(card).toBeHidden();
     await expect(page.getByText('ist bisher nur gerechnet')).toBeHidden();
 });

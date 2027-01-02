@@ -161,5 +161,10 @@ export function coverOf({ grain }: Book, harvest: Harvest) {
 }
 /** The part of the tithe that a manor passes on. */
 export const TITHE_ON = 'Zehnt für das Stift';
+/** What a manor does not need in a good or middling year belongs to its lord. */
+export const SURPLUS = 'Überschuss für den Grundherrn';
+/** The share of a year's need that a manor keeps in store for a worse one. */
+export const RESERVE = 0.25;
+export const grainNamed = ({ out }: Flow<GrainEntry>, wanted: string) => out.filter(({ name }) => name === wanted);
 /** Comes last, because nobody pays wages from grain he needs himself. */
 export const WAGES = 'Lohn für Kötter';

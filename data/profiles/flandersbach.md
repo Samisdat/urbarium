@@ -2,7 +2,7 @@
 name: Flandersbach
 place: flandersbach
 kind: weiler
-stage: 1
+stage: 2
 households:
   - house: bauer
     count: 6

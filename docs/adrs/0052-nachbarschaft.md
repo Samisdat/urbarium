@@ -1,6 +1,6 @@
 # ADR 0052: Eine Regel verbindet die Dörfer, keine Liste
 
-Datum: 2027-01-02 · Status: Vorgeschlagen
+Datum: 2027-01-02 · Status: Akzeptiert
 
 ## Kontext
 
@@ -31,8 +31,9 @@ falsch, sobald der nächste Hof dazukommt.
 ## Konsequenzen
 
 - Nennt eine Quelle, wohin ein Dorf zur Mühle musste, braucht die Regel eine Ausnahme.
-- Liefert jemand weiter, ändern sich beide Dörfer. Deshalb rechnet die Seite alle Dörfer auf einmal.
-- Die hochgerechnete Mühle in Düssel mahlt vorerst für vier Dörfer. Erwartet sind auf dem Urblatt etwa fünf Mühlen.
+- Kommt jemand dazu, ändern sich beide Dörfer. Deshalb rechnet die Seite alle Dörfer auf einmal.
+- Die hochgerechnete Mühle in Düssel mahlt vorerst für vier Dörfer, mit den neun übrigen Siedlungen für
+  zehn Orte. Das schafft kein Müller. Erwartet sind auf dem Urblatt etwa fünf Mühlen.
 
 ## Offen
 

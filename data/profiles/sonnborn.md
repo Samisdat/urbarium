@@ -32,10 +32,10 @@ lords:
 estate:
   farms: Krutscheid, Gruiten und andere
   tithe:
-    houses: 37.5
+    around: 28.5
     tonnes: 0.24
     kept: 0.3333
-    reason: "Dem Hof steht um 1225 der Zehnt von 37 und einem halben Haus zu. Angenommen ist, dass die Häuser im Dorf dazugehören und die anderen im Mittel so viel geben wie Bauern und Kötter im Dorf. Dass der Hof ein Drittel behält, ist erfunden."
+    reason: "Dem Hof steht um 1225 der Zehnt von 37 und einem halben Haus zu. Angenommen ist, dass die neun Häuser im Dorf dazugehören und die anderen im Mittel so viel geben wie Bauern und Kötter im Dorf. Dass der Hof ein Drittel behält, ist erfunden."
     sources: [harless-1868-heberegister]
   rent:
     pence: 355

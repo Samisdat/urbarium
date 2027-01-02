@@ -19,9 +19,9 @@ const householdSchema = linkSchema.extend({
 const estateSchema = z.strictObject({
     /** Who lives around and owes the manor something, in words. */
     farms: text,
-    /** Houses that owe the tithe, those of the village among them, tonnes of one around in a middling year and the share that stays. */
+    /** Houses around that owe the tithe, tonnes of one of them in a middling year and the share that stays. */
     tithe: linkSchema.extend({
-        houses: z.number().positive(),
+        around: z.number().positive(),
         tonnes: z.number().positive(),
         kept: z.number().min(0).max(1),
     }),
@@ -35,7 +35,9 @@ export type Estate = z.infer<typeof estateSchema>;
 const profileSchema = z.strictObject({
     name: text,
     place: id,
-    kind: z.enum(['weiler', 'kirchdorf', 'fronhof']),
+    kind: z.enum(['weiler', 'kirchdorf', 'fronhof', 'burg']),
+    /** The family of knights that lives in a castle, a file in data/families. */
+    family: id.optional(),
     /** How far the village is: 1 is this page, 2 has an economy (ADR 0051). */
     stage: z.union([z.literal(1), z.literal(2)]),
     households: z.array(householdSchema).min(1),
@@ -81,6 +83,7 @@ function parseProfile(id: string, markdown: string): Profile {
     if (profile.stage === 2 && profile.kind === 'fronhof' && profile.estate === undefined) {
         throw new Error('ein Fronhof braucht ab Stufe 2 „estate“');
     }
+    if ((profile.kind === 'burg') !== (profile.family !== undefined)) throw new Error('„family“ gehört zu einer Burg');
     for (const { house, count, houses } of profile.households) {
         if (profile.stage === 2 && houses === undefined)
             throw new Error(`„${house}“ braucht ab Stufe 2 Namen für die Häuser`);

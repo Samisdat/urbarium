@@ -41,9 +41,12 @@ export function regionOf({ scenes, villages, profiles, places, records }: Known)
         const village = found(villages, id);
         return { id, scene, ledger: ledgerOf(scene, records, { village, links, ...(outline && { outline }) }) };
     });
+    const byName = (a: Outlined, b: Outlined) => a.ledger.village.localeCompare(b.ledger.village, 'de');
     return {
         /** Villages with a scene, in the order of the scenes. */
         drawn: all.filter(({ id }) => found(scenes, id) !== undefined),
-        outlines: all.flatMap(({ id, ledger }): Outlined[] => (ledger.isOutline ? [{ id, ledger }] : [])),
+        outlines: all
+            .flatMap(({ id, ledger }): Outlined[] => (ledger.isOutline ? [{ id, ledger }] : []))
+            .toSorted(byName),
     };
 }

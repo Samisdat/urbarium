@@ -4,9 +4,10 @@ import { LIVESTOCK } from '@urbarium/scene';
 import { nameOf } from '../scene/labels.ts';
 import { barnOf, craftDaysOf, horsesOf, labourOf, peopleOf, rankOf, sharesOf, total } from '../scene/labour.ts';
 import { balancesOf } from '../scene/supply.ts';
-import { forHarvests, TITHE_ON, WAGES } from './book.ts';
+import { forHarvests, grainNamed, RESERVE, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
 import { throughManor } from './estate.ts';
-import { nodesOf, streamsOf } from './streams.ts';
+import { nodesOf } from './nodes.ts';
+import { streamsOf } from './streams.ts';
 
 import type { World } from '../scene/labour.ts';
 import type { Book, Flow, GrainEntry, GrainKind, Ledger, Link, Reason, Till } from './book.ts';
@@ -74,7 +75,7 @@ function grainsOf(scene: Hamlet, { deliveries, crafts }: Records, grains: number
     const earnedAt = (id: string, where: 'here' | 'abroad') =>
         (cottages.find(cottage => cottage.id === id)?.[where] ?? 0) * WAGE;
     const barn = barnOf(scene, deliveries, grains);
-    return new Map(
+    const flows = new Map(
         balancesOf(scene, deliveries, grains).map(({ id, place, family, hectares, needed }) => {
             const part = scene.parts.find(candidate => candidate.id === id);
             const { paid, earned } = sharesAt(id);
@@ -112,10 +113,17 @@ function grainsOf(scene: Hamlet, { deliveries, crafts }: Records, grains: number
             ] as const;
         })
     );
+    const manor = barn && scene.manor && flows.get(scene.manor.id);
+    if (manor && scene.manor) {
+        const needed = balancesOf(scene, deliveries).find(({ id }) => id === scene.manor?.id)?.needed ?? 0;
+        const surplus = Math.max(0, restOf(manor) - needed * RESERVE);
+        flows.set(scene.manor.id, { ...manor, out: [...manor.out, ...entry('abgabe', SURPLUS, surplus)] });
+    }
+    return flows;
 }
 
 /** Days that the house pays for, whoever does the work. */
-const hiredIn = ({ out }: Flow<GrainEntry>) => (out.find(({ name }) => name === WAGES)?.amount ?? 0) / WAGE;
+const hiredIn = (flow: Flow<GrainEntry>) => (grainNamed(flow, WAGES)[0]?.amount ?? 0) / WAGE;
 
 const usualRentOf = ({ money, rent }: Means) => money?.out.find(({ name }) => name === rent)?.amount ?? 0;
 

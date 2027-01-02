@@ -75,8 +75,19 @@ export interface Arrow {
     label: Point;
 }
 
+/** Work goes one way and its pay the other, so each of the four has a lane. */
+const OUTSIDE = {
+    'dorf>aussen:korn': { shift: 32, at: 0.72 },
+    'aussen>dorf:korn': { shift: -12, at: 0.62 },
+    'dorf>aussen:arbeit': { shift: -10, at: 0.62 },
+    'aussen>dorf:arbeit': { shift: 32, at: 0.62 },
+    'hof>aussen:korn': { shift: 9, at: 0.9 },
+    'aussen>hof:arbeit': { shift: 9, at: 0.44 },
+};
+
 /** Shift to the side and the place of the label on the way, where the middle would be taken. */
 const LANES: Partial<Record<string, { shift?: number; at?: number }>> = {
+    ...OUTSIDE,
     'hof>zehntherr:korn': { at: 0.45 },
     'hoefe>hof:korn': { at: 0.3 },
     'graf>ritter:korn': { shift: -38, at: 0.62 },
@@ -87,18 +98,18 @@ const LANES: Partial<Record<string, { shift?: number; at?: number }>> = {
     'dorf>hof:arbeit': { shift: 40, at: 0.38 },
     'ritter>dorf:korn': { shift: 0, at: 0.3 },
     'dorf>ritter:arbeit': { shift: -36, at: 0.35 },
-    'dorf>aussen:arbeit': { at: 0.55 },
     'dorf>weitere:geld': { shift: 18, at: 0.45 },
     'dorf>weitere:arbeit': { shift: -18, at: 0.75 },
     'dorf>grundherr:geld': { shift: 18, at: 0.3 },
     'dorf>grundherr:arbeit': { shift: -18, at: 0.62 },
-    'aussen>dorf:korn': { shift: -34, at: 0.3 },
-    'dorf>aussen:korn': { shift: 34, at: 0.66 },
     'ritter>aussen:korn': { at: 0.4 },
 };
 
 /** More goes through a manor that gathers everything, so it has lanes of its own. */
 const ESTATE_LANES: typeof LANES = {
+    ...OUTSIDE,
+    'hof>aussen:korn': { shift: -38, at: 0.84 },
+    'aussen>hof:arbeit': { shift: 56, at: 0.2 },
     'hof>zehntherr:korn': { shift: -18, at: 0.72 },
     'hof>zehntherr:geld': { shift: 7, at: 0.38 },
     'hoefe>hof:korn': { shift: 4, at: 0.22 },

@@ -3,14 +3,17 @@
     "hof-duesselaue": {
       "tonnes": 0.11
     },
+    "pfarrhof": {
+      "days": 4
+    },
     "kotten-bach": {
-      "days": 20
+      "days": 25
     },
     "kotten-ost-2": {
       "days": 2
     },
     "kotten-sued": {
-      "days": 21
+      "days": 163
     },
     "haus-duessel": {
       "tonnes": 0.35
@@ -21,6 +24,53 @@
       "days": 25
     }
   },
+  "allerbaum": {
+    "allerbaum-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
+  "burg-hardenberg": {},
+  "flandersbach": {},
+  "haenschesheide": {
+    "haenschesheide-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
+  "hetterscheidt": {
+    "hetterscheidt-fronhof-1": {
+      "pence": 94.5
+    },
+    "hetterscheidt-bauer-2": {
+      "pence": 7.5
+    },
+    "hetterscheidt-koetter-1": {
+      "days": 11
+    },
+    "hetterscheidt-koetter-2": {
+      "days": 14
+    }
+  },
+  "katernberg": {
+    "katernberg-bauer-1": {
+      "pence": 6.5
+    },
+    "katernberg-bauer-2": {
+      "pence": 6.5
+    }
+  },
+  "neviges": {
+    "neviges-koetter-1": {
+      "days": 12
+    },
+    "neviges-koetter-2": {
+      "days": 40
+    }
+  },
+  "rehfuss": {
+    "rehfuss-bauer-1": {
+      "tonnes": 0.11
+    }
+  },
   "ruetzkausen": {
     "ruetzkausen-bauer-1": {
       "pence": 5.5
@@ -29,23 +79,27 @@
       "pence": 2.5
     }
   },
+  "schlingensiepen": {},
   "sonnborn": {
     "sonnborn-fronhof-1": {
       "pence": 24
     },
     "sonnborn-pfarrhof-1": {
-      "days": 2
+      "days": 3
     },
     "sonnborn-koetter-1": {
-      "days": 7
+      "days": 9
     },
     "sonnborn-koetter-3": {
       "days": 1
     }
   },
   "wuelfrath": {
+    "lohnarbeit": {
+      "days": 1
+    },
     "wuelfrath-koetter-1": {
-      "days": 13
+      "days": 14
     },
     "wuelfrath-koetter-3": {
       "days": 17

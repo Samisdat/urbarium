@@ -48,6 +48,11 @@ describe('readProfiles', () => {
         expect(() => read(manor)).toThrow('ein Fronhof braucht');
     });
 
+    it('wants a family of knights for a castle, and only there', () => {
+        const castle = write({ cottages: 2 }).replace('kind: weiler', 'kind: burg');
+        expect(() => read(castle)).toThrow('gehört zu einer Burg');
+    });
+
     it('wants a name for every house of a village with an economy', () => {
         expect(() => read(write({ cottages: 2, stage: 2 }))).toThrow('braucht ab Stufe 2 Namen');
         expect(() => read(write({ cottages: 2, houses: 'houses: [{ name: Kotten }], ' }))).toThrow('1 Namen für 2');

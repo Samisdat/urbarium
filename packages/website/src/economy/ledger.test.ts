@@ -62,6 +62,14 @@ describe.each(ledgers)('the ledger of $id, with or without a scene', ({ ledger }
         }
     });
 
+    /** In a middling year nobody may starve, and nobody may pile up grain (Bastian, 2027-01-02). */
+    it('leaves no farm with a large surplus in a middling year, but for the miller', () => {
+        for (const book of ledger.books.filter(({ craft }) => craft !== 'Mühle')) {
+            const { need } = coverOf(book, 'mittel');
+            expect(restOf(book.grain.mittel) / need, book.id).toBeLessThan(0.4);
+        }
+    });
+
     it('ends every stream at somebody who is shown', () => {
         const nodes = new Set(ledger.nodes.map(node => node.id));
         expect(ledger.streams.filter(({ from, to }) => !nodes.has(from) || !nodes.has(to))).toEqual([]);
@@ -101,7 +109,7 @@ describe('villages without a scene', () => {
     });
 
     it('takes only villages that have come so far', () => {
-        expect(outlines.map(({ id }) => id)).toEqual(['ruetzkausen', 'sonnborn', 'wuelfrath']);
+        expect(outlines).toHaveLength(profiles.filter(({ stage }) => stage === 2).length);
         const none = profiles.map(profile => ({ ...profile, stage: 1 as const }));
         expect(regionOf({ scenes, villages, profiles: none, places, records }).outlines).toEqual([]);
     });

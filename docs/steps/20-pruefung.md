@@ -297,8 +297,8 @@ Das erste Dorf ohne Szene ([ADR 0051](../adrs/0051-doerfer-in-stufen.md)). Acht 
 - **In Wülfrath fehlt den vier Köttern noch etwas.** Sie kommen auf 94 bis 96 %. 1,1 t Mahllohn gehen aus dem Dorf, und
   für 67 Tage gibt es keinen Arbeitgeber. Beides hängt an den Nachbarn und gehört in Stufe 3.
 - **In Sonnborn werden alle satt,** weil der Fronhof viel Lohn zahlt.
-- **Der Fronhof hat 4,8 t übrig.** Der Zehnt aus dem Umland ist groß, sein Drittel sind rund 3 t. Ob der Hof den Rest
-  behalten durfte oder dem Stift gab, ist offen.
+- **Der Fronhof hätte 4,8 t übrig.** Der Zehnt aus dem Umland ist groß, sein Drittel sind rund 3 t. Was über ein
+  Viertel seines Bedarfs hinausgeht, bekommt seit dem 2.1.2027 das Stift.
 - **Im Geld fehlen dem Fronhof 24 Pfennige,** die zwei Schilling für die Äbtissin. Korn, das er verkauft, zählt noch nicht.
 - **Der Schmied in Sonnborn** müsste 54 Tage mehr arbeiten, als er hat, der in Wülfrath 38. Ihr Gewerk nimmt 120 Tage,
   bringt bei so wenigen Pferden aber kaum Korn.
@@ -331,6 +331,31 @@ Tabellen oben gelten für jedes Dorf allein. Vorläufig, denn die meisten Höfe 
   Hof zu Düssel. Der Müller arbeitet dafür 271 Tage im Jahr.
 - **Sonnborn liegt für sich,** der nächste Nachbar ist Düssel, gut eine Stunde entfernt. Es hat Mühle und Schmied selbst.
 - **Im schlechten Jahr hilft kein Nachbar,** weil dann niemand Korn für Lohn übrig hat.
+
+## Probe von Hand: Das Urblatt mit vierzehn Orten
+
+Dazu kommen die neun übrigen benannten Siedlungen, zusammen sind es 83 von geschätzt 430 Haushalten. Die Tabelle
+darüber galt für fünf Orte.
+
+| Ort | Korn übrig im mittleren Jahr |
+| --- | --- |
+| Düssel | 5,0 t |
+| Sonnborn | 2,7 t |
+| Hetterscheidt | 2,5 t |
+| Schöller | 1,0 t |
+| Katernberg | 0,7 t |
+| Rützkausen | 0,6 t |
+| Neviges, Wülfrath, Flandersbach, Schlingensiepen, Burg Hardenberg | 0 t |
+| Allerbaum, Hänschesheide, Rehfuß | je −0,1 t |
+
+- **Kein Haushalt deckt weniger als 90 % seines Bedarfs,** und nur in Wülfrath fehlt noch ein Tag Lohnarbeit.
+- **Eine Mühle in Düssel reicht nicht.** Zehn Orte mahlen dort, dem Müller fehlen 163 Arbeitstage. Die nächste Mühle
+  fehlt am ehesten im Norden: Neviges geht 110 Minuten, Flandersbach und Hetterscheidt erreichen keine in zwei Stunden.
+- **Ein Hof für sich hält zwei Pferde,** und das reicht knapp nicht. Mit einem Nachbarn am Pflug ginge es auf.
+- **Niemand sammelt große Überschüsse an.** Die Fronhöfe in Sonnborn und Hetterscheidt behalten ein Viertel ihres
+  Jahresbedarfs als Vorrat, je rund 3,3 t gehen an den Grundherrn. Für Hetterscheidt sind um 1150 große
+  Kornlieferungen an die Abtei belegt. Das Viertel ist angenommen. Nur der Müller in Düssel hat noch zu viel, weil er
+  für zehn Orte mahlt.
 
 ## Probe von Hand: Gewerke und Tagelohn
 

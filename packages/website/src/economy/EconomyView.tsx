@@ -2,6 +2,7 @@ import { styled } from '@linaria/react';
 
 import { AccountTable } from './AccountTable.tsx';
 import { HARVESTS } from './book.ts';
+import { PlacePicker } from './PlacePicker.tsx';
 import { Tills } from './Tills.tsx';
 import { useEconomy } from './useEconomy.ts';
 import { VillageRows } from './VillageRows.tsx';
@@ -187,40 +188,23 @@ function Path({ selected, onClose }: Pick<EconomyViewProps, 'selected' | 'onClos
 
 /** What is earned and used, and who gets a part of it (ADR 0050). */
 export function EconomyView({ sites, selected, onSelect, onClose, onTurn }: EconomyViewProps) {
-    const { ledger, harvest, setHarvest, level, isTable, setTable, outlines, showOutline } = useEconomy();
+    const { ledger, harvest, setHarvest, level, isTable, setTable, showOutline } = useEconomy();
     const openBook = (id: string) => onSelect({ kind: 'book', id });
-    const turn = (outline: string | undefined) => {
+    const turn = (id: string) => {
+        const isDrawn = sites.some(site => site.id === id);
         // The card of a house says nothing about another village.
         if (selected !== undefined) onClose();
-        showOutline(outline);
+        showOutline(isDrawn ? undefined : id);
+        if (isDrawn) onTurn(id);
     };
     return (
         <Page>
             <div>
                 <Bar>
-                    <Choice aria-label="Dorf">
-                        {sites.map(({ id, name }) => (
-                            <Option
-                                key={id}
-                                isOn={name === ledger.village}
-                                onClick={() => {
-                                    turn(undefined);
-                                    onTurn(id);
-                                }}
-                            >
-                                {name}
-                            </Option>
-                        ))}
-                        {outlines.map(({ id, ledger: { village } }) => (
-                            <Option
-                                key={id}
-                                isOn={village === ledger.village}
-                                onClick={() => turn(id)}
-                            >
-                                {village}
-                            </Option>
-                        ))}
-                    </Choice>
+                    <PlacePicker
+                        onTurn={turn}
+                        sites={sites}
+                    />
                     <Choice aria-label="Darstellung">
                         <Option
                             isOn={!isTable}

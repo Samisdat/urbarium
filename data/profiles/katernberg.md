@@ -2,7 +2,7 @@
 name: Katernberg
 place: katernberg
 kind: weiler
-stage: 1
+stage: 2
 households:
   - house: bauer
     count: 2
