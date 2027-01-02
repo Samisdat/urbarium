@@ -54,7 +54,7 @@ angenommen, und so steht es in jeder Zeile. Er gilt für alle Orte gleich.
 ## Konsequenzen
 
 - Jeder neue Posten in `data/means` muss einer Arbeit zugeordnet werden. Ein Test zählt nach.
-- Für 429 von 549 Menschen fehlen Alter und Geschlecht, bis ihre Dörfer Bewohner bekommen (ADR 0051).
+- Für 408 von 522 Menschen fehlen Alter und Geschlecht, bis ihre Dörfer Bewohner bekommen (ADR 0051).
 - Auf einem breiten Bildschirm hat der Umschalter sechs Einträge. Für einen siebten ist kaum Platz.
 
 ## Offen

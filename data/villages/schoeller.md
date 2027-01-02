@@ -1,7 +1,7 @@
 ---
 name: Schöller
 place: schoeller
-people: 45
+people: 43
 powers:
   - role: Auf der Burg
     name: Herren von Schöller

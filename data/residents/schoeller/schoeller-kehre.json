@@ -129,23 +129,6 @@
         }
       ],
       "event": null
-    },
-    {
-      "id": "schoeller-kehre-6",
-      "name": "Rutger",
-      "sex": "mann",
-      "born": 1302,
-      "parents": ["schoeller-kehre-1", "schoeller-kehre-2"],
-      "role": "kind",
-      "godparent": "schoeller-strasse-3",
-      "traits": ["schlaeft-gut"],
-      "tales": [
-        {
-          "topic": "lieblingstier",
-          "text": "3"
-        }
-      ],
-      "event": null
     }
   ],
   "away": [],

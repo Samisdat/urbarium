@@ -69,31 +69,6 @@
       "event": null
     },
     {
-      "id": "kotten-sued-5",
-      "name": "Dietrich",
-      "sex": "mann",
-      "born": 1293,
-      "parents": ["kotten-sued-1", "kotten-sued-2"],
-      "role": "kind",
-      "godparent": "hof-hintergasse-1",
-      "traits": ["traege"],
-      "tales": [
-        {
-          "topic": "wettstreit",
-          "text": "3",
-          "other": "hof-strasse-6"
-        },
-        {
-          "topic": "wolf",
-          "text": "a"
-        }
-      ],
-      "event": {
-        "id": "komet",
-        "text": "1"
-      }
-    },
-    {
       "id": "kotten-sued-6",
       "name": "Heilwig",
       "sex": "frau",

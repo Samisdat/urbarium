@@ -8,7 +8,7 @@ export type HouseRank = Rank | 'pfarrhof' | 'rittersitz';
 
 /** People of a household. The same numbers feed the balance of grain (step 20). */
 export const PEOPLE: Record<HouseRank, number> = {
-    koetter: 6,
+    koetter: 5,
     bauer: 6,
     'grosser-bauer': 6,
     fronhof: 15,

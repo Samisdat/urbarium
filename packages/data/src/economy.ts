@@ -1,6 +1,6 @@
 /** Start values of ours for a farm of each rank (steps 18 and 20). Bastian approved the hectares on 2026-12-29. */
 export const FARMS = {
-    koetter: { hectares: 2, people: 6, horses: 0 },
+    koetter: { hectares: 2, people: 5, horses: 0 },
     bauer: { hectares: 10, people: 6, horses: 2 },
     'grosser-bauer': { hectares: 20, people: 6, horses: 4 },
     fronhof: { hectares: 45, people: 15, horses: 6 },

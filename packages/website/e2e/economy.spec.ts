@@ -23,7 +23,7 @@ test('the economy leads from the region to a house and back, without detectable 
     await expect(card.getByRole('heading', { name: 'Kotten am Bach' })).toBeFocused();
     await card.getByText('Tage selbst verteilen').click();
     await card.getByRole('slider').fill('0');
-    await expect(card.getByText(/^\d von 6 satt/)).toBeVisible();
+    await expect(card.getByText(/^\d von 5 satt/)).toBeVisible();
     expect(await violations(page)).toEqual([]);
     await page.getByRole('navigation', { name: 'Wo bin ich' }).getByRole('button', { name: 'Region' }).press('Enter');
     await expect(card).toBeHidden();

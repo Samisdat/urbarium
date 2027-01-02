@@ -357,6 +357,12 @@ darüber galt für fünf Orte.
   Kornlieferungen an die Abtei belegt. Das Viertel ist angenommen. Nur der Müller in Düssel hat noch zu viel, weil er
   für zehn Orte mahlt.
 
+**Nachtrag vom 2.1.2027:** Mit der zweiten Mühle in Neviges ([ADR 0052](../adrs/0052-nachbarschaft.md)) und fünf statt
+sechs Menschen je Kötterfamilie ([ADR 0039](../adrs/0039-bewohner.md)) bleiben in Düssel 4,2 t, in Sonnborn 2,9, in
+Neviges 2,8, in Hetterscheidt 2,7, in Schöller 1,6, in Rützkausen 1,5 und in Wülfrath 1,2 t. Die vier Kötter in Düssel
+brauchen noch rund 375 Tage Lohnarbeit statt 600. Dafür fehlen jetzt dem großen Hof an der Westgasse 49 Tage, weil er
+weniger Tagelöhner bekommt. Im Modell stellt ein Hof nur so viele ein, wie die Kötter Lohn brauchen.
+
 ## Probe von Hand: Gewerke und Tagelohn
 
 Seit dem 1.1.2027 stehen die Löhne der Gewerke in `data/crafts`. Gerechnet wird in Korn.
@@ -385,9 +391,9 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 
 | Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
 | --- | --- | --- | --- |
-| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 375 |
-| Bauer | 6 | 29 und 29 Pfennige | 875, davon 832 |
-| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1220 |
+| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 407 |
+| Bauer | 6 | 29 und 29 Pfennige | 875, davon 852 |
+| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1240 |
 | Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3222 |
 | Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 900 |
 | Ritter | keine | siehe unten | 750, davon 640 |

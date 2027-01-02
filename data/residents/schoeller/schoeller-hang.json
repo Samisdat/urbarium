@@ -95,31 +95,6 @@
       }
     },
     {
-      "id": "schoeller-hang-7",
-      "name": "Adolf",
-      "sex": "mann",
-      "born": 1295,
-      "parents": ["schoeller-hang-1", "schoeller-hang-2"],
-      "role": "kind",
-      "godparent": "schoeller-sued-g1",
-      "traits": ["frech", "mutig"],
-      "tales": [
-        {
-          "topic": "hungerfruehling",
-          "text": "a"
-        },
-        {
-          "topic": "fieber",
-          "text": "1"
-        },
-        {
-          "topic": "tanz",
-          "text": "2"
-        }
-      ],
-      "event": null
-    },
-    {
       "id": "schoeller-hang-8",
       "name": "Margarete",
       "sex": "frau",

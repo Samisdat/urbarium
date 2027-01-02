@@ -139,7 +139,7 @@ it('lets a mill without a manor pay its lease to a lord nobody knows, and every 
     const neviges = ledgers.find(({ id }) => id === 'neviges')?.ledger;
     const lease = neviges?.streams.find(({ what }) => what === 'Pacht aus dem Mahllohn');
     expect(lease).toMatchObject({ from: 'dorf', to: 'grundherr', isOpen: true });
-    expect(lease?.amount.mittel).toBeCloseTo(1.8, 1);
+    expect(lease?.amount.mittel).toBeCloseTo(1.7, 1);
     for (const { ledger } of ledgers) {
         const hasMill = ledger.books.some(({ craft }) => craft === 'Mühle');
         const goesOut = ledger.links.some(({ isOut, what }) => isOut && what === 'Mahllohn');
