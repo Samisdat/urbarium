@@ -1,0 +1,47 @@
+{
+  "mensch": {
+    "name": "Korn für einen Menschen",
+    "per": "Jahr",
+    "uses": {
+      "korn": 250
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "Gerechnet für alle gleich, auch für Kinder. Das Mittelalter-Lexikon nennt mehr als 250 kg, gelesen ist davon nur ein Auszug (Schritt 20).",
+      "sources": []
+    }
+  },
+  "pferd": {
+    "name": "Hafer für ein Arbeitspferd",
+    "per": "Jahr",
+    "uses": {
+      "korn": 400
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "Eigene Annahme. In den Ställen des englischen Königs bekam ein Zugpferd rund 2,2 kg am Tag, hier gerechnet für ein halbes Jahr. Im Sommer steht es auf der Weide.",
+      "sources": ["baker-2020-warhorse"]
+    }
+  },
+  "streitross": {
+    "name": "Hafer für ein Streitross",
+    "per": "Jahr",
+    "uses": {
+      "korn": 1000
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "In den Ställen des englischen Königs bekam ein Streitross im 14. Jahrhundert etwa 5,4 kg am Tag, hier gerechnet für ein halbes Jahr. Im Sommer steht es auf der Weide.",
+      "sources": ["baker-2020-warhorse"]
+    }
+  },
+  "speicher": {
+    "name": "Was im Speicher verdirbt",
+    "share": 0.1,
+    "why": {
+      "basis": "annahme",
+      "reason": "Ein Zehntel, nach Broadberry bei Schofield, Fußnote 59. Gezählt wird es nur für das, was ein Haushalt selbst isst und verfüttert. Was er nach der Ernte weitergibt, lagert er nicht.",
+      "sources": ["schofield-2023"]
+    }
+  }
+}

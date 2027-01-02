@@ -1,0 +1,64 @@
+{
+  "zehnt": {
+    "name": "Zehnt",
+    "value": 0.1,
+    "unit": "Anteil der Ernte",
+    "why": {
+      "basis": "annahme",
+      "reason": "Ein Zehntel der Ernte. Die Höhe ist eine eigene Annahme.",
+      "sources": []
+    }
+  },
+  "tagelohn": {
+    "name": "Tagelohn",
+    "value": 5,
+    "unit": "kg Korn am Tag",
+    "why": {
+      "basis": "annahme",
+      "reason": "Angenommen. Für England 1299 ist gerechnet, dass eine Familie von fünf mit rund 1,2 ha 130 Tage im Lohn arbeiten musste (Horrell, Humphries und Weisdorf 2022, Auszug). Mit unseren Werten wären es dort rund 190 Tage, der Lohn ist also eher zu niedrig.",
+      "sources": []
+    }
+  },
+  "arbeitstage": {
+    "name": "Arbeitstage",
+    "value": 250,
+    "unit": "Tage im Jahr",
+    "why": {
+      "basis": "annahme",
+      "reason": "Ohne Sonntage und Feste, angenommen.",
+      "sources": []
+    }
+  },
+  "vorrat-fronhof": {
+    "name": "Vorrat am Fronhof",
+    "value": 0.25,
+    "unit": "Anteil des Jahresbedarfs",
+    "why": {
+      "basis": "annahme",
+      "reason": "So viel behält der Hof für ein schlechteres Jahr, der Rest geht an seinen Herrn (ADR 0051).",
+      "sources": [],
+      "accepted": "2027-01-02"
+    }
+  },
+  "ueberschuss": {
+    "name": "Höchster Überschuss an Korn",
+    "value": 0.4,
+    "unit": "Anteil des Jahresbedarfs",
+    "why": {
+      "basis": "annahme",
+      "reason": "Im mittleren Jahr soll niemand viel anhäufen. Ausgenommen ist der Müller. Der Wert ist gesetzt (ADR 0054).",
+      "sources": [],
+      "accepted": "2027-01-02"
+    }
+  },
+  "mark": {
+    "name": "Kölner Mark",
+    "value": 144,
+    "unit": "Pfennige",
+    "why": {
+      "basis": "annahme",
+      "reason": "Zwölf Schillinge zu zwölf Pfennigen. Eine Quelle fehlt hier noch.",
+      "sources": []
+    }
+  }
+}

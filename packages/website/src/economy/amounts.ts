@@ -1,6 +1,6 @@
-import type { Good } from './book.ts';
+import { PENCE } from '@urbarium/data/economy';
 
-export const PENCE = 144;
+import type { Entry, Flow, Good } from './book.ts';
 
 /** Nothing is ever minus zero. */
 const clean = (value: number, digits: number) => {
@@ -27,3 +27,10 @@ export function amountOf(good: Good, value: number): string {
     if (good === 'vieh') return `${count(value)} Tiere`;
     return value >= PENCE ? `${count(value / PENCE, 1)} Mark` : `${count(value)} Pfennige`;
 }
+
+/** Silver is counted in marks. */
+export const inMarks = ({ in: got, out }: Flow): Flow => {
+    const convert = (entries: readonly Entry[]) =>
+        entries.map(({ name, amount }) => ({ name, amount: amount / PENCE }));
+    return { in: convert(got), out: convert(out) };
+};

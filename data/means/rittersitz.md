@@ -8,9 +8,9 @@ herd:
 work:
   hands: 3
   days:
-    - { name: Haus und Garten, amount: 217, parts: [{ name: "Kochen und Backen", amount: 60 }, { name: "Mälzen und Brauen", amount: 15 }, { name: "Putzen und Waschen", amount: 64 }, { name: "Wasser holen", amount: 53 }, { name: "Kinder", amount: 25 }] }
-    - { name: Kleidung, amount: 83, parts: [{ name: "Spinnen", amount: 63 }, { name: "Weben", amount: 15 }, { name: "Nähen", amount: 5 }] }
+    - { name: Haus und Garten, amount: 217, parts: [{ activity: kochen, amount: 60 }, { activity: brauen, amount: 15 }, { activity: putzen, amount: 64 }, { activity: wasser, amount: 53 }, { activity: kinder, amount: 25 }] }
+    - { name: Kleidung, amount: 83, parts: [{ activity: spinnen, amount: 63 }, { activity: weben, amount: 15 }, { activity: naehen, amount: 5 }] }
     - { name: Pferde, amount: 300 }
-    - { name: Dienst auf der Burg, amount: 40 }
+    - { name: Dienst auf der Burg, amount: 40, cause: pflicht }
   why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 3 Menschen, die voll arbeiten. Kinder zählen zum Teil. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen] }
 ---

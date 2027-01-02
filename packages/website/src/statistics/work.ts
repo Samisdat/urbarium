@@ -1,6 +1,9 @@
+import { ACTIVITIES } from '@urbarium/data/economy';
+
 import { sumOf } from '../economy/book.ts';
 
 import type { Book } from '../economy/book.ts';
+import type { ActivityId } from '@urbarium/data/economy';
 import type { Work } from '@urbarium/tiles/embroidery';
 
 type Scene = Work | 'kirche';
@@ -40,24 +43,29 @@ const POSTS: readonly Post[] = [
     { name: 'Kalkofen', days: ['Kalkofen'], work: 'brennen', note: 'Brechen und brennen, wenn jemand baut.' },
 ];
 
-/** The parts of the large posts. Those that are computed rest on a rate from a source (docs/arbeitszeit.md). */
-const PARTS: Readonly<Record<string, { work: Scene; isComputed?: boolean }>> = {
-    'Kochen und Backen': { work: 'backen', isComputed: true },
-    'Mälzen und Brauen': { work: 'maelzen' },
-    'Putzen und Waschen': { work: 'waschen', isComputed: true },
-    'Wasser holen': { work: 'wasser', isComputed: true },
-    Kinder: { work: 'kinder', isComputed: true },
-    Garten: { work: 'garten' },
-    Spinnen: { work: 'spinnen', isComputed: true },
-    Weben: { work: 'weben', isComputed: true },
-    Nähen: { work: 'naehen', isComputed: true },
-    Pflügen: { work: 'pfluegen', isComputed: true },
-    'Säen und Eggen': { work: 'saeen' },
-    Jäten: { work: 'jaeten' },
-    'Mist fahren': { work: 'misten' },
-    Ernten: { work: 'ernten', isComputed: true },
-    Einfahren: { work: 'fahren' },
-    Dreschen: { work: 'dreschen', isComputed: true },
+/** How the parts of the large posts are drawn. Names, days and reasons are in data/activities.json. */
+const PICTURES: Partial<Record<ActivityId, Scene>> = {
+    kochen: 'backen',
+    brauen: 'maelzen',
+    putzen: 'waschen',
+    wasser: 'wasser',
+    kinder: 'kinder',
+    garten: 'garten',
+    spinnen: 'spinnen',
+    weben: 'weben',
+    naehen: 'naehen',
+    pfluegen: 'pfluegen',
+    saeen: 'saeen',
+    jaeten: 'jaeten',
+    mist: 'misten',
+    ernten: 'ernten',
+    einfahren: 'fahren',
+    dreschen: 'dreschen',
+};
+/** The days rest on a rate from a source (docs/arbeitszeit.md). */
+const isComputed = (id: ActivityId) => {
+    const activity = ACTIVITIES[id];
+    return 'days' in activity && activity.days.why.basis === 'regel';
 };
 
 interface Part {
@@ -76,11 +84,12 @@ export function workOf(houses: readonly Book[]): Done[] {
     return POSTS.map((post): Done => {
         const entries = houses.flatMap(({ work }) => work.days.filter(({ name }) => post.days.includes(name)));
         const pieces = entries.flatMap(({ parts = [] }) => parts);
-        const parts = [...new Set(pieces.map(({ name }) => name))].map((name): Part => {
-            const part = PARTS[name];
-            if (part === undefined) throw new Error(`„${name}“ hat in der Statistik kein Bild`);
-            const amount = sumOf(pieces.filter(piece => piece.name === name));
-            return { name, amount, work: part.work, isComputed: part.isComputed === true };
+        const parts = [...new Set(pieces.map(({ activity }) => activity))].map((activity): Part => {
+            const { name } = ACTIVITIES[activity];
+            const work = PICTURES[activity];
+            if (work === undefined) throw new Error(`„${name}“ hat in der Statistik kein Bild`);
+            const amount = sumOf(pieces.filter(piece => piece.activity === activity));
+            return { name, amount, work, isComputed: isComputed(activity) };
         });
         return { ...post, parts, amount: sumOf(entries) };
     })

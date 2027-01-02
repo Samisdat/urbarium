@@ -1,24 +1,38 @@
-/** Start values of ours for a farm of each rank (steps 18 and 20). Bastian approved the hectares on 2026-12-29. */
+import activities from '../../../data/activities.json' with { type: 'json' };
+import customs from '../../../data/customs.json' with { type: 'json' };
+import needs from '../../../data/needs.json' with { type: 'json' };
+import ranks from '../../../data/ranks.json' with { type: 'json' };
+
+/** The data count grain in kilograms, the accounts in tonnes. */
+const inTonnes = (kilograms: number) => kilograms / 1000;
+
+const farmOf = ({ land, people, stock }: (typeof ranks)['bauer']) => ({
+    hectares: land.hectares,
+    people: people.count,
+    horses: stock.count.pferd,
+});
+/** What a farm of each rank has (steps 18 and 20). */
 export const FARMS = {
-    koetter: { hectares: 2, people: 5, horses: 0 },
-    bauer: { hectares: 10, people: 6, horses: 2 },
-    'grosser-bauer': { hectares: 20, people: 6, horses: 4 },
-    fronhof: { hectares: 45, people: 15, horses: 6 },
+    koetter: farmOf(ranks.koetter),
+    bauer: farmOf(ranks.bauer),
+    'grosser-bauer': farmOf(ranks['grosser-bauer']),
+    fronhof: farmOf(ranks.fronhof),
 } as const;
 type Farm = keyof typeof FARMS;
 
 /** Tonnes for one hectare that is sown, for one person and for one horse a year. */
-const SEED = 0.15;
-export const PERSON = 0.25;
-const HORSE = 0.4;
+const SEED = inTonnes(activities.ackerbau.in.korn);
+export const PERSON = inTonnes(needs.mensch.uses.korn);
+const HORSE = inTonnes(needs.pferd.uses.korn);
 /** Share of the grain in store that spoils before somebody eats it (`docs/kalorien-bilanz.md`). */
-export const SPOILT = 0.1;
+export const SPOILT = needs.speicher.share;
 /** Tonnes that have to be in store, so that so many can be eaten. What leaves the house after the harvest is not counted. */
 const inStore = (eaten: number) => eaten / (1 - SPOILT);
-/** Grains that one seed brings in a middling year. */
-const YIELD = 4;
-const TITHE = 0.1;
-const SOWN = 2 / 3;
+/** Grains that one seed brings in a bad, a middling and a good year. */
+export const GRAINS = activities.ackerbau.grains;
+const YIELD = GRAINS.mittel;
+const TITHE = customs.zehnt.value;
+const SOWN = activities.ackerbau.fields.sown / activities.ackerbau.fields.of;
 
 /** Tonnes that somebody cuts in a year, and what of it is seed for the next one and tithe. */
 export function harvestIn(hectares: number, grains: number = YIELD) {
@@ -46,7 +60,11 @@ export const needOf = (rank: Farm, horses: number = FARMS[rank].horses): number 
  * Tonnes of oats a year for the three horses of a knight: a warhorse, a horse to ride and one for the baggage. Royal stables
  * gave a warhorse about 5.4 kg a day and a carthorse about 2.2 kg, here for half a year, in summer they graze (step 20).
  */
-export const MOUNTS = { horses: 3, oats: 1 + 2 * HORSE } as const;
+const { streitross, pferd } = ranks.rittersitz.stock.count;
+export const MOUNTS = {
+    horses: streitross + pferd,
+    oats: streitross * inTonnes(needs.streitross.uses.korn) + pferd * HORSE,
+} as const;
 
 /** Tonnes of grain in store for knights who have a house, but no fields of their own. */
 export const needOfKnights = (people: number): number => inStore(people * PERSON + MOUNTS.oats);
@@ -55,8 +73,21 @@ export const needOfKnights = (people: number): number => inStore(people * PERSON
 export const OATS_IN_STORE = inStore(MOUNTS.oats);
 
 /** Tonnes of grain for a day of work. Assumed, a family of five with 1.2 ha had to work about 130 days in 1299 (step 20). */
-export const WAGE = 0.005;
+export const WAGE = inTonnes(customs.tagelohn.value);
+
+/** Working days in a year, without Sundays and feasts. */
+export const WORKDAYS = customs.arbeitstage.value;
+/** The share of a year's need that a manor keeps in store for a worse one. */
+export const RESERVE = customs['vorrat-fronhof'].value;
+/** The share of a year's need that a house may have left in a middling year (ADR 0054). */
+export const PILE = customs.ueberschuss.value;
+/** Pence in a mark of Cologne. */
+export const PENCE = customs.mark.value;
 
 /** What a farm of this rank can give away without going hungry. Small farmers share a team, so each keeps one horse (ADR 0044). */
 export const surplusOf = (rank: Farm): number =>
     Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank, rank === 'bauer' ? 1 : undefined));
+
+/** All kinds of work, with the days they take and the months they fall in, as far as anybody has counted them. */
+export const ACTIVITIES = activities;
+export type ActivityId = keyof typeof activities;

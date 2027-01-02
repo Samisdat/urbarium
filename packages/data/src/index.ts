@@ -1,17 +1,21 @@
 export {
     FARMS,
     grainOf,
+    GRAINS,
     harvestIn,
     MOUNTS,
     needOf,
     needOfKnights,
     OATS_IN_STORE,
+    PENCE,
     PERSON,
+    PILE,
+    RESERVE,
     SPOILT,
     WAGE,
+    WORKDAYS,
 } from './economy.ts';
 export { loadDataset } from './load.ts';
-export { WORKDAYS } from './means.ts';
 export { previewOf } from './profile.ts';
 export type { Estate, Profile } from './profile.ts';
 export { spentOf } from './purse.ts';
@@ -28,7 +32,7 @@ export type { BlogPost } from './blog.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Due, Service } from './obligation.ts';
 export type { Origin } from './origin.ts';
-export type { Means } from './means.ts';
+export type { Cause, Means } from './means.ts';
 export type { Mention } from './mention.ts';
 export type { Method } from './method.ts';
 export type { Period } from './period.ts';

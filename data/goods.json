@@ -1,0 +1,111 @@
+{
+  "geld": {
+    "name": "Geld",
+    "unit": "Pfennig"
+  },
+  "arbeit": {
+    "name": "Arbeit",
+    "unit": "Tag"
+  },
+  "korn": {
+    "name": "Korn",
+    "unit": "kg"
+  },
+  "roggen": {
+    "name": "Roggen",
+    "unit": "kg",
+    "kind": "korn"
+  },
+  "gerste": {
+    "name": "Gerste",
+    "unit": "kg",
+    "kind": "korn"
+  },
+  "hafer": {
+    "name": "Hafer",
+    "unit": "kg",
+    "kind": "korn"
+  },
+  "gerstenmalz": {
+    "name": "Gerstenmalz",
+    "unit": "kg",
+    "kind": "malz"
+  },
+  "hafermalz": {
+    "name": "Hafermalz",
+    "unit": "kg",
+    "kind": "malz"
+  },
+  "malz": {
+    "name": "Malz",
+    "unit": "kg"
+  },
+  "gruetze": {
+    "name": "Grütze",
+    "unit": "kg"
+  },
+  "huhn": {
+    "name": "Huhn",
+    "unit": "Stück"
+  },
+  "ei": {
+    "name": "Ei",
+    "unit": "Stück"
+  },
+  "kuh": {
+    "name": "Kuh",
+    "unit": "Stück"
+  },
+  "kaese": {
+    "name": "Käse",
+    "unit": "kg"
+  },
+  "schaf": {
+    "name": "Schaf",
+    "unit": "Stück"
+  },
+  "lamm": {
+    "name": "Lamm",
+    "unit": "Stück",
+    "kind": "schaf"
+  },
+  "schwein": {
+    "name": "Schwein",
+    "unit": "Stück"
+  },
+  "mastschwein": {
+    "name": "Mastschwein",
+    "unit": "Stück",
+    "kind": "schwein"
+  },
+  "eber": {
+    "name": "Eber",
+    "unit": "Stück",
+    "kind": "schwein"
+  },
+  "fisch": {
+    "name": "Fisch",
+    "unit": "Stück"
+  },
+  "lachs": {
+    "name": "Lachs",
+    "unit": "Stück",
+    "kind": "fisch"
+  },
+  "honig": {
+    "name": "Honig",
+    "unit": "kg"
+  },
+  "flachs": {
+    "name": "Flachs",
+    "unit": "kg"
+  },
+  "schuessel": {
+    "name": "Schüssel",
+    "unit": "Stück"
+  },
+  "vieh": {
+    "name": "Vieh, Art offen",
+    "unit": "Stück"
+  }
+}

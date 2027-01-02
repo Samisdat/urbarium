@@ -1,3 +1,5 @@
+import { PENCE } from '@urbarium/data/economy';
+
 import { count, signed, tonnes } from './amounts.ts';
 import { grainOfKind, sumOf } from './book.ts';
 
@@ -103,7 +105,7 @@ export function storesOf(book: Book, rest: number, free: number): { good: Good; 
         { good: 'vieh', text: book.isCottage ? '1 bis 2' : `${count(rind + schwein + schaf + pferd)} Tiere` },
         {
             good: 'geld',
-            text: `${count(sumOf(book.money.in) / (book.till === 'ritter' ? 144 : 1))} ${book.till === 'ritter' ? 'Mark' : 'Pf'}`,
+            text: `${count(sumOf(book.money.in) / (book.till === 'ritter' ? PENCE : 1))} ${book.till === 'ritter' ? 'Mark' : 'Pf'}`,
         },
         { good: 'arbeit', text: `${count(free)} Tage frei` },
     ];

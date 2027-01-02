@@ -1,10 +1,10 @@
-import { harvestIn, PERSON, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
+import { harvestIn, PENCE, PERSON, RESERVE, SPOILT, WAGE, WORKDAYS } from '@urbarium/data';
 import { LIVESTOCK } from '@urbarium/scene';
 
 import { nameOf } from '../scene/labels.ts';
 import { barnOf, craftDaysOf, helpAt, horsesOf, labourOf, peopleOf, rankOf, sharesOf, total } from '../scene/labour.ts';
 import { balancesOf } from '../scene/supply.ts';
-import { forHarvests, grainNamed, RESERVE, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
+import { forHarvests, grainNamed, restOf, SURPLUS, TITHE_ON, WAGES } from './book.ts';
 import { throughManor } from './estate.ts';
 import { nodesOf } from './nodes.ts';
 import { streamsOf } from './streams.ts';
@@ -36,9 +36,6 @@ export interface About {
     outline?: Outline;
     links?: readonly Link[];
 }
-
-/** Pence in a mark of Cologne. */
-const PENCE = 144;
 
 const TRADES = { schmied: 'Schmiede', mueller: 'Mühle', kalkbrenner: 'Kalkofen', hirte: 'Hüten' } as const;
 
@@ -135,8 +132,8 @@ function moneyOf(means: Means, purse: Purse | undefined, rent: number): Flow {
         return { in: got, out: out.map(entry => (entry.name === means.rent ? { ...entry, amount: rent } : entry)) };
     }
     return {
-        in: [{ name: purse.income.name, amount: purse.income.marks * PENCE }],
-        out: purse.costs.map(({ name, marks, years }) => ({ name, amount: (marks / years) * PENCE })),
+        in: [{ name: purse.income.name, amount: purse.income.marks * PENCE, cause: 'pflicht' }],
+        out: purse.costs.map(({ name, marks, years }) => ({ name, amount: (marks / years) * PENCE, cause: 'tausch' })),
     };
 }
 
@@ -198,7 +195,10 @@ export function ledgerOf(scene: Hamlet, records: Records, { village, outline, li
                     days:
                         craft === undefined
                             ? days
-                            : [...days, { name: TRADES[craft.trade], amount: craftDaysOf(scene, craft) }],
+                            : [
+                                  ...days,
+                                  { name: TRADES[craft.trade], amount: craftDaysOf(scene, craft), cause: 'taetigkeit' },
+                              ],
                 },
             },
         ];

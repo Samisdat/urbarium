@@ -1,19 +1,35 @@
 import matter from 'gray-matter';
 import { z } from 'zod';
 
+import activities from '../../../data/activities.json' with { type: 'json' };
+import { WORKDAYS } from './economy.ts';
 import { linkSchema } from './projection.ts';
 import { text } from './words.ts';
 
+import type { ActivityId } from './economy.ts';
 import type { ReadAll } from './society.ts';
 
 const amount = z.number().positive();
-const list = z.array(z.strictObject({ name: text, amount }));
-/** Days for one kind of work, and what they consist of as far as it is known. */
-const labour = z.array(z.strictObject({ name: text, amount, parts: list.min(1).optional() }));
-const account = z.strictObject({ in: list, out: list, why: linkSchema });
+/** Why something changes hands or is there at all (ADR 0054). */
+const causeSchema = z.enum(['taetigkeit', 'pflicht', 'tausch', 'verbrauch']);
+export type Cause = z.infer<typeof causeSchema>;
+const list = z.array(z.strictObject({ name: text, amount, cause: causeSchema }));
 
-/** Working days in a year, without Sundays and feasts. */
-export const WORKDAYS = 250;
+const isActivity = (key: string): key is ActivityId => Object.hasOwn(activities, key);
+/** A part has the name of its activity, so both are written only once. */
+const part = z
+    .strictObject({ activity: z.string().refine(isActivity, 'steht nicht in activities.json'), amount })
+    .transform(({ activity, amount: days }) => ({ name: activities[activity].name, activity, amount: days }));
+/** Days for one kind of work, and what they consist of as far as it is known. */
+const labour = z.array(
+    z.strictObject({
+        name: text,
+        amount,
+        cause: causeSchema.default('taetigkeit'),
+        parts: z.array(part).min(1).optional(),
+    })
+);
+const account = z.strictObject({ in: list, out: list, why: linkSchema });
 
 const meansSchema = z.strictObject({
     /** What this kind of house is called on its card. */

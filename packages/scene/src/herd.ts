@@ -1,3 +1,4 @@
+import ranks from '../../../data/ranks.json' with { type: 'json' };
 import { lotOf } from './lot.ts';
 import { roomAmong } from './rules.ts';
 import { placer } from './shape.ts';
@@ -6,12 +7,17 @@ import type { Box, Herd, Part, Position, Rank, Round, Thing } from './thing.ts';
 
 type Beast = Herd['kind'];
 
+const beastsOf = ({ stock }: (typeof ranks)['bauer']): Record<Beast, number> => ({
+    rind: stock.count.rind,
+    schwein: stock.count.schwein,
+    schaf: stock.count.schaf,
+});
 /** Animals of a farm of each rank, the middle of what step 18 says. Every second cottager has a cow. */
 export const LIVESTOCK: Record<Rank, Record<Beast, number>> = {
-    koetter: { rind: 0.5, schwein: 1, schaf: 0 },
-    bauer: { rind: 3, schwein: 4, schaf: 5 },
-    'grosser-bauer': { rind: 5, schwein: 8, schaf: 15 },
-    fronhof: { rind: 12, schwein: 20, schaf: 60 },
+    koetter: beastsOf(ranks.koetter),
+    bauer: beastsOf(ranks.bauer),
+    'grosser-bauer': beastsOf(ranks['grosser-bauer']),
+    fronhof: beastsOf(ranks.fronhof),
 };
 
 /** Length and width, height, and metres between two of them. */
