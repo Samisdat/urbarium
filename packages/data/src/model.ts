@@ -15,7 +15,12 @@ const why = linkSchema.extend({ basis: z.enum(['regel', 'annahme']), accepted: z
 
 const goodsSchema = z.record(
     id,
-    z.strictObject({ name: text, unit: z.enum(['kg', 'Stück', 'Pfennig', 'Tag']), kind: id.optional() })
+    z.strictObject({
+        name: text,
+        unit: z.enum(['kg', 'Stück', 'Pfennig', 'Tag']),
+        kind: id.optional(),
+        price: z.strictObject({ amount, why }).optional(),
+    })
 );
 type Goods = z.infer<typeof goodsSchema>;
 
@@ -36,17 +41,34 @@ const needsSchema = (goods: Goods) =>
     );
 
 const month = z.number().int().min(1).max(12);
-/** Work that is counted in days, or of which only the months are known. What it needs and brings comes later. */
-const workSchema = z
-    .strictObject({
-        name: text,
-        /** For the calendar, where the name is too long. */
-        short: text.optional(),
-        days: z.strictObject({ amount, per: z.enum(['Hektar Acker', 'Haushalt mit sechs Menschen']), why }).optional(),
-        /** First and last month. A span may run over the turn of the year. */
-        season: z.strictObject({ months: z.array(z.tuple([month, month])).min(1), why }).optional(),
-    })
-    .refine(({ days, season }) => days !== undefined || season !== undefined, 'braucht Tage oder Monate');
+/** Work that is counted in days, or of which only the months are known. */
+const workSchema = (goods: Goods) =>
+    z
+        .strictObject({
+            name: text,
+            /** For the calendar, where the name is too long. */
+            short: text.optional(),
+            days: z
+                .strictObject({
+                    amount,
+                    per: z.enum([
+                        'Hektar Acker',
+                        'Haushalt mit sechs Menschen',
+                        'Hektar Wiese',
+                        'Tonne Holz',
+                        'Kilogramm Flachs',
+                    ]),
+                    why,
+                })
+                .optional(),
+            /** What goes in and comes out of it, as far as the model knows. */
+            recipe: z
+                .strictObject({ per: text, in: goodsOf(goods).optional(), out: goodsOf(goods).optional(), why })
+                .optional(),
+            /** First and last month. A span may run over the turn of the year. */
+            season: z.strictObject({ months: z.array(z.tuple([month, month])).min(1), why }).optional(),
+        })
+        .refine(({ days, season }) => days !== undefined || season !== undefined, 'braucht Tage oder Monate');
 
 const activitiesSchema = (goods: Goods) =>
     z
@@ -69,12 +91,31 @@ const activitiesSchema = (goods: Goods) =>
                 why,
             }),
         })
-        .catchall(workSchema);
+        .catchall(workSchema(goods));
+
+/** What an animal gives in a year or when it is slaughtered, and what it eats in winter. Kilograms and pence. */
+const animalsSchema = (goods: Goods) =>
+    z.record(
+        id,
+        z.strictObject({
+            name: text,
+            meat: amount.optional(),
+            price: amount.optional(),
+            /** Until it is grown. No more than one in so many can go each year, if the herd is to last. */
+            years: amount.optional(),
+            /** The share of the animals that is milked. */
+            milking: share.optional(),
+            gives: goodsOf(goods).optional(),
+            winter: goodsOf(goods).optional(),
+            why,
+        })
+    );
 
 const farmSchema = z.strictObject({
     name: text,
     people: z.strictObject({ count: amount, why }),
     land: z.strictObject({ hectares: amount, why }),
+    wood: z.strictObject({ tonnes: amount, why }),
     stock: z.strictObject({ count: z.strictObject({ pferd: count, rind: count, schwein: count, schaf: count }), why }),
 });
 const ranksSchema = z.strictObject({
@@ -82,9 +123,9 @@ const ranksSchema = z.strictObject({
     bauer: farmSchema,
     'grosser-bauer': farmSchema,
     fronhof: farmSchema,
-    pfarrhof: farmSchema.pick({ name: true, people: true }),
+    pfarrhof: farmSchema.pick({ name: true, people: true, wood: true }),
     rittersitz: farmSchema
-        .pick({ name: true, people: true })
+        .pick({ name: true, people: true, wood: true })
         .extend({ stock: z.strictObject({ count: z.strictObject({ streitross: count, pferd: count }), why }) }),
 });
 
@@ -124,6 +165,7 @@ export function readModel(root: string) {
     }
     read('needs', needsSchema(goods));
     read('activities', activitiesSchema(goods));
+    read('animals', animalsSchema(goods));
     read('ranks', ranksSchema);
     read('customs', customsSchema);
     return { errors, references };

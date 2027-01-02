@@ -1,0 +1,28 @@
+{
+  "fleisch": {
+    "made": 8110
+  },
+  "kaese": {
+    "made": 5970,
+    "sold": 2319
+  },
+  "butter": {
+    "made": 786
+  },
+  "wolle": {
+    "made": 417,
+    "used": 377
+  },
+  "flachs": {
+    "used": 377,
+    "hectares": 1
+  },
+  "heu": {
+    "used": 416900,
+    "hectares": 278
+  },
+  "holz": {
+    "used": 575000,
+    "hectares": 288
+  }
+}

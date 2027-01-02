@@ -8,6 +8,7 @@ import { count, inMarks, signed } from './amounts.ts';
 import { freeDays, paidDays, restOf } from './book.ts';
 import { DaysOfWork } from './DaysOfWork.tsx';
 import { COLOURS, GOODS, Icon } from './Icon.tsx';
+import { Stores } from './Stores.tsx';
 import { useEconomy } from './useEconomy.ts';
 
 import type { CardWorld } from '../scene/cardParts.tsx';
@@ -246,6 +247,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             />
             {herd.in.length > 0 && (
                 <AccountOf
+                    digits={1}
                     flow={herd}
                     good="vieh"
                     unit="Tiere"
@@ -253,7 +255,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             )}
             {money.in.length > 0 && (
                 <AccountOf
-                    digits={isSilver ? 1 : 0}
+                    digits={1}
                     flow={isSilver ? inMarks(money) : money}
                     good="geld"
                     unit={isSilver ? 'Mark' : 'Pfennige'}
@@ -261,6 +263,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
             )}
             <LabourOf book={book} />
             <PartsOf entries={book.work.days} />
+            <Stores book={book} />
             {book.isCottage && (
                 <DaysOfWork
                     key={harvest}

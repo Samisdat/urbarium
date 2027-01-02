@@ -60,5 +60,48 @@
       "reason": "Zwölf Schillinge zu zwölf Pfennigen. Eine Quelle fehlt hier noch.",
       "sources": []
     }
+  },
+  "ernte": {
+    "name": "Wochen für die Kornernte",
+    "value": 5,
+    "unit": "Wochen",
+    "why": {
+      "basis": "annahme",
+      "reason": "Von Mitte Juli bis Ende August sind es gut sechs Wochen. Eine Woche fällt für Regen und Feste weg. Angenommen.",
+      "sources": [],
+      "accepted": "2027-01-02"
+    }
+  },
+  "heuernte": {
+    "name": "Wochen für die Heuernte",
+    "value": 3,
+    "unit": "Wochen",
+    "why": {
+      "basis": "annahme",
+      "reason": "Zwischen Johannis und der Kornernte, mit etwas Regen. Angenommen.",
+      "sources": [],
+      "accepted": "2027-01-02"
+    }
+  },
+  "arbeitstag": {
+    "name": "Arbeitstag",
+    "value": 10,
+    "unit": "Stunden",
+    "why": {
+      "basis": "annahme",
+      "reason": "So lang ist ein Arbeitstag in docs/arbeitszeit.md gerechnet.",
+      "sources": []
+    }
+  },
+  "erntetag": {
+    "name": "Arbeitstag in Heu- und Kornernte",
+    "value": 12,
+    "unit": "Stunden",
+    "why": {
+      "basis": "annahme",
+      "reason": "Angenommen. Ende Juli ist es hier rund 15 Stunden hell. Mit zehn Stunden am Tag schafft in den Spitzen fast kein Hof seine Arbeit.",
+      "sources": [],
+      "accepted": "2027-01-02"
+    }
   }
 }

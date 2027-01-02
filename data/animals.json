@@ -1,0 +1,66 @@
+{
+  "rind": {
+    "name": "Rind",
+    "meat": 60,
+    "milking": 0.67,
+    "gives": {
+      "kaese": 38,
+      "butter": 5
+    },
+    "winter": {
+      "heu": 900
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "Fleisch im Mittel aus Kälbern und alten Kühen, angenommen. Um 1800 wog eine geschlachtete Kuh in Hohenlohe rund 100 kg, damals waren die Tiere eher größer. Zwei von drei Rindern sind Milchkühe. Käse und Butter je Kuh sind Sollwerte der Husbandry, wirklich war es wohl weniger. Heu: 5 kg am Tag für ein halbes Jahr, angenommen.",
+      "sources": ["husbandry-anonym", "pfitzingen-viehzucht"]
+    }
+  },
+  "schwein": {
+    "name": "Schwein",
+    "meat": 37,
+    "price": 6,
+    "years": 2.5,
+    "why": {
+      "basis": "annahme",
+      "reason": "35 bis 40 kg Schlachtgewicht, ausgewachsen nach zwei bis drei Jahren. Sechs Pfennige um 1150 in den Listen von Werden. Im Winter frisst es Reste und was der Wald hergibt.",
+      "sources": ["zuechtungskunde-schwein", "lacomblet-1857-werden"]
+    }
+  },
+  "schaf": {
+    "name": "Schaf",
+    "meat": 12,
+    "price": 8,
+    "gives": {
+      "wolle": 0.7
+    },
+    "winter": {
+      "heu": 150
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "Wolle: rund 1,4 Pfund auf englischen Gütern von 1275 bis 1350, bei Bauern etwa ein Viertel mehr. Gerechnet sind 0,7 kg. Acht Pfennige um 1150 in den Listen von Werden. Fleisch und Heu sind angenommen.",
+      "sources": ["slavin-2020", "lacomblet-1857-werden"]
+    }
+  },
+  "huhn": {
+    "name": "Huhn",
+    "meat": 1,
+    "why": {
+      "basis": "annahme",
+      "reason": "Angenommen.",
+      "sources": []
+    }
+  },
+  "pferd": {
+    "name": "Pferd",
+    "winter": {
+      "heu": 1100
+    },
+    "why": {
+      "basis": "annahme",
+      "reason": "6 kg am Tag für ein halbes Jahr, angenommen (Schritt 20).",
+      "sources": []
+    }
+  }
+}

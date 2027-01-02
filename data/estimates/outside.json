@@ -5,14 +5,14 @@
     "gut": -54.7
   },
   "vieh": {
-    "schlecht": -395,
-    "mittel": -395,
-    "gut": -395
+    "schlecht": -318,
+    "mittel": -318,
+    "gut": -318
   },
   "geld": {
-    "schlecht": 84,
-    "mittel": 84,
-    "gut": 84
+    "schlecht": 80,
+    "mittel": 80,
+    "gut": 80
   },
   "arbeit": {
     "schlecht": -987,

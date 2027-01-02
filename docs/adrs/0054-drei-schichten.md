@@ -198,7 +198,7 @@ reason: Warum diese Mengen.
 
 1. Kein Bestand wird kleiner als null. Damit fällt Wachs ohne Imker auf, ohne eigene Regel.
 2. In einem normalen Jahr ist der Endbestand etwa so groß wie der Anfangsbestand. Niemand hungert, niemand häuft an.
-3. Die Summe aller Arbeitstage eines Hauses passt in sein Jahr, auch in den Monaten der Ernte.
+3. Die Summe aller Arbeitstage eines Hauses passt in sein Jahr, auch in Heu- und Kornernte.
 4. Was nach außen geht oder von dort kommt, steht je Gut in `data/estimates/outside.json`. Viel „außen“ heißt: Hier fehlt etwas im Modell.
 
 Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
@@ -222,12 +222,14 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 ### Reihenfolge
 
 1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert. **Erledigt am 2.1.2027**
-2. Holz: Herd, Schmiede, Kalkofen und Niederwald
-3. Vieh mit Fleisch, Milch, Wolle und Heu
-4. Kalk, Honig, Wachs, Garten und Obst
+2. Vieh mit Fleisch, Milch, Wolle und Heu. **Erledigt am 2.1.2027**
+3. Arbeit in Heu- und Kornernte prüfen. **Erledigt am 2.1.2027**
+4. Holz: Herd, Schmiede und Niederwald. **Erledigt am 2.1.2027**, Kalkofen und Bauholz fehlen noch
+5. Flachs. **Erledigt am 2.1.2027**
+6. Kalk, Honig, Wachs, Garten und Obst
 
 ### Grenzen für den Anfang
 
 - **Überschuss:** höchstens 40 % des Jahresbedarfs, wie bisher, und nur für Korn.
-- **Zeitraum:** Arbeit wird nach Monaten gerechnet, alles andere nach Jahren.
+- **Zeitraum:** Arbeit wird zusätzlich für Heu- und Kornernte gerechnet, alles andere nach Jahren.
 - **„Außen“** ist zuerst nur ein Rest je Gut. Märkte und Städte kommen später.

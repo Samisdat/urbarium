@@ -5,9 +5,19 @@
     },
     "haus-duessel": {
       "tonnes": 0.35
+    },
+    "kotten-bach": {
+      "days": 4
+    },
+    "kotten-sued": {
+      "days": 27
     }
   },
-  "schoeller": {},
+  "schoeller": {
+    "schoeller-hang": {
+      "days": 4
+    }
+  },
   "allerbaum": {
     "allerbaum-bauer-1": {
       "tonnes": 0.11
@@ -37,8 +47,14 @@
     }
   },
   "neviges": {
+    "neviges-pfarrhof-1": {
+      "days": 8
+    },
     "neviges-koetter-2": {
-      "days": 13
+      "days": 19
+    },
+    "neviges-koetter-3": {
+      "days": 39
     }
   },
   "rehfuss": {

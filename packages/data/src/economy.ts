@@ -1,5 +1,7 @@
 import activities from '../../../data/activities.json' with { type: 'json' };
+import animals from '../../../data/animals.json' with { type: 'json' };
 import customs from '../../../data/customs.json' with { type: 'json' };
+import goods from '../../../data/goods.json' with { type: 'json' };
 import needs from '../../../data/needs.json' with { type: 'json' };
 import ranks from '../../../data/ranks.json' with { type: 'json' };
 
@@ -91,3 +93,22 @@ export const surplusOf = (rank: Farm): number =>
 /** All kinds of work, with the days they take and the months they fall in, as far as anybody has counted them. */
 export const ACTIVITIES = activities;
 export type ActivityId = keyof typeof activities;
+
+/** What every kind of animal gives and eats in kilograms, and its price in pence. */
+export const ANIMALS = animals;
+export type AnimalId = keyof typeof animals;
+/** Pence for a kilogram of cheese. */
+export const CHEESE = goods.kaese.price.amount;
+/** Tonnes of firewood a year for every kind of house (step 18). */
+export const FIREWOOD = {
+    koetter: ranks.koetter.wood.tonnes,
+    bauer: ranks.bauer.wood.tonnes,
+    'grosser-bauer': ranks['grosser-bauer'].wood.tonnes,
+    fronhof: ranks.fronhof.wood.tonnes,
+    pfarrhof: ranks.pfarrhof.wood.tonnes,
+    rittersitz: ranks.rittersitz.wood.tonnes,
+} as const;
+/** Weeks in which the hay and the grain have to be brought in. */
+export const WEEKS = { heuernte: customs.heuernte.value, ernte: customs.ernte.value } as const;
+/** How much longer a day is in these weeks than in the rest of the year. */
+export const LONGER = customs.erntetag.value / customs.arbeitstag.value;

@@ -32,13 +32,13 @@ const THINGS: readonly Shown<keyof Census['things']>[] = [
     { kind: 'garten', name: 'Gemüsegärten', picture: 'gemuese', scale: 0.95 },
 ];
 
-export const goodsOf = ({ grain, herd, things }: Tally): Good[] => [
+export const goodsOf = ({ grain, herd, things, wood }: Tally): Good[] => [
     { name: 'Korn', picture: 'korn', scale: 0.9, amount: grain, unit: 't', stamp: 'gerechnet' },
     ...BEASTS.map(({ kind, ...good }): Good => ({ ...good, amount: herd[kind], stamp: 'angenommen' })),
     ...THINGS.map(({ kind, ...good }): Good =>
         things === undefined ? { ...good, stamp: 'fehlt' } : { ...good, amount: things[kind], stamp: 'gezeichnet' }
     ),
-    { name: 'Holz', picture: 'holzstoss', scale: 0.95, stamp: 'fehlt' },
+    { name: 'Holz', picture: 'holzstoss', scale: 0.95, amount: wood, unit: 't', stamp: 'angenommen' },
     { name: 'Kalk', picture: 'kalk', scale: 0.95, stamp: 'fehlt' },
 ];
 

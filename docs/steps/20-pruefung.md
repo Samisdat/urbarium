@@ -399,19 +399,141 @@ Seit dem 1.1.2027 stehen sie in `data/means`, eine Datei je Art von Haushalt. Di
 
 | Haushalt | Tiere, die dazukommen | Geld ein und aus | Arbeitstage, davon vergeben |
 | --- | --- | --- | --- |
-| Kötter | 1 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 407 |
-| Bauer | 6 | 29 und 29 Pfennige | 875, davon 852 |
-| Großer Bauer | 14 | 60 und 60 Pfennige | 1125, davon 1240 |
-| Hof des Grundherrn | 44 | 170 und 170 Pfennige | 3125, davon 3222 |
-| Pfarrhof | 6 | 89 und 84 Pfennige | 875, davon 900 |
-| Ritter | keine | siehe unten | 750, davon 640 |
+| Kötter | 0,4 Ferkel, 6 Küken | 8 und 8 Pfennige | 625, davon 409 |
+| Bauer | 4,6 | 29 und 29 Pfennige | 875, davon 852 |
+| Großer Bauer | 11,2 | 65 und 60 Pfennige | 1125, davon 1258 |
+| Hof des Grundherrn | 37 | 170 und 170 Pfennige | 3125, davon 3170 |
+| Pfarrhof | 4,6 | 84 und 84 Pfennige | 875, davon 910 |
+| Ritter | keine | siehe unten | 750, davon 714 |
 
 - **Alles hier ist angenommen.** Gestützt sind nur zwei Preise und die Höhe des Zinses, beide um 1150 und
   aus den Listen von Werden: ein Schaf für acht, ein Schwein für sechs Pfennige.
+  Der Preis für Käse ist aus England übertragen, [siehe unten](#weniger-schweine-mehr-käse).
 - **Mehr Tage als Hände** haben großer Bauer, Pfarrhof und der Hof des Grundherrn. Den Rest machen Tagelöhner.
 - **Geprüft wird, dass es aufgeht:** Kein Haushalt gibt mehr Tiere, Geld oder Tage weg, als er hat.
 - **Wer den Zins bekam, ist offen.** Für das Dorf Düssel ist kein Grundherr belegt.
 - **Die Tage der Gewerke und der Lohnarbeit kommen dazu.** Sie stehen in `data/crafts` oder werden gerechnet.
+
+## Probe: Fleisch, Wolle, Heu und Holz
+
+Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die Annahmen stehen in `data/animals.json` und
+`data/activities.json`, das Ergebnis in `data/estimates/stores.json`.
+
+| Gut | Ergebnis | Urteil |
+| --- | --- | --- |
+| Fleisch | 8,1 t, rund 16 kg je Mensch im Jahr | reicht |
+| Käse und Butter | 6,0 und 0,8 t, davon 2,3 t Käse verkauft | eher zu hoch, die Husbandry nennt Sollwerte |
+| Wolle | 417 kg geschoren, 377 kg gebraucht | geht auf, wenn die Hälfte der Kleidung aus Leinen ist |
+| Flachs | 377 kg von 1,3 ha, rund 150 m² je Haushalt | passt in den Garten |
+| Heu | 417 t von 278 ha Wiese, 3,3 ha je Haushalt | knapp: Auf dem Blatt sind 15 % Wiese angenommen, das sind 3,5 ha je Haushalt |
+| Holz | 575 t von 288 ha Niederwald, 3,4 ha je Haushalt | geht: 20 % Wald sind 4,6 ha je Haushalt, drei Viertel davon wären Niederwald |
+
+- **Zwei Fehler sind behoben.** Der große Bauer verkaufte neun Tiere und bekam Geld für sechs. Der Fronhof verkaufte 28 und
+  bekam Geld für 18. Jetzt geht jede Tierart für sich auf, und der Erlös muss zum Preis passen.
+- **Was der Fronhof nicht isst und nicht verkauft,** geht an seinen Herrn: 13 Schafe und vier Schweine im Jahr. Angenommen.
+- **Dem großen Bauern bleiben fünf Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
+- **Flachs ist für unsere Höfe um 1303 nicht belegt, sondern angenommen.** Davor und danach ist er in der weiteren Gegend
+  genannt, siehe unten. Der Anteil von Leinen, der Ertrag und die Arbeit sind ebenfalls angenommen. Nur aus Wolle hätten die
+  Schafe 55 % der Kleidung gedeckt.
+- **Wolle ist ungleich verteilt:** Kötter haben keine Schafe, den Bauern fehlt knapp ein Kilo im Jahr, die Fronhöfe haben
+  übrig. Wer wem Wolle gab, ist offen.
+- **Für den Flachs fehlen den Köttern Tage,** in Düssel bis zu 27 im Jahr, in Neviges bis zu 39. Davor ging es dort fast auf.
+- **Für die Mast** reicht der Wald neben dem Niederwald nicht, wenn jedes Schwein einen Hektar braucht. Auch das ist offen.
+- **Nicht gerechnet:** Holz zum Bauen, für Zäune und Kalk, dazu das Holz, das Rützkausen und Kalkhoven der Abtei schulden.
+
+### Was spricht für Flachs?
+
+| Wann | Wo | Was | Gelesen |
+| --- | --- | --- | --- |
+| 1149 | Köln | Zunft der Weber von Bettzeug und Schleiern, also von Leinen | Hansisches Lexikon, Auszug |
+| um 1150 | Kalkhoven und Einern | „stipulas lini“ an die Abtei Werden. Dass es 40 Bündel sind, ist gedeutet | Lacomblet, noch nicht in solarsteinn geprüft |
+| 1387 | Rheindahlen und Bracht | Marktordnung mit Abgaben auf Flachs, Garn und Leinentuch | Krüger, Auszug |
+| 1387 | Dülken | Ein Pfennig Abgabe je Bund Flachs | Krüger, Auszug |
+
+- **Zwischen 1250 und 1350 ist in der Gegend nichts gefunden.** Die beiden jüngeren Belege liegen links des Rheins.
+- **Nach den [Regeln für Belege](#welcher-beleg-zählt)** stützt der ältere die Annahme, der jüngere ist nur ein Hinweis.
+- **Noch nachzusehen:** der ganze Aufsatz von Krüger, die Werdener Urbare bei Kötzschke und eine Latrine von etwa 1300 in einem
+  Kloster in Nordrhein-Westfalen (Kalis, Meurers-Balke und Zerl 2019). Ob dort Lein gefunden wurde, ist offen.
+
+## Probe: Haben die Höfe zu viel Vieh?
+
+Gerechnet am 2.1.2027. Auslöser war eine Hochrechnung: Verkauften alle Höfe im großen Quadrat so viel wie diese vierzehn
+Orte, kämen auf jeden Städter rund 60 kg Fleisch im Jahr.
+
+**Der Bestand ist nicht zu groß.** Verglichen ist er mit Suffolk 1283 ([Slavin 2015](http://onala.free.fr/kowaleski2015.pdf),
+maschinelle Zusammenfassung), in Großvieh je 100 Acres gesätes Land und mit Slavins Formel:
+
+| | Großvieh je 100 Acres |
+| --- | --- |
+| Kötter im Modell | 19 |
+| Bauer im Modell | 31 |
+| Großer Bauer im Modell | 35 |
+| Fronhof im Modell | 36 |
+| Herrenhöfe in Suffolk | 48 |
+| Bauern in Suffolk | 103 |
+
+| Tiere je Haushalt | Pferde | Rinder | Schafe | Schweine |
+| --- | --- | --- | --- | --- |
+| Bauer im Modell | 1 | 3 | 5 | **4** |
+| Besteuerte Haushalte in Suffolk, 1283 | 0,9 | 3,4 | 11,5 | **1,2** |
+| Besteuerte Haushalte in sechs anderen Grafschaften, um 1290 bis 1330 | – | 1 bis 2 | etwa 5 | – |
+
+**Falsch war, wie schnell die Schweine nachwachsen.** Ausgewachsen waren sie erst nach zwei bis drei Jahren
+([Almanach](../../data/almanac/schweine.md)). Bei gleichbleibendem Bestand können also im Jahr nur etwa zwei von fünf
+geschlachtet oder verkauft werden. Das Modell rechnete mit drei von vier:
+
+| Schweine im Jahr | Bestand | vorher | jetzt |
+| --- | --- | --- | --- |
+| Kötter | 1 | 1 | 0,4 |
+| Bauer, Pfarrer | 4 | 3 | 1,6 |
+| Großer Bauer | 8 | 6 | 3,2 |
+| Fronhof | 20 | 15 | 8 |
+
+- **Damit kämen die Städter auf rund 34 kg.** Das passt besser zusammen.
+- **Offen bleibt der Bestand:** Im Bergischen gab es mehr Wald für die Mast als in Suffolk, vier Schweine je Hof sind deshalb
+  möglich, aber nicht belegt.
+
+### Weniger Schweine, mehr Käse
+
+Mit weniger Schweinen fehlt Geld, dem Bauern 8,4 Pfennige im Jahr für den Zins. Bastian hat am 2.1.2027 entschieden, dass
+mehr Käse verkauft wird.
+
+| Haushalt | fehlte | Käse dafür | von |
+| --- | --- | --- | --- |
+| Bauer | 8,4 Pfennige | 34 kg | 76 kg |
+| Pfarrhof | 3,4 Pfennige | 14 kg | 76 kg |
+| Fronhof | 42 Pfennige | 168 kg | 306 kg |
+| Großer Bauer | nichts, sein Überschuss schrumpft | – | 127 kg |
+
+- **Der Preis ist angenommen, ein Viertelpfennig je Kilogramm.** In England kosteten 80 Pfund Käse im späten 13. Jahrhundert
+  40 Pence, ein Schwein 1338 zwischen 24 und 36 Pence ([Preisliste nach Dyer](https://medieval.ucdavis.edu/120D/Money.html)).
+  Bei uns kostet ein Schwein sechs Pfennige, umgerechnet sind das 0,18 bis 0,28 Pfennige je Kilogramm Käse.
+- **Über den Preis für Schafe gerechnet** wären es 0,5 bis 1,0 Pfennige. Dann müsste der Bauer nur 9 bis 16 kg verkaufen.
+- **Am unteren Ende wird es eng:** Mit 0,18 Pfennigen wären es 46 kg. Gäbe eine Kuh nur halb so viel Käse wie in der
+  Husbandry, bliebe einem Bauern schon bei unserem Preis fast nichts zum Essen.
+- **Nicht getrennt** sind die neun Pfennige für „Butter, Käse, Eier“, die der Bauer schon vorher hatte. Darin steckt noch mehr
+  Käse.
+- **Der Kötter verkauft nichts,** ihm fehlt Fleisch: Er schlachtet nur noch etwa alle zweieinhalb Jahre ein Schwein.
+- **Geprüft wird beides:** Kein Haus verkauft mehr Käse, als seine Kühe geben, und keins gibt mehr Schweine weg, als
+  nachwachsen.
+- **Noch zu suchen:** ein Preis für Käse aus dem Rheinland.
+
+## Probe: Ist die Arbeit in den Spitzen zu schaffen?
+
+Gerechnet am 2.1.2027, Ergebnis in `data/estimates/peaks.json`. Drei Wochen für das Heu, fünf für das Korn, sechs Tage
+in der Woche. Was jeden Tag anfällt, geht weiter: Kochen, Waschen, Wasser, Kinder, Garten, Vieh und Dienste. Spinnen,
+Weben, Holz und Dreschen warten. Die Brache wird vor oder nach dem Heu gepflügt.
+
+| | Heuernte | Kornernte |
+| --- | --- | --- |
+| **Zehn Stunden am Tag** | reicht überall: in acht Orten fehlt niemand, in sechs helfen die Kötter | **in sieben von vierzehn Orten fehlen Hände:** Düssel, Schöller, Neviges und die vier Orte ohne Kötter |
+| **Zwölf Stunden am Tag** | niemandem fehlt jemand | reicht überall: in acht Orten fehlt niemand, in sechs brauchen große Bauern 20 Tage Hilfe und Pfarrer fünf. Die Kötter haben genug frei |
+
+- **Es geht, aber nur mit längeren Tagen.** Zwölf Stunden hat Bastian am 2.1.2027 angenommen, ebenso drei Wochen für das Heu
+  und fünf für das Korn. Ende Juli ist es rund 15 Stunden hell.
+- **Die Kornernte ist die Engstelle,** nicht das Heu.
+- **Düssel ist am knappsten besetzt:** Die Kötter haben in fünf Wochen 133 Tage frei, 25 davon werden gebraucht.
+- **Nicht gerechnet:** ein verregneter Sommer, Krankheit und Dienste, die der Herr gerade zur Ernte verlangt.
 
 ## Probe von Hand: Die Ritter und ihre Pferde
 
@@ -490,5 +612,5 @@ Korn allein kauft kein Streitross. Gerechnet ist in Mark Silber, rund 234 g
 - Pflug, Wagen und Gerät müssen in der Szene als Dinge vorkommen, nicht nur als Dekoration
 - Alte Maße wie Malter, Scheffel und Sester in Kilogramm, je Gegend verschieden
 - Wie weit ein Bauer Korn oder Vieh zum Markt brachte
-- Milch, Fleisch, Garten, Heu und Brennholz in der Bilanz, und ein Beleg für die Höhe des Zinses
+- Garten, Obst und Flachs in der Bilanz, und ein Beleg für die Höhe des Zinses
 - Bessere Quellen für Ertrag und Verbrauch, möglichst aus dem Rheinland
