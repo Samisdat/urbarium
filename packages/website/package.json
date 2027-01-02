@@ -13,21 +13,21 @@
   "dependencies": {
     "@fontsource/almendra": "^5.0.0",
     "@fontsource/uncial-antiqua": "^5.0.0",
-    "@linaria/core": "^8.5.0",
-    "@linaria/react": "^8.5.0",
+    "@linaria/core": "^8.5.2",
+    "@linaria/react": "^8.5.2",
     "@urbarium/color-scheme": "workspace:*",
     "@urbarium/data": "workspace:*",
     "@urbarium/grid": "workspace:*",
     "@urbarium/scene": "workspace:*",
     "@urbarium/tiles": "workspace:*",
-    "@wyw-in-js/nextjs": "^2.8.0",
+    "@wyw-in-js/nextjs": "^2.10.0",
     "d3-selection": "^3.0.0",
     "d3-transition": "^3.0.1",
     "d3-zoom": "^3.0.0",
     "next": "^16.5.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "three": "^0.170.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -38,7 +38,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/three": "^0.170.0",
+    "@types/three": "^0.188.0",
     "serve": "^14.2.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
