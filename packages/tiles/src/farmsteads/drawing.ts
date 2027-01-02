@@ -26,11 +26,45 @@ interface Layout {
     old: readonly Bundle[];
     /** One crop stands on a close, whatever the number of bundles in it. */
     fields: readonly { home: Home; closes: readonly (readonly Bundle[])[] }[];
+    /** Farms on a place where nobody lived in 1846. */
+    gone: readonly Point[];
+    /** Places of 1846 that had nobody yet. */
+    left: readonly Point[];
     things: readonly Thing[];
 }
 
+/** Circles around farms that were given up later, crosses on places of 1846 that had nobody yet. */
+function marksOf(
+    gone: readonly Point[],
+    left: readonly Point[],
+    spot: (x: number, y: number) => string,
+    isNear: boolean
+): string[] {
+    const style = 'fill="none" stroke="#7a1fa2" stroke-width="4"';
+    return [
+        ...gone.map(({ x, y }) => {
+            const [cx, cy] = spot(x, y).split(',');
+            return `<circle cx="${cx}" cy="${cy}" r="${isNear ? 60 : 24}" ${style}/>`;
+        }),
+        ...left.map(({ x, y }) => `<path d="M${spot(x, y)}m-9 -9l18 18m0 -18l-18 18" ${style}/>`),
+    ];
+}
+
 /** A plan of farms, paths and fields as they would stand, before anything of it gets into the data (ADR 0051, stage 4). */
-export function drawLayout({ area, scale, cells, cell, brooks, roads, ways, old, fields, things }: Layout): string {
+export function drawLayout({
+    area,
+    scale,
+    cells,
+    cell,
+    brooks,
+    roads,
+    ways,
+    old,
+    fields,
+    gone,
+    left,
+    things,
+}: Layout): string {
     const [width, height] = [
         (area.east - area.west) * scale + 2 * EDGE,
         (area.north - area.south) * scale + 2 * EDGE + 50,
@@ -108,11 +142,12 @@ export function drawLayout({ area, scale, cells, cell, brooks, roads, ways, old,
         ...roads.map(road => line(road, `stroke="#7a5c3a" stroke-width="${Math.max(4, 4 * scale)}"`)),
         ...ways.map(way => line(way, `stroke="#a98d66" stroke-width="${Math.max(2.2, 2 * scale)}"`)),
         ...things.map(draw),
+        ...marksOf(gone, left, spot, isNear),
         '</g>',
         `<path d="M${EDGE} ${EDGE}H${right}V${bottom}H${EDGE}Z" fill="none" stroke="${INK}" stroke-width="2"/>`,
         `<path d="M${right - bar * scale} ${bottom + 16}v10h${bar * scale}v-10" fill="none" stroke="${INK}" stroke-width="3"/>`,
         `<text x="${right - bar * scale}" y="${bottom + 50}" font-family="DejaVu Sans, sans-serif" font-size="22" fill="${INK}">${isNear ? '100 m' : '1 km'}</text>`,
-        `<text x="${EDGE}" y="${bottom + 38}" font-family="DejaVu Sans, sans-serif" font-size="22" fill="${INK}">Entwurf, alles angenommen. Grau: Felder der Dörfer, schon auf der Karte</text>`,
+        `<text x="${EDGE}" y="${bottom + 38}" font-family="DejaVu Sans, sans-serif" font-size="22" fill="${INK}">Entwurf, alles angenommen. Grau: Felder der Dörfer. Kreis: Hof, der später aufgegeben wurde. Kreuz: Hofstelle von 1846, 1303 noch leer</text>`,
         '</svg>',
     ].join('\n');
 }

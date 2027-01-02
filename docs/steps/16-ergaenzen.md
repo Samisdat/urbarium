@@ -63,14 +63,27 @@ Dazu kommen Pfarrhof, Hof zu Düssel und das Haus der Herren von Düssel. Die Ec
 `pnpm --filter @urbarium/tiles layout` zeichnet `plan-ecke.png` und zwei Ausschnitte nach `packages/tiles/download`. In den
 Daten steht davon noch nichts.
 
-- **Wege:** 44 Höfe bekommen zusammen 12,5 km. Der leichteste Weg zählt: Steigung, nasser Boden, Acker und Furten kosten
+- **Wege:** 44 Höfe bekommen zusammen 13,7 km. Der leichteste Weg zählt: Steigung, nasser Boden, Acker und Furten kosten
   mehr. Wer später kommt, mündet in den Weg des Nachbarn, aber nie in dessen Hof.
 - **Hofplätze** kommen aus den Vorlagen der Szene, das Tor zeigt zum Weg.
 - **Felder:** Zwischen Nachbarn liegt eine gerade Grenze, weiter weg vom Haus, wer mehr Land braucht. Das Land dazwischen
   wird entlang der längsten Kante geteilt, also an Wegen, Bächen, Wald und Grenzen, bis ein Kamp 1,1 bis 3 ha groß ist.
-  Reihum nimmt jeder Hof den nächsten freien. Im Schnitt 20 ha für große Bauern, 10 ha für Bauern und 2 ha für Kötter.
+  Reihum nimmt jeder Hof den nächsten freien. Im Schnitt 20 ha für große Bauern, 10 ha für Bauern und 2,5 ha für Kötter.
   Streifen nach den zehn Regeln aus [Schritt 18](18-landnutzung.md).
 - **Ersetzt wird** der Acker außerhalb der Dörfer, der bisher keinem Hof gehört. Die Streifen der Dörfer bleiben.
+- **Aufgegebene Höfe:** Nur Hofstellen von 1846 zu nehmen hieße, dass in 540 Jahren kein Hof verschwand. Im Entwurf liegen
+  deshalb 7 der 38 hochgerechneten Höfe auf Plätzen, die 1846 leer waren: ein großer Bauer, drei Bauern, drei Kötter. Der
+  Anteil ist angenommen, für Niederberg fehlt eine Zahl.
+- **Die Plätze sind gewürfelt.** Nähe zum Bach und Mulden erhöhen nur die Chance. Zur Probe an einer Hälfte der 110
+  Hofstellen gelernt und an der anderen geprüft, lag der Trefferwert bei 0,60. Zufall wäre 0,50. Das Gelände erklärt die
+  Hofstellen also kaum.
+
+| Beleg | Quelle | Gelesen |
+| --- | --- | --- |
+| Lette im Münsterland: sechs aufgegebene Höfe an einem Esch. Hof Sievert wanderte in über tausend Jahren nur um einige Dutzend Meter | [LWL, Hofwüstungen im Münsterland](https://www.westfalen-regional.de/de/hofwuestungen_msl/) | Auszug |
+| Metzkausen: 1672 etwa 55 Höfe, 1801 fast genauso viele | [metzkausen.de, Historisches](https://metzkausen.de/?page_id=145) | Auszug |
+| Aufgegebene Höfe nach 1350: 5 bis 10 % in Finnland, über 40 % in Norwegen | [The historical archaeology of the medieval crisis in Scandinavia](https://www.academia.edu/35076963/The_historical_archaeology_of_the_medieval_crisis_in_Scandinavia) | nur Suchtreffer |
+
 - **Mühle:** Der Kotten am Mettmanner Bach ist eine, angenommen und von Bastian am 2. Januar 2027 bestätigt.
 
 ## Stand: die Szene von Düssel

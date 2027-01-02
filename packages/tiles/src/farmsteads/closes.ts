@@ -26,6 +26,8 @@ const NARROW = 36;
 const ALONE = 260;
 /** The same for a close on the neighbour's side of the boundary. */
 const FOREIGN = 120;
+/** Hectares. Whoever needs less than this is served first. */
+const SMALL = 5;
 /** Metres between two closes that lie side by side, with a hedge or a path between them. */
 const SIDE = 14;
 /** A side this close to north or east is the edge of the sheet, where a smoothed corner bends it a little. */
@@ -180,7 +182,7 @@ const gapBetween = (a: Ring, b: Ring): number => {
 };
 
 /**
- * Shares out the closes. Whoever is furthest behind takes the next one: near the house, beside own land, and on the own
+ * Shares out the closes. Cottagers come first, then whoever is furthest behind takes the next one: near the house, beside own land, and on the own
  * side of the boundary if possible. `yieldOf` says how many hectares of a close can be ploughed.
  */
 export function share(
@@ -197,16 +199,21 @@ export function share(
         const tooMuch = Math.max(0, hectares - open) / claim.close;
         return away + (isBeside ? 0 : ALONE) + (close.side === side ? 0 : FOREIGN) + 400 * tooMuch;
     };
+    // A cottager's two hectares lie behind the house, a large farm can go a little further.
+    const isSmall = ({ claim }: (typeof farms)[number]) => claim.hectares < SMALL;
     for (;;) {
         const [next] = farms
             .filter(({ isDone }) => !isDone)
-            .toSorted((a, b) => a.hectares / a.claim.hectares - b.hectares / b.claim.hectares || a.side - b.side);
+            .toSorted(
+                (a, b) =>
+                    Number(isSmall(b)) - Number(isSmall(a)) ||
+                    a.hectares / a.claim.hectares - b.hectares / b.claim.hectares ||
+                    a.side - b.side
+            );
         if (next === undefined) return farms.map(({ own }) => own);
         const open = next.claim.hectares - next.hectares;
         let best: { cost: number; close: Close; hectares: number } | undefined;
         for (const [close, hectares] of free) {
-            // Half a close too much is better than half a close too little, more than that is not.
-            if (hectares > open * 2 && next.own.length > 0) continue;
             const cost = costOf(next, close, hectares, open);
             if (best === undefined || cost < best.cost) best = { cost, close, hectares };
         }

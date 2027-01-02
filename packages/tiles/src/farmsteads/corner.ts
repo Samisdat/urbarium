@@ -28,7 +28,7 @@ interface Resident extends Settled {
     rank?: HouseRank;
 }
 
-const isHere = ({ x, y }: Point) => x >= AREA.west && x < AREA.east && y > AREA.south && y <= AREA.north;
+export const isHere = ({ x, y }: Point) => x >= AREA.west && x < AREA.east && y > AREA.south && y <= AREA.north;
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** Land, places of 1846 and everybody who lives in the corner already. */
