@@ -3,15 +3,15 @@ name: Allerbaum
 place: allerbaum
 kind: weiler
 stage: 2
-households:
-  - house: bauer
-    count: 1
-    houses:
-      - { name: Hof Allerbaum }
-    reason: "Ein bis zwei Hofstellen, grob nach der Karte von 1846 und für 1303 geschätzt."
-    sources: [uraufnahme-1846]
+houses:
+  - id: allerbaum-hof
+    name: Hof Allerbaum
+    rank:
+      value: bauer
+      basis: annahme
+      reason: "Ein bis zwei Hofstellen, grob nach der Karte von 1846 und für 1303 geschätzt."
+      sources: [uraufnahme-1846]
 lords: []
-crafts: []
 ties: []
 open:
   - question: "Gab es den Ort 1303 schon?"

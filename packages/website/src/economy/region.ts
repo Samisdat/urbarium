@@ -5,7 +5,7 @@ import { sketchOf } from './outline.ts';
 
 import type { Ledger } from './book.ts';
 import type { Hamlet, Records } from './ledger.ts';
-import type { Place, Profile, Village } from '@urbarium/data';
+import type { Place, Settlement, Village } from '@urbarium/data';
 import type { Position, Scene } from '@urbarium/scene';
 
 /** A village that has an economy, but no pictures yet. */
@@ -17,20 +17,23 @@ export interface Outlined {
 interface Known {
     scenes: readonly Scene[];
     villages: readonly Village[];
-    profiles: readonly Profile[];
+    settlements: readonly Settlement[];
     places: readonly Pick<Place, 'id' | 'east' | 'north'>[];
     records: Records;
 }
 
 /** The economy of all villages at once, because each one depends on its neighbours (ADR 0052). */
-export function regionOf({ scenes, villages, profiles, places, records }: Known) {
-    const sketches = profiles
+export function regionOf({ scenes, villages, settlements, places, records }: Known) {
+    // With both, a village would count twice until its houses move out of the scene (ADR 0054).
+    const twice = settlements.find(({ id }) => scenes.some(scene => scene.id === id));
+    if (twice !== undefined) throw new Error(`settlements/${twice.id}: das Dorf steht schon in scenes`);
+    const sketches = settlements
         .filter(({ stage }) => stage === 2)
-        .map(profile => {
-            const place = places.find(({ id }) => id === profile.place);
-            if (place === undefined) throw new Error(`profiles/${profile.id}: der Ort hat keine Lage`);
+        .map(settlement => {
+            const place = places.find(({ id }) => id === settlement.place);
+            if (place === undefined) throw new Error(`settlements/${settlement.id}: der Ort hat keine Lage`);
             const at: Position = [place.east, place.north];
-            return { id: profile.id, at, ...sketchOf(profile, records.lords) };
+            return { id: settlement.id, at, ...sketchOf(settlement, records.lords) };
         });
     const settled = connect(
         [...scenes.map((scene: Hamlet & Scene) => ({ id: scene.id, at: scene.centre, scene })), ...sketches],

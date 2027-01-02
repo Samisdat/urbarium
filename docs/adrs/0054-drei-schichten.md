@@ -130,7 +130,7 @@ auf Wunsch von Bastian oder wenn ein neuer Beleg es verlangt.
 ### Reihenfolge
 
 1. Gate für Schicht 1. Es braucht keinen Umbau und schützt sofort.
-2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller.
+2. `data/settlements` für die zwölf Steckbriefe, danach Düssel und Schöller. Die zwölf sind umgezogen.
 3. Prüfung auf Widersprüche, zuerst Grundherr und Abgaben.
 4. Die Skripte für Felder und Wald lassen stehen, was schon gezeichnet ist.
 
@@ -233,3 +233,14 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 - **Überschuss:** höchstens 40 % des Jahresbedarfs, wie bisher, und nur für Korn.
 - **Zeitraum:** Arbeit wird zusätzlich für Heu- und Kornernte gerechnet, alles andere nach Jahren.
 - **„Außen“** ist zuerst nur ein Rest je Gut. Märkte und Städte kommen später.
+
+## Nachtrag: Wie die Steckbriefe umgezogen sind
+
+Datum: 2027-01-02 · Status: Vorgeschlagen
+
+- **Der Rang ist immer eine Annahme.** Keine Quelle kennt unsere fünf Arten von Haushalten, sie gibt nur Hinweise.
+- **`accepted` darf fehlen.** Übernommen ist nur, was nachweislich entschieden war. `check:data` zählt den Rest.
+- **Bei Zins und Herr schlägt der Build schon an,** wenn sie nicht zur genannten Nennung passen. Das ist der Anfang von Gate 3.
+  Ob eine andere Nennung widerspricht, prüft noch niemand.
+- **`regel` und `wurf` kommen** mit dem Skript, das die Einzelhöfe anlegt. Bisher braucht sie keine Siedlung.
+- **`ties` und `open` haben keine `basis`.** Mit ihnen wird nicht gerechnet.

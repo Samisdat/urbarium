@@ -38,11 +38,11 @@ import type { Origin } from './origin.ts';
 import type { Period } from './period.ts';
 import type { Family } from './person.ts';
 import type { Place } from './place.ts';
-import type { Profile } from './profile.ts';
 import type { Projection } from './projection.ts';
 import type { Purse } from './purse.ts';
 import type { IsVerified } from './review.ts';
 import type { Road, RoadOfLine } from './road.ts';
+import type { Settlement } from './settlement.ts';
 import type { ReadAll } from './society.ts';
 import type { Source } from './source.ts';
 import type { Statement } from './statement.ts';
@@ -110,8 +110,8 @@ export interface Dataset {
     deliveries: Delivery[];
     /** What smith, miller, lime burner and herdsman earn in grain (step 20). */
     crafts: Craft[];
-    /** Villages in one page each, before they are computed and drawn (ADR 0051). */
-    profiles: Profile[];
+    /** The houses of every settlement, for now only of those without a scene (ADR 0054). */
+    settlements: Settlement[];
     /** Animals, money and days of every kind of house (step 20). */
     means: Means[];
     /** What families of knights get and spend in money (step 20). */
@@ -209,7 +209,7 @@ export function loadDataset(root: string, year?: number): Dataset {
     const { lords, people, families } = society;
     errors.push(...society.errors);
     errors.push(...misfitsOf(places, lords, placeExists));
-    const daily = readDailyLife({ root, readAll, placeExists, lords, families });
+    const daily = readDailyLife({ root, readAll, placeExists, places, lords, families, period });
     errors.push(...daily.errors);
     const roads = readAll('roads', '.md', (id, text) => parseRoad(id, text, verifiedIn(`roads/${id}.md`), period));
     const { members, errors: misfits } = linesOfRoads(roads, id => existsSync(join(root, `lines/${id}.geojson`)));

@@ -14,10 +14,10 @@ import type { Book, Flow, GrainEntry, GrainKind, Ledger, Link, Reason, Till } fr
 import type { Craft, Delivery, Estate, Means, Purse, Village } from '@urbarium/data';
 import type { Part, Scene } from '@urbarium/scene';
 
-/** What the economy needs of a village. Where no scene exists, the profile gives it (`outline.ts`). */
+/** What the economy needs of a village. Where no scene exists, data/settlements gives it (`outline.ts`). */
 export type Hamlet = World & Pick<Scene, 'name'>;
 
-/** What a profile knows and a scene does not. */
+/** What a settlement knows and a scene does not. */
 export interface Outline {
     kind: string;
     /** Names by house. Where one is missing, nobody knows who owned it. */

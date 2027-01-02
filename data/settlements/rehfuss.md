@@ -3,19 +3,20 @@ name: Rehfuß
 place: rehfuss
 kind: weiler
 stage: 2
-households:
-  - house: bauer
-    count: 1
-    houses:
-      - { name: Hof Rehfuß }
-    reason: "Ein einzelner Hof. Genannt ist er erst im 14. Jahrhundert, der Platz gilt als mittelalterlich."
-    sources: [kuladig-rehfuss]
+houses:
+  - id: rehfuss-hof
+    name: Hof Rehfuß
+    rank:
+      value: bauer
+      basis: annahme
+      reason: "Ein einzelner Hof. Genannt ist er erst im 14. Jahrhundert, der Platz gilt als mittelalterlich."
+      sources: [kuladig-rehfuss]
 lords:
   - lord: von-aprath
     share: "der Hof"
+    basis: aussage
+    mention: rehfuss#um 1350
     reason: "Er gehört seit dem 14. Jahrhundert zum Hofverband Aprath, mit 15 weiteren Gütern und Kotten."
-    sources: [kuladig-rehfuss]
-crafts: []
 ties: []
 open:
   - question: "Gab es den Hof 1303 schon?"
