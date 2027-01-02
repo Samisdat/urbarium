@@ -15,15 +15,34 @@ const Strip = styled.svg`
     box-sizing: border-box;
 `;
 
-const Scenes = styled.ol`
+const Posts = styled.ol`
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
     margin: 0;
     padding: 0;
     list-style: none;
 
     p {
         margin: 0.25rem 1rem 1rem 0;
+    }
+
+    /* A post with many parts takes the whole width. */
+    > li[data-wide='true'] {
+        grid-column: 1 / -1;
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        margin: 0 0 1rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    ul p {
+        margin: 0.15rem 0.5rem 0.75rem 0;
+        line-height: 1.2;
     }
 
     i {
@@ -38,6 +57,8 @@ const Scenes = styled.ol`
 
 const DYES = ['madder', 'verdigris', 'ochre', 'woad', 'gilt', 'weld', 'lapis', 'vermilion', 'iron-gall'] as const;
 const WIDTH = 1000;
+const SCALE = 0.95;
+const percent = (share: number) => `${share < 0.01 ? 'unter 1' : count(share * 100)} %`;
 
 /** What the days of a year go to, as one long cloth. */
 export function Labour({ tally: { work, people } }: { tally: Tally }) {
@@ -79,31 +100,55 @@ export function Labour({ tally: { work, people } }: { tally: Tally }) {
                     </g>
                 ))}
             </Strip>
-            <Scenes>
-                {posts.map(({ name, work: scene, amount, share, note, dye, isMixed }) => (
-                    <li key={name}>
+            <Posts>
+                {posts.map(({ name, work: scene, amount, share, note, dye, isMixed, parts }) => (
+                    <li
+                        key={name}
+                        data-wide={parts.length > 0}
+                    >
                         <Caption>{name}</Caption>
-                        <TallRow>
-                            <Figure
-                                name={scene}
-                                scale={0.98}
-                            />
-                        </TallRow>
+                        {parts.length === 0 && (
+                            <TallRow>
+                                <Figure
+                                    name={scene}
+                                    scale={SCALE}
+                                />
+                            </TallRow>
+                        )}
                         <p>
                             <i
                                 aria-hidden="true"
                                 style={{ background: dye }}
                             />
-                            <strong>{share < 0.01 ? 'unter 1' : count(share * 100)} %</strong>, {count(days(amount))}{' '}
-                            Tage. {note}
+                            <strong>{percent(share)}</strong>, {count(days(amount))} Tage. {note}
                             {isMixed && ' Diese Zahl ist noch nicht geteilt.'}
                         </p>
+                        {parts.length > 0 && (
+                            <ul>
+                                {parts.map(part => (
+                                    <li key={part.name}>
+                                        <TallRow>
+                                            <Figure
+                                                name={part.work}
+                                                scale={SCALE}
+                                            />
+                                        </TallRow>
+                                        <p>
+                                            <strong>{part.name}</strong>
+                                            <br />
+                                            {count(days(part.amount))} Tage
+                                        </p>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </li>
                 ))}
-            </Scenes>
+            </Posts>
             <Note>
-                Alle Tage sind angenommen oder aus den Mengen gerechnet. Kinder zählen nur zum Teil. Wo etwas „noch
-                nicht geteilt“ ist, lässt sich nicht sagen, wie viel davon etwa aufs Spinnen entfällt.
+                Ein Arbeitstag hat zehn Stunden. Pflügen, Ernten, Dreschen, Hausarbeit und Kleidung sind aus Angaben für
+                andere Gegenden und Zeiten gerechnet, alles andere ist angenommen. Sonntage und Feiertage fehlen: Auch
+                dann wurde gekocht, gemolken und Wasser geholt. Spinnen zählt nur zur Hälfte, weil es nebenher ging.
             </Note>
         </>
     );

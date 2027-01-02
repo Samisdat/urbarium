@@ -12,6 +12,12 @@ money:
 rent: Zins
 work:
   hands: 2.5
-  days: [{ name: "Haus, Garten, Spinnen", amount: 250 }, { name: "Vieh", amount: 50 }, { name: "Acker", amount: 42 }, { name: "Holz", amount: 27 }, { name: "Dienste", amount: 6 }]
-  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 2,5 Menschen, die voll arbeiten. Kinder zählen zum Teil.", sources: [] }
+  days:
+    - { name: Haus und Garten, amount: 188, parts: [{ name: "Kochen und Backen", amount: 37 }, { name: "Mälzen und Brauen", amount: 6 }, { name: "Putzen und Waschen", amount: 52 }, { name: "Wasser holen", amount: 53 }, { name: "Kinder", amount: 25 }, { name: "Garten", amount: 15 }] }
+    - { name: Kleidung, amount: 62, parts: [{ name: "Spinnen", amount: 48 }, { name: "Weben", amount: 12 }, { name: "Nähen", amount: 2 }] }
+    - { name: Vieh, amount: 50 }
+    - { name: Acker, amount: 42, parts: [{ name: "Pflügen", amount: 16 }, { name: "Säen und Eggen", amount: 2 }, { name: "Jäten", amount: 3 }, { name: "Mist fahren", amount: 3 }, { name: "Ernten", amount: 8 }, { name: "Einfahren", amount: 3 }, { name: "Dreschen", amount: 7 }] }
+    - { name: Holz, amount: 27 }
+    - { name: Dienste, amount: 6 }
+  why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 2,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Für Kleidung bleibt weniger als die Hälfte von dem, was eine Familie mindestens braucht. Woher der Rest kam, ist offen. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
 ---

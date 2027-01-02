@@ -1,8 +1,9 @@
 import { sumOf } from '../economy/book.ts';
+import { workOf } from './work.ts';
 
 import type { Book, Ledger } from '../economy/book.ts';
 import type { Census, Soul } from './census.ts';
-import type { Work } from '@urbarium/tiles/embroidery';
+import type { Done } from './work.ts';
 
 /** A village with its accounts, and its people if somebody has rolled them. */
 export interface Counted {
@@ -10,51 +11,6 @@ export interface Counted {
     ledger: Ledger;
     census?: Census;
 }
-
-/** Days of the accounts, put together so that they can be read at a glance. */
-const POSTS: readonly {
-    name: string;
-    days: readonly string[];
-    work: Work | 'kirche';
-    note: string;
-    isMixed?: boolean;
-}[] = [
-    {
-        name: 'Haus, Garten, Spinnen',
-        days: ['Haus, Garten, Spinnen', 'Haushalt'],
-        work: 'spinnen',
-        note: 'Kochen, Backen, Brauen, Waschen, Spinnen, Weben, Nähen, Garten und Kinder stecken in einer Zahl.',
-        isMixed: true,
-    },
-    { name: 'Vieh', days: ['Vieh', 'Hüten', 'Pferde'], work: 'hueten', note: 'Füttern, melken, misten und hüten.' },
-    {
-        name: 'Acker',
-        days: ['Acker'],
-        work: 'pfluegen',
-        note: 'Pflügen, Säen, Ernten und Dreschen sind noch nicht getrennt.',
-        isMixed: true,
-    },
-    {
-        name: 'Holz und Heu',
-        days: ['Holz und Heu', 'Holz'],
-        work: 'holz',
-        note: 'Niederwald, Brennholz und die Wiesen.',
-        isMixed: true,
-    },
-    { name: 'Kirche', days: ['Messe und Seelsorge'], work: 'kirche', note: 'Pfarrer, Vikar und Glöckner.' },
-    {
-        name: 'Dienste und Fuhren',
-        days: ['Dienste und Fuhren', 'lange Fuhren', 'Dienste', 'Dienste auf dem Hof', 'Dienst auf der Burg'],
-        work: 'fahren',
-        note: 'Arbeit und Fahrten für den Herrn.',
-    },
-    { name: 'Mühle', days: ['Mühle'], work: 'mahlen', note: 'Mahlen, auch für Nachbarorte.' },
-    { name: 'Schmiede', days: ['Schmiede'], work: 'schmieden', note: 'Hufeisen, Sicheln und Pflugscharen.' },
-    { name: 'Kalkofen', days: ['Kalkofen'], work: 'brennen', note: 'Brechen und brennen, wenn jemand baut.' },
-];
-
-const KINDS = ['pferd', 'rind', 'schwein', 'schaf'] as const;
-type Herd = Book['animals'];
 
 /** Everything that is counted, for one village or for many. */
 export interface Tally {
@@ -64,11 +20,14 @@ export interface Tally {
     /** Tonnes that grow in a middling year. */
     grain: number;
     herd: Herd;
-    work: readonly ((typeof POSTS)[number] & { amount: number })[];
+    work: readonly Done[];
     things?: Census['things'];
     /** Not every village has rolled its people yet. */
     isPartly: boolean;
 }
+
+const KINDS = ['pferd', 'rind', 'schwein', 'schaf'] as const;
+type Herd = Book['animals'];
 
 export function tallyOf(villages: readonly Counted[]): Tally {
     const houses = villages.flatMap(({ ledger }) => ledger.books);
@@ -82,12 +41,7 @@ export function tallyOf(villages: readonly Counted[]): Tally {
         souls: censuses.flatMap(({ souls }) => souls),
         grain: total(({ grain }) => sumOf(grain.mittel.in.filter(({ kind }) => kind === 'ernte'))),
         herd: { pferd: herd('pferd'), rind: herd('rind'), schwein: herd('schwein'), schaf: herd('schaf') },
-        work: POSTS.map(post => ({
-            ...post,
-            amount: total(({ work }) => sumOf(work.days.filter(({ name }) => post.days.includes(name)))),
-        }))
-            .filter(({ amount }) => amount > 0)
-            .toSorted((a, b) => b.amount - a.amount),
+        work: workOf(houses),
         ...(censuses.length > 0 && {
             things: {
                 huhn: drawn('huhn'),

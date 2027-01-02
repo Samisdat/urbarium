@@ -143,6 +143,26 @@ function animalsOf({ animals: { pferd, rind, schwein, schaf } }: Book): string {
     return list.length === 0 ? 'keine Tiere' : list.join(', ');
 }
 
+/** What the large posts consist of, for whoever wants to know. */
+function PartsOf({ entries }: { entries: readonly Entry[] }) {
+    return (
+        <details>
+            <summary>Arbeiten im Einzelnen, in Tagen</summary>
+            <dl>
+                {entries.map(
+                    ({ name, parts }) =>
+                        parts && (
+                            <div key={name}>
+                                <dt>{name}</dt>
+                                <dd>{parts.map(part => `${part.name} ${count(part.amount)}`).join(', ')}</dd>
+                            </div>
+                        )
+                )}
+            </dl>
+        </details>
+    );
+}
+
 function Reasons({ book, sources }: { book: Book; sources: CardWorld['sources'] }) {
     const { ledger } = useEconomy();
     return (
@@ -246,6 +266,7 @@ export function BookCard({ id, world }: { id: string; world: CardWorld }) {
                 />
             )}
             <LabourOf book={book} />
+            <PartsOf entries={book.work.days} />
             {book.isCottage && (
                 <DaysOfWork
                     key={harvest}

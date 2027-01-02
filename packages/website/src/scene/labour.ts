@@ -51,6 +51,9 @@ function costOf({ pay }: Craft, part: Part, world: World, isAlone: boolean): num
     return (rind * pay.perHead.rind + schwein * pay.perHead.schwein + schaf * pay.perHead.schaf) / 1000;
 }
 
+/** What goes to the owner of the mill. */
+export const leaseOf = ({ name }: Craft) => `Pacht aus dem ${name}`;
+
 /** Everybody pays everybody else. Where the village lacks a craft, the grain leaves it. */
 export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
     const homes = world.parts.filter(isHome);
@@ -64,21 +67,30 @@ export function sharesOf(world: World, crafts: readonly Craft[]): Share[] {
             tonnes: part.id === holderOf(craft) ? 0 : costOf(craft, part, world, isAlone(part.id)),
         })),
     }));
+    const allOf = ({ craft, by }: (typeof costs)[number]) =>
+        total(
+            'outside' in craft.pay
+                ? [{ tonnes: craft.pay.outside }]
+                : [...by, ...(world.orders ?? []).filter(({ trade }) => trade === craft.trade)]
+        );
     return homes.map(({ id }) => ({
         id,
-        paid: costs.flatMap(({ craft, by }) => {
-            const tonnes = by.find(cost => cost.id === id)?.tonnes ?? 0;
-            return tonnes === 0 ? [] : [{ craft: craft.name, tonnes }];
+        paid: costs.flatMap(cost => {
+            const { craft, holder, by } = cost;
+            const tonnes = by.find(entry => entry.id === id)?.tonnes ?? 0;
+            // Without a manor the lease leaves the village.
+            const lease = id === holder && world.manor === undefined ? allOf(cost) * craft.rent : 0;
+            return [
+                ...(tonnes === 0 ? [] : [{ craft: craft.name, tonnes }]),
+                ...(lease === 0 ? [] : [{ craft: leaseOf(craft), tonnes: lease }]),
+            ];
         }),
-        earned: costs.flatMap(({ craft, holder, by }) => {
+        earned: costs.flatMap(cost => {
+            const { craft, holder } = cost;
             if (holder === undefined) return [];
-            const all = total(
-                'outside' in craft.pay
-                    ? [{ tonnes: craft.pay.outside }]
-                    : [...by, ...(world.orders ?? []).filter(({ trade }) => trade === craft.trade)]
-            );
-            const part = (id === holder ? 1 - craft.rent : 0) + (id === world.manor?.id ? craft.rent : 0);
-            return part === 0 ? [] : [{ craft: craft.name, tonnes: all * part }];
+            const kept = id === holder ? 1 - (world.manor === undefined ? 0 : craft.rent) : 0;
+            const part = kept + (id === world.manor?.id ? craft.rent : 0);
+            return part === 0 ? [] : [{ craft: craft.name, tonnes: allOf(cost) * part }];
         }),
     }));
 }

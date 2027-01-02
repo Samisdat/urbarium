@@ -135,6 +135,18 @@ describe('villages without a scene', () => {
 });
 
 /** What does not add up yet in a middling year. Update with `pnpm vitest run ledger -u`, and tell Bastian when it grows. */
+it('lets a mill without a manor pay its lease to a lord nobody knows, and every village reach a mill', () => {
+    const neviges = ledgers.find(({ id }) => id === 'neviges')?.ledger;
+    const lease = neviges?.streams.find(({ what }) => what === 'Pacht aus dem Mahllohn');
+    expect(lease).toMatchObject({ from: 'dorf', to: 'grundherr', isOpen: true });
+    expect(lease?.amount.mittel).toBeCloseTo(1.8, 1);
+    for (const { ledger } of ledgers) {
+        const hasMill = ledger.books.some(({ craft }) => craft === 'Mühle');
+        const goesOut = ledger.links.some(({ isOut, what }) => isOut && what === 'Mahllohn');
+        expect(hasMill || goesOut, ledger.village).toBe(true);
+    }
+});
+
 it('keeps the gaps of every house on record', async () => {
     const record = Object.fromEntries(
         ledgers.map(({ id, ledger }) => [

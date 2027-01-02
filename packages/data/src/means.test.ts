@@ -6,8 +6,8 @@ import { loadDataset } from './load.ts';
 import { readMeans } from './means.ts';
 
 const WHY = '{ reason: Darum., sources: [karte] }';
-const write = ({ sold = 1, spent = 5, days = 100, rent = 'Zins' } = {}) =>
-    `---\nname: Hof\nhouse: bauer\nherd: { in: [{ name: Lamm, amount: 2 }], out: [{ name: Schaf, amount: ${sold} }], why: ${WHY} }\nmoney: { in: [{ name: Wolle, amount: 9 }], out: [{ name: Zins, amount: ${spent} }], why: ${WHY} }\nrent: ${rent}\nwork: { hands: 1, days: [{ name: Acker, amount: ${days} }], why: ${WHY} }\n---\n`;
+const write = ({ sold = 1, spent = 5, days = 100, rent = 'Zins', parts = '' } = {}) =>
+    `---\nname: Hof\nhouse: bauer\nherd: { in: [{ name: Lamm, amount: 2 }], out: [{ name: Schaf, amount: ${sold} }], why: ${WHY} }\nmoney: { in: [{ name: Wolle, amount: 9 }], out: [{ name: Zins, amount: ${spent} }], why: ${WHY} }\nrent: ${rent}\nwork: { hands: 1, days: [{ name: Acker, amount: ${days}${parts} }], why: ${WHY} }\n---\n`;
 const read = (...files: string[]) =>
     readMeans((_, __, parse) => files.map((markdown, index) => parse(`hof-${index}`, markdown)));
 
@@ -24,6 +24,9 @@ describe('readMeans', () => {
         expect(() => read(write({ spent: 10 }))).toThrow('mehr Geld aus');
         expect(() => read(write({ days: 300 }))).toThrow('mehr Tage');
         expect(() => read(write({ rent: 'Pacht' }))).toThrow('„Pacht“ steht nicht');
+        expect(() => read(write({ parts: ', parts: [{ name: Pflügen, amount: 99 }]' }))).toThrow(
+            'die Teile von „Acker“'
+        );
     });
 
     it('wants every kind of house once', () => {

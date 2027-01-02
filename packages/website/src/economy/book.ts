@@ -18,6 +18,8 @@ export const forHarvests = <T>(make: (grains: number, harvest: Harvest) => T): R
 export interface Entry {
     name: string;
     amount: number;
+    /** What it consists of, as far as that is known. */
+    parts?: readonly Entry[] | undefined;
 }
 
 export type GrainKind =

@@ -41,6 +41,9 @@ crafts:
   - trade: hirte
     reason: "Angenommen wie in Düssel und Schöller."
     sources: []
+  - trade: mueller
+    reason: "Angenommen. Um 1500 mahlte am Schloss Hardenberg ein Müller für den Herrn, bis mindestens 1502. Ob dort schon 1303 eine Mühle stand, ist nicht belegt. Ohne sie müsste die Mühle in Düssel für zehn Orte mahlen, und das schafft kein Müller."
+    sources: [wz-muehle-neviges]
 ties:
   - name: Burg Hardenberg
     reason: "Die Burg liegt rund 700 m entfernt. Dass ihr das Dorf diente, ist plausibel, aber nicht belegt."
@@ -49,5 +52,6 @@ open:
   - question: "Gehörte Neviges den Herren von Hardenberg?"
     proposal: "Offen lassen. Dafür ist noch nichts gelesen."
   - question: "Gab es 1303 eine Mühle?"
-    proposal: "Nein, bis eine Quelle sie nennt."
+    proposal: "Ja, als Annahme. Belegt ist sie erst um 1500."
+    accepted: '2027-01-02'
 ---

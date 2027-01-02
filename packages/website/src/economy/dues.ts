@@ -17,14 +17,17 @@ const owed = (books: readonly Book[], to: NodeId, isOpen: boolean): Stream[] => 
     { from: 'dorf', to, good: 'arbeit', what: 'Dienste für den Grundherrn', amount: always(serviceOf(books)), isOpen },
 ];
 
+/** The box for a lord nobody knows. It is the only one as long as no lord is known. */
+export const unknownLord = (landlords: Outline['landlords']): NodeId =>
+    Object.keys(landlords).length === 0 ? 'grundherr' : 'weitere';
+
 /** What the houses of a village owe for their land. A manor takes it all and passes the rent on. */
 export function duesOf({ books, landlords, estate }: Dues): Stream[] {
     const village = books.filter(({ till }) => till === 'dorf');
     if (estate === undefined) {
         const isKnown = ({ id }: Book) => landlords[id] !== undefined;
         const unknown = village.filter(book => !isKnown(book));
-        const others = Object.keys(landlords).length === 0 ? 'grundherr' : 'weitere';
-        return [...owed(village.filter(isKnown), 'grundherr', false), ...owed(unknown, others, true)];
+        return [...owed(village.filter(isKnown), 'grundherr', false), ...owed(unknown, unknownLord(landlords), true)];
     }
     const { rent, service } = estate;
     const manor = books.find(({ till }) => till === 'hof')?.rent ?? 0;
