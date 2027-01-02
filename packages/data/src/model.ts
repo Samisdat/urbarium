@@ -35,24 +35,41 @@ const needsSchema = (goods: Goods) =>
         ])
     );
 
+const month = z.number().int().min(1).max(12);
+/** Work that is counted in days, or of which only the months are known. What it needs and brings comes later. */
+const workSchema = z
+    .strictObject({
+        name: text,
+        /** For the calendar, where the name is too long. */
+        short: text.optional(),
+        days: z.strictObject({ amount, per: z.enum(['Hektar Acker', 'Haushalt mit sechs Menschen']), why }).optional(),
+        /** First and last month. A span may run over the turn of the year. */
+        season: z.strictObject({ months: z.array(z.tuple([month, month])).min(1), why }).optional(),
+    })
+    .refine(({ days, season }) => days !== undefined || season !== undefined, 'braucht Tage oder Monate');
+
 const activitiesSchema = (goods: Goods) =>
-    z.record(
-        id,
-        z.strictObject({
-            name: text,
-            per: text,
-            in: goodsOf(goods),
-            /** How many grains one seed brings. */
-            grains: z
-                .strictObject({ schlecht: amount, mittel: amount, gut: amount })
-                .refine(({ schlecht, mittel, gut }) => schlecht < mittel && mittel < gut, 'ein gutes Jahr bringt mehr'),
-            /** How many of the fields bear grain in one year. */
-            fields: z
-                .strictObject({ sown: amount, of: amount })
-                .refine(({ sown, of }) => sown <= of, 'mehr Felder, als es gibt'),
-            why,
+    z
+        .object({
+            ackerbau: z.strictObject({
+                name: text,
+                per: text,
+                in: goodsOf(goods),
+                /** How many grains one seed brings. */
+                grains: z
+                    .strictObject({ schlecht: amount, mittel: amount, gut: amount })
+                    .refine(
+                        ({ schlecht, mittel, gut }) => schlecht < mittel && mittel < gut,
+                        'ein gutes Jahr bringt mehr'
+                    ),
+                /** How many of the fields bear grain in one year. */
+                fields: z
+                    .strictObject({ sown: amount, of: amount })
+                    .refine(({ sown, of }) => sown <= of, 'mehr Felder, als es gibt'),
+                why,
+            }),
         })
-    );
+        .catchall(workSchema);
 
 const farmSchema = z.strictObject({
     name: text,

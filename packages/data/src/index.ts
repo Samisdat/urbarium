@@ -32,7 +32,7 @@ export type { BlogPost } from './blog.ts';
 export type { Arms, Lord, Tincture } from './lord.ts';
 export type { Due, Service } from './obligation.ts';
 export type { Origin } from './origin.ts';
-export type { Means } from './means.ts';
+export type { Cause, Means } from './means.ts';
 export type { Mention } from './mention.ts';
 export type { Method } from './method.ts';
 export type { Period } from './period.ts';

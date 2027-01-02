@@ -1,5 +1,8 @@
 import { GRAINS, WAGE } from '@urbarium/data/economy';
 
+import type { Cause } from '@urbarium/data';
+import type { ActivityId } from '@urbarium/data/economy';
+
 /** How many grains one seed brings. */
 export const HARVESTS = [
     { id: 'schlecht', name: 'schlecht', grains: GRAINS.schlecht },
@@ -18,8 +21,10 @@ export const forHarvests = <T>(make: (grains: number, harvest: Harvest) => T): R
 export interface Entry {
     name: string;
     amount: number;
+    /** Why it comes or goes. Grain says it with its kind. */
+    cause?: Cause | undefined;
     /** What it consists of, as far as that is known. */
-    parts?: readonly Entry[] | undefined;
+    parts?: readonly (Entry & { activity: ActivityId })[] | undefined;
 }
 
 export type GrainKind =
@@ -92,6 +97,7 @@ export interface Stream {
     good: Good;
     /** What it is for. */
     what: string;
+    cause: Cause;
     /** Tonnes, pence or days. */
     amount: Record<Harvest, number>;
     /** Nobody is known for the other end. */

@@ -13,8 +13,16 @@ interface Dues {
 
 /** Rent and days of some houses for one lord. */
 const owed = (books: readonly Book[], to: NodeId, isOpen: boolean): Stream[] => [
-    { from: 'dorf', to, good: 'geld', what: 'Zins', amount: always(rentOf(books)), isOpen },
-    { from: 'dorf', to, good: 'arbeit', what: 'Dienste für den Grundherrn', amount: always(serviceOf(books)), isOpen },
+    { from: 'dorf', to, good: 'geld', what: 'Zins', cause: 'pflicht', amount: always(rentOf(books)), isOpen },
+    {
+        from: 'dorf',
+        to,
+        good: 'arbeit',
+        what: 'Dienste für den Grundherrn',
+        cause: 'pflicht',
+        amount: always(serviceOf(books)),
+        isOpen,
+    },
 ];
 
 /** The box for a lord nobody knows. It is the only one as long as no lord is known. */
@@ -33,10 +41,24 @@ export function duesOf({ books, landlords, estate }: Dues): Stream[] {
     const manor = books.find(({ till }) => till === 'hof')?.rent ?? 0;
     return [
         ...owed(village, 'hof', false),
-        { from: 'hoefe', to: 'hof', good: 'geld', what: 'Zins aus dem Umland', amount: always(rent.pence) },
-        { from: 'hoefe', to: 'hof', good: 'arbeit', what: 'Pflügen und Mähen', amount: always(service.around) },
         {
-            ...{ from: 'hof', to: 'zehntherr', good: 'geld', what: 'Zins an das Stift' },
+            from: 'hoefe',
+            to: 'hof',
+            good: 'geld',
+            what: 'Zins aus dem Umland',
+            cause: 'pflicht',
+            amount: always(rent.pence),
+        },
+        {
+            from: 'hoefe',
+            to: 'hof',
+            good: 'arbeit',
+            what: 'Pflügen und Mähen',
+            cause: 'pflicht',
+            amount: always(service.around),
+        },
+        {
+            ...{ from: 'hof', to: 'zehntherr', good: 'geld', what: 'Zins an das Stift', cause: 'pflicht' },
             amount: always(rentOf(village) + rent.pence + manor),
         },
     ];

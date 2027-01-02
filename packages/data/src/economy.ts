@@ -87,3 +87,7 @@ export const PENCE = customs.mark.value;
 /** What a farm of this rank can give away without going hungry. Small farmers share a team, so each keeps one horse (ADR 0044). */
 export const surplusOf = (rank: Farm): number =>
     Math.max(0, grainOf(FARMS[rank].hectares) - needOf(rank, rank === 'bauer' ? 1 : undefined));
+
+/** All kinds of work, with the days they take and the months they fall in, as far as anybody has counted them. */
+export const ACTIVITIES = activities;
+export type ActivityId = keyof typeof activities;

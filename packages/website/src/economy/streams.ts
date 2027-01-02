@@ -39,6 +39,7 @@ function tithes({ books, scene, records }: World): Stream[] {
                       to: 'hof',
                       good: 'korn',
                       what: 'Zehnt aus dem Umland',
+                      cause: 'pflicht' as const,
                       amount: perHarvest((_, grains) => barn(grains)?.others ?? 0),
                   },
                   {
@@ -46,6 +47,7 @@ function tithes({ books, scene, records }: World): Stream[] {
                       to: 'zehntherr',
                       good: 'korn',
                       what: TITHE_ON,
+                      cause: 'pflicht' as const,
                       amount: perHarvest((_, grains) => barn(grains)?.given ?? 0),
                   },
                   {
@@ -53,6 +55,7 @@ function tithes({ books, scene, records }: World): Stream[] {
                       to: 'zehntherr',
                       good: 'korn',
                       what: SURPLUS,
+                      cause: 'pflicht' as const,
                       amount: perHarvest(harvest =>
                           sumOf(inTill(books, 'hof').flatMap(({ grain }) => grainNamed(grain[harvest], SURPLUS)))
                       ),
@@ -63,6 +66,7 @@ function tithes({ books, scene, records }: World): Stream[] {
         to: till === 'dorf' && scene.barn ? 'hof' : 'zehntherr',
         good: 'korn',
         what: 'Zehnt',
+        cause: 'pflicht' as const,
         amount: perHarvest(harvest =>
             sumOf(inTill(books, till).flatMap(({ grain }) => grain[harvest].out.filter(({ kind }) => kind === 'zehnt')))
         ),
@@ -87,6 +91,7 @@ function deliveries({ scene, records, books }: World): Stream[] {
                 to: taker ?? 'zehntherr',
                 good: 'korn',
                 what: name,
+                cause: 'pflicht' as const,
                 amount: always(tonnes),
             },
         ];
@@ -110,6 +115,7 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
             to: holder?.till ?? 'aussen',
             good: 'korn',
             what: craft.name,
+            cause: 'tausch' as const,
             amount: always(paidBy(till)),
             isOpen: holder === undefined && !links.some(({ isOut, what }) => isOut && what === craft.name),
         }));
@@ -125,6 +131,7 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
                 to: holder.till,
                 good: 'korn',
                 what: `${craft.name} der Nachbarn`,
+                cause: 'tausch' as const,
                 amount: always(orders),
             },
             ...('outside' in craft.pay
@@ -134,6 +141,7 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
                           to: holder.till,
                           good: 'korn' as const,
                           what: craft.name,
+                          cause: 'tausch' as const,
                           amount: always(craft.pay.outside),
                           isOpen: true,
                       },
@@ -146,6 +154,7 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
                           to: unknownLord(landlords),
                           good: 'korn' as const,
                           what: leaseOf(craft),
+                          cause: 'tausch' as const,
                           amount: always(total(lease)),
                           isOpen: true,
                       },
@@ -156,6 +165,7 @@ function crafts({ scene, records, books, links, landlords }: World): Stream[] {
                           to: owner.till,
                           good: 'korn' as const,
                           what: `Anteil am ${craft.name}`,
+                          cause: 'tausch' as const,
                           amount: always(rent),
                       },
                   ]),
@@ -173,8 +183,15 @@ function labour({ scene, records, books }: World): Stream[] {
                 .reduce((sum, wage) => sum + wage[where], 0)
         );
     const both = (from: NodeId, to: NodeId, tonnes: Record<Harvest, number>, what: string): Stream[] => [
-        { from, to, good: 'korn', what: 'Tagelohn', amount: tonnes },
-        { from: to, to: from, good: 'arbeit', what, amount: perHarvest(harvest => tonnes[harvest] / WAGE) },
+        { from, to, good: 'korn', what: 'Tagelohn', cause: 'tausch', amount: tonnes },
+        {
+            from: to,
+            to: from,
+            good: 'arbeit',
+            what,
+            cause: 'tausch',
+            amount: perHarvest(harvest => tonnes[harvest] / WAGE),
+        },
     ];
     const away = perHarvest(harvest => at[harvest].cottages.reduce((sum, { abroad }) => sum + abroad, 0) * WAGE);
     return [
@@ -186,6 +203,7 @@ function labour({ scene, records, books }: World): Stream[] {
             to: 'aussen',
             good: 'arbeit',
             what: 'Lohnarbeit, Arbeitgeber offen',
+            cause: 'tausch' as const,
             amount: perHarvest(harvest => at[harvest].open),
             isOpen: true,
         },
@@ -207,6 +225,7 @@ function pay({ scene, records, books }: World): Stream[] {
                       to: 'ritter' as const,
                       good: 'geld' as const,
                       what: purse.income.name,
+                      cause: 'pflicht' as const,
                       amount: always(purse.income.marks * PENCE),
                   },
                   ...(service === undefined
@@ -217,6 +236,7 @@ function pay({ scene, records, books }: World): Stream[] {
                                 to: 'graf' as const,
                                 good: 'arbeit' as const,
                                 what: service.name,
+                                cause: 'pflicht' as const,
                                 amount: always(service.amount),
                             },
                         ]),

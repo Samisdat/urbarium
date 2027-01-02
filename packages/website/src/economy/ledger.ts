@@ -131,8 +131,8 @@ function moneyOf(means: Means, purse: Purse | undefined, rent: number): Flow {
         return { in: got, out: out.map(entry => (entry.name === means.rent ? { ...entry, amount: rent } : entry)) };
     }
     return {
-        in: [{ name: purse.income.name, amount: purse.income.marks * PENCE }],
-        out: purse.costs.map(({ name, marks, years }) => ({ name, amount: (marks / years) * PENCE })),
+        in: [{ name: purse.income.name, amount: purse.income.marks * PENCE, cause: 'pflicht' }],
+        out: purse.costs.map(({ name, marks, years }) => ({ name, amount: (marks / years) * PENCE, cause: 'tausch' })),
     };
 }
 
@@ -194,7 +194,10 @@ export function ledgerOf(scene: Hamlet, records: Records, { village, outline, li
                     days:
                         craft === undefined
                             ? days
-                            : [...days, { name: TRADES[craft.trade], amount: craftDaysOf(scene, craft) }],
+                            : [
+                                  ...days,
+                                  { name: TRADES[craft.trade], amount: craftDaysOf(scene, craft), cause: 'taetigkeit' },
+                              ],
                 },
             },
         ];

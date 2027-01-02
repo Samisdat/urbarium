@@ -33,7 +33,9 @@ Ordner und Attribute sind englisch, Dateinamen, Werte, Überschriften und Texte 
 | `blog` | Kurze Berichte, was an der Karte passiert (ADR 0037) |
 | `goods.json` | Alle Güter mit Einheit, für Quellen und Modell ([ADR 0054](../docs/adrs/0054-drei-schichten.md)) |
 | `needs.json` | Was Mensch und Tier im Jahr verbrauchen und was verdirbt |
-| `activities.json` | Was eine Tätigkeit braucht und bringt, bisher nur der Ackerbau |
+| `activities.json` | Ackerbau mit Saat und Ertrag, dazu alle Arbeiten mit Tagen und Monaten |
+| `means` | Haushaltsbuch je Art von Haus: Vieh, Geld und Arbeitstage im Jahr |
+| `crafts` | Was Müller, Schmied, Hirte und Kalkbrenner für ihre Arbeit bekommen |
 | `ranks.json` | Menschen, Acker und Vieh je Rang |
 | `customs.json` | Zehnt, Tagelohn, Arbeitstage, Vorrat und Münze |
 | `model` | Annahmen für Einwohner und Berufe im großen Quadrat ([Erklärung](../docs/modell-einwohner-und-berufe.md)) |
@@ -459,6 +461,10 @@ Die Annahmen stehen in `needs.json`, `activities.json`, `ranks.json` und `custom
 - `reason`: warum gerade dieser Wert
 - `sources`: Kennungen aus `sources`, leer bei eigener Annahme
 - `accepted`: der Tag, an dem Bastian zugestimmt hat. Nur eintragen, wenn er es getan hat
+
+In `means` sagt `cause` zu jedem Posten, warum etwas kommt oder geht: taetigkeit, pflicht, tausch oder verbrauch. Bei Arbeitstagen ist `taetigkeit` der Normalfall und darf fehlen. Teile einer Arbeit nennen mit `activity` ihre Kennung aus `activities.json`.
+
+`estimates/outside.json` zeigt je Gut, was alle Orte zusammen von außen brauchen oder nach außen geben (mit Minus). Nicht von Hand ändern.
 
 Nach einer Änderung rechnet sich die ganze Wirtschaft neu. Korn steht hier in Kilogramm, die Konten zeigen Tonnen.
 

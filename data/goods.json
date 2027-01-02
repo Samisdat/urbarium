@@ -103,5 +103,9 @@
   "schuessel": {
     "name": "Schüssel",
     "unit": "Stück"
+  },
+  "vieh": {
+    "name": "Vieh, Art offen",
+    "unit": "Stück"
   }
 }

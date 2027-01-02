@@ -199,7 +199,7 @@ reason: Warum diese Mengen.
 1. Kein Bestand wird kleiner als null. Damit fällt Wachs ohne Imker auf, ohne eigene Regel.
 2. In einem normalen Jahr ist der Endbestand etwa so groß wie der Anfangsbestand. Niemand hungert, niemand häuft an.
 3. Die Summe aller Arbeitstage eines Hauses passt in sein Jahr, auch in den Monaten der Ernte.
-4. Was nach außen geht oder von dort kommt, steht je Gut im Bericht. Viel „außen“ heißt: Hier fehlt etwas im Modell.
+4. Was nach außen geht oder von dort kommt, steht je Gut in `data/estimates/outside.json`. Viel „außen“ heißt: Hier fehlt etwas im Modell.
 
 Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 
@@ -211,16 +211,17 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 
 ### Konsequenzen
 
-- `means` und `crafts` gehen in `activities` und `needs` auf, die Zahlen aus `economy.ts` und das Vieh je Rang ziehen in die
-  Daten um. `deliveries` und `purses` bleiben.
+- Die Zahlen aus `economy.ts` und das Vieh je Rang ziehen in die Daten um. `deliveries` und `purses` bleiben.
+- **`means` und `crafts` bleiben auch,** anders als zuerst gedacht. `means` ist das Haushaltsbuch je Rang: Kötter und Fronhof
+  weichen von den Tagen je Hektar ab, und beim Umzug sollte sich keine Zahl ändern. `crafts` sind Regeln für einen Tausch.
+  Beide nennen jetzt Anlass und Tätigkeit mit einer festen Kennung.
 - Sammelposten wie „Haus, Garten, Spinnen“ werden ersetzt, nicht ergänzt. Sonst zählen Tage doppelt.
 - Nach dem Umzug von Korn und Arbeit müssen dieselben Zahlen herauskommen wie heute. Erst danach kommt Neues dazu.
 - Jede neue Ware bringt Annahmen ohne Quelle mit. Die Karte muss das zeigen.
 
 ### Reihenfolge
 
-1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert: zuerst die Annahmen aus dem Code, dann `means`
-   und `crafts`, dann die Ströme in einer Form
+1. Korn, Arbeit und Geld umziehen, ohne dass sich eine Zahl ändert. **Erledigt am 2.1.2027**
 2. Holz: Herd, Schmiede, Kalkofen und Niederwald
 3. Vieh mit Fleisch, Milch, Wolle und Heu
 4. Kalk, Honig, Wachs, Garten und Obst

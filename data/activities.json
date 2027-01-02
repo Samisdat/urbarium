@@ -19,5 +19,378 @@
       "reason": "Gesät werden etwa 1,5 Doppelzentner je Hektar, nach dem Nachrichtenblatt der Denkmalpflege. Ein Korn bringt 3, 4 oder 5, nach dem Mittelalter-Lexikon. Beides ist nur im Auszug gelesen (Schritt 20). Ein Drittel des Ackers liegt brach.",
       "sources": []
     }
+  },
+  "pfluegen": {
+    "name": "Pflügen",
+    "days": {
+      "amount": 7.5,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "regel",
+        "reason": "Nach Walter of Henley 7/8 Acre am Tag, drei Furchen für Wintergetreide. Eine Furche für Sommergetreide und zwei Leute am Pflug sind angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["walter-of-henley"]
+      }
+    },
+    "season": {
+      "months": [
+        [3, 4],
+        [6, 7],
+        [9, 10]
+      ],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "saeen": {
+    "name": "Säen und Eggen",
+    "short": "Säen",
+    "days": {
+      "amount": 1,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    },
+    "season": {
+      "months": [
+        [3, 4],
+        [9, 10]
+      ],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "jaeten": {
+    "name": "Jäten",
+    "days": {
+      "amount": 1.5,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    },
+    "season": {
+      "months": [[5, 6]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "heuen": {
+    "name": "Heuen",
+    "season": {
+      "months": [[6, 7]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "ernten": {
+    "name": "Ernten",
+    "days": {
+      "amount": 4,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "regel",
+        "reason": "Fünf Leute schaffen nach der Anonymous Husbandry zwei Acre am Tag. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["husbandry-anonym"]
+      }
+    },
+    "season": {
+      "months": [[7, 9]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "dreschen": {
+    "name": "Dreschen",
+    "days": {
+      "amount": 3.1,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "regel",
+        "reason": "5,1 Bushel Weizen am Tag in England 1209 bis 1349. Ein Bushel Roggen mit 25 kg ist angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["clark-2007"]
+      }
+    },
+    "season": {
+      "months": [[10, 3]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "mahlen": {
+    "name": "Mahlen",
+    "season": {
+      "months": [[1, 12]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "kochen": {
+    "name": "Kochen und Backen",
+    "short": "Backen",
+    "days": {
+      "amount": 37,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "Eine Stunde am Tag kochen und dreieinhalb in der Woche backen, nach einer Familie aus Lancashire um 1725. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["walkden-2026"]
+      }
+    },
+    "season": {
+      "months": [[1, 12]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "brauen": {
+    "name": "Mälzen und Brauen",
+    "short": "Mälzen",
+    "days": {
+      "amount": 12,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    },
+    "season": {
+      "months": [[10, 4]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "melken": {
+    "name": "Melken",
+    "season": {
+      "months": [[4, 9]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "scheren": {
+    "name": "Schafe scheren",
+    "season": {
+      "months": [[6, 6]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "mast": {
+    "name": "Schweine mästen",
+    "season": {
+      "months": [[10, 11]],
+      "why": {
+        "basis": "regel",
+        "reason": "Im Herbst fraßen die Schweine Eicheln und Bucheckern im Wald. Steht im Almanach unter Schweine.",
+        "sources": ["burg-vechta-knochen"]
+      }
+    }
+  },
+  "schlachten": {
+    "name": "Schlachten",
+    "season": {
+      "months": [[11, 12]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "honig": {
+    "name": "Honig ernten",
+    "season": {
+      "months": [[9, 10]],
+      "why": {
+        "basis": "regel",
+        "reason": "Im Herbst schnitt man die Waben heraus. Steht im Almanach unter Bienen und Imker.",
+        "sources": ["mittelalter-lexikon-imkerei"]
+      }
+    }
+  },
+  "holz": {
+    "name": "Holz schlagen",
+    "season": {
+      "months": [[11, 3]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "koehlern": {
+    "name": "Köhlern",
+    "season": {
+      "months": [[4, 10]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "spinnen": {
+    "name": "Spinnen",
+    "days": {
+      "amount": 107,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "90 Stunden je Quadratyard, dazu 3,5 fürs Kämmen. Gezählt ist nur die Hälfte des Spinnens, weil es neben anderer Arbeit ging. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["devereaux-2025-spinnen"]
+      }
+    },
+    "season": {
+      "months": [[1, 12]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "weben": {
+    "name": "Weben",
+    "days": {
+      "amount": 27,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "12 Stunden je Quadratyard. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["devereaux-2025-spinnen"]
+      }
+    },
+    "season": {
+      "months": [[10, 3]],
+      "why": {
+        "basis": "annahme",
+        "reason": "Die Monate sind angenommen.",
+        "sources": []
+      }
+    }
+  },
+  "mist": {
+    "name": "Mist fahren",
+    "days": {
+      "amount": 1.4,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    }
+  },
+  "einfahren": {
+    "name": "Einfahren",
+    "days": {
+      "amount": 1.5,
+      "per": "Hektar Acker",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    }
+  },
+  "putzen": {
+    "name": "Putzen und Waschen",
+    "days": {
+      "amount": 64,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "Eine halbe Stunde am Tag und zehn in der Woche, nach einer Familie aus Lancashire um 1725. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["walkden-2026"]
+      }
+    }
+  },
+  "wasser": {
+    "name": "Wasser holen",
+    "days": {
+      "amount": 53,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "Zweieinhalb Stunden je Mensch und Woche. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["devereaux-2025-haushalt"]
+      }
+    }
+  },
+  "kinder": {
+    "name": "Kinder",
+    "days": {
+      "amount": 25,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "Eine Stunde am Tag, ohne Stillen, nach einer Familie aus Lancashire um 1725. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["walkden-2026"]
+      }
+    }
+  },
+  "garten": {
+    "name": "Garten",
+    "days": {
+      "amount": 20,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": []
+      }
+    }
+  },
+  "naehen": {
+    "name": "Nähen",
+    "days": {
+      "amount": 5,
+      "per": "Haushalt mit sechs Menschen",
+      "why": {
+        "basis": "regel",
+        "reason": "Zwei Stunden je Quadratyard. Die Rechnung steht in docs/arbeitszeit.md.",
+        "sources": ["devereaux-2025-spinnen"]
+      }
+    }
   }
 }
