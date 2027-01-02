@@ -24,7 +24,8 @@ describe('storesOf', () => {
 
     it('counts meat of what is slaughtered, wool of what is shorn and woven, and the land for hay and wood', () => {
         expect(of('fleisch')?.made).toBe(60 + 37);
-        expect(of('wolle')).toMatchObject({ made: expect.closeTo(3.5), used: expect.closeTo(8.64) });
+        expect(of('wolle')).toMatchObject({ made: expect.closeTo(3.5), used: expect.closeTo(4.32) });
+        expect(of('flachs')?.used).toBeCloseTo(4.32);
         expect(of('heu')?.hectares).toBeCloseTo((1100 + 3 * 900 + 5 * 150) / 1500);
         expect(of('holz')?.hectares).toBeCloseTo(3);
     });

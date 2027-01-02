@@ -69,4 +69,5 @@ gegen Korn aus, wo Hände fehlen ([ADR 0052](adrs/0052-nachbarschaft.md)). Nur d
 - **Der Haushalt ist schwach gestützt:** eine einzelne Familie aus Lancashire im 18. Jahrhundert und ein Modell aus
   einem Blog. Für 1300 habe ich keine Stundenangaben gefunden.
 - **Gelesen** sind fast alle Quellen nur als maschinelle Zusammenfassung oder Auszug aus der Suche.
-- **Vieh** ist noch nicht geteilt. Holz zählt 6,7 Tage je Tonne, Heu 6,5 Tage je Hektar Wiese, beides überwiegend angenommen.
+- **Vieh** ist noch nicht geteilt. Holz zählt 6,7 Tage je Tonne, Heu 6,5 Tage je Hektar Wiese,
+  Flachs einen Tag je Kilogramm Faser. Das ist überwiegend angenommen und kommt zu den Tabellen oben dazu.

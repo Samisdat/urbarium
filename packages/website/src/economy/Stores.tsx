@@ -9,11 +9,15 @@ import type { Store } from './stores.ts';
 const weight = (kilograms: number) =>
     kilograms >= 1000 ? `${count(kilograms / 1000, 1)} t` : `${count(kilograms, kilograms < 10 ? 1 : 0)} kg`;
 
-const LAND: Partial<Record<Store['id'], string>> = { heu: 'Wiese', holz: 'Niederwald' };
+/** Small pieces of a garden in square metres. */
+const area = (hectares: number) =>
+    hectares < 0.1 ? `${count(Math.round(hectares * 1000) * 10)} m²` : `${count(hectares, 1)} ha`;
+
+const LAND: Partial<Record<Store['id'], string>> = { heu: 'Wiese', holz: 'Niederwald', flachs: 'Garten' };
 
 function wordsOf({ id, made, used, hectares }: Store, people: number): string {
     if (id === 'fleisch' && made !== undefined) return `${weight(made)}, ${count(made / people)} kg je Mensch`;
-    if (hectares !== undefined) return `${weight(used ?? 0)} gebraucht, von ${count(hectares, 1)} ha ${LAND[id] ?? ''}`;
+    if (hectares !== undefined) return `${weight(used ?? 0)} gebraucht, von ${area(hectares)} ${LAND[id] ?? ''}`;
     if (made === undefined) return `${weight(used ?? 0)} gebraucht`;
     if (used === undefined) return weight(made);
     const missing = used - made;
@@ -26,7 +30,7 @@ export function Stores({ book }: { book: Book }) {
     return (
         <>
             <details>
-                <summary>Fleisch, Milch, Wolle, Heu und Holz</summary>
+                <summary>Fleisch, Milch, Kleidung, Heu und Holz</summary>
                 <dl>
                     {stores.map(store => (
                         <div key={store.id}>

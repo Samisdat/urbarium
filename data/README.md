@@ -467,7 +467,7 @@ In `means` sagt `cause` zu jedem Posten, warum etwas kommt oder geht: taetigkeit
 
 Im Konto `herd` nennt jeder Posten mit `animal` die Tierart, und jede Art muss für sich aufgehen. `sells: vieh` markiert den Erlös, er muss zu den Preisen in `animals.json` passen.
 
-`estimates/stores.json` zeigt Fleisch, Milch, Wolle, Heu und Holz aller Orte, `estimates/peaks.json`, ob die Hände in Heu- und Kornernte reichen. `estimates/outside.json` zeigt je Gut, was alle Orte zusammen von außen brauchen oder nach außen geben (mit Minus). Nicht von Hand ändern.
+`estimates/stores.json` zeigt Fleisch, Milch, Wolle, Flachs, Heu und Holz aller Orte, `estimates/peaks.json`, ob die Hände in Heu- und Kornernte reichen. `estimates/outside.json` zeigt je Gut, was alle Orte zusammen von außen brauchen oder nach außen geben (mit Minus). Nicht von Hand ändern.
 
 Nach einer Änderung rechnet sich die ganze Wirtschaft neu. Korn steht hier in Kilogramm, die Konten zeigen Tonnen.
 

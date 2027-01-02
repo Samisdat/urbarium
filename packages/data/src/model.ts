@@ -46,7 +46,13 @@ const workSchema = (goods: Goods) =>
             days: z
                 .strictObject({
                     amount,
-                    per: z.enum(['Hektar Acker', 'Haushalt mit sechs Menschen', 'Hektar Wiese', 'Tonne Holz']),
+                    per: z.enum([
+                        'Hektar Acker',
+                        'Haushalt mit sechs Menschen',
+                        'Hektar Wiese',
+                        'Tonne Holz',
+                        'Kilogramm Flachs',
+                    ]),
                     why,
                 })
                 .optional(),

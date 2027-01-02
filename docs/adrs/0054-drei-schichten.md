@@ -225,7 +225,8 @@ Ein Gut ohne Zahl gilt als Lücke, nie als null (ADR 0053).
 2. Vieh mit Fleisch, Milch, Wolle und Heu. **Erledigt am 2.1.2027**
 3. Arbeit in Heu- und Kornernte prüfen. **Erledigt am 2.1.2027**
 4. Holz: Herd, Schmiede und Niederwald. **Erledigt am 2.1.2027**, Kalkofen und Bauholz fehlen noch
-5. Kalk, Flachs, Honig, Wachs, Garten und Obst
+5. Flachs. **Erledigt am 2.1.2027**
+6. Kalk, Honig, Wachs, Garten und Obst
 
 ### Grenzen für den Anfang
 

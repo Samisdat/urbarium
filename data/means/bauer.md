@@ -14,7 +14,7 @@ work:
   hands: 3.5
   days:
     - { name: Haus und Garten, amount: 211, parts: [{ activity: kochen, amount: 37 }, { activity: brauen, amount: 12 }, { activity: putzen, amount: 64 }, { activity: wasser, amount: 53 }, { activity: kinder, amount: 25 }, { activity: garten, amount: 20 }] }
-    - { name: Kleidung, amount: 139, parts: [{ activity: spinnen, amount: 107 }, { activity: weben, amount: 27 }, { activity: naehen, amount: 5 }] }
+    - { name: Kleidung, amount: 143, parts: [{ activity: flachs, amount: 4 }, { activity: spinnen, amount: 107 }, { activity: weben, amount: 27 }, { activity: naehen, amount: 5 }] }
     - { name: Vieh, amount: 230 }
     - { name: Acker, amount: 200, parts: [{ activity: pfluegen, amount: 75 }, { activity: saeen, amount: 10 }, { activity: jaeten, amount: 15 }, { activity: mist, amount: 14 }, { activity: ernten, amount: 40 }, { activity: einfahren, amount: 15 }, { activity: dreschen, amount: 31 }] }
     - { name: Holz und Heu, amount: 60, parts: [{ activity: holz, amount: 40 }, { activity: heuen, amount: 20 }] }

@@ -62,6 +62,7 @@ const PICTURES: Partial<Record<ActivityId, Scene>> = {
     dreschen: 'dreschen',
     holz: 'holz',
     heuen: 'heuen',
+    flachs: 'spinnen',
 };
 /** The days rest on a rate from a source (docs/arbeitszeit.md). */
 const isComputed = (id: ActivityId) => {

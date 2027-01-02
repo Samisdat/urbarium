@@ -422,7 +422,8 @@ Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die 
 | --- | --- | --- |
 | Fleisch | 8,7 t, rund 17 kg je Mensch im Jahr | reicht |
 | Käse und Butter | 6,0 und 0,8 t | eher zu hoch, die Husbandry nennt Sollwerte |
-| Wolle | 417 kg geschoren, 755 kg gebraucht | **deckt nur 55 %** |
+| Wolle | 417 kg geschoren, 377 kg gebraucht | geht auf, wenn die Hälfte der Kleidung aus Leinen ist |
+| Flachs | 377 kg von 1,3 ha, rund 150 m² je Haushalt | passt in den Garten |
 | Heu | 417 t von 278 ha Wiese, 3,3 ha je Haushalt | knapp: Auf dem Blatt sind 15 % Wiese angenommen, das sind 3,5 ha je Haushalt |
 | Holz | 575 t von 288 ha Niederwald, 3,4 ha je Haushalt | geht: 20 % Wald sind 4,6 ha je Haushalt, drei Viertel davon wären Niederwald |
 
@@ -430,13 +431,53 @@ Gerechnet am 2.1.2027 für 84 Haushalte mit 522 Menschen in vierzehn Orten. Die 
   bekam Geld für 18. Jetzt geht jede Tierart für sich auf, und der Erlös muss zum Preis passen.
 - **Was der Fronhof nicht isst und nicht verkauft,** geht an seinen Herrn: 13 Schafe und vier Schweine im Jahr. Angenommen.
 - **Dem großen Bauern bleiben 22 Pfennige im Jahr.** Wofür er sie ausgab, ist offen.
-- **Wolle:** Ein Teil der Kleidung war wohl aus Leinen, der Rest gekauft. Flachs ist im Modell noch nicht dabei. Ohne
-  Zukauf bräuchten die vierzehn Orte rund 480 Schafe mehr.
-- **Verkauft werden 272 Schafe und Schweine,** 158 Tiere gehen als Abgabe weg, darunter 27 Hühner. Wäre es überall so,
-  kämen auf jeden Städter im großen Quadrat rund 60 kg Fleisch im Jahr. Das ist viel. Der Viehbestand ist also eher zu groß,
-  das war schon in [Schritt 18](18-landnutzung.md) der Verdacht.
+- **Flachs:** Belegt ist er in der Gegend, Kalkhoven und Einern schulden um 1150 zusammen 40 Bündel. Der Anteil von
+  Leinen, der Ertrag und die Arbeit sind angenommen. Nur aus Wolle hätten die Schafe 55 % der Kleidung gedeckt.
+- **Wolle ist ungleich verteilt:** Kötter haben keine Schafe, den Bauern fehlt knapp ein Kilo im Jahr, die Fronhöfe haben
+  übrig. Wer wem Wolle gab, ist offen.
+- **Für den Flachs fehlen den Köttern Tage,** in Düssel bis zu 27 im Jahr, in Neviges bis zu 39. Davor ging es dort fast auf.
 - **Für die Mast** reicht der Wald neben dem Niederwald nicht, wenn jedes Schwein einen Hektar braucht. Auch das ist offen.
 - **Nicht gerechnet:** Holz zum Bauen, für Zäune und Kalk, dazu das Holz, das Rützkausen und Kalkhoven der Abtei schulden.
+
+## Probe: Haben die Höfe zu viel Vieh?
+
+Gerechnet am 2.1.2027. Auslöser war eine Hochrechnung: Verkauften alle Höfe im großen Quadrat so viel wie diese vierzehn
+Orte, kämen auf jeden Städter rund 60 kg Fleisch im Jahr.
+
+**Der Bestand ist nicht zu groß.** Verglichen ist er mit Suffolk 1283 ([Slavin 2015](http://onala.free.fr/kowaleski2015.pdf),
+maschinelle Zusammenfassung), in Großvieh je 100 Acres gesätes Land und mit Slavins Formel:
+
+| | Großvieh je 100 Acres |
+| --- | --- |
+| Kötter im Modell | 19 |
+| Bauer im Modell | 31 |
+| Großer Bauer im Modell | 35 |
+| Fronhof im Modell | 36 |
+| Herrenhöfe in Suffolk | 48 |
+| Bauern in Suffolk | 103 |
+
+| Tiere je Haushalt | Pferde | Rinder | Schafe | Schweine |
+| --- | --- | --- | --- | --- |
+| Bauer im Modell | 1 | 3 | 5 | **4** |
+| Besteuerte Haushalte in Suffolk, 1283 | 0,9 | 3,4 | 11,5 | **1,2** |
+| Besteuerte Haushalte in sechs anderen Grafschaften, um 1290 bis 1330 | – | 1 bis 2 | etwa 5 | – |
+
+**Falsch ist, wie schnell die Schweine nachwachsen.** Ausgewachsen waren sie erst nach zwei bis drei Jahren
+([Almanach](../../data/almanac/schweine.md)). Bei gleichbleibendem Bestand können also im Jahr nur etwa zwei von fünf
+geschlachtet oder verkauft werden. Das Modell rechnet mit drei von vier:
+
+| Schweine im Jahr | Bestand | heute | möglich |
+| --- | --- | --- | --- |
+| Kötter | 1 | 1 | 0,4 |
+| Bauer, Pfarrer | 4 | 3 | 1,6 |
+| Großer Bauer | 8 | 6 | 3,2 |
+| Fronhof | 20 | 15 | 8 |
+
+- **Damit kämen die Städter auf rund 34 kg.** Das passt besser zusammen.
+- **Die Folge ist Geld:** Einem Bauern fehlen dann rund acht Pfennige im Jahr für den Zins. Er müsste mehr Käse verkaufen, er
+  macht rund 76 kg im Jahr.
+- **Noch nicht geändert,** das entscheidet Bastian. Im Bergischen gab es mehr Wald für die Mast als in Suffolk, vier Schweine
+  je Hof sind deshalb möglich, aber nicht belegt.
 
 ## Probe: Ist die Arbeit in den Spitzen zu schaffen?
 
@@ -449,7 +490,8 @@ Weben, Holz und Dreschen warten. Die Brache wird vor oder nach dem Heu gepflügt
 | **Zehn Stunden am Tag** | reicht überall: in acht Orten fehlt niemand, in sechs helfen die Kötter | **in sieben von vierzehn Orten fehlen Hände:** Düssel, Schöller, Neviges und die vier Orte ohne Kötter |
 | **Zwölf Stunden am Tag** | niemandem fehlt jemand | reicht überall: in acht Orten fehlt niemand, in sechs brauchen große Bauern 20 Tage Hilfe und Pfarrer fünf. Die Kötter haben genug frei |
 
-- **Es geht, aber nur mit längeren Tagen.** Zwölf Stunden sind angenommen. Ende Juli ist es rund 15 Stunden hell.
+- **Es geht, aber nur mit längeren Tagen.** Zwölf Stunden hat Bastian am 2.1.2027 angenommen, ebenso drei Wochen für das Heu
+  und fünf für das Korn. Ende Juli ist es rund 15 Stunden hell.
 - **Die Kornernte ist die Engstelle,** nicht das Heu.
 - **Düssel ist am knappsten besetzt:** Die Kötter haben in fünf Wochen 133 Tage frei, 25 davon werden gebraucht.
 - **Nicht gerechnet:** ein verregneter Sommer, Krankheit und Dienste, die der Herr gerade zur Ernte verlangt.

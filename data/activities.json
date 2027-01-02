@@ -365,11 +365,12 @@
     "recipe": {
       "per": "Tag am Webstuhl",
       "in": {
-        "wolle": 0.32
+        "wolle": 0.16,
+        "flachs": 0.16
       },
       "why": {
         "basis": "annahme",
-        "reason": "Ein Haushalt braucht rund 8,7 kg Rohwolle für 18,75 m² Stoff, und dafür stehen 27 Tage Weben in der Rechnung. Leinen ist nicht abgezogen.",
+        "reason": "Ein Haushalt braucht rund 8,7 kg Fasern für 18,75 m² Stoff, und dafür stehen 27 Tage Weben in der Rechnung. Dass die Hälfte davon Leinen war, ist angenommen: Hemden und Tücher aus Leinen, der Rest aus Wolle.",
         "sources": ["devereaux-2025-spinnen"]
       }
     }
@@ -455,6 +456,29 @@
         "basis": "regel",
         "reason": "Zwei Stunden je Quadratyard. Die Rechnung steht in docs/arbeitszeit.md.",
         "sources": ["devereaux-2025-spinnen"]
+      }
+    }
+  },
+  "flachs": {
+    "name": "Flachs aufbereiten",
+    "days": {
+      "amount": 1,
+      "per": "Kilogramm Flachs",
+      "why": {
+        "basis": "annahme",
+        "reason": "Säen, Raufen, Rösten, Brechen und Hecheln. Die Zeit ist angenommen, eine Zahl habe ich nicht gefunden.",
+        "sources": []
+      }
+    },
+    "recipe": {
+      "per": "Hektar Flachs",
+      "out": {
+        "flachs": 300
+      },
+      "why": {
+        "basis": "annahme",
+        "reason": "Angenommen sind 2,5 t Stroh je Hektar. Davon bleiben etwa 12 % als gehechelte Faser, nach einem Versuch aus dem 19. Jahrhundert.",
+        "sources": ["eb-1911-flax"]
       }
     }
   }

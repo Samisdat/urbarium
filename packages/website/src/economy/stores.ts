@@ -6,13 +6,13 @@ import type { Book } from './book.ts';
 
 /** Goods beside the four accounts, in kilograms a year (ADR 0054). */
 export interface Store {
-    id: 'fleisch' | 'kaese' | 'butter' | 'wolle' | 'heu' | 'holz';
+    id: 'fleisch' | 'kaese' | 'butter' | 'wolle' | 'flachs' | 'heu' | 'holz';
     name: string;
     /** What the house gets from its own animals, or nothing if the land has to give as much as it needs. */
     made?: number;
     /** What it needs, or nothing if nobody has counted it yet. */
     used?: number;
-    /** Hectares of meadow or coppice behind it. */
+    /** Hectares of meadow, coppice or garden behind it. */
     hectares?: number;
 }
 
@@ -43,6 +43,8 @@ export function storesOf(book: Book): Store[] {
         return sum + ('winter' in entry ? animals[kind] * entry.winter.heu : 0);
     }, 0);
     const wood = FIREWOOD[house as keyof typeof FIREWOOD] * 1000 + charcoalOf(book);
+    const weaving = daysAt(book, 'weben');
+    const flax = weaving * ACTIVITIES.weben.recipe.in.flachs;
     return [
         { id: 'fleisch', name: 'Fleisch', made: meat },
         { id: 'kaese', name: 'Käse', made: cows * ANIMALS.rind.gives.kaese },
@@ -51,8 +53,9 @@ export function storesOf(book: Book): Store[] {
             id: 'wolle',
             name: 'Wolle',
             made: animals.schaf * ANIMALS.schaf.gives.wolle,
-            used: daysAt(book, 'weben') * ACTIVITIES.weben.recipe.in.wolle,
+            used: weaving * ACTIVITIES.weben.recipe.in.wolle,
         },
+        { id: 'flachs', name: 'Flachs', used: flax, hectares: flax / ACTIVITIES.flachs.recipe.out.flachs },
         { id: 'heu', name: 'Heu', used: hay, hectares: hay / ACTIVITIES.heuen.recipe.out.heu },
         { id: 'holz', name: 'Holz', used: wood, hectares: wood / ACTIVITIES.holz.recipe.out.holz },
     ];

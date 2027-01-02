@@ -14,11 +14,11 @@ work:
   hands: 4.5
   days:
     - { name: Haus und Garten, amount: 211, parts: [{ activity: kochen, amount: 37 }, { activity: brauen, amount: 12 }, { activity: putzen, amount: 64 }, { activity: wasser, amount: 53 }, { activity: kinder, amount: 25 }, { activity: garten, amount: 20 }] }
-    - { name: Kleidung, amount: 139, parts: [{ activity: spinnen, amount: 107 }, { activity: weben, amount: 27 }, { activity: naehen, amount: 5 }] }
+    - { name: Kleidung, amount: 143, parts: [{ activity: flachs, amount: 4 }, { activity: spinnen, amount: 107 }, { activity: weben, amount: 27 }, { activity: naehen, amount: 5 }] }
     - { name: Vieh, amount: 380 }
     - { name: Acker, amount: 400, parts: [{ activity: pfluegen, amount: 150 }, { activity: saeen, amount: 20 }, { activity: jaeten, amount: 30 }, { activity: mist, amount: 28 }, { activity: ernten, amount: 80 }, { activity: einfahren, amount: 30 }, { activity: dreschen, amount: 62 }] }
     - { name: Holz und Heu, amount: 108, parts: [{ activity: holz, amount: 60 }, { activity: heuen, amount: 48 }] }
     - { name: Dienste und Fuhren, amount: 20, cause: pflicht }
-  hired: 135
+  hired: 140
   why: { reason: "Angenommen mit 250 Arbeitstagen im Jahr und 4,5 Menschen, die voll arbeiten. Kinder zählen zum Teil. Der Acker braucht rund 20 Tage je Hektar, gerechnet aus englischen Angaben für Pflügen, Ernten und Dreschen. Was die eigenen Hände nicht schaffen, machen Tagelöhner. Spinnen zählt zur Hälfte, weil es neben anderer Arbeit ging. Die Rechnung steht in docs/arbeitszeit.md.", sources: [walkden-2026, devereaux-2025-haushalt, devereaux-2025-spinnen, husbandry-anonym, walter-of-henley, clark-2007, allen-2005] }
 ---

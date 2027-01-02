@@ -70,23 +70,35 @@ it('keeps on record what comes from outside and what goes there', async () => {
     await expect(`${JSON.stringify(record, undefined, 2)}\n`).toMatchFileSnapshot(`${DATA}/estimates/outside.json`);
 });
 
-it('gives farms the days that their fields and people take', () => {
+/** How much of everything that takes days a house has: hectares, tonnes and kilograms. */
+function sizeOf(house: keyof typeof FIREWOOD): Record<string, number> {
+    const same = books.find(book => book.house === house);
+    const stores = same === undefined ? [] : storesOf(same);
+    const of = (wanted: string) => stores.find(({ id }) => id === wanted);
+    return {
+        'Hektar Acker': FARMS[house === 'pfarrhof' || house === 'rittersitz' ? 'bauer' : house].hectares,
+        'Hektar Wiese': of('heu')?.hectares ?? 0,
+        'Tonne Holz': FIREWOOD[house],
+        'Kilogramm Flachs': of('flachs')?.used ?? 0,
+    };
+}
+/** Days that may differ, because amounts are rounded and a farm that ploughs alone keeps one horse more. */
+const LEEWAY: Record<string, number> = { 'Hektar Acker': 1.5, 'Hektar Wiese': 5 };
+
+it('gives farms the days that their fields, animals, hearths and people take', () => {
     for (const { house, work } of records.means) {
-        const hectares = FARMS[house === 'pfarrhof' || house === 'rittersitz' ? 'bauer' : house].hectares;
+        const size: Record<string, number> = {
+            ...sizeOf(house),
+            ...(house === 'bauer' && { 'Haushalt mit sechs Menschen': 1 }),
+        };
         for (const { activity, name, amount } of work.days.flatMap(({ parts = [] }) => parts)) {
             const entry = ACTIVITIES[activity];
             if (!('days' in entry)) throw new Error(`${name}: ohne Tage`);
+            const { per, amount: rate } = entry.days;
+            const count = size[per];
             // Larger and poorer households do not follow the rate of six people.
-            if (entry.days.per === 'Hektar Acker') {
-                expect(Math.abs(amount - entry.days.amount * hectares), `${house} ${name}`).toBeLessThanOrEqual(1.5);
-            } else if (entry.days.per === 'Tonne Holz') {
-                expect(Math.abs(amount - entry.days.amount * FIREWOOD[house]), `${house} ${name}`).toBeLessThan(1);
-            } else if (entry.days.per === 'Hektar Wiese') {
-                const same = books.find(book => book.house === house);
-                const hectares = same && storesOf(same).find(({ id }) => id === 'heu')?.hectares;
-                // A farm that ploughs alone keeps one horse more.
-                expect(Math.abs(amount - entry.days.amount * (hectares ?? 0)), `${house} ${name}`).toBeLessThan(5);
-            } else if (house === 'bauer') expect(amount, name).toBe(entry.days.amount);
+            if (count === undefined) continue;
+            expect(Math.abs(amount - rate * count), `${house} ${name}`).toBeLessThanOrEqual(LEEWAY[per] ?? 1);
         }
     }
 });
